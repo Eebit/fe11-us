@@ -552,7 +552,7 @@ void MoveUnit::Init(Unit * unit, BOOL useFog)
         }
     }
 
-    if (gMapStateManager->tst(unit->xPos, unit->yPos))
+    if (gMapStateManager->tst_82c(unit->xPos, unit->yPos))
     {
         this->alpha = 0;
     }
@@ -682,7 +682,7 @@ BOOL MoveUnit::IsHiddenAt(s32 x, s32 y)
 {
     u32 pos = x | y << 5;
 
-    if (gMapStateManager->tst(x, y))
+    if (gMapStateManager->tst_82c(x, y))
     {
         return TRUE;
     }
