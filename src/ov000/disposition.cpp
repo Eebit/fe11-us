@@ -5,6 +5,7 @@
 #include "database.hpp"
 #include "game_init.hpp"
 #include "map.hpp"
+#include "move_unit.hpp"
 #include "proc_ex.hpp"
 #include "unit.hpp"
 
@@ -1088,7 +1089,7 @@ void DisposGroupProcessor::_021dad04(void)
     {
         if (this->unk_1e <= gMapStateManager->unk_14->pMapSpriteMgr->CountFree())
         {
-            bVar1 = 1;
+            bVar1 = TRUE;
         }
 
         this->unk_1e = 0;
@@ -1103,7 +1104,7 @@ void DisposGroupProcessor::_021dad04(void)
     spawn = this->spawns;
     state = this->spawnStates;
 
-    for (i = 0; i < this->disposGroup->count; i++, spawn++, state++)
+    for (i = 0; i < this->GetSpawnCount(); i++, spawn++, state++)
     {
         Unit * unit;
 
