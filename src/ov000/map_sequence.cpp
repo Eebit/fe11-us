@@ -1434,7 +1434,7 @@ EC void EventFixed_StartDecoyEvent(EventFixed * proc)
         return;
     }
 
-    if (IsMapObjectEnabledAt(gActionSt->xDecision, gActionSt->yDecision, ACTION_DECOY))
+    if (IsMapObjectEnabledAt(gActionSt->xDecision, gActionSt->yDecision, MAP_OBJECT_KIND_DECOY))
     {
         EventCaller::TryStartVisitEvent(proc, gActionSt->xDecision, gActionSt->yDecision, ACTION_DECOY);
     }
@@ -1513,7 +1513,7 @@ EC BOOL func_ov000_021a98ec(s32 x, s32 y)
         return TRUE;
     }
 
-    if (gActionSt->actionId == ACTION_DECOY && IsMapObjectEnabledAt(x, y, ACTION_DECOY) &&
+    if (gActionSt->actionId == ACTION_DECOY && IsMapObjectEnabledAt(x, y, MAP_OBJECT_KIND_DECOY) &&
         EventCaller::CanStartVisitEvent(x, y, ACTION_DECOY))
     {
         return TRUE;
@@ -2640,7 +2640,8 @@ EC void func_ov000_021ab768(void)
 
             if (func_02002038(gMapStateManager->unk_08, gMapStateManager->unk_04->pUnit) != 0)
             {
-                func_ov000_021b0de8(gMapStateManager->unk_08->unk_0042, gMapStateManager->unk_08->unk_0043, 0x17, 0);
+                func_ov000_021b0de8(
+                    gMapStateManager->unk_08->unk_0042, gMapStateManager->unk_08->unk_0043, ACTION_ENCOUNTER, 0);
 
                 Proc_Goto(gPlayerPhaseProc, L_PLAYERPHASE_40, 0);
             }
@@ -2837,7 +2838,8 @@ EC BOOL func_ov000_021abf30(void)
 
             if (func_02002038(gMapStateManager->unk_08, gMapStateManager->unk_04->pUnit) != 0)
             {
-                func_ov000_021b0de8(gMapStateManager->unk_08->unk_0042, gMapStateManager->unk_08->unk_0043, 0x17, 0);
+                func_ov000_021b0de8(
+                    gMapStateManager->unk_08->unk_0042, gMapStateManager->unk_08->unk_0043, ACTION_ENCOUNTER, 0);
             }
 
             func_ov000_021a72a8(gMapStateManager->unk_04);
@@ -3622,7 +3624,7 @@ EC void func_ov000_021ad740(void)
         return;
     }
 
-    if (gActionSt->actionId == ACTION_10)
+    if (gActionSt->actionId == ACTION_SAVE_POINT)
     {
         MapBattle_021a43e8();
         Proc_Goto(gPlayerPhaseProc, 28, 1);
@@ -4423,7 +4425,8 @@ EC void CpuPhase_021ae7b4(ProcPtr proc)
 
     if (func_02002038(gMapStateManager->unk_08, gMapStateManager->unk_04->pUnit))
     {
-        func_ov000_021b0de8(gMapStateManager->unk_08->unk_0042, gMapStateManager->unk_08->unk_0043, 0x17, 0);
+        func_ov000_021b0de8(
+            gMapStateManager->unk_08->unk_0042, gMapStateManager->unk_08->unk_0043, ACTION_ENCOUNTER, 0);
     }
 
     if (gCpSkip->Check06(4) || (data_02196f24->unk_05 == 1))
@@ -4780,7 +4783,8 @@ EC void func_ov000_021af3cc(ProcPtr proc)
 
     if (func_02002038(gMapStateManager->unk_08, gMapStateManager->unk_04->pUnit))
     {
-        func_ov000_021b0de8(gMapStateManager->unk_08->unk_0042, gMapStateManager->unk_08->unk_0043, 0x17, 0);
+        func_ov000_021b0de8(
+            gMapStateManager->unk_08->unk_0042, gMapStateManager->unk_08->unk_0043, ACTION_ENCOUNTER, 0);
     }
 
     func_ov000_021a72cc(gMapStateManager->unk_04);
@@ -5185,7 +5189,7 @@ EC void ProcMind_ov000_021af9bc(ProcEx * proc)
 
             break;
 
-        case 3:
+        case ACTION_ITEM:
             if (!gCpSkip->Check06_State4())
             {
                 if ((gCpSkip->unk_06 == 0) || gCpSkip->Get06() == 2)
@@ -5208,8 +5212,8 @@ EC void ProcMind_ov000_021af9bc(ProcEx * proc)
 
             break;
 
-        case ACTION_VISIT_08:
-        case ACTION_VISIT_09:
+        case ACTION_VISIT_VILLAGE:
+        case ACTION_VISIT_HOUSE:
         case ACTION_SEIZE:
             if (!gCpSkip->Check06_State4())
             {
@@ -5385,7 +5389,7 @@ EC void ProcMind_ov000_021af9bc(ProcEx * proc)
 
             break;
 
-        case 0x17:
+        case ACTION_ENCOUNTER:
             func_ov000_021d3674("Encount", GetUnit(gActionSt->unitId), 0, 0, proc, 1);
 
             Proc_Goto(proc, 1, 0);
@@ -5413,7 +5417,7 @@ EC void ProcMind_ov000_021af9bc(ProcEx * proc)
 
             break;
 
-        case ACTION_10:
+        case ACTION_SAVE_POINT:
             Proc_Goto(proc, 1, 0);
             break;
 

@@ -224,7 +224,7 @@ public:
         if (func_0201f680())
         {
             func_ov000_021b0de8(
-                gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, 0x10,
+                gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_SAVE_POINT,
                 gActionSt->unk_37);
             PlayerPhase_GotoLabel(0x28, 0, 0);
 

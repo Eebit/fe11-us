@@ -589,18 +589,18 @@ public:
         s32 actionId = ACTION_NONE;
 
         if (IsMapObjectEnabledAt(
-                gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_VISIT_08))
+                gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, MAP_OBJECT_KIND_VILLAGE))
         {
             if (gMapStateManager->unk_04->pUnit->CheckAttribute(CA_UNK_1))
             {
-                actionId = ACTION_VISIT_08;
+                actionId = ACTION_VISIT_VILLAGE;
             }
         }
 
         if (IsMapObjectEnabledAt(
-                gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_VISIT_09))
+                gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, MAP_OBJECT_KIND_HOUSE))
         {
-            actionId = ACTION_VISIT_09;
+            actionId = ACTION_VISIT_HOUSE;
         }
 
         func_ov000_021b0de8(gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, actionId, 0);
@@ -833,7 +833,7 @@ public:
         }
 
         if (!IsMapObjectEnabledAt(
-                gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_CHEST))
+                gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, MAP_OBJECT_KIND_CHEST))
         {
             return MENU_NOTSHOWN;
         }
