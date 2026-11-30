@@ -5248,7 +5248,7 @@ EC void ProcMind_ov000_021af9bc(ProcEx * proc)
             Proc_Goto(proc, 1, 0);
             break;
 
-        case 0x15:
+        case ACTION_PILLAGE:
         {
             MapObject * mapObject = FindMapObject(gActionSt->xDecision, gActionSt->yDecision, MAP_OBJECT_KIND_VILLAGE);
 

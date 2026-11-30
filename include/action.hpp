@@ -26,7 +26,7 @@ enum
     // 0x12
     ACTION_DECOY = 0x13,
     ACTION_TALK = 0x14,
-    // 0x15
+    ACTION_PILLAGE = 0x15,
     ACTION_END_TURN = 0x16,
     // 0x17
     ACTION_SURRENDER = 0x18,
