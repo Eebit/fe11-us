@@ -3171,8 +3171,8 @@ EC s32 func_0206d2ac(s32, s32, s32, s32, s32, s32, s32);
 // EC ??? func_0206e69c
 // EC ??? func_0206e724
 EC s32 func_0206e768(char *);
-EC char * func_0206e7b8(char *, const char *, s32);
-EC char * func_0206e7f4(char *, const char *, s32);
+EC char * StrLCpy(char *, const char *, s32);
+EC char * StrLCat(char *, const char *, s32);
 // EC ??? func_0206e84c
 // EC ??? func_0206e8d0
 // EC ??? func_0206e95c

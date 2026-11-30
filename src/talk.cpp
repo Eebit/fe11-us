@@ -401,7 +401,7 @@ public:
 
     TalkName(s32 param, char * name) : unk_38(param)
     {
-        func_0206e7b8(this->unk_3d, name, sizeof(this->unk_3d));
+        StrLCpy(this->unk_3d, name, sizeof(this->unk_3d));
         this->unk_3c = 1;
     }
     /* 00 */ virtual ~TalkName();
@@ -449,8 +449,8 @@ inline s32 Talk::RunCommand()
             if (gFaceHandle->faces[this->unk_39].HasFaceInfo())
             {
                 p = &this->unk_40[1];
-                func_0206e7b8(buf, "FID_", sizeof(buf));
-                func_0206e7f4(buf, func_02008ae4(&p), sizeof(buf));
+                StrLCpy(buf, "FID_", sizeof(buf));
+                StrLCat(buf, func_02008ae4(&p), sizeof(buf));
                 if (func_020b6e2c(gFaceHandle->faces[this->unk_39].GetFid(), buf) == 0)
                 {
                     this->unk_40 = p;
@@ -474,17 +474,17 @@ inline s32 Talk::RunCommand()
             {
                 if (gActiveEventUnit != NULL)
                 {
-                    func_0206e7b8(fidBuf, GetFidFor(gActiveEventUnit->pPersonData, gActiveEventUnit), sizeof(fidBuf));
+                    StrLCpy(fidBuf, GetFidFor(gActiveEventUnit->pPersonData, gActiveEventUnit), sizeof(fidBuf));
                 }
                 else
                 {
-                    func_0206e7b8(fidBuf, "FID_DUMMY", sizeof(fidBuf));
+                    StrLCpy(fidBuf, "FID_DUMMY", sizeof(fidBuf));
                 }
             }
             else
             {
-                func_0206e7b8(fidBuf, "FID_", sizeof(fidBuf));
-                func_0206e7f4(fidBuf, name, sizeof(fidBuf));
+                StrLCpy(fidBuf, "FID_", sizeof(fidBuf));
+                StrLCat(fidBuf, name, sizeof(fidBuf));
             }
             gFaceHandle->faces[this->unk_39].unk_0c_1 = (gTalkFlags & TALK_FLAG_6) ? TRUE : FALSE;
             gFaceHandle->faces[this->unk_39].unk_18 = 8;
@@ -619,8 +619,8 @@ inline s32 Talk::RunCommand()
                     }
                     else
                     {
-                        func_0206e7b8(fullPath, "PID_", sizeof(fullPath));
-                        func_0206e7f4(fullPath, path, sizeof(fullPath));
+                        StrLCpy(fullPath, "PID_", sizeof(fullPath));
+                        StrLCat(fullPath, path, sizeof(fullPath));
                         path = func_ov000_021a418c(fullPath);
                     }
                 }
@@ -851,17 +851,17 @@ inline void Talk::SkipText()
                 {
                     if (gActiveEventUnit != NULL)
                     {
-                        func_0206e7b8(buf, GetFidFor(gActiveEventUnit->pPersonData, gActiveEventUnit), sizeof(buf));
+                        StrLCpy(buf, GetFidFor(gActiveEventUnit->pPersonData, gActiveEventUnit), sizeof(buf));
                     }
                     else
                     {
-                        func_0206e7b8(buf, "FID_DUMMY", sizeof(buf));
+                        StrLCpy(buf, "FID_DUMMY", sizeof(buf));
                     }
                 }
                 else
                 {
-                    func_0206e7b8(buf, "FID_", sizeof(buf));
-                    func_0206e7f4(buf, name, sizeof(buf));
+                    StrLCpy(buf, "FID_", sizeof(buf));
+                    StrLCat(buf, name, sizeof(buf));
                 }
                 gFaceHandle->faces[this->unk_39].unk_0c_1 = (gTalkFlags & TALK_FLAG_6) ? TRUE : FALSE;
                 gFaceHandle->faces[this->unk_39].unk_18 = 8;
@@ -1365,17 +1365,17 @@ scanned:
                     {
                         if (gActiveEventUnit != NULL)
                         {
-                            func_0206e7b8(buf, GetFidFor(gActiveEventUnit->pPersonData, gActiveEventUnit), sizeof(buf));
+                            StrLCpy(buf, GetFidFor(gActiveEventUnit->pPersonData, gActiveEventUnit), sizeof(buf));
                         }
                         else
                         {
-                            func_0206e7b8(buf, "FID_DUMMY", sizeof(buf));
+                            StrLCpy(buf, "FID_DUMMY", sizeof(buf));
                         }
                     }
                     else
                     {
-                        func_0206e7b8(buf, "FID_", sizeof(buf));
-                        func_0206e7f4(buf, name, sizeof(buf));
+                        StrLCpy(buf, "FID_", sizeof(buf));
+                        StrLCat(buf, name, sizeof(buf));
                     }
                     gFaceHandle->faces[talk->unk_39].unk_0c_1 = (gTalkFlags & TALK_FLAG_6) ? TRUE : FALSE;
                     gFaceHandle->faces[talk->unk_39].unk_18 = 8;
@@ -1403,7 +1403,7 @@ scanned:
                     break;
                 case 13:
                     p++;
-                    func_0206e7b8(data_020e3d48, func_02008ae4(&p), sizeof(data_020e3d48));
+                    StrLCpy(data_020e3d48, func_02008ae4(&p), sizeof(data_020e3d48));
                     goto done;
                 case 19:
                     p++;
@@ -1495,8 +1495,8 @@ scanned:
             }
             else
             {
-                func_0206e7b8(fullPath, "PID_", sizeof(fullPath));
-                func_0206e7f4(fullPath, path, sizeof(fullPath));
+                StrLCpy(fullPath, "PID_", sizeof(fullPath));
+                StrLCat(fullPath, path, sizeof(fullPath));
                 path = func_ov000_021a418c(fullPath);
             }
         }
@@ -2151,7 +2151,7 @@ void TalkLog::_0200ca38(char * name)
         return;
     }
 
-    func_0206e7b8(this->unk_100c, name, sizeof(this->unk_100c));
+    StrLCpy(this->unk_100c, name, sizeof(this->unk_100c));
     this->_0200c984('~');
     this->_0200c9f0(name);
     this->_0200c8b0();
