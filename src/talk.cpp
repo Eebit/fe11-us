@@ -287,12 +287,12 @@ public:
         if (*str == '~')
         {
             this->unk_40[(s16)row]._0200d6a4(&str[1]);
-            this->unk_40[(s16)row]._0200d73c(2, row * 2, 0xF000);
+            this->unk_40[(s16)row]._0200d73c(2, row * 2, TILEREF(0, 15));
         }
         else
         {
             this->unk_40[(s16)row]._0200d6a4(str);
-            this->unk_40[(s16)row]._0200d73c(4, row * 2, 0xE000);
+            this->unk_40[(s16)row]._0200d73c(4, row * 2, TILEREF(0, 14));
         }
     }
 
@@ -1261,7 +1261,7 @@ EC void func_02009b3c(Talk * talk)
         UnkStruct_02006604 loader("/bw/talk", data_021976f8);
         func_02006694(&loader, 0x2000);
         func_020066ec(&loader, 0x100);
-        func_02006808(&loader, 0, 17, 0x8100);
+        func_02006808(&loader, 0, 17, TILEREF(0x100, 8));
         func_02006670(&loader);
         func_0206eee0(data_02197700, 0, 0, 64);
         func_0206f580(data_02197700, 0);
@@ -1296,7 +1296,7 @@ EC void func_02009d38(Talk * talk)
         UnkStruct_02006604 loader("/bw/talk", data_021976f8);
         func_02006694(&loader, 0x2000);
         func_020066ec(&loader, 0x100);
-        func_02006808(&loader, 0, 17, 0x8100);
+        func_02006808(&loader, 0, 17, TILEREF(0x100, 8));
         func_02006670(&loader);
         func_0206eee0(data_02197700, 0, 0, 64);
         func_0206f580(data_02197700, 0);
@@ -2791,7 +2791,7 @@ EC void func_0200e4cc(TalkName * name)
             break;
     }
 
-    func_0206f8a0(data_0219771c, value, 0, 10, 3, 0xF001);
+    func_0206f8a0(data_0219771c, value, 0, 10, 3, TILEREF(1, 15));
 
     func_0206ecb0()->SetBlendEffect(1);
     SetBldTargetA_Maybe(func_0206ecb0(), 0, 0, 0, 1, 0, 0);
@@ -2829,7 +2829,7 @@ EC void func_0200e674(TalkName * name)
             break;
     }
 
-    func_0206f8a0(data_0219771c, value, 0, 10, 3, 0xF001);
+    func_0206f8a0(data_0219771c, value, 0, 10, 3, TILEREF(1, 15));
 
     func_0206ecb0()->SetBlendEffect(1);
     SetBldTargetA_Maybe(func_0206ecb0(), 0, 0, 0, 1, 0, 0);
