@@ -170,7 +170,7 @@ EC void func_0200c888(void);
 // EC ??? _ZN10TalkWindow9_0200dcb4Ev
 // EC ??? _ZN10TalkWindow11StartScrollEPv
 // EC ??? _ZN10TalkWindow9_0200de18EPv
-// EC ??? _ZN10TalkWindow7StartKWEP18UnkStruct_0200de90Pv
+// EC ??? _ZN10TalkWindow12StartKeyWaitEP18UnkStruct_0200de90Pv
 // EC ??? _ZN10TalkWindow9StartWaitElPv
 // EC ??? _ZN8TalkWait4LoopEv
 // EC ??? _ZN2KW4InitEv

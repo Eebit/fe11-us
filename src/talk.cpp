@@ -155,7 +155,7 @@ public:
     void _0200dcb4();
     void StartScroll(ProcPtr parent);
     void _0200de18(ProcPtr parent);
-    void StartKW(struct UnkStruct_0200de90 * data, ProcPtr parent);
+    void StartKeyWait(struct UnkStruct_0200de90 * data, ProcPtr parent);
     void StartWait(s32 param, ProcPtr parent);
 
     UnkStruct_0200d628 * GetUnk3c(u32 index)
@@ -239,7 +239,7 @@ public:
     /* 08 */ virtual void Loop();
 };
 
-class KW : public ProcEx
+class KW : public ProcEx // KeyWait
 {
 public:
     /* 38 */ u32 unk_38;
@@ -443,7 +443,7 @@ inline s32 Talk::RunCommand()
             {
                 face->unk_0c_6_7 = 0;
             }
-            this->pTalkWindow->StartKW(this->unk_48, this);
+            this->pTalkWindow->StartKeyWait(this->unk_48, this);
             return 2;
         case 8:
             if (gFaceHandle->faces[this->unk_39].HasFaceInfo())
@@ -2597,7 +2597,7 @@ void TalkWindow::_0200de18(ProcPtr parent)
     new (Proc_StartBlocking(ProcScr_020ce750, parent)) TalkScroll(this, this->unk_61 + 1);
 }
 
-void TalkWindow::StartKW(struct UnkStruct_0200de90 * data, ProcPtr parent)
+void TalkWindow::StartKeyWait(struct UnkStruct_0200de90 * data, ProcPtr parent)
 {
     new (Proc_StartBlocking(ProcScr_020ce750, parent)) KW(data);
 }
