@@ -59,7 +59,7 @@ EC void func_ov000_021d4874(void);
 EC void FreeMapObjects(void);
 EC MapObject * FindMapObject(s32, s32, s32);
 EC MapObject * FindNextMapObject(MapObject *, s32);
-EC BOOL func_ov000_021d49f4(s32, s32, s32);
+EC BOOL IsMapObjectEnabledAt(s32, s32, s32);
 EC s32 CountMapObjects(void);
 EC void OpenRoof(s32, struct Event *);
 EC void func_ov000_021d5084(s32);

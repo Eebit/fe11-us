@@ -546,7 +546,7 @@ public:
 
     /* 14 */ virtual s32 vfunc_14(void)
     {
-        if (func_ov000_021d49f4(
+        if (IsMapObjectEnabledAt(
                 gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, MAP_OBJECT_KIND_VILLAGE))
         {
             if (gMapStateManager->unk_04->pUnit->CheckAttribute(CA_UNK_1))
@@ -555,7 +555,7 @@ public:
             }
         }
 
-        if (func_ov000_021d49f4(
+        if (IsMapObjectEnabledAt(
                 gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, MAP_OBJECT_KIND_HOUSE))
         {
             return MENU_ENABLED;
@@ -588,7 +588,8 @@ public:
     {
         s32 actionId = ACTION_NONE;
 
-        if (func_ov000_021d49f4(gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_VISIT_08))
+        if (IsMapObjectEnabledAt(
+                gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_VISIT_08))
         {
             if (gMapStateManager->unk_04->pUnit->CheckAttribute(CA_UNK_1))
             {
@@ -596,7 +597,8 @@ public:
             }
         }
 
-        if (func_ov000_021d49f4(gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_VISIT_09))
+        if (IsMapObjectEnabledAt(
+                gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_VISIT_09))
         {
             actionId = ACTION_VISIT_09;
         }
@@ -667,7 +669,7 @@ public:
                     continue;
                 }
 
-                if (!func_ov000_021d49f4(ix, iy, MAP_OBJECT_KIND_DOOR))
+                if (!IsMapObjectEnabledAt(ix, iy, MAP_OBJECT_KIND_DOOR))
                 {
                     continue;
                 }
@@ -767,7 +769,7 @@ public:
                     continue;
                 }
 
-                if (!func_ov000_021d49f4(ix, iy, MAP_OBJECT_KIND_DRAWBRIDGE))
+                if (!IsMapObjectEnabledAt(ix, iy, MAP_OBJECT_KIND_DRAWBRIDGE))
                 {
                     continue;
                 }
@@ -830,7 +832,7 @@ public:
             return MENU_NOTSHOWN;
         }
 
-        if (!func_ov000_021d49f4(
+        if (!IsMapObjectEnabledAt(
                 gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_CHEST))
         {
             return MENU_NOTSHOWN;
@@ -1326,7 +1328,7 @@ public:
             return MENU_NOTSHOWN;
         }
 
-        if (func_ov000_021d49f4(
+        if (IsMapObjectEnabledAt(
                 gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos,
                 MAP_OBJECT_KIND_SAVE_POINT))
         {
@@ -1531,7 +1533,7 @@ public:
             return MENU_NOTSHOWN;
         }
 
-        if (!func_ov000_021d49f4(
+        if (!IsMapObjectEnabledAt(
                 gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, MAP_OBJECT_KIND_DECOY))
         {
             return MENU_NOTSHOWN;

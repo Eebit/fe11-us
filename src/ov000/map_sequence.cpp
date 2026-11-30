@@ -1434,7 +1434,7 @@ EC void EventFixed_StartDecoyEvent(EventFixed * proc)
         return;
     }
 
-    if (func_ov000_021d49f4(gActionSt->xDecision, gActionSt->yDecision, ACTION_DECOY))
+    if (IsMapObjectEnabledAt(gActionSt->xDecision, gActionSt->yDecision, ACTION_DECOY))
     {
         EventCaller::TryStartVisitEvent(proc, gActionSt->xDecision, gActionSt->yDecision, ACTION_DECOY);
     }
@@ -1513,7 +1513,7 @@ EC BOOL func_ov000_021a98ec(s32 x, s32 y)
         return TRUE;
     }
 
-    if (gActionSt->actionId == ACTION_DECOY && func_ov000_021d49f4(x, y, ACTION_DECOY) &&
+    if (gActionSt->actionId == ACTION_DECOY && IsMapObjectEnabledAt(x, y, ACTION_DECOY) &&
         EventCaller::CanStartVisitEvent(x, y, ACTION_DECOY))
     {
         return TRUE;

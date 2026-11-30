@@ -219,7 +219,7 @@ EC MapObject * FindNextMapObject(MapObject * prev, s32 kind)
     return NULL;
 }
 
-EC BOOL func_ov000_021d49f4(s32 x, s32 y, s32 kind)
+EC BOOL IsMapObjectEnabledAt(s32 x, s32 y, s32 kind)
 {
     MapObject * mapObject;
 
