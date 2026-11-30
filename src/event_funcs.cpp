@@ -2393,7 +2393,7 @@ EC BOOL TTIsEnable(EventEngine * unused, s32 x, s32 y, s32 arg)
         return FALSE;
     }
 
-    if (mapObject->flags & 3)
+    if (mapObject->flags & (MAP_OBJECT_FLAG_DONE | MAP_OBJECT_FLAG_DESTROYED))
     {
         return FALSE;
     }

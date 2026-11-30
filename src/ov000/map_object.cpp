@@ -155,7 +155,7 @@ EC void func_ov000_021d4874(void)
                 case MAP_OBJECT_KIND_SAVE_POINT:
                 case MAP_OBJECT_KIND_CASTLE:
                 case MAP_OBJECT_KIND_DECOY:
-                    AddMapObject(it->args[0], it->args[1], it->args[2], 0);
+                    AddMapObject(it->args[0], it->args[1], it->args[2], MAP_OBJECT_FLAG_NONE);
                     break;
             }
         }
@@ -267,12 +267,12 @@ void MapObject::Refresh(void)
     switch (this->kind)
     {
         case MAP_OBJECT_KIND_VILLAGE:
-            if (this->flags & 2)
+            if (this->flags & MAP_OBJECT_FLAG_DESTROYED)
             {
                 tile = TERRAIN_RUINS;
                 this->SetFrame(2);
             }
-            else if (this->flags & 1)
+            else if (this->flags & MAP_OBJECT_FLAG_DONE)
             {
                 tile = TERRAIN_CLOSED_VILLAGE;
                 this->SetFrame(1);
@@ -285,7 +285,7 @@ void MapObject::Refresh(void)
             break;
 
         case MAP_OBJECT_KIND_DOOR:
-            if (this->flags & 1)
+            if (this->flags & MAP_OBJECT_FLAG_DONE)
             {
                 tile = TERRAIN_FLOOR;
                 this->SetFrame(1);
@@ -298,7 +298,7 @@ void MapObject::Refresh(void)
             break;
 
         case MAP_OBJECT_KIND_CHEST:
-            if (this->flags & 1)
+            if (this->flags & MAP_OBJECT_FLAG_DONE)
             {
                 this->SetFrame(1);
             }
@@ -309,7 +309,7 @@ void MapObject::Refresh(void)
             break;
 
         case MAP_OBJECT_KIND_DRAWBRIDGE:
-            if (this->flags & 1)
+            if (this->flags & MAP_OBJECT_FLAG_DONE)
             {
                 tile = TERRAIN_BRIDGE;
                 this->SetFrame(1);
@@ -348,7 +348,7 @@ void MapObject::Enable(struct Event * ev)
         }
     }
 
-    this->flags = 0;
+    this->flags = MAP_OBJECT_FLAG_NONE;
     this->Refresh();
 
     return;
@@ -374,8 +374,8 @@ void MapObject::Done(struct Event * ev)
         }
     }
 
-    this->flags = 0;
-    this->flags |= 1;
+    this->flags = MAP_OBJECT_FLAG_NONE;
+    this->flags |= MAP_OBJECT_FLAG_DONE;
     this->Refresh();
 
     return;
@@ -397,8 +397,8 @@ void MapObject::StartVillageCollapse(ProcPtr parent, BOOL arg)
         return;
     }
 
-    this->flags = 0;
-    this->flags |= 2;
+    this->flags = MAP_OBJECT_FLAG_NONE;
+    this->flags |= MAP_OBJECT_FLAG_DESTROYED;
     this->Refresh();
 
     return;

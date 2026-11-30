@@ -20,6 +20,13 @@ enum
     MAP_OBJECT_KIND_DECOY = 0x13,
 };
 
+enum
+{
+    MAP_OBJECT_FLAG_NONE = 0,
+    MAP_OBJECT_FLAG_DONE = 1,
+    MAP_OBJECT_FLAG_DESTROYED = 2,
+};
+
 class MapObject
 {
 public:
@@ -31,7 +38,7 @@ public:
 
     inline BOOL IsEnabled()
     {
-        return (this->flags & 3) == 0;
+        return (this->flags & (MAP_OBJECT_FLAG_DONE | MAP_OBJECT_FLAG_DESTROYED)) == 0;
     }
 
     void SetFrame(s32 frame);
