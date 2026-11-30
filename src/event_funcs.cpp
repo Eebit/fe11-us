@@ -2251,7 +2251,7 @@ EC BOOL _TTEnable(EventEngine * self, s32 x, s32 y, s32 arg)
         }
     }
 
-    mapObject->_021d4bec(ev);
+    mapObject->Enable(ev);
 
     if (gMapStateManager->unk_04->pUnit == NULL && (arg == MAP_OBJECT_KIND_DOOR || arg == MAP_OBJECT_KIND_DRAWBRIDGE))
     {
@@ -2301,7 +2301,7 @@ EC BOOL _TTDone(EventEngine * self, s32 x, s32 y, s32 arg)
         }
     }
 
-    mapObject->_021d4cb4(ev);
+    mapObject->Done(ev);
 
     if (arg == MAP_OBJECT_KIND_DOOR)
     {

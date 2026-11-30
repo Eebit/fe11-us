@@ -364,7 +364,7 @@ void mapsave::MapSave::_021d5d70(void)
 
     if (this->unk_38 == 0x1c)
     {
-        FindMapObject(gActionSt->xDecision, gActionSt->yDecision, MAP_OBJECT_KIND_SAVE_POINT)->_021d4cb4(NULL);
+        FindMapObject(gActionSt->xDecision, gActionSt->yDecision, MAP_OBJECT_KIND_SAVE_POINT)->Done(NULL);
     }
 
     return;

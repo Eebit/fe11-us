@@ -328,7 +328,7 @@ void MapObject::Refresh(void)
     return;
 }
 
-void MapObject::_021d4bec(struct Event * ev)
+void MapObject::Enable(struct Event * ev)
 {
     if (ev != NULL)
     {
@@ -354,7 +354,7 @@ void MapObject::_021d4bec(struct Event * ev)
     return;
 }
 
-void MapObject::_021d4cb4(struct Event * ev)
+void MapObject::Done(struct Event * ev)
 {
     if (ev != NULL)
     {

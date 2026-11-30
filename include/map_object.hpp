@@ -36,8 +36,8 @@ public:
 
     void SetAlpha(s32 alpha);
     void Refresh(void);
-    void _021d4bec(struct Event * ev);
-    void _021d4cb4(struct Event * ev);
+    void Enable(struct Event * ev);
+    void Done(struct Event * ev);
     void StartVillageCollapse(ProcPtr parent, BOOL arg);
 };
 
