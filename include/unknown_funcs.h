@@ -6879,8 +6879,8 @@ EC void TryShowTutCardForMenu(ProcPtr, u32);
 // EC ??? MapRenderState_GetUnk00
 // EC ??? Map_GetMinimapSprite
 // EC ??? Map_FindLayer
-EC BOOL Map_SetLayerAlphaAt(struct MapFile *, s32, s32, s32);
-EC void Map_SetAllKind3LayersAlpha(struct MapFile *, s32);
+EC BOOL Map_SetLayerFrameAt(struct MapFile *, s32, s32, s32);
+EC void Map_SetAllKind3LayersFrame(struct MapFile *, s32);
 EC void Map_SetLayerAlphaById(struct MapFile *, s32, s32);
 // EC ??? func_ov000_021d7c90
 // EC ??? func_ov000_021d7cd8

@@ -246,7 +246,7 @@ EC s32 CountMapObjects(void)
     return count;
 }
 
-void MapObject::SetAlpha(s32 alpha)
+void MapObject::SetFrame(s32 frame)
 {
     struct MapFile * map = static_cast<struct MapFile *>(HashTable::Get1("Map"));
 
@@ -255,7 +255,7 @@ void MapObject::SetAlpha(s32 alpha)
         return;
     }
 
-    Map_SetLayerAlphaAt(map, this->x, this->y, alpha);
+    Map_SetLayerFrameAt(map, this->x, this->y, frame);
 
     return;
 }
@@ -270,17 +270,17 @@ void MapObject::Refresh(void)
             if (this->flags & 2)
             {
                 tile = TERRAIN_RUINS;
-                this->SetAlpha(2);
+                this->SetFrame(2);
             }
             else if (this->flags & 1)
             {
                 tile = TERRAIN_CLOSED_VILLAGE;
-                this->SetAlpha(1);
+                this->SetFrame(1);
             }
             else
             {
                 tile = TERRAIN_VILLAGE;
-                this->SetAlpha(0);
+                this->SetFrame(0);
             }
             break;
 
@@ -288,23 +288,23 @@ void MapObject::Refresh(void)
             if (this->flags & 1)
             {
                 tile = TERRAIN_FLOOR;
-                this->SetAlpha(1);
+                this->SetFrame(1);
             }
             else
             {
                 tile = TERRAIN_DOOR;
-                this->SetAlpha(0);
+                this->SetFrame(0);
             }
             break;
 
         case MAP_OBJECT_KIND_CHEST:
             if (this->flags & 1)
             {
-                this->SetAlpha(1);
+                this->SetFrame(1);
             }
             else
             {
-                this->SetAlpha(0);
+                this->SetFrame(0);
             }
             break;
 
@@ -312,12 +312,12 @@ void MapObject::Refresh(void)
             if (this->flags & 1)
             {
                 tile = TERRAIN_BRIDGE;
-                this->SetAlpha(1);
+                this->SetFrame(1);
             }
             else
             {
                 tile = TERRAIN_DRAWBRIDGE;
-                this->SetAlpha(0);
+                this->SetFrame(0);
             }
             break;
     }
@@ -466,7 +466,7 @@ EC void func_ov000_021d5084(s32 state)
         return;
     }
 
-    Map_SetAllKind3LayersAlpha(map, state == 0 ? 1 : (state == 1 ? 0 : 2));
+    Map_SetAllKind3LayersFrame(map, state == 0 ? 1 : (state == 1 ? 0 : 2));
 
     data_ov000_021e24c0 = state;
 

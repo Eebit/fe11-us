@@ -34,7 +34,7 @@ public:
         return (this->flags & 3) == 0;
     }
 
-    void SetAlpha(s32 alpha);
+    void SetFrame(s32 frame);
     void Refresh(void);
     void Enable(struct Event * ev);
     void Done(struct Event * ev);
