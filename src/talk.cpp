@@ -2326,10 +2326,10 @@ void PalFader::Loop()
     this->unk_40++;
     level = Interpolate(0, this->unk_38, this->unk_3c, this->unk_40, this->unk_44);
 
-    func_0200c7ac(data_0219770c->vfunc_04() + 384, 0, RGB(31, 16, 16));
-    func_0200c7ac(data_0219770c->vfunc_04() + 416, 0, RGB(24, 24, 31));
-    func_0200c7ac(data_0219770c->vfunc_04() + 448, 0, RGB(31, 31, 31));
-    func_0200c7ac(data_0219770c->vfunc_04() + 480, 0, RGB(31, 27, 0));
+    func_0200c7ac(data_0219770c->vfunc_04() + 384, RGB(0, 0, 0), RGB(31, 16, 16));
+    func_0200c7ac(data_0219770c->vfunc_04() + 416, RGB(0, 0, 0), RGB(24, 24, 31));
+    func_0200c7ac(data_0219770c->vfunc_04() + 448, RGB(0, 0, 0), RGB(31, 31, 31));
+    func_0200c7ac(data_0219770c->vfunc_04() + 480, RGB(0, 0, 0), RGB(31, 27, 0));
 
     if (level != 16)
     {
@@ -2453,7 +2453,7 @@ TalkWindow::TalkWindow()
         this->unk_3c[i]._0200d628(this->unk_38, 32);
     }
 
-    func_0200c7ac(data_02197700->vfunc_04(), 8, RGB(31, 31, 31));
+    func_0200c7ac(data_02197700->vfunc_04(), RGB(8, 0, 0), RGB(31, 31, 31));
     data_02197700->unk_04->unk_3e |= 16;
     this->_0200db64();
     this->Init();
