@@ -8517,7 +8517,7 @@ data_020e8a78 kind:bss addr:0x020e8a78
 data_020eaa00 kind:bss addr:0x020eaa00
 data_020eea00 kind:bss addr:0x020eea00
 gKeyStObj kind:bss addr:0x020eea0c
-gTouchStObj kind:bss addr:0x020eea18
+gTouchStObj kind:bss(size=0x16) addr:0x020eea18
 data_020eea30 kind:bss addr:0x020eea30
 data_020eea34 kind:bss addr:0x020eea34
 data_020eea38 kind:bss addr:0x020eea38
