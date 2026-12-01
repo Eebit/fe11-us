@@ -80,6 +80,10 @@ public:
     virtual u16 * vfunc_08(void); // func_020069ec
     virtual void vfunc_0c(u32, u32, u32, u32);
     virtual void vfunc_10(s32, s32, s32, s32, u8);
+
+    void _0206fe18(s32 value);
+    void _0206fe20(s32 src, s32 size);
+    void _0206fe48(s32 size);
 };
 
 class GfxEngine
@@ -150,9 +154,9 @@ EC void func_0206ecbc(void);
 // EC ??? _ZN8AbstCtrl9_0206fc44El
 // EC ??? _ZN7ObjCtrl8vfunc_0cEmmmm
 // EC ??? _ZN7ObjCtrl8vfunc_10Ellllh
-EC void func_0206fe18(struct AbstCtrl *, s32);
-EC void func_0206fe20(struct AbstCtrl *, s32, s32);
-EC void func_0206fe48(struct AbstCtrl *, s32);
+// EC ??? _ZN7ObjCtrl9_0206fe18El
+// EC ??? _ZN7ObjCtrl9_0206fe20Ell
+// EC ??? _ZN7ObjCtrl9_0206fe48El
 EC void SetDispEnable_Maybe(GfxEngine *, s32, s32, s32, s32, s32); // SetDispEnable
 EC void SetBgPriority_Maybe(GfxEngine *, s32, s32, s32, s32); // SetBgPriority
 EC void SetBldTargetA_Maybe(GfxEngine *, s32, s32, s32, s32, s32, s32); // SetBldTargetA

@@ -195,7 +195,7 @@ struct UnkStruct_0200de90
     /* 0C */ u32 unk_0c;
 };
 
-extern AbstCtrl * data_02197718;
+extern ObjCtrl * data_02197718;
 EC char * func_ov000_021a418c(char * str);
 
 class TalkScroll : public ProcEx
@@ -2693,15 +2693,15 @@ EC void func_0200e254(s32 index, char * str)
     font._0200c4d0((u32 *)data_0219771c->vfunc_00(), x, str);
 
     base = data_0219771c->vfunc_00();
-    func_0206fe18(data_02197718, 0xC800);
-    func_0206fe20(data_02197718, base + 0x40, 0x200);
-    func_0206fe20(data_02197718, base + 0x2C0, 0x200);
-    func_0206fe20(data_02197718, base + 0x540, 0x200);
-    func_0206fe48(data_02197718, 0x200);
-    func_0206fe20(data_02197718, base + 0x240, 0x80);
-    func_0206fe20(data_02197718, base + 0x4C0, 0x80);
-    func_0206fe20(data_02197718, base + 0x740, 0x80);
-    func_0206fe48(data_02197718, 0x80);
+    data_02197718->_0206fe18(0xC800);
+    data_02197718->_0206fe20(base + 0x40, 0x200);
+    data_02197718->_0206fe20(base + 0x2C0, 0x200);
+    data_02197718->_0206fe20(base + 0x540, 0x200);
+    data_02197718->_0206fe48(0x200);
+    data_02197718->_0206fe20(base + 0x240, 0x80);
+    data_02197718->_0206fe20(base + 0x4C0, 0x80);
+    data_02197718->_0206fe20(base + 0x740, 0x80);
+    data_02197718->_0206fe48(0x80);
 }
 
 inline NameFont::~NameFont()

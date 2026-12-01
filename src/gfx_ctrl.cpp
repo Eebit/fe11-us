@@ -484,7 +484,7 @@ void BGCtrl::_0206f8a0(s32 x, s32 y, s32 width, s32 height, u16 tile)
     return;
 }
 
-s32 BGCtrl::_0206f97c()
+s32 BGCtrl::_0206f97c(void)
 {
     switch (this->unk_10)
     {
@@ -648,23 +648,23 @@ void ObjCtrl::vfunc_10(s32 src, s32 srcOffset, s32 dstOffset, s32 size, u8 param
     return;
 }
 
-EC void func_0206fe18(struct AbstCtrl * self, s32 value)
+void ObjCtrl::_0206fe18(s32 value)
 {
-    static_cast<ObjCtrl *>(self)->unk_0c = value;
+    this->unk_0c = value;
     return;
 }
 
-EC void func_0206fe20(struct AbstCtrl * self, s32 src, s32 size)
+void ObjCtrl::_0206fe20(s32 src, s32 size)
 {
-    self->_0206ee78((void *)src, static_cast<ObjCtrl *>(self)->unk_0c, size);
-    static_cast<ObjCtrl *>(self)->unk_0c += size;
+    this->_0206ee78((void *)src, this->unk_0c, size);
+    this->unk_0c += size;
     return;
 }
 
-EC void func_0206fe48(struct AbstCtrl * self, s32 size)
+void ObjCtrl::_0206fe48(s32 size)
 {
-    self->_0206eee0(0, static_cast<ObjCtrl *>(self)->unk_0c, size);
-    static_cast<ObjCtrl *>(self)->unk_0c += size;
+    this->_0206eee0(0, this->unk_0c, size);
+    this->unk_0c += size;
     return;
 }
 
