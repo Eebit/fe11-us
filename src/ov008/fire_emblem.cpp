@@ -14,12 +14,6 @@
 
 #define REG_POWER_CNT *(vu16 *)(0x04000304)
 
-extern BGCtrl * data_021976f8;
-
-extern ObjCtrl * data_02197718;
-extern BGCtrl * data_02197700;
-extern BGCtrl * data_02197704;
-
 class FireEmblem : public ProcEx
 {
 public:
@@ -85,8 +79,6 @@ EC void FireEmblem_Loop(FireEmblem * proc)
     proc->Loop();
     return;
 }
-
-extern BGCtrl * data_0219771c;
 
 extern struct TouchState * gTouchSt;
 

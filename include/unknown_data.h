@@ -2961,16 +2961,6 @@ extern struct UnkStruct_021974fc * data_021974fc;
 // extern ??? data_021976e4
 // extern ??? data_021976e8
 // extern ??? data_021976ec
-extern struct BGCtrl * data_021976f8;
-// extern ??? data_021976fc
-extern struct BGCtrl * data_02197700;
-// extern ??? data_02197704
-// extern ??? data_02197708
-extern struct BGCtrl * data_0219770c;
-// extern ??? data_02197710
-// extern ??? data_02197714
-// extern ??? data_02197718
-extern struct BGCtrl * data_0219771c;
 /* gfx_ctrl.hpp */
 // extern ??? data_02197810
 // extern ??? data_02197814

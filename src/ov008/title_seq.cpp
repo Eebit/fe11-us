@@ -12,9 +12,6 @@
 
 #include "constants/sounds.h"
 
-extern AbstCtrl * data_02197718;
-extern AbstCtrl * data_021976fc;
-
 extern u32 gAnimClock;
 
 struct PressStart_unk_48

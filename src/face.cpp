@@ -9,9 +9,6 @@
 #include "heap.hpp"
 #include "oam.h"
 
-extern AbstCtrl * data_02197718;
-extern BGCtrl * data_0219771c;
-
 EC void * func_02012144(char *);
 EC void func_02037890(void *);
 

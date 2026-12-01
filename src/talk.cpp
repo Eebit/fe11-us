@@ -195,7 +195,6 @@ struct UnkStruct_0200de90
     /* 0C */ u32 unk_0c;
 };
 
-extern ObjCtrl * data_02197718;
 EC char * func_ov000_021a418c(char * str);
 
 class TalkScroll : public ProcEx

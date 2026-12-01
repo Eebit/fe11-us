@@ -158,6 +158,16 @@ public:
 // extern ??? _ZTI7ObjCtrl
 // extern ??? _ZTV6BGCtrl
 // extern ??? _ZTV7ObjCtrl
+extern BGCtrl * data_021976f8;
+extern ObjCtrl * data_021976fc;
+extern BGCtrl * data_02197700;
+extern BGCtrl * data_02197704;
+extern BGCtrl * data_02197708;
+extern BGCtrl * data_0219770c;
+extern BGCtrl * data_02197710;
+extern BGCtrl * data_02197714;
+extern ObjCtrl * data_02197718;
+extern BGCtrl * data_0219771c;
 // extern ??? gGfxEngineA
 // extern ??? gGfxEngineB
 
