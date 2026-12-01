@@ -5,6 +5,7 @@
 #include "database.hpp"
 #include "event.hpp"
 #include "face.hpp"
+#include "gfx_ctrl.hpp"
 #include "hardware.hpp"
 #include "heap.hpp"
 #include "map.hpp"
@@ -164,31 +165,6 @@ public:
     }
 };
 
-struct UnkStruct_02197798
-{
-    ScreenState * unk_00;
-    DispIo * unk_04;
-
-    inline void SetWinEnable(s32 win0, s32 win1, s32 objWin)
-    {
-        this->unk_04->dispcnt.win0_on = win0;
-        this->unk_04->dispcnt.win1_on = win1;
-        this->unk_04->dispcnt.objWin_on = objWin;
-    }
-
-    inline void SetBlendEffect(s32 effect)
-    {
-        DispIo * disp = this->unk_00->dispIo;
-        disp->bldcnt.effect = effect;
-    }
-
-    inline void SetBlendCoeffs(s32 a, s32 b)
-    {
-        this->unk_00->dispIo->blend_coeff_a = a;
-        this->unk_00->dispIo->blend_coeff_b = b;
-    }
-};
-
 class UnkStruct_02006604
 {
 public:
@@ -219,7 +195,6 @@ struct UnkStruct_0200de90
     /* 0C */ u32 unk_0c;
 };
 
-extern AbstCtrl * data_02197718;
 EC char * func_ov000_021a418c(char * str);
 
 class TalkScroll : public ProcEx
@@ -251,8 +226,8 @@ public:
     {
         func_0200452c(&this->unk_38, 0x1c0, 0);
         func_0200456c(&this->unk_38, data, 0);
-        func_0206eeb0(data_02197718, data->unk_04, 0xE000);
-        func_0206ef14(data_02197718, data->unk_0c, 0, 0, 0x20);
+        data_02197718->_0206eeb0(data->unk_04, 0xE000);
+        data_02197718->_0206ef14(data->unk_0c, 0, 0, 0x20);
     }
     /* 00 */ virtual ~KW();
     /* 08 */ virtual void Loop();
@@ -281,7 +256,7 @@ public:
         char * str;
 
         row = line & 15;
-        func_0206f7cc(data_0219770c, 0, row * 2, 8, 2, 0);
+        data_0219770c->_0206f7cc(0, row * 2, 8, 2, 0);
         str = this->unk_38->vfunc_08(line);
         this->unk_40[(s16)row]._0200d65c(0);
         if (*str == '~')
@@ -567,7 +542,7 @@ inline s32 Talk::RunCommand()
                             value = -16;
                             break;
                     }
-                    func_02006398(func_0206ecb0(), value, this->unk_3c, this);
+                    func_02006398(GetGfxEngineB(), value, this->unk_3c, this);
                     return 2;
                 case 'd':
                     switch (this->unk_40[-1])
@@ -768,15 +743,15 @@ inline TalkLogViewer::TalkLogViewer(ILogStream * log) : unk_38(log)
         this->unk_50 = 0;
     }
 
-    func_0206eca4()->unk_04->dispcnt.mode = 0;
-    func_0206eca4()->SetWinEnable(0, 0, 0);
-    func_0206eca4()->SetBlendEffect(0);
-    SetDispEnable_Maybe(func_0206eca4(), 1, 1, 0, 1, 1);
-    SetBgPriority_Maybe(func_0206eca4(), 2, 0, 3, 2);
-    func_0206ef9c(data_0219770c, 0, 0, 26, 0, 0);
+    GetGfxEngineA()->pDispIo->dispcnt.mode = 0;
+    GetGfxEngineA()->SetWinEnable(0, 0, 0);
+    GetGfxEngineA()->SetBlendEffect(0);
+    GetGfxEngineA()->SetDispEnable(1, 1, 0, 1, 1);
+    GetGfxEngineA()->SetBgPriority(2, 0, 3, 2);
+    data_0219770c->_0206ef9c(0, 0, 26, 0, 0);
 
     data_0219770c->SetScroll(0, 0);
-    func_0206eee0(data_0219770c, 0, 0, 32);
+    data_0219770c->_0206eee0(0, 0, 32);
 
     this->unk_3c = new UnkStruct_0200d770(data_0219770c->vfunc_00() + 32, data_0219770c->vfunc_08(), 1);
     this->unk_40 = new UnkStruct_0200d628[16];
@@ -786,7 +761,7 @@ inline TalkLogViewer::TalkLogViewer(ILogStream * log) : unk_38(log)
     }
 
     data_0219770c->unk_04->unk_3e |= 1 << data_0219770c->unk_10;
-    func_0206f580(data_0219770c, 0);
+    data_0219770c->_0206f580(0);
 
     this->DrawLines();
 
@@ -1200,17 +1175,17 @@ void Talk::Init()
 
 EC void func_02009864(void)
 {
-    func_0206ecb0()->SetWinEnable(0, 0, 0);
+    GetGfxEngineB()->SetWinEnable(0, 0, 0);
 
-    SetDispEnable_Maybe(func_0206ecb0(), 0, 1, 0, 0, 1);
-    SetBgPriority_Maybe(func_0206ecb0(), 1, 3, 1, 1);
+    GetGfxEngineB()->SetDispEnable(0, 1, 0, 0, 1);
+    GetGfxEngineB()->SetBgPriority(1, 3, 1, 1);
 
-    func_0206fc44(data_02197718, 0x200010);
-    func_0206ef9c(data_02197700, 0, 0, 24, 0, 0);
+    data_02197718->_0206fc44(0x200010);
+    data_02197700->_0206ef9c(0, 0, 24, 0, 0);
 
     data_02197700->SetScroll(-32, -139);
 
-    func_0206f0fc(data_021976f8, 0, 0, 28, 0);
+    data_021976f8->_0206f0fc(0, 0, 28, 0);
 }
 
 EC void func_02009984(Talk * talk)
@@ -1219,17 +1194,17 @@ EC void func_02009984(Talk * talk)
 
     func_02006b70(&data_020e3cf8);
 
-    func_0206ecb0()->SetWinEnable(0, 0, 0);
+    GetGfxEngineB()->SetWinEnable(0, 0, 0);
 
-    SetDispEnable_Maybe(func_0206ecb0(), 0, 1, 0, 0, 1);
-    SetBgPriority_Maybe(func_0206ecb0(), 1, 3, 1, 1);
+    GetGfxEngineB()->SetDispEnable(0, 1, 0, 0, 1);
+    GetGfxEngineB()->SetBgPriority(1, 3, 1, 1);
 
-    func_0206fc44(data_02197718, 0x200010);
-    func_0206ef9c(data_02197700, 0, 0, 24, 0, 0);
+    data_02197718->_0206fc44(0x200010);
+    data_02197700->_0206ef9c(0, 0, 24, 0, 0);
 
     data_02197700->SetScroll(-32, -139);
 
-    func_0206f0fc(data_021976f8, 0, 0, 28, 0);
+    data_021976f8->_0206f0fc(0, 0, 28, 0);
 
     if (IsWirelessBattle())
     {
@@ -1254,7 +1229,7 @@ EC void func_02009b3c(Talk * talk)
     {
         gTalkFlags |= TALK_FLAG_SWAP_SLOTS;
     }
-    func_0206f580(data_021976f8, 0);
+    data_021976f8->_0206f580(0);
     data_021976f8->SetScroll(0, 0);
 
     {
@@ -1263,18 +1238,18 @@ EC void func_02009b3c(Talk * talk)
         func_020066ec(&loader, 0x100);
         func_02006808(&loader, 0, 17, TILEREF(0x100, 8));
         func_02006670(&loader);
-        func_0206eee0(data_02197700, 0, 0, 64);
-        func_0206f580(data_02197700, 0);
+        data_02197700->_0206eee0(0, 0, 64);
+        data_02197700->_0206f580(0);
 
         talk->pTalkWindow = new (Proc_Start(ProcScr_020ce750, talk)) TalkWindow();
     }
 
-    SetDispEnable_Maybe(func_0206ecb0(), 1, 1, 1, 0, 1);
-    func_0206ecb0()->SetBlendEffect(1);
-    SetBldTargetA_Maybe(func_0206ecb0(), 0, 0, 1, 0, 0, 0);
-    SetBldTargetB_Maybe(func_0206ecb0(), 1, 1, 0, 1, 1, 1);
-    func_0206ecb0()->SetBlendCoeffs(0, 16);
-    func_02006204(func_0206ecb0(), 16, 0, 8, talk);
+    GetGfxEngineB()->SetDispEnable(1, 1, 1, 0, 1);
+    GetGfxEngineB()->SetBlendEffect(1);
+    GetGfxEngineB()->SetBldTargetA(0, 0, 1, 0, 0, 0);
+    GetGfxEngineB()->SetBldTargetB(1, 1, 0, 1, 1, 1);
+    GetGfxEngineB()->SetBlendCoeffs(0, 16);
+    func_02006204(GetGfxEngineB(), 16, 0, 8, talk);
 }
 
 EC void func_02009d38(Talk * talk)
@@ -1289,7 +1264,7 @@ EC void func_02009d38(Talk * talk)
     s32 pending;
     Face * face;
 
-    func_0206f580(data_021976f8, 0);
+    data_021976f8->_0206f580(0);
     data_021976f8->SetScroll(0, 0);
 
     {
@@ -1298,13 +1273,13 @@ EC void func_02009d38(Talk * talk)
         func_020066ec(&loader, 0x100);
         func_02006808(&loader, 0, 17, TILEREF(0x100, 8));
         func_02006670(&loader);
-        func_0206eee0(data_02197700, 0, 0, 64);
-        func_0206f580(data_02197700, 0);
+        data_02197700->_0206eee0(0, 0, 64);
+        data_02197700->_0206f580(0);
 
         talk->pTalkWindow = new (Proc_Start(ProcScr_020ce750, talk)) TalkWindow();
     }
 
-    SetDispEnable_Maybe(func_0206ecb0(), 1, 1, 1, 0, 1);
+    GetGfxEngineB()->SetDispEnable(1, 1, 1, 0, 1);
 
     p = talk->unk_40;
     found = FALSE;
@@ -1509,10 +1484,10 @@ scanned:
     }
 
     pending = talk->unk_3c;
-    func_02006398(func_0206ecb0(), 0, pending, talk);
+    func_02006398(GetGfxEngineB(), 0, pending, talk);
     if ((gTalkFlags & TALK_FLAG_8) || ((gTalkFlags & TALK_FLAG_SKIP) && !(gTalkFlags & TALK_FLAG_12)))
     {
-        func_02006398(func_0206eca4(), 0, pending, talk);
+        func_02006398(GetGfxEngineA(), 0, pending, talk);
     }
 }
 
@@ -1521,18 +1496,18 @@ EC void func_0200a500(Talk * talk)
     s32 blend;
     u32 param;
 
-    blend = func_0206ecb0()->unk_00->dispIo->unk_50;
+    blend = GetGfxEngineB()->pScreenSt->dispIo->unk_50;
     if (blend == -16 || blend == 16)
     {
         return;
     }
 
     param = talk->unk_3c;
-    func_02006398(func_0206ecb0(), -16, param, talk);
+    func_02006398(GetGfxEngineB(), -16, param, talk);
 
     if ((gTalkFlags & TALK_FLAG_8) || ((gTalkFlags & TALK_FLAG_SKIP) && !(gTalkFlags & TALK_FLAG_12)))
     {
-        func_02006398(func_0206eca4(), -16, param, talk);
+        func_02006398(GetGfxEngineA(), -16, param, talk);
     }
 }
 
@@ -1555,11 +1530,11 @@ EC void func_0200a5a4(Talk * talk)
         return;
     }
 
-    func_02006398(func_0206ecb0(), -16, 8, talk);
+    func_02006398(GetGfxEngineB(), -16, 8, talk);
 
     if ((gTalkFlags & TALK_FLAG_8) || ((gTalkFlags & TALK_FLAG_SKIP) && !(gTalkFlags & TALK_FLAG_12)))
     {
-        func_02006398(func_0206eca4(), -16, 8, talk);
+        func_02006398(GetGfxEngineA(), -16, 8, talk);
     }
 }
 
@@ -1603,11 +1578,11 @@ EC void func_0200ab0c(ProcPtr proc)
 
     Proc_Break(proc, 0);
 
-    func_0206ecb0()->SetBlendEffect(1);
-    SetBldTargetA_Maybe(func_0206ecb0(), 0, 0, 1, 0, 0, 0);
-    SetBldTargetB_Maybe(func_0206ecb0(), 1, 1, 0, 1, 1, 1);
-    func_0206ecb0()->SetBlendCoeffs(16, 0);
-    func_02006204(func_0206ecb0(), 0, 16, 8, (ProcEx *)proc);
+    GetGfxEngineB()->SetBlendEffect(1);
+    GetGfxEngineB()->SetBldTargetA(0, 0, 1, 0, 0, 0);
+    GetGfxEngineB()->SetBldTargetB(1, 1, 0, 1, 1, 1);
+    GetGfxEngineB()->SetBlendCoeffs(16, 0);
+    func_02006204(GetGfxEngineB(), 0, 16, 8, (ProcEx *)proc);
 }
 
 EC void StartTalk(char * text, ProcPtr parent, s32 flag)
@@ -2164,24 +2139,24 @@ char * TalkLog::vfunc_08(s32 line)
 
 EC void func_0200cab4(ProcPtr parent)
 {
-    func_0206eca4()->SetBlendEffect(3);
-    SetBldTargetA_Maybe(func_0206eca4(), 1, 0, 0, 1, 0, 0);
-    SetBldTargetB_Maybe(func_0206eca4(), 0, 0, 0, 0, 0, 0);
-    func_0206eca4()->unk_00->dispIo->blend_y = 0;
-    func_020062e8(func_0206eca4(), 10, 10, parent);
+    GetGfxEngineA()->SetBlendEffect(3);
+    GetGfxEngineA()->SetBldTargetA(1, 0, 0, 1, 0, 0);
+    GetGfxEngineA()->SetBldTargetB(0, 0, 0, 0, 0, 0);
+    GetGfxEngineA()->pScreenSt->dispIo->blend_y = 0;
+    func_020062e8(GetGfxEngineA(), 10, 10, parent);
     new (Proc_Start(ProcScr_020ce750, parent)) PalFader(8, 16, 0, 8);
 }
 
 EC void func_0200cb8c(ProcPtr parent)
 {
-    func_020062e8(func_0206eca4(), 0, 10, parent);
+    func_020062e8(GetGfxEngineA(), 0, 10, parent);
     new (Proc_Start(ProcScr_020ce750, parent)) PalFader(16, 8, 0, 8);
     new (Proc_Start(ProcScr_020ce750, parent)) BG1Clr(7);
 }
 
 EC void func_0200cc14(void)
 {
-    SetDispEnable_Maybe(func_0206eca4(), 1, 0, 0, 1, 1);
+    GetGfxEngineA()->SetDispEnable(1, 0, 0, 1, 1);
     gTalkFlags &= ~(TALK_FLAG_ADVANCE | TALK_FLAG_FAST | TALK_FLAG_2 | TALK_FLAG_3 | TALK_FLAG_SKIP);
 
     if (gTalkFlags & TALK_FLAG_12)
@@ -2307,7 +2282,7 @@ TalkLogViewer::~TalkLogViewer()
 
 BG1Clr::~BG1Clr()
 {
-    func_0206f4e0(data_0219770c, 0);
+    data_0219770c->_0206f4e0(0);
 }
 
 void BG1Clr::Loop()
@@ -2707,25 +2682,25 @@ EC void func_0200e208(void)
 EC void func_0200e254(s32 index, char * str)
 {
     s32 x;
-    s32 base;
+    u32 base;
 
-    func_0206eee0(data_0219771c, 0, 0, 64);
-    func_0206ee78(data_0219771c, &func_02006b18(data_020e4dd4)[index * 0x780], 64, 0x780);
+    data_0219771c->_0206eee0(0, 0, 64);
+    data_0219771c->_0206ee78(&func_02006b18(data_020e4dd4)[index * 0x780], 64, 0x780);
 
     NameFont font(NULL);
     x = 48 - font._0200c628(str) / 2;
     font._0200c4d0((u32 *)data_0219771c->vfunc_00(), x, str);
 
     base = data_0219771c->vfunc_00();
-    func_0206fe18(data_02197718, 0xC800);
-    func_0206fe20(data_02197718, base + 0x40, 0x200);
-    func_0206fe20(data_02197718, base + 0x2C0, 0x200);
-    func_0206fe20(data_02197718, base + 0x540, 0x200);
-    func_0206fe48(data_02197718, 0x200);
-    func_0206fe20(data_02197718, base + 0x240, 0x80);
-    func_0206fe20(data_02197718, base + 0x4C0, 0x80);
-    func_0206fe20(data_02197718, base + 0x740, 0x80);
-    func_0206fe48(data_02197718, 0x80);
+    data_02197718->_0206fe18(0xC800);
+    data_02197718->_0206fe20(base + 0x40, 0x200);
+    data_02197718->_0206fe20(base + 0x2C0, 0x200);
+    data_02197718->_0206fe20(base + 0x540, 0x200);
+    data_02197718->_0206fe48(0x200);
+    data_02197718->_0206fe20(base + 0x240, 0x80);
+    data_02197718->_0206fe20(base + 0x4C0, 0x80);
+    data_02197718->_0206fe20(base + 0x740, 0x80);
+    data_02197718->_0206fe48(0x80);
 }
 
 inline NameFont::~NameFont()
@@ -2769,9 +2744,9 @@ EC void func_0200e4cc(TalkName * name)
 {
     s32 value;
 
-    func_0206f0fc(data_0219771c, 0, 1, 30, 2);
-    func_0206f4e0(data_0219771c, 1);
-    func_0206f580(data_0219771c, 0);
+    data_0219771c->_0206f0fc(0, 1, 30, 2);
+    data_0219771c->_0206f4e0(1);
+    data_0219771c->_0206f580(0);
     data_0219771c->unk_0c->priority = 0;
     data_0219771c->unk_04->dispIo->unk_40[data_0219771c->unk_10] = -120;
 
@@ -2791,14 +2766,14 @@ EC void func_0200e4cc(TalkName * name)
             break;
     }
 
-    func_0206f8a0(data_0219771c, value, 0, 10, 3, TILEREF(1, 15));
+    data_0219771c->_0206f8a0(value, 0, 10, 3, TILEREF(1, 15));
 
-    func_0206ecb0()->SetBlendEffect(1);
-    SetBldTargetA_Maybe(func_0206ecb0(), 0, 0, 0, 1, 0, 0);
-    SetBldTargetB_Maybe(func_0206ecb0(), 1, 1, 1, 0, 1, 1);
+    GetGfxEngineB()->SetBlendEffect(1);
+    GetGfxEngineB()->SetBldTargetA(0, 0, 0, 1, 0, 0);
+    GetGfxEngineB()->SetBldTargetB(1, 1, 1, 0, 1, 1);
     func_0200e254(name->unk_38, name->unk_3d);
-    func_0206ecb0()->SetBlendCoeffs(0, 16);
-    func_02006204(func_0206ecb0(), 16, 0, 8, name);
+    GetGfxEngineB()->SetBlendCoeffs(0, 16);
+    func_02006204(GetGfxEngineB(), 16, 0, 8, name);
     func_020190ec((struct Proc *)name);
 }
 
@@ -2807,9 +2782,9 @@ EC void func_0200e674(TalkName * name)
     s32 value;
 
     name->unk_3c = 1;
-    func_0206f0fc(data_0219771c, 0, 1, 30, 2);
-    func_0206f4e0(data_0219771c, 1);
-    func_0206f580(data_0219771c, 0);
+    data_0219771c->_0206f0fc(0, 1, 30, 2);
+    data_0219771c->_0206f4e0(1);
+    data_0219771c->_0206f580(0);
     data_0219771c->unk_0c->priority = 0;
     data_0219771c->unk_04->dispIo->unk_40[data_0219771c->unk_10] = -120;
 
@@ -2829,19 +2804,19 @@ EC void func_0200e674(TalkName * name)
             break;
     }
 
-    func_0206f8a0(data_0219771c, value, 0, 10, 3, TILEREF(1, 15));
+    data_0219771c->_0206f8a0(value, 0, 10, 3, TILEREF(1, 15));
 
-    func_0206ecb0()->SetBlendEffect(1);
-    SetBldTargetA_Maybe(func_0206ecb0(), 0, 0, 0, 1, 0, 0);
-    SetBldTargetB_Maybe(func_0206ecb0(), 1, 1, 1, 0, 1, 1);
-    func_0206ecb0()->SetBlendCoeffs(16, 0);
-    func_02006204(func_0206ecb0(), 0, 16, 8, name);
+    GetGfxEngineB()->SetBlendEffect(1);
+    GetGfxEngineB()->SetBldTargetA(0, 0, 0, 1, 0, 0);
+    GetGfxEngineB()->SetBldTargetB(1, 1, 1, 0, 1, 1);
+    GetGfxEngineB()->SetBlendCoeffs(16, 0);
+    func_02006204(GetGfxEngineB(), 0, 16, 8, name);
     func_020190ec((struct Proc *)name);
 }
 
 EC void func_0200e814(struct Proc * proc)
 {
-    func_0206f4e0(data_0219771c, 0);
+    data_0219771c->_0206f4e0(0);
     func_02019124(proc);
 }
 

@@ -5,22 +5,12 @@
 #include "unknown_funcs.h"
 
 #include "gamectrl.hpp"
+#include "gfx_ctrl.hpp"
 #include "hardware.hpp"
 #include "proc_ex.hpp"
 #include "sound_manager.hpp"
 
 #include "constants/sounds.h"
-
-struct UnkStruct_02197798
-{
-    ScreenState * unk_00;
-    DispIo * unk_04;
-    BGCtrl unk_08[4];
-    ObjCtrl unk_68;
-};
-
-extern AbstCtrl * data_02197718;
-extern AbstCtrl * data_021976fc;
 
 extern u32 gAnimClock;
 
@@ -43,7 +33,7 @@ struct PressStart : ProcEx
     STRUCT_PAD(0x3C, 0x44);
     u32 unk_44;
     struct PressStart_unk_48 * unk_48;
-    struct UnkStruct_02197798 * unk_4c;
+    GfxEngine * unk_4c;
     AbstCtrl * unk_50;
     u8 unk_54;
     u8 unk_55;
@@ -63,19 +53,19 @@ struct PressStart : ProcEx
 
         if (this->unk_54)
         {
-            this->unk_4c = func_0206eca4();
+            this->unk_4c = GetGfxEngineA();
             this->unk_50 = data_021976fc;
         }
         else
         {
-            this->unk_4c = func_0206ecb0();
+            this->unk_4c = GetGfxEngineB();
             this->unk_50 = data_02197718;
         }
 
-        func_0206fc44(this->unk_50, 0x10);
+        this->unk_50->_0206fc44(0x10);
 
-        func_0206eeb0(this->unk_50, this->unk_48->unk_04, 0x7800);
-        func_0206ef14(this->unk_50, this->unk_48->unk_0c, 0, 0, 0x20);
+        this->unk_50->_0206eeb0(this->unk_48->unk_04, 0x7800);
+        this->unk_50->_0206ef14(this->unk_48->unk_0c, 0, 0, 0x20);
     }
 
     virtual ~PressStart()
@@ -153,11 +143,11 @@ void PressStart::Loop(void)
         this->unk_48->unk_12 &= ~0xc0;
         this->unk_48->unk_12 |= 0x40;
 
-        SetBldTargetA_Maybe(this->unk_4c, 0, 0, 0, 0, 0, 0);
-        SetBldTargetB_Maybe(this->unk_4c, 0, 1, 0, 0, 0, 1);
+        this->unk_4c->SetBldTargetA(0, 0, 0, 0, 0, 0);
+        this->unk_4c->SetBldTargetB(0, 1, 0, 0, 0, 1);
 
-        this->unk_4c->unk_00->dispIo->blend_coeff_a = cVar1;
-        this->unk_4c->unk_00->dispIo->blend_coeff_b = 16 - cVar1;
+        this->unk_4c->pScreenSt->dispIo->blend_coeff_a = cVar1;
+        this->unk_4c->pScreenSt->dispIo->blend_coeff_b = 16 - cVar1;
 
         func_02004348(this->unk_48->unk_14, this->unk_50, 1, 0x80, 0x60, 0x3c0);
 
@@ -167,8 +157,8 @@ void PressStart::Loop(void)
     func_020045fc(this->unk_38);
     func_020049b4(this->unk_38, 0, 0x80, 0x60, 0, 4);
 
-    this->unk_4c->unk_00->dispIo->blend_coeff_a = 0x10;
-    this->unk_4c->unk_00->dispIo->blend_coeff_b = 0;
+    this->unk_4c->pScreenSt->dispIo->blend_coeff_a = 0x10;
+    this->unk_4c->pScreenSt->dispIo->blend_coeff_b = 0;
 
     if ((gAnimClock & 4) != 0)
     {
@@ -207,19 +197,19 @@ EC void func_ov008_02204f2c(u32 param_1)
 
         if ((param_1 & 0xff) != 0)
         {
-            proc->unk_4c = func_0206eca4();
+            proc->unk_4c = GetGfxEngineA();
             proc->unk_50 = data_021976fc;
         }
         else
         {
-            proc->unk_4c = func_0206ecb0();
+            proc->unk_4c = GetGfxEngineB();
             proc->unk_50 = data_02197718;
         }
 
-        func_0206fc44(proc->unk_50, 0x10);
+        proc->unk_50->_0206fc44(0x10);
 
-        func_0206eeb0(proc->unk_50, proc->unk_48->unk_04, 0x7800);
-        func_0206ef14(proc->unk_50, proc->unk_48->unk_0c, 0, 0, 0x20);
+        proc->unk_50->_0206eeb0(proc->unk_48->unk_04, 0x7800);
+        proc->unk_50->_0206ef14(proc->unk_48->unk_0c, 0, 0, 0x20);
     }
 
     return;
