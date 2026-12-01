@@ -747,8 +747,8 @@ inline TalkLogViewer::TalkLogViewer(ILogStream * log) : unk_38(log)
     GetGfxEngineA()->pDispIo->dispcnt.mode = 0;
     GetGfxEngineA()->SetWinEnable(0, 0, 0);
     GetGfxEngineA()->SetBlendEffect(0);
-    SetDispEnable_Maybe(GetGfxEngineA(), 1, 1, 0, 1, 1);
-    SetBgPriority_Maybe(GetGfxEngineA(), 2, 0, 3, 2);
+    GetGfxEngineA()->SetDispEnable(1, 1, 0, 1, 1);
+    GetGfxEngineA()->SetBgPriority(2, 0, 3, 2);
     data_0219770c->_0206ef9c(0, 0, 26, 0, 0);
 
     data_0219770c->SetScroll(0, 0);
@@ -1178,8 +1178,8 @@ EC void func_02009864(void)
 {
     GetGfxEngineB()->SetWinEnable(0, 0, 0);
 
-    SetDispEnable_Maybe(GetGfxEngineB(), 0, 1, 0, 0, 1);
-    SetBgPriority_Maybe(GetGfxEngineB(), 1, 3, 1, 1);
+    GetGfxEngineB()->SetDispEnable(0, 1, 0, 0, 1);
+    GetGfxEngineB()->SetBgPriority(1, 3, 1, 1);
 
     data_02197718->_0206fc44(0x200010);
     data_02197700->_0206ef9c(0, 0, 24, 0, 0);
@@ -1197,8 +1197,8 @@ EC void func_02009984(Talk * talk)
 
     GetGfxEngineB()->SetWinEnable(0, 0, 0);
 
-    SetDispEnable_Maybe(GetGfxEngineB(), 0, 1, 0, 0, 1);
-    SetBgPriority_Maybe(GetGfxEngineB(), 1, 3, 1, 1);
+    GetGfxEngineB()->SetDispEnable(0, 1, 0, 0, 1);
+    GetGfxEngineB()->SetBgPriority(1, 3, 1, 1);
 
     data_02197718->_0206fc44(0x200010);
     data_02197700->_0206ef9c(0, 0, 24, 0, 0);
@@ -1245,10 +1245,10 @@ EC void func_02009b3c(Talk * talk)
         talk->pTalkWindow = new (Proc_Start(ProcScr_020ce750, talk)) TalkWindow();
     }
 
-    SetDispEnable_Maybe(GetGfxEngineB(), 1, 1, 1, 0, 1);
+    GetGfxEngineB()->SetDispEnable(1, 1, 1, 0, 1);
     GetGfxEngineB()->SetBlendEffect(1);
-    SetBldTargetA_Maybe(GetGfxEngineB(), 0, 0, 1, 0, 0, 0);
-    SetBldTargetB_Maybe(GetGfxEngineB(), 1, 1, 0, 1, 1, 1);
+    GetGfxEngineB()->SetBldTargetA(0, 0, 1, 0, 0, 0);
+    GetGfxEngineB()->SetBldTargetB(1, 1, 0, 1, 1, 1);
     GetGfxEngineB()->SetBlendCoeffs(0, 16);
     func_02006204(GetGfxEngineB(), 16, 0, 8, talk);
 }
@@ -1280,7 +1280,7 @@ EC void func_02009d38(Talk * talk)
         talk->pTalkWindow = new (Proc_Start(ProcScr_020ce750, talk)) TalkWindow();
     }
 
-    SetDispEnable_Maybe(GetGfxEngineB(), 1, 1, 1, 0, 1);
+    GetGfxEngineB()->SetDispEnable(1, 1, 1, 0, 1);
 
     p = talk->unk_40;
     found = FALSE;
@@ -1580,8 +1580,8 @@ EC void func_0200ab0c(ProcPtr proc)
     Proc_Break(proc, 0);
 
     GetGfxEngineB()->SetBlendEffect(1);
-    SetBldTargetA_Maybe(GetGfxEngineB(), 0, 0, 1, 0, 0, 0);
-    SetBldTargetB_Maybe(GetGfxEngineB(), 1, 1, 0, 1, 1, 1);
+    GetGfxEngineB()->SetBldTargetA(0, 0, 1, 0, 0, 0);
+    GetGfxEngineB()->SetBldTargetB(1, 1, 0, 1, 1, 1);
     GetGfxEngineB()->SetBlendCoeffs(16, 0);
     func_02006204(GetGfxEngineB(), 0, 16, 8, (ProcEx *)proc);
 }
@@ -2141,8 +2141,8 @@ char * TalkLog::vfunc_08(s32 line)
 EC void func_0200cab4(ProcPtr parent)
 {
     GetGfxEngineA()->SetBlendEffect(3);
-    SetBldTargetA_Maybe(GetGfxEngineA(), 1, 0, 0, 1, 0, 0);
-    SetBldTargetB_Maybe(GetGfxEngineA(), 0, 0, 0, 0, 0, 0);
+    GetGfxEngineA()->SetBldTargetA(1, 0, 0, 1, 0, 0);
+    GetGfxEngineA()->SetBldTargetB(0, 0, 0, 0, 0, 0);
     GetGfxEngineA()->pScreenSt->dispIo->blend_y = 0;
     func_020062e8(GetGfxEngineA(), 10, 10, parent);
     new (Proc_Start(ProcScr_020ce750, parent)) PalFader(8, 16, 0, 8);
@@ -2157,7 +2157,7 @@ EC void func_0200cb8c(ProcPtr parent)
 
 EC void func_0200cc14(void)
 {
-    SetDispEnable_Maybe(GetGfxEngineA(), 1, 0, 0, 1, 1);
+    GetGfxEngineA()->SetDispEnable(1, 0, 0, 1, 1);
     gTalkFlags &= ~(TALK_FLAG_ADVANCE | TALK_FLAG_FAST | TALK_FLAG_2 | TALK_FLAG_3 | TALK_FLAG_SKIP);
 
     if (gTalkFlags & TALK_FLAG_12)
@@ -2770,8 +2770,8 @@ EC void func_0200e4cc(TalkName * name)
     data_0219771c->_0206f8a0(value, 0, 10, 3, TILEREF(1, 15));
 
     GetGfxEngineB()->SetBlendEffect(1);
-    SetBldTargetA_Maybe(GetGfxEngineB(), 0, 0, 0, 1, 0, 0);
-    SetBldTargetB_Maybe(GetGfxEngineB(), 1, 1, 1, 0, 1, 1);
+    GetGfxEngineB()->SetBldTargetA(0, 0, 0, 1, 0, 0);
+    GetGfxEngineB()->SetBldTargetB(1, 1, 1, 0, 1, 1);
     func_0200e254(name->unk_38, name->unk_3d);
     GetGfxEngineB()->SetBlendCoeffs(0, 16);
     func_02006204(GetGfxEngineB(), 16, 0, 8, name);
@@ -2808,8 +2808,8 @@ EC void func_0200e674(TalkName * name)
     data_0219771c->_0206f8a0(value, 0, 10, 3, TILEREF(1, 15));
 
     GetGfxEngineB()->SetBlendEffect(1);
-    SetBldTargetA_Maybe(GetGfxEngineB(), 0, 0, 0, 1, 0, 0);
-    SetBldTargetB_Maybe(GetGfxEngineB(), 1, 1, 1, 0, 1, 1);
+    GetGfxEngineB()->SetBldTargetA(0, 0, 0, 1, 0, 0);
+    GetGfxEngineB()->SetBldTargetB(1, 1, 1, 0, 1, 1);
     GetGfxEngineB()->SetBlendCoeffs(16, 0);
     func_02006204(GetGfxEngineB(), 0, 16, 8, name);
     func_020190ec((struct Proc *)name);

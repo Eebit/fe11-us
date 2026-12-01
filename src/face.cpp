@@ -327,8 +327,8 @@ void Face::Draw(void)
         GetGfxEngineB()->SetBlendEffect(1);
         GetGfxEngineB()->SetBlendCoeffs(this->alpha);
 
-        SetBldTargetA_Maybe(GetGfxEngineB(), 0, 0, 0, 1, 0, -1);
-        SetBldTargetB_Maybe(GetGfxEngineB(), 1, 1, 1, 0, 1, -1);
+        GetGfxEngineB()->SetBldTargetA(0, 0, 0, 1, 0, -1);
+        GetGfxEngineB()->SetBldTargetB(1, 1, 1, 0, 1, -1);
     }
 
     if (this->alpha < 0x10)

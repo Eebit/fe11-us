@@ -80,8 +80,8 @@ void SlideShow::Loop()
     {
         this->unk_38++;
 
-        func_02070148(GetGfxEngineA(), Interpolate(0, this->unk_3c, -16, max(this->unk_38, 0x20), 0x20));
-        func_02070148(GetGfxEngineB(), Interpolate(0, this->unk_3d, -16, max(this->unk_38, 0x20), 0x20));
+        GetGfxEngineA()->SetBrightness(Interpolate(0, this->unk_3c, -16, max(this->unk_38, 0x20), 0x20));
+        GetGfxEngineB()->SetBrightness(Interpolate(0, this->unk_3d, -16, max(this->unk_38, 0x20), 0x20));
 
         if (this->unk_38 < 0x20)
         {

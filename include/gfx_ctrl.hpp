@@ -118,6 +118,12 @@ public:
         this->pScreenSt->dispIo->blend_coeff_a = a;
         this->pScreenSt->dispIo->blend_coeff_b = b;
     }
+
+    void SetDispEnable(s32 bg0, s32 bg1, s32 bg2, s32 bg3, s32 obj);
+    void SetBgPriority(s32 bg0, s32 bg1, s32 bg2, s32 bg3);
+    void SetBldTargetA(s32 bg0, s32 bg1, s32 bg2, s32 bg3, s32 obj, s32 bd);
+    void SetBldTargetB(s32 bg0, s32 bg1, s32 bg2, s32 bg3, s32 obj, s32 bd);
+    void SetBrightness(s32 brightness);
 };
 
 // extern ??? _ZTS7ObjCtrl
@@ -157,11 +163,11 @@ EC void func_0206ecbc(void);
 // EC ??? _ZN7ObjCtrl9_0206fe18El
 // EC ??? _ZN7ObjCtrl9_0206fe20Ell
 // EC ??? _ZN7ObjCtrl9_0206fe48El
-EC void SetDispEnable_Maybe(GfxEngine *, s32, s32, s32, s32, s32); // SetDispEnable
-EC void SetBgPriority_Maybe(GfxEngine *, s32, s32, s32, s32); // SetBgPriority
-EC void SetBldTargetA_Maybe(GfxEngine *, s32, s32, s32, s32, s32, s32); // SetBldTargetA
-EC void SetBldTargetB_Maybe(GfxEngine *, s32, s32, s32, s32, s32, s32); // SetBldTargetB
-EC void func_02070148(GfxEngine *, s32);
+// EC ??? _ZN9GfxEngine13SetDispEnableElllll
+// EC ??? _ZN9GfxEngine13SetBgPriorityEllll
+// EC ??? _ZN9GfxEngine13SetBldTargetAEllllll
+// EC ??? _ZN9GfxEngine13SetBldTargetBEllllll
+// EC ??? _ZN9GfxEngine13SetBrightnessEl
 // EC ??? _ZN7ObjCtrl8vfunc_04Ev
 // EC ??? __sinit_gfx_ctrl.cpp
 

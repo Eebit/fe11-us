@@ -56,8 +56,8 @@ public:
         iVar1->pDispIo->dispcnt.win1_on = 0;
         iVar1->pDispIo->dispcnt.objWin_on = 0;
 
-        SetDispEnable_Maybe(GetGfxEngineB(), 1, 1, 1, 1, 1);
-        SetBgPriority_Maybe(GetGfxEngineB(), 2, 3, 1, 0);
+        GetGfxEngineB()->SetDispEnable(1, 1, 1, 1, 1);
+        GetGfxEngineB()->SetBgPriority(2, 3, 1, 0);
 
         data_02197718->_0206fc44(0x100010);
         data_02197700->_0206ef9c(0, 0, 0x18, 0, 0);
@@ -98,8 +98,8 @@ void FireEmblem::Loop()
 
     this->unk_54++;
 
-    SetBldTargetA_Maybe(GetGfxEngineB(), 0, 0, 0, 1, 0, 0);
-    SetBldTargetB_Maybe(GetGfxEngineB(), 1, 1, 1, 0, 1, 1);
+    GetGfxEngineB()->SetBldTargetA(0, 0, 0, 1, 0, 0);
+    GetGfxEngineB()->SetBldTargetB(1, 1, 1, 0, 1, 1);
 
     // Maybe setting blend effect
     puVar4 = GetGfxEngineB();
@@ -112,7 +112,7 @@ void FireEmblem::Loop()
 
     if ((this->unk_50 < 0x64c) && (this->unk_50 >= 0))
     {
-        func_02070148(GetGfxEngineA(), this->unk_56 / 2);
+        GetGfxEngineA()->SetBrightness(this->unk_56 / 2);
     }
 
     data_0219771c->_0206fafc(0x6a, 0x16, -0x14, -0x34, this->unk_4c, this->unk_4c, 0);

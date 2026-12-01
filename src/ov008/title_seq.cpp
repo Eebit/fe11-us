@@ -146,8 +146,8 @@ void PressStart::Loop(void)
         this->unk_48->unk_12 &= ~0xc0;
         this->unk_48->unk_12 |= 0x40;
 
-        SetBldTargetA_Maybe(this->unk_4c, 0, 0, 0, 0, 0, 0);
-        SetBldTargetB_Maybe(this->unk_4c, 0, 1, 0, 0, 0, 1);
+        this->unk_4c->SetBldTargetA(0, 0, 0, 0, 0, 0);
+        this->unk_4c->SetBldTargetB(0, 1, 0, 0, 0, 1);
 
         this->unk_4c->pScreenSt->dispIo->blend_coeff_a = cVar1;
         this->unk_4c->pScreenSt->dispIo->blend_coeff_b = 16 - cVar1;
