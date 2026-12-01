@@ -717,8 +717,8 @@ void Face::_02008454(void)
     s32 x;
     s32 y;
 
-    func_0206f0fc(data_0219771c, 0, 1, 30, 0);
-    func_0206f4e0(data_0219771c, 1);
+    data_0219771c->_0206f0fc(0, 1, 30, 0);
+    data_0219771c->_0206f4e0(1);
 
     var_r2 = 0;
     if (data_0219771c->unk_12 != 0)
@@ -730,7 +730,7 @@ void Face::_02008454(void)
     data_0219771c->unk_04->dispIo->unk_40[data_0219771c->unk_10] = 0;
 
     data_0219771c->_0206ee78((void *)(data_02197718->vfunc_00() + (this->chrBase << 6)), 0x4000, 0x4000);
-    func_0206f580(data_0219771c, 0);
+    data_0219771c->_0206f580(0);
 
     x = (this->xBase / 8) - 8;
     y = ((this->yBase + 1) / 8) - 16;
@@ -773,8 +773,8 @@ void Face::_02008454(void)
 
 void Face::_02008780(void)
 {
-    func_0206f580(data_0219771c, 0);
-    func_0206f4e0(data_0219771c, 0);
+    data_0219771c->_0206f580(0);
+    data_0219771c->_0206f4e0(0);
     return;
 }
 

@@ -257,7 +257,7 @@ public:
         char * str;
 
         row = line & 15;
-        func_0206f7cc(data_0219770c, 0, row * 2, 8, 2, 0);
+        data_0219770c->_0206f7cc(0, row * 2, 8, 2, 0);
         str = this->unk_38->vfunc_08(line);
         this->unk_40[(s16)row]._0200d65c(0);
         if (*str == '~')
@@ -749,7 +749,7 @@ inline TalkLogViewer::TalkLogViewer(ILogStream * log) : unk_38(log)
     GetGfxEngineA()->SetBlendEffect(0);
     SetDispEnable_Maybe(GetGfxEngineA(), 1, 1, 0, 1, 1);
     SetBgPriority_Maybe(GetGfxEngineA(), 2, 0, 3, 2);
-    func_0206ef9c(data_0219770c, 0, 0, 26, 0, 0);
+    data_0219770c->_0206ef9c(0, 0, 26, 0, 0);
 
     data_0219770c->SetScroll(0, 0);
     data_0219770c->_0206eee0(0, 0, 32);
@@ -762,7 +762,7 @@ inline TalkLogViewer::TalkLogViewer(ILogStream * log) : unk_38(log)
     }
 
     data_0219770c->unk_04->unk_3e |= 1 << data_0219770c->unk_10;
-    func_0206f580(data_0219770c, 0);
+    data_0219770c->_0206f580(0);
 
     this->DrawLines();
 
@@ -1182,11 +1182,11 @@ EC void func_02009864(void)
     SetBgPriority_Maybe(GetGfxEngineB(), 1, 3, 1, 1);
 
     data_02197718->_0206fc44(0x200010);
-    func_0206ef9c(data_02197700, 0, 0, 24, 0, 0);
+    data_02197700->_0206ef9c(0, 0, 24, 0, 0);
 
     data_02197700->SetScroll(-32, -139);
 
-    func_0206f0fc(data_021976f8, 0, 0, 28, 0);
+    data_021976f8->_0206f0fc(0, 0, 28, 0);
 }
 
 EC void func_02009984(Talk * talk)
@@ -1201,11 +1201,11 @@ EC void func_02009984(Talk * talk)
     SetBgPriority_Maybe(GetGfxEngineB(), 1, 3, 1, 1);
 
     data_02197718->_0206fc44(0x200010);
-    func_0206ef9c(data_02197700, 0, 0, 24, 0, 0);
+    data_02197700->_0206ef9c(0, 0, 24, 0, 0);
 
     data_02197700->SetScroll(-32, -139);
 
-    func_0206f0fc(data_021976f8, 0, 0, 28, 0);
+    data_021976f8->_0206f0fc(0, 0, 28, 0);
 
     if (IsWirelessBattle())
     {
@@ -1230,7 +1230,7 @@ EC void func_02009b3c(Talk * talk)
     {
         gTalkFlags |= TALK_FLAG_SWAP_SLOTS;
     }
-    func_0206f580(data_021976f8, 0);
+    data_021976f8->_0206f580(0);
     data_021976f8->SetScroll(0, 0);
 
     {
@@ -1240,7 +1240,7 @@ EC void func_02009b3c(Talk * talk)
         func_02006808(&loader, 0, 17, TILEREF(0x100, 8));
         func_02006670(&loader);
         data_02197700->_0206eee0(0, 0, 64);
-        func_0206f580(data_02197700, 0);
+        data_02197700->_0206f580(0);
 
         talk->pTalkWindow = new (Proc_Start(ProcScr_020ce750, talk)) TalkWindow();
     }
@@ -1265,7 +1265,7 @@ EC void func_02009d38(Talk * talk)
     s32 pending;
     Face * face;
 
-    func_0206f580(data_021976f8, 0);
+    data_021976f8->_0206f580(0);
     data_021976f8->SetScroll(0, 0);
 
     {
@@ -1275,7 +1275,7 @@ EC void func_02009d38(Talk * talk)
         func_02006808(&loader, 0, 17, TILEREF(0x100, 8));
         func_02006670(&loader);
         data_02197700->_0206eee0(0, 0, 64);
-        func_0206f580(data_02197700, 0);
+        data_02197700->_0206f580(0);
 
         talk->pTalkWindow = new (Proc_Start(ProcScr_020ce750, talk)) TalkWindow();
     }
@@ -2283,7 +2283,7 @@ TalkLogViewer::~TalkLogViewer()
 
 BG1Clr::~BG1Clr()
 {
-    func_0206f4e0(data_0219770c, 0);
+    data_0219770c->_0206f4e0(0);
 }
 
 void BG1Clr::Loop()
@@ -2745,9 +2745,9 @@ EC void func_0200e4cc(TalkName * name)
 {
     s32 value;
 
-    func_0206f0fc(data_0219771c, 0, 1, 30, 2);
-    func_0206f4e0(data_0219771c, 1);
-    func_0206f580(data_0219771c, 0);
+    data_0219771c->_0206f0fc(0, 1, 30, 2);
+    data_0219771c->_0206f4e0(1);
+    data_0219771c->_0206f580(0);
     data_0219771c->unk_0c->priority = 0;
     data_0219771c->unk_04->dispIo->unk_40[data_0219771c->unk_10] = -120;
 
@@ -2767,7 +2767,7 @@ EC void func_0200e4cc(TalkName * name)
             break;
     }
 
-    func_0206f8a0(data_0219771c, value, 0, 10, 3, TILEREF(1, 15));
+    data_0219771c->_0206f8a0(value, 0, 10, 3, TILEREF(1, 15));
 
     GetGfxEngineB()->SetBlendEffect(1);
     SetBldTargetA_Maybe(GetGfxEngineB(), 0, 0, 0, 1, 0, 0);
@@ -2783,9 +2783,9 @@ EC void func_0200e674(TalkName * name)
     s32 value;
 
     name->unk_3c = 1;
-    func_0206f0fc(data_0219771c, 0, 1, 30, 2);
-    func_0206f4e0(data_0219771c, 1);
-    func_0206f580(data_0219771c, 0);
+    data_0219771c->_0206f0fc(0, 1, 30, 2);
+    data_0219771c->_0206f4e0(1);
+    data_0219771c->_0206f580(0);
     data_0219771c->unk_0c->priority = 0;
     data_0219771c->unk_04->dispIo->unk_40[data_0219771c->unk_10] = -120;
 
@@ -2805,7 +2805,7 @@ EC void func_0200e674(TalkName * name)
             break;
     }
 
-    func_0206f8a0(data_0219771c, value, 0, 10, 3, TILEREF(1, 15));
+    data_0219771c->_0206f8a0(value, 0, 10, 3, TILEREF(1, 15));
 
     GetGfxEngineB()->SetBlendEffect(1);
     SetBldTargetA_Maybe(GetGfxEngineB(), 0, 0, 0, 1, 0, 0);
@@ -2817,7 +2817,7 @@ EC void func_0200e674(TalkName * name)
 
 EC void func_0200e814(struct Proc * proc)
 {
-    func_0206f4e0(data_0219771c, 0);
+    data_0219771c->_0206f4e0(0);
     func_02019124(proc);
 }
 

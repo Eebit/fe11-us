@@ -148,198 +148,189 @@ u32 AbstCtrl::_0206ef60(s32 block)
     return offset + (IsAddressInVramRange(this->unk_04->objVram) ? 0x6000000 : 0x6200000);
 }
 
-EC void
-func_0206ef9c(struct AbstCtrl * self, s32 screenSize, s32 colorMode, s32 screenBase, s32 charBase, s32 overflowMode)
+void BGCtrl::_0206ef9c(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBase, s32 overflowMode)
 {
-    BGCtrl * bg = static_cast<BGCtrl *>(self);
-
-    if (bg->unk_10 == 2 || bg->unk_10 == 3)
+    if (this->unk_10 == 2 || this->unk_10 == 3)
     {
-        func_0206f0fc(self, screenSize, colorMode, screenBase, charBase);
+        this->_0206f0fc(screenSize, colorMode, screenBase, charBase);
         return;
     }
 
-    bg->unk_0c->screenSize = screenSize;
-    bg->unk_0c->colorMode = colorMode;
-    bg->unk_0c->screenBaseBlock = screenBase;
-    bg->unk_0c->charBaseBlock = charBase;
-    bg->unk_0c->areaOverflowMode = overflowMode;
-    bg->unk_0c->mosaic = 0;
+    this->unk_0c->screenSize = screenSize;
+    this->unk_0c->colorMode = colorMode;
+    this->unk_0c->screenBaseBlock = screenBase;
+    this->unk_0c->charBaseBlock = charBase;
+    this->unk_0c->areaOverflowMode = overflowMode;
+    this->unk_0c->mosaic = 0;
 
-    bg->unk_04->bgTiles[bg->unk_10] = (void *)self->_0206ef60(charBase);
-
-    switch (screenSize)
-    {
-        case 0:
-        case 2:
-            bg->unk_16 = 0x100;
-            break;
-
-        case 1:
-        case 3:
-            bg->unk_16 = 0x200;
-            break;
-    }
-
-    bg->unk_14 = bg->unk_16 / 8 - 1;
-    bg->unk_16 -= 0x100;
-
-    return;
-}
-
-EC void func_0206f0fc(struct AbstCtrl * self, s32 screenSize, s32 colorMode, s32 screenBase, s32 charBase)
-{
-    BGCtrl * bg = static_cast<BGCtrl *>(self);
-
-    bg->unk_0c->screenSize = screenSize;
-    bg->unk_0c->colorMode = colorMode;
-    bg->unk_0c->screenBaseBlock = screenBase;
-    bg->unk_0c->charBaseBlock = charBase;
-    bg->unk_0c->areaOverflowMode = 0;
-    bg->unk_0c->mosaic = 0;
-
-    bg->unk_04->bgTiles[bg->unk_10] = (void *)self->_0206ef60(charBase);
+    this->unk_04->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
 
     switch (screenSize)
     {
         case 0:
         case 2:
-            bg->unk_16 = 0x100;
+            this->unk_16 = 0x100;
             break;
 
         case 1:
         case 3:
-            bg->unk_16 = 0x100;
+            this->unk_16 = 0x200;
             break;
     }
 
-    bg->unk_14 = bg->unk_16 / 8 - 1;
-    bg->unk_16 -= 0x100;
+    this->unk_14 = this->unk_16 / 8 - 1;
+    this->unk_16 -= 0x100;
 
     return;
 }
 
-EC void func_0206f218(struct AbstCtrl * self, s32 screenSize, s32 unused, s32 screenBase, s32 charBase)
+void BGCtrl::_0206f0fc(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBase)
 {
-    BGCtrl * bg = static_cast<BGCtrl *>(self);
+    this->unk_0c->screenSize = screenSize;
+    this->unk_0c->colorMode = colorMode;
+    this->unk_0c->screenBaseBlock = screenBase;
+    this->unk_0c->charBaseBlock = charBase;
+    this->unk_0c->areaOverflowMode = 0;
+    this->unk_0c->mosaic = 0;
 
-    bg->unk_0c->screenSize = screenSize;
-    bg->unk_0c->colorMode = 0;
-    bg->unk_0c->screenBaseBlock = screenBase;
-    bg->unk_0c->charBaseBlock = charBase;
-    bg->unk_0c->areaOverflowMode = 0;
-    bg->unk_0c->mosaic = 0;
-
-    bg->unk_04->bgTiles[bg->unk_10] = (void *)self->_0206ef60(charBase);
+    this->unk_04->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
 
     switch (screenSize)
     {
         case 0:
-            bg->unk_16 = 0x80;
+        case 2:
+            this->unk_16 = 0x100;
             break;
 
         case 1:
-            bg->unk_16 = 0x100;
-            break;
-
-        case 2:
-            bg->unk_16 = 0x200;
-            break;
-
         case 3:
-            bg->unk_16 = 0x400;
+            this->unk_16 = 0x100;
             break;
     }
 
-    bg->unk_14 = bg->unk_16 / 8 - 1;
-    bg->unk_16 -= 0x100;
+    this->unk_14 = this->unk_16 / 8 - 1;
+    this->unk_16 -= 0x100;
 
     return;
 }
 
-EC void func_0206f33c(struct AbstCtrl * self, s32 screenSize, s32 overflowMode, s32 screenBase, s32 charBase)
+void BGCtrl::_0206f218(s32 screenSize, s32 unused, s32 screenBase, s32 charBase)
 {
-    BGCtrl * bg = static_cast<BGCtrl *>(self);
+    this->unk_0c->screenSize = screenSize;
+    this->unk_0c->colorMode = 0;
+    this->unk_0c->screenBaseBlock = screenBase;
+    this->unk_0c->charBaseBlock = charBase;
+    this->unk_0c->areaOverflowMode = 0;
+    this->unk_0c->mosaic = 0;
 
-    bg->unk_0c->screenSize = screenSize;
-    bg->unk_0c->colorMode = 0;
-    bg->unk_0c->screenBaseBlock = screenBase;
-    bg->unk_0c->charBaseBlock = charBase;
-    bg->unk_0c->areaOverflowMode = overflowMode;
-    bg->unk_0c->mosaic = 0;
-
-    bg->unk_04->bgTiles[bg->unk_10] = (void *)self->_0206ef60(charBase);
+    this->unk_04->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
 
     switch (screenSize)
     {
         case 0:
-            bg->unk_16 = 0x80;
+            this->unk_16 = 0x80;
             break;
 
         case 1:
-            bg->unk_16 = 0x100;
+            this->unk_16 = 0x100;
             break;
 
         case 2:
-            bg->unk_16 = 0x200;
+            this->unk_16 = 0x200;
             break;
 
         case 3:
-            bg->unk_16 = 0x400;
+            this->unk_16 = 0x400;
             break;
     }
 
-    bg->unk_14 = bg->unk_16 / 8 - 1;
-    bg->unk_16 -= 0x100;
+    this->unk_14 = this->unk_16 / 8 - 1;
+    this->unk_16 -= 0x100;
 
     return;
 }
 
-EC void func_0206f470(struct BGCtrl * self, BOOL colorMode)
+void BGCtrl::_0206f33c(s32 screenSize, s32 overflowMode, s32 screenBase, s32 charBase)
 {
-    self->unk_0c->colorMode = colorMode ? TRUE : FALSE;
+    this->unk_0c->screenSize = screenSize;
+    this->unk_0c->colorMode = 0;
+    this->unk_0c->screenBaseBlock = screenBase;
+    this->unk_0c->charBaseBlock = charBase;
+    this->unk_0c->areaOverflowMode = overflowMode;
+    this->unk_0c->mosaic = 0;
+
+    this->unk_04->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
+
+    switch (screenSize)
+    {
+        case 0:
+            this->unk_16 = 0x80;
+            break;
+
+        case 1:
+            this->unk_16 = 0x100;
+            break;
+
+        case 2:
+            this->unk_16 = 0x200;
+            break;
+
+        case 3:
+            this->unk_16 = 0x400;
+            break;
+    }
+
+    this->unk_14 = this->unk_16 / 8 - 1;
+    this->unk_16 -= 0x100;
 
     return;
 }
 
-EC void func_0206f4a0(struct BGCtrl * self, s32 block)
+void BGCtrl::_0206f470(BOOL colorMode)
 {
-    self->unk_0c->charBaseBlock = block;
-    self->unk_04->bgTiles[self->unk_10] = (void *)self->_0206ef60(block);
+    this->unk_0c->colorMode = colorMode ? TRUE : FALSE;
 
     return;
 }
 
-EC void func_0206f4e0(struct BGCtrl * self, u8 enable)
+void BGCtrl::_0206f4a0(s32 block)
+{
+    this->unk_0c->charBaseBlock = block;
+    this->unk_04->bgTiles[this->unk_10] = (void *)this->_0206ef60(block);
+
+    return;
+}
+
+void BGCtrl::_0206f4e0(u8 enable)
 {
     struct DispIo * dispIo;
 
-    switch (self->unk_10)
+    switch (this->unk_10)
     {
         case 0:
         {
-            dispIo = self->unk_04->dispIo;
+            dispIo = this->unk_04->dispIo;
             dispIo->dispcnt.bg0_on = enable;
             break;
         }
 
         case 1:
         {
-            dispIo = self->unk_04->dispIo;
+            dispIo = this->unk_04->dispIo;
             dispIo->dispcnt.bg1_on = enable;
             break;
         }
 
         case 2:
         {
-            dispIo = self->unk_04->dispIo;
+            dispIo = this->unk_04->dispIo;
             dispIo->dispcnt.bg2_on = enable;
             break;
         }
 
         case 3:
         {
-            dispIo = self->unk_04->dispIo;
+            dispIo = this->unk_04->dispIo;
             dispIo->dispcnt.bg3_on = enable;
             break;
         }
@@ -348,24 +339,22 @@ EC void func_0206f4e0(struct BGCtrl * self, u8 enable)
     return;
 }
 
-EC void func_0206f580(struct AbstCtrl * self, s32 value)
+void BGCtrl::_0206f580(s32 value)
 {
-    BGCtrl * bg = static_cast<BGCtrl *>(self);
     s32 size;
     u16 * dst;
 
-    size = (bg->unk_14 + 1) << 6;
-    dst = bg->vfunc_08();
+    size = (this->unk_14 + 1) << 6;
+    dst = this->vfunc_08();
     func_020a5734(value, dst, size);
 
-    bg->unk_04->unk_3e |= 1 << bg->unk_10;
+    this->unk_04->unk_3e |= 1 << this->unk_10;
 
     return;
 }
 
-EC void func_0206f5d0(struct AbstCtrl * self, u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileOffset)
+void BGCtrl::_0206f5d0(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileOffset)
 {
-    BGCtrl * bg = static_cast<BGCtrl *>(self);
     u16 * map;
     s32 i;
     s32 j;
@@ -373,21 +362,21 @@ EC void func_0206f5d0(struct AbstCtrl * self, u16 * src, s32 x, s32 y, s32 width
     u8 flip;
     s32 tile;
 
-    if (bg->unk_12 == 0 && tileOffset == 0 && width == 0x20 && x == 0)
+    if (this->unk_12 == 0 && tileOffset == 0 && width == 0x20 && x == 0)
     {
-        func_020a5780(src + y * 0x20, bg->vfunc_08(), width * height * 2);
-        bg->unk_04->unk_3e |= 1 << bg->unk_10;
+        func_020a5780(src + y * 0x20, this->vfunc_08(), width * height * 2);
+        this->unk_04->unk_3e |= 1 << this->unk_10;
         return;
     }
 
-    map = bg->vfunc_08();
-    flip = bg->unk_12;
+    map = this->vfunc_08();
+    flip = this->unk_12;
 
     for (i = y; i < y + height; i++)
     {
         for (j = x; j < x + width; j++)
         {
-            col = bg->unk_12 ? bg->unk_14 - j : j;
+            col = this->unk_12 ? this->unk_14 - j : j;
             tile = (*src++ + tileOffset) ^ (flip << 10);
 
             if (col & 0x20)
@@ -401,21 +390,20 @@ EC void func_0206f5d0(struct AbstCtrl * self, u16 * src, s32 x, s32 y, s32 width
         }
     }
 
-    bg->unk_04->unk_3e |= 1 << bg->unk_10;
+    this->unk_04->unk_3e |= 1 << this->unk_10;
 
     return;
 }
 
-EC void func_0206f718(struct AbstCtrl * self, u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileOffset)
+void BGCtrl::_0206f718(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileOffset)
 {
-    BGCtrl * bg = static_cast<BGCtrl *>(self);
     u16 * map;
     s32 i;
     s32 j;
     u8 flip;
 
-    flip = bg->unk_12;
-    map = bg->vfunc_08();
+    flip = this->unk_12;
+    map = this->vfunc_08();
 
     for (i = 0; i < height; i++)
     {
@@ -425,12 +413,12 @@ EC void func_0206f718(struct AbstCtrl * self, u16 * src, s32 x, s32 y, s32 width
         }
     }
 
-    bg->unk_04->unk_3e |= 1 << bg->unk_10;
+    this->unk_04->unk_3e |= 1 << this->unk_10;
 
     return;
 }
 
-EC void func_0206f7cc(struct BGCtrl * self, s32 x, s32 y, s32 width, s32 height, u16 tile)
+void BGCtrl::_0206f7cc(s32 x, s32 y, s32 width, s32 height, u16 tile)
 {
     s32 i;
     s32 j;
@@ -438,14 +426,14 @@ EC void func_0206f7cc(struct BGCtrl * self, s32 x, s32 y, s32 width, s32 height,
     u16 * map;
     u8 flip;
 
-    flip = self->unk_12;
-    map = self->vfunc_08();
+    flip = this->unk_12;
+    map = this->vfunc_08();
 
     for (i = y; i < y + height; i++)
     {
         for (j = x; j < x + width; j++)
         {
-            col = self->unk_12 ? self->unk_14 - j : j;
+            col = this->unk_12 ? this->unk_14 - j : j;
 
             if (col & 0x20)
             {
@@ -458,28 +446,27 @@ EC void func_0206f7cc(struct BGCtrl * self, s32 x, s32 y, s32 width, s32 height,
         }
     }
 
-    self->unk_04->unk_3e |= 1 << self->unk_10;
+    this->unk_04->unk_3e |= 1 << this->unk_10;
 
     return;
 }
 
-EC void func_0206f8a0(struct AbstCtrl * self, s32 x, s32 y, s32 width, s32 height, u16 tile)
+void BGCtrl::_0206f8a0(s32 x, s32 y, s32 width, s32 height, u16 tile)
 {
-    BGCtrl * bg = static_cast<BGCtrl *>(self);
     s32 i;
     s32 j;
     s32 col;
     u16 * map;
     u8 flip;
 
-    flip = bg->unk_12;
-    map = bg->vfunc_08();
+    flip = this->unk_12;
+    map = this->vfunc_08();
 
     for (i = y; i < y + height; i++)
     {
         for (j = x; j < x + width; j++)
         {
-            col = bg->unk_12 ? bg->unk_14 - j : j;
+            col = this->unk_12 ? this->unk_14 - j : j;
 
             if (col & 0x20)
             {
@@ -492,20 +479,20 @@ EC void func_0206f8a0(struct AbstCtrl * self, s32 x, s32 y, s32 width, s32 heigh
         }
     }
 
-    bg->unk_04->unk_3e |= 1 << bg->unk_10;
+    this->unk_04->unk_3e |= 1 << this->unk_10;
 
     return;
 }
 
-EC s32 func_0206f97c(struct BGCtrl * self)
+s32 BGCtrl::_0206f97c()
 {
-    switch (self->unk_10)
+    switch (this->unk_10)
     {
         case 0:
-            return self->unk_0c->areaOverflowMode ? 0x4000 : 0;
+            return this->unk_0c->areaOverflowMode ? 0x4000 : 0;
 
         case 1:
-            return self->unk_0c->areaOverflowMode ? 0x6000 : 0x2000;
+            return this->unk_0c->areaOverflowMode ? 0x6000 : 0x2000;
 
         case 2:
             return 0x4000;
@@ -524,13 +511,13 @@ void BGCtrl::vfunc_0c(u32 src, u32 srcOffset, u32 dstOffset, u32 size)
     if (IsAddressInVramRange(this->unk_04->objVram))
     {
         func_020a1ca4();
-        func_020a1d44(src + srcOffset, dstOffset + func_0206f97c(this), size);
+        func_020a1d44(src + srcOffset, dstOffset + this->_0206f97c(), size);
         func_020a1db4();
     }
     else
     {
         func_020a1ef4();
-        func_020a1f0c(src + srcOffset, dstOffset + func_0206f97c(this), size);
+        func_020a1f0c(src + srcOffset, dstOffset + this->_0206f97c(), size);
         func_020a1f70();
     }
 
@@ -544,16 +531,15 @@ void BGCtrl::vfunc_10(s32 src, s32 srcOffset, s32 dstOffset, s32 size, u8 param_
     activeSt = gpActiveScreenSt;
     gpActiveScreenSt = IsAddressInVramRange(this->unk_04->objVram) ? gpMainScreenSt : gpSubScreenSt;
 
-    func_020206ac(src + srcOffset, 0, dstOffset + func_0206f97c(this), size, param_5);
+    func_020206ac(src + srcOffset, 0, dstOffset + this->_0206f97c(), size, param_5);
 
     gpActiveScreenSt = activeSt;
 
     return;
 }
 
-EC void func_0206fafc(struct AbstCtrl * self, s32 centerX, s32 centerY, s32 x, s32 y, s32 scaleX, s32 scaleY, s32 angle)
+void BGCtrl::_0206fafc(s32 centerX, s32 centerY, s32 x, s32 y, s32 scaleX, s32 scaleY, s32 angle)
 {
-    BGCtrl * bg = static_cast<BGCtrl *>(self);
     UnkStruct_Func_0209dba4_Ret scale;
     UnkStruct_Func_0209dba4_Ret rotation;
     BgAffineDstData * dst;
@@ -564,16 +550,16 @@ EC void func_0206fafc(struct AbstCtrl * self, s32 centerX, s32 centerY, s32 x, s
     func_0209dbb0(&rotation, sin(angle), cos(angle));
     func_0209dbbc(&scale, &rotation, &scale);
 
-    switch (bg->unk_10 + bg->unk_08 * 4)
+    switch (this->unk_10 + this->unk_08 * 4)
     {
         case 2:
         case 6:
-            dst = &bg->unk_04->dispIo->bg2affin;
+            dst = &this->unk_04->dispIo->bg2affin;
             break;
 
         case 3:
         case 7:
-            dst = &bg->unk_04->dispIo->bg3affin;
+            dst = &this->unk_04->dispIo->bg3affin;
             break;
 
         default:

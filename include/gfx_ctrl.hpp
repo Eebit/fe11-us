@@ -53,6 +53,21 @@ public:
     virtual u16 * vfunc_08(void); // func_020069f4
     virtual void vfunc_0c(u32, u32, u32, u32);
     virtual void vfunc_10(s32, s32, s32, s32, u8);
+
+    void _0206ef9c(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBase, s32 overflowMode);
+    void _0206f0fc(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBase);
+    void _0206f218(s32 screenSize, s32 unused, s32 screenBase, s32 charBase);
+    void _0206f33c(s32 screenSize, s32 overflowMode, s32 screenBase, s32 charBase);
+    void _0206f470(BOOL colorMode);
+    void _0206f4a0(s32 block);
+    void _0206f4e0(u8 enable);
+    void _0206f580(s32 value);
+    void _0206f5d0(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileOffset);
+    void _0206f718(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileOffset);
+    void _0206f7cc(s32 x, s32 y, s32 width, s32 height, u16 tile);
+    void _0206f8a0(s32 x, s32 y, s32 width, s32 height, u16 tile);
+    s32 _0206f97c(void);
+    void _0206fafc(s32 centerX, s32 centerY, s32 x, s32 y, s32 scaleX, s32 scaleY, s32 angle);
 };
 
 class ObjCtrl : public AbstCtrl
@@ -116,22 +131,22 @@ EC void func_0206ecbc(void);
 // EC ??? _ZN8AbstCtrl9_0206eee0Emmm
 // EC ??? _ZN8AbstCtrl9_0206ef14Emmmm
 // EC ??? _ZN8AbstCtrl9_0206ef60El
-EC void func_0206ef9c(struct AbstCtrl *, s32, s32, s32, s32, s32);
-EC void func_0206f0fc(struct AbstCtrl *, s32, s32, s32, s32);
-EC void func_0206f218(struct AbstCtrl *, s32, s32, s32, s32);
-EC void func_0206f33c(struct AbstCtrl *, s32, s32, s32, s32);
-EC void func_0206f470(struct BGCtrl *, BOOL);
-EC void func_0206f4a0(struct BGCtrl *, s32);
-EC void func_0206f4e0(struct BGCtrl *, u8);
-EC void func_0206f580(struct AbstCtrl *, s32);
-EC void func_0206f5d0(struct AbstCtrl *, u16 *, s32, s32, s32, s32, s32);
-EC void func_0206f718(struct AbstCtrl *, u16 *, s32, s32, s32, s32, s32);
-EC void func_0206f7cc(struct BGCtrl *, s32, s32, s32, s32, u16);
-EC void func_0206f8a0(struct AbstCtrl *, s32, s32, s32, s32, u16);
-EC s32 func_0206f97c(struct BGCtrl *);
+// EC ??? _ZN6BGCtrl9_0206ef9cElllll
+// EC ??? _ZN6BGCtrl9_0206f0fcEllll
+// EC ??? _ZN6BGCtrl9_0206f218Ellll
+// EC ??? _ZN6BGCtrl9_0206f33cEllll
+// EC ??? _ZN6BGCtrl9_0206f470El
+// EC ??? _ZN6BGCtrl9_0206f4a0El
+// EC ??? _ZN6BGCtrl9_0206f4e0Eh
+// EC ??? _ZN6BGCtrl9_0206f580El
+// EC ??? _ZN6BGCtrl9_0206f5d0EPtlllll
+// EC ??? _ZN6BGCtrl9_0206f718EPtlllll
+// EC ??? _ZN6BGCtrl9_0206f7ccEllllt
+// EC ??? _ZN6BGCtrl9_0206f8a0Ellllt
+// EC ??? _ZN6BGCtrl9_0206f97cEv
 // EC ??? _ZN6BGCtrl8vfunc_0cEmmmm
 // EC ??? _ZN6BGCtrl8vfunc_10Ellllh
-EC void func_0206fafc(struct AbstCtrl *, s32, s32, s32, s32, s32, s32, s32);
+// EC ??? _ZN6BGCtrl9_0206fafcElllllll
 // EC ??? _ZN8AbstCtrl9_0206fc44El
 // EC ??? _ZN7ObjCtrl8vfunc_0cEmmmm
 // EC ??? _ZN7ObjCtrl8vfunc_10Ellllh

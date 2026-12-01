@@ -60,11 +60,11 @@ public:
         SetBgPriority_Maybe(GetGfxEngineB(), 2, 3, 1, 0);
 
         data_02197718->_0206fc44(0x100010);
-        func_0206ef9c(data_02197700, 0, 0, 0x18, 0, 0);
+        data_02197700->_0206ef9c(0, 0, 0x18, 0, 0);
         data_02197700->_0206eee0(0, 0, 0x400);
-        func_0206f580(data_02197700, 0);
-        func_0206ef9c(data_02197704, 0, 1, 0x1a, 0, 0);
-        func_0206f0fc(data_021976f8, 0, 0, 0x1c, 0);
+        data_02197700->_0206f580(0);
+        data_02197704->_0206ef9c(0, 1, 0x1a, 0, 0);
+        data_021976f8->_0206f0fc(0, 0, 0x1c, 0);
 
         // TODO: Complete as part of `StartTitleFireEmblem`
     }
@@ -115,7 +115,7 @@ void FireEmblem::Loop()
         func_02070148(GetGfxEngineA(), this->unk_56 / 2);
     }
 
-    func_0206fafc(data_0219771c, 0x6a, 0x16, -0x14, -0x34, this->unk_4c, this->unk_4c, 0);
+    data_0219771c->_0206fafc(0x6a, 0x16, -0x14, -0x34, this->unk_4c, this->unk_4c, 0);
 
     func_020045fc(this->unk_3c);
     func_020049b4(this->unk_3c, 0x20, 0x80, 0x60, 0, 0);
@@ -217,7 +217,7 @@ EC void FireEmblem_ov008_02205f10(FireEmblem * proc)
     proc->unk_54 = 0xe8;
     proc->unk_56 = 0x10;
 
-    func_0206f4e0(data_021976f8, 1);
+    data_021976f8->_0206f4e0(1);
 
     return;
 }
