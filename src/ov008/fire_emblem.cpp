@@ -48,16 +48,16 @@ public:
 
         func_ov008_02204f2c(1);
 
-        iVar1 = func_0206ecb0();
+        iVar1 = GetGfxEngineB();
         iVar1->pDispIo->dispcnt.mode = 3;
 
-        iVar1 = func_0206ecb0();
+        iVar1 = GetGfxEngineB();
         iVar1->pDispIo->dispcnt.win0_on = 0;
         iVar1->pDispIo->dispcnt.win1_on = 0;
         iVar1->pDispIo->dispcnt.objWin_on = 0;
 
-        SetDispEnable_Maybe(func_0206ecb0(), 1, 1, 1, 1, 1);
-        SetBgPriority_Maybe(func_0206ecb0(), 2, 3, 1, 0);
+        SetDispEnable_Maybe(GetGfxEngineB(), 1, 1, 1, 1, 1);
+        SetBgPriority_Maybe(GetGfxEngineB(), 2, 3, 1, 0);
 
         func_0206fc44(data_02197718, 0x100010);
         func_0206ef9c(data_02197700, 0, 0, 0x18, 0, 0);
@@ -98,21 +98,21 @@ void FireEmblem::Loop()
 
     this->unk_54++;
 
-    SetBldTargetA_Maybe(func_0206ecb0(), 0, 0, 0, 1, 0, 0);
-    SetBldTargetB_Maybe(func_0206ecb0(), 1, 1, 1, 0, 1, 1);
+    SetBldTargetA_Maybe(GetGfxEngineB(), 0, 0, 0, 1, 0, 0);
+    SetBldTargetB_Maybe(GetGfxEngineB(), 1, 1, 1, 0, 1, 1);
 
     // Maybe setting blend effect
-    puVar4 = func_0206ecb0();
+    puVar4 = GetGfxEngineB();
     puVar4->pScreenSt->dispIo->bldcnt.effect = 1;
 
     // Maybe setting blend amount
-    puVar4 = func_0206ecb0();
+    puVar4 = GetGfxEngineB();
     puVar4->pScreenSt->dispIo->blend_coeff_a = this->unk_56;
     puVar4->pScreenSt->dispIo->blend_coeff_b = 0x10;
 
     if ((this->unk_50 < 0x64c) && (this->unk_50 >= 0))
     {
-        func_02070148(func_0206eca4(), this->unk_56 / 2);
+        func_02070148(GetGfxEngineA(), this->unk_56 / 2);
     }
 
     func_0206fafc(data_0219771c, 0x6a, 0x16, -0x14, -0x34, this->unk_4c, this->unk_4c, 0);
@@ -126,8 +126,8 @@ void FireEmblem::Loop()
 
         if (this->unk_50 < 0)
         {
-            func_02006398(func_0206ecb0(), -0x10, 0x10, this);
-            func_02006398(func_0206eca4(), -0x10, 0x10, this);
+            func_02006398(GetGfxEngineB(), -0x10, 0x10, this);
+            func_02006398(GetGfxEngineA(), -0x10, 0x10, this);
 
             func_ov008_02204c30(1);
 
@@ -135,8 +135,8 @@ void FireEmblem::Loop()
         }
         else if ((gTouchSt->unk_14 != 0) || (gKeySt->pressed & KEY_FACE_BUTTON_ANY))
         {
-            func_02006398(func_0206ecb0(), -0x10, 0x3c, this);
-            func_02006398(func_0206eca4(), -0x10, 0x3c, this);
+            func_02006398(GetGfxEngineB(), -0x10, 0x3c, this);
+            func_02006398(GetGfxEngineA(), -0x10, 0x3c, this);
 
             func_ov008_02204c30(0);
 

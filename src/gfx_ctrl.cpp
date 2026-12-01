@@ -56,12 +56,12 @@ static inline void InitGfxEngine(GfxEngine * engine, ScreenState * screenSt)
     return;
 }
 
-EC GfxEngine * func_0206eca4(void)
+EC GfxEngine * GetGfxEngineA(void)
 {
     return &gGfxEngineA;
 }
 
-EC GfxEngine * func_0206ecb0(void)
+EC GfxEngine * GetGfxEngineB(void)
 {
     return &gGfxEngineB;
 }
@@ -73,19 +73,19 @@ EC void func_0206ecbc(void)
         return;
     }
 
-    InitGfxEngine(func_0206eca4(), gpMainScreenSt);
-    InitGfxEngine(func_0206ecb0(), gpSubScreenSt);
+    InitGfxEngine(GetGfxEngineA(), gpMainScreenSt);
+    InitGfxEngine(GetGfxEngineB(), gpSubScreenSt);
 
-    data_021976f8[6] = &func_0206eca4()->bgCtrl[0];
-    data_021976f8[5] = &func_0206eca4()->bgCtrl[1];
-    data_021976f8[7] = &func_0206eca4()->bgCtrl[2];
-    data_021976f8[4] = &func_0206eca4()->bgCtrl[3];
-    data_021976f8[1] = &func_0206eca4()->objCtrl;
-    data_021976f8[2] = &func_0206ecb0()->bgCtrl[0];
-    data_021976f8[3] = &func_0206ecb0()->bgCtrl[1];
-    data_021976f8[0] = &func_0206ecb0()->bgCtrl[2];
-    data_021976f8[9] = &func_0206ecb0()->bgCtrl[3];
-    data_021976f8[8] = &func_0206ecb0()->objCtrl;
+    data_021976f8[6] = &GetGfxEngineA()->bgCtrl[0];
+    data_021976f8[5] = &GetGfxEngineA()->bgCtrl[1];
+    data_021976f8[7] = &GetGfxEngineA()->bgCtrl[2];
+    data_021976f8[4] = &GetGfxEngineA()->bgCtrl[3];
+    data_021976f8[1] = &GetGfxEngineA()->objCtrl;
+    data_021976f8[2] = &GetGfxEngineB()->bgCtrl[0];
+    data_021976f8[3] = &GetGfxEngineB()->bgCtrl[1];
+    data_021976f8[0] = &GetGfxEngineB()->bgCtrl[2];
+    data_021976f8[9] = &GetGfxEngineB()->bgCtrl[3];
+    data_021976f8[8] = &GetGfxEngineB()->objCtrl;
 
     return;
 }

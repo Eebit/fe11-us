@@ -69,8 +69,8 @@ void SlideShow::Loop()
     {
         this->unk_38 = 0;
 
-        this->unk_3c = func_0206eca4()->pScreenSt->dispIo->unk_50;
-        this->unk_3d = func_0206ecb0()->pScreenSt->dispIo->unk_50;
+        this->unk_3c = GetGfxEngineA()->pScreenSt->dispIo->unk_50;
+        this->unk_3d = GetGfxEngineB()->pScreenSt->dispIo->unk_50;
 
         gSoundManager->unk_ac->vfunc_64(0, 0x40);
         data_ov002_021faf40.unk_26 = 0;
@@ -80,8 +80,8 @@ void SlideShow::Loop()
     {
         this->unk_38++;
 
-        func_02070148(func_0206eca4(), Interpolate(0, this->unk_3c, -16, max(this->unk_38, 0x20), 0x20));
-        func_02070148(func_0206ecb0(), Interpolate(0, this->unk_3d, -16, max(this->unk_38, 0x20), 0x20));
+        func_02070148(GetGfxEngineA(), Interpolate(0, this->unk_3c, -16, max(this->unk_38, 0x20), 0x20));
+        func_02070148(GetGfxEngineB(), Interpolate(0, this->unk_3d, -16, max(this->unk_38, 0x20), 0x20));
 
         if (this->unk_38 < 0x20)
         {

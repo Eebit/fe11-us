@@ -543,7 +543,7 @@ inline s32 Talk::RunCommand()
                             value = -16;
                             break;
                     }
-                    func_02006398(func_0206ecb0(), value, this->unk_3c, this);
+                    func_02006398(GetGfxEngineB(), value, this->unk_3c, this);
                     return 2;
                 case 'd':
                     switch (this->unk_40[-1])
@@ -744,11 +744,11 @@ inline TalkLogViewer::TalkLogViewer(ILogStream * log) : unk_38(log)
         this->unk_50 = 0;
     }
 
-    func_0206eca4()->pDispIo->dispcnt.mode = 0;
-    func_0206eca4()->SetWinEnable(0, 0, 0);
-    func_0206eca4()->SetBlendEffect(0);
-    SetDispEnable_Maybe(func_0206eca4(), 1, 1, 0, 1, 1);
-    SetBgPriority_Maybe(func_0206eca4(), 2, 0, 3, 2);
+    GetGfxEngineA()->pDispIo->dispcnt.mode = 0;
+    GetGfxEngineA()->SetWinEnable(0, 0, 0);
+    GetGfxEngineA()->SetBlendEffect(0);
+    SetDispEnable_Maybe(GetGfxEngineA(), 1, 1, 0, 1, 1);
+    SetBgPriority_Maybe(GetGfxEngineA(), 2, 0, 3, 2);
     func_0206ef9c(data_0219770c, 0, 0, 26, 0, 0);
 
     data_0219770c->SetScroll(0, 0);
@@ -1176,10 +1176,10 @@ void Talk::Init()
 
 EC void func_02009864(void)
 {
-    func_0206ecb0()->SetWinEnable(0, 0, 0);
+    GetGfxEngineB()->SetWinEnable(0, 0, 0);
 
-    SetDispEnable_Maybe(func_0206ecb0(), 0, 1, 0, 0, 1);
-    SetBgPriority_Maybe(func_0206ecb0(), 1, 3, 1, 1);
+    SetDispEnable_Maybe(GetGfxEngineB(), 0, 1, 0, 0, 1);
+    SetBgPriority_Maybe(GetGfxEngineB(), 1, 3, 1, 1);
 
     func_0206fc44(data_02197718, 0x200010);
     func_0206ef9c(data_02197700, 0, 0, 24, 0, 0);
@@ -1195,10 +1195,10 @@ EC void func_02009984(Talk * talk)
 
     func_02006b70(&data_020e3cf8);
 
-    func_0206ecb0()->SetWinEnable(0, 0, 0);
+    GetGfxEngineB()->SetWinEnable(0, 0, 0);
 
-    SetDispEnable_Maybe(func_0206ecb0(), 0, 1, 0, 0, 1);
-    SetBgPriority_Maybe(func_0206ecb0(), 1, 3, 1, 1);
+    SetDispEnable_Maybe(GetGfxEngineB(), 0, 1, 0, 0, 1);
+    SetBgPriority_Maybe(GetGfxEngineB(), 1, 3, 1, 1);
 
     func_0206fc44(data_02197718, 0x200010);
     func_0206ef9c(data_02197700, 0, 0, 24, 0, 0);
@@ -1245,12 +1245,12 @@ EC void func_02009b3c(Talk * talk)
         talk->pTalkWindow = new (Proc_Start(ProcScr_020ce750, talk)) TalkWindow();
     }
 
-    SetDispEnable_Maybe(func_0206ecb0(), 1, 1, 1, 0, 1);
-    func_0206ecb0()->SetBlendEffect(1);
-    SetBldTargetA_Maybe(func_0206ecb0(), 0, 0, 1, 0, 0, 0);
-    SetBldTargetB_Maybe(func_0206ecb0(), 1, 1, 0, 1, 1, 1);
-    func_0206ecb0()->SetBlendCoeffs(0, 16);
-    func_02006204(func_0206ecb0(), 16, 0, 8, talk);
+    SetDispEnable_Maybe(GetGfxEngineB(), 1, 1, 1, 0, 1);
+    GetGfxEngineB()->SetBlendEffect(1);
+    SetBldTargetA_Maybe(GetGfxEngineB(), 0, 0, 1, 0, 0, 0);
+    SetBldTargetB_Maybe(GetGfxEngineB(), 1, 1, 0, 1, 1, 1);
+    GetGfxEngineB()->SetBlendCoeffs(0, 16);
+    func_02006204(GetGfxEngineB(), 16, 0, 8, talk);
 }
 
 EC void func_02009d38(Talk * talk)
@@ -1280,7 +1280,7 @@ EC void func_02009d38(Talk * talk)
         talk->pTalkWindow = new (Proc_Start(ProcScr_020ce750, talk)) TalkWindow();
     }
 
-    SetDispEnable_Maybe(func_0206ecb0(), 1, 1, 1, 0, 1);
+    SetDispEnable_Maybe(GetGfxEngineB(), 1, 1, 1, 0, 1);
 
     p = talk->unk_40;
     found = FALSE;
@@ -1485,10 +1485,10 @@ scanned:
     }
 
     pending = talk->unk_3c;
-    func_02006398(func_0206ecb0(), 0, pending, talk);
+    func_02006398(GetGfxEngineB(), 0, pending, talk);
     if ((gTalkFlags & TALK_FLAG_8) || ((gTalkFlags & TALK_FLAG_SKIP) && !(gTalkFlags & TALK_FLAG_12)))
     {
-        func_02006398(func_0206eca4(), 0, pending, talk);
+        func_02006398(GetGfxEngineA(), 0, pending, talk);
     }
 }
 
@@ -1497,18 +1497,18 @@ EC void func_0200a500(Talk * talk)
     s32 blend;
     u32 param;
 
-    blend = func_0206ecb0()->pScreenSt->dispIo->unk_50;
+    blend = GetGfxEngineB()->pScreenSt->dispIo->unk_50;
     if (blend == -16 || blend == 16)
     {
         return;
     }
 
     param = talk->unk_3c;
-    func_02006398(func_0206ecb0(), -16, param, talk);
+    func_02006398(GetGfxEngineB(), -16, param, talk);
 
     if ((gTalkFlags & TALK_FLAG_8) || ((gTalkFlags & TALK_FLAG_SKIP) && !(gTalkFlags & TALK_FLAG_12)))
     {
-        func_02006398(func_0206eca4(), -16, param, talk);
+        func_02006398(GetGfxEngineA(), -16, param, talk);
     }
 }
 
@@ -1531,11 +1531,11 @@ EC void func_0200a5a4(Talk * talk)
         return;
     }
 
-    func_02006398(func_0206ecb0(), -16, 8, talk);
+    func_02006398(GetGfxEngineB(), -16, 8, talk);
 
     if ((gTalkFlags & TALK_FLAG_8) || ((gTalkFlags & TALK_FLAG_SKIP) && !(gTalkFlags & TALK_FLAG_12)))
     {
-        func_02006398(func_0206eca4(), -16, 8, talk);
+        func_02006398(GetGfxEngineA(), -16, 8, talk);
     }
 }
 
@@ -1579,11 +1579,11 @@ EC void func_0200ab0c(ProcPtr proc)
 
     Proc_Break(proc, 0);
 
-    func_0206ecb0()->SetBlendEffect(1);
-    SetBldTargetA_Maybe(func_0206ecb0(), 0, 0, 1, 0, 0, 0);
-    SetBldTargetB_Maybe(func_0206ecb0(), 1, 1, 0, 1, 1, 1);
-    func_0206ecb0()->SetBlendCoeffs(16, 0);
-    func_02006204(func_0206ecb0(), 0, 16, 8, (ProcEx *)proc);
+    GetGfxEngineB()->SetBlendEffect(1);
+    SetBldTargetA_Maybe(GetGfxEngineB(), 0, 0, 1, 0, 0, 0);
+    SetBldTargetB_Maybe(GetGfxEngineB(), 1, 1, 0, 1, 1, 1);
+    GetGfxEngineB()->SetBlendCoeffs(16, 0);
+    func_02006204(GetGfxEngineB(), 0, 16, 8, (ProcEx *)proc);
 }
 
 EC void StartTalk(char * text, ProcPtr parent, s32 flag)
@@ -2140,24 +2140,24 @@ char * TalkLog::vfunc_08(s32 line)
 
 EC void func_0200cab4(ProcPtr parent)
 {
-    func_0206eca4()->SetBlendEffect(3);
-    SetBldTargetA_Maybe(func_0206eca4(), 1, 0, 0, 1, 0, 0);
-    SetBldTargetB_Maybe(func_0206eca4(), 0, 0, 0, 0, 0, 0);
-    func_0206eca4()->pScreenSt->dispIo->blend_y = 0;
-    func_020062e8(func_0206eca4(), 10, 10, parent);
+    GetGfxEngineA()->SetBlendEffect(3);
+    SetBldTargetA_Maybe(GetGfxEngineA(), 1, 0, 0, 1, 0, 0);
+    SetBldTargetB_Maybe(GetGfxEngineA(), 0, 0, 0, 0, 0, 0);
+    GetGfxEngineA()->pScreenSt->dispIo->blend_y = 0;
+    func_020062e8(GetGfxEngineA(), 10, 10, parent);
     new (Proc_Start(ProcScr_020ce750, parent)) PalFader(8, 16, 0, 8);
 }
 
 EC void func_0200cb8c(ProcPtr parent)
 {
-    func_020062e8(func_0206eca4(), 0, 10, parent);
+    func_020062e8(GetGfxEngineA(), 0, 10, parent);
     new (Proc_Start(ProcScr_020ce750, parent)) PalFader(16, 8, 0, 8);
     new (Proc_Start(ProcScr_020ce750, parent)) BG1Clr(7);
 }
 
 EC void func_0200cc14(void)
 {
-    SetDispEnable_Maybe(func_0206eca4(), 1, 0, 0, 1, 1);
+    SetDispEnable_Maybe(GetGfxEngineA(), 1, 0, 0, 1, 1);
     gTalkFlags &= ~(TALK_FLAG_ADVANCE | TALK_FLAG_FAST | TALK_FLAG_2 | TALK_FLAG_3 | TALK_FLAG_SKIP);
 
     if (gTalkFlags & TALK_FLAG_12)
@@ -2769,12 +2769,12 @@ EC void func_0200e4cc(TalkName * name)
 
     func_0206f8a0(data_0219771c, value, 0, 10, 3, TILEREF(1, 15));
 
-    func_0206ecb0()->SetBlendEffect(1);
-    SetBldTargetA_Maybe(func_0206ecb0(), 0, 0, 0, 1, 0, 0);
-    SetBldTargetB_Maybe(func_0206ecb0(), 1, 1, 1, 0, 1, 1);
+    GetGfxEngineB()->SetBlendEffect(1);
+    SetBldTargetA_Maybe(GetGfxEngineB(), 0, 0, 0, 1, 0, 0);
+    SetBldTargetB_Maybe(GetGfxEngineB(), 1, 1, 1, 0, 1, 1);
     func_0200e254(name->unk_38, name->unk_3d);
-    func_0206ecb0()->SetBlendCoeffs(0, 16);
-    func_02006204(func_0206ecb0(), 16, 0, 8, name);
+    GetGfxEngineB()->SetBlendCoeffs(0, 16);
+    func_02006204(GetGfxEngineB(), 16, 0, 8, name);
     func_020190ec((struct Proc *)name);
 }
 
@@ -2807,11 +2807,11 @@ EC void func_0200e674(TalkName * name)
 
     func_0206f8a0(data_0219771c, value, 0, 10, 3, TILEREF(1, 15));
 
-    func_0206ecb0()->SetBlendEffect(1);
-    SetBldTargetA_Maybe(func_0206ecb0(), 0, 0, 0, 1, 0, 0);
-    SetBldTargetB_Maybe(func_0206ecb0(), 1, 1, 1, 0, 1, 1);
-    func_0206ecb0()->SetBlendCoeffs(16, 0);
-    func_02006204(func_0206ecb0(), 0, 16, 8, name);
+    GetGfxEngineB()->SetBlendEffect(1);
+    SetBldTargetA_Maybe(GetGfxEngineB(), 0, 0, 0, 1, 0, 0);
+    SetBldTargetB_Maybe(GetGfxEngineB(), 1, 1, 1, 0, 1, 1);
+    GetGfxEngineB()->SetBlendCoeffs(16, 0);
+    func_02006204(GetGfxEngineB(), 0, 16, 8, name);
     func_020190ec((struct Proc *)name);
 }
 

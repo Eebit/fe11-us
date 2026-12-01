@@ -245,7 +245,7 @@ void Face::Update(void)
 
     alpha = this->alpha;
 
-    puVar2 = func_0206ecb0();
+    puVar2 = GetGfxEngineB();
 
     if ((puVar2->pScreenSt->dispIo->unk_50 == -0x10 || puVar2->pScreenSt->dispIo->unk_50 == 0x10))
     {
@@ -324,11 +324,11 @@ void Face::Draw(void)
 
     if (fading)
     {
-        func_0206ecb0()->SetBlendEffect(1);
-        func_0206ecb0()->SetBlendCoeffs(this->alpha);
+        GetGfxEngineB()->SetBlendEffect(1);
+        GetGfxEngineB()->SetBlendCoeffs(this->alpha);
 
-        SetBldTargetA_Maybe(func_0206ecb0(), 0, 0, 0, 1, 0, -1);
-        SetBldTargetB_Maybe(func_0206ecb0(), 1, 1, 1, 0, 1, -1);
+        SetBldTargetA_Maybe(GetGfxEngineB(), 0, 0, 0, 1, 0, -1);
+        SetBldTargetB_Maybe(GetGfxEngineB(), 1, 1, 1, 0, 1, -1);
     }
 
     if (this->alpha < 0x10)

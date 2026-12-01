@@ -101,8 +101,8 @@ public:
 // extern ??? gGfxEngineA
 // extern ??? gGfxEngineB
 
-EC GfxEngine * func_0206eca4(void);
-EC GfxEngine * func_0206ecb0(void);
+EC GfxEngine * GetGfxEngineA(void);
+EC GfxEngine * GetGfxEngineB(void);
 EC void func_0206ecbc(void);
 EC void func_0206ee78(struct AbstCtrl *, void *, s32, s32);
 EC void func_0206eeb0(struct AbstCtrl *, u32, u32);
