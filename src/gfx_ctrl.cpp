@@ -92,7 +92,7 @@ EC void func_0206ecbc(void)
 
 void AbstCtrl::_0206ee78(void * src, s32 offset, s32 size)
 {
-    s32 dst;
+    u32 dst;
 
     if (src != NULL)
     {
@@ -119,7 +119,7 @@ void AbstCtrl::_0206eeb0(u32 src, u32 offset)
 
 void AbstCtrl::_0206eee0(u32 value, u32 offset, u32 size)
 {
-    s32 dst;
+    u32 dst;
 
     dst = this->vfunc_00();
     dst += offset;
@@ -654,7 +654,7 @@ void ObjCtrl::_0206fe18(s32 value)
     return;
 }
 
-void ObjCtrl::_0206fe20(s32 src, s32 size)
+void ObjCtrl::_0206fe20(u32 src, s32 size)
 {
     this->_0206ee78((void *)src, this->unk_0c, size);
     this->unk_0c += size;
@@ -763,9 +763,9 @@ void GfxEngine::SetBrightness(s32 brightness)
     return;
 }
 
-s32 ObjCtrl::vfunc_04(void)
+u32 ObjCtrl::vfunc_04(void)
 {
     UnkStruct_027e12f4 * buffer = static_cast<UnkStruct_027e12f4 *>(this->unk_04->unk_30);
 
-    return (s32)buffer->unk_200;
+    return (u32)buffer->unk_200;
 }

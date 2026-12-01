@@ -13,8 +13,8 @@ public:
     u8 unk_08;
     STRUCT_PAD(0x09, 0x0C);
 
-    virtual s32 vfunc_00(void);
-    virtual s32 vfunc_04(void);
+    virtual u32 vfunc_00(void);
+    virtual u32 vfunc_04(void);
     virtual u16 * vfunc_08(void);
     virtual void vfunc_0c(u32, u32, u32, u32);
     virtual void vfunc_10(s32, s32, s32, s32, u8);
@@ -48,8 +48,8 @@ public:
         this->unk_04->dispIo->unk_40[this->unk_10] = y;
     }
 
-    virtual s32 vfunc_00(void); // func_02008a28
-    virtual s32 vfunc_04(void); // func_02008a3c
+    virtual u32 vfunc_00(void); // func_02008a28
+    virtual u32 vfunc_04(void); // func_02008a3c
     virtual u16 * vfunc_08(void); // func_020069f4
     virtual void vfunc_0c(u32, u32, u32, u32);
     virtual void vfunc_10(s32, s32, s32, s32, u8);
@@ -75,14 +75,14 @@ class ObjCtrl : public AbstCtrl
 public:
     s32 unk_0c;
 
-    virtual s32 vfunc_00(void); // func_02004830
-    virtual s32 vfunc_04(void); // func_0207020c
+    virtual u32 vfunc_00(void); // func_02004830
+    virtual u32 vfunc_04(void); // func_0207020c
     virtual u16 * vfunc_08(void); // func_020069ec
     virtual void vfunc_0c(u32, u32, u32, u32);
     virtual void vfunc_10(s32, s32, s32, s32, u8);
 
     void _0206fe18(s32 value);
-    void _0206fe20(s32 src, s32 size);
+    void _0206fe20(u32 src, s32 size);
     void _0206fe48(s32 size);
 };
 
@@ -163,7 +163,7 @@ EC void func_0206ecbc(void);
 // EC ??? _ZN7ObjCtrl8vfunc_0cEmmmm
 // EC ??? _ZN7ObjCtrl8vfunc_10Ellllh
 // EC ??? _ZN7ObjCtrl9_0206fe18El
-// EC ??? _ZN7ObjCtrl9_0206fe20Ell
+// EC ??? _ZN7ObjCtrl9_0206fe20Eml
 // EC ??? _ZN7ObjCtrl9_0206fe48El
 // EC ??? _ZN9GfxEngine13SetDispEnableElllll
 // EC ??? _ZN9GfxEngine13SetBgPriorityEllll

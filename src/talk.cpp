@@ -2683,7 +2683,7 @@ EC void func_0200e208(void)
 EC void func_0200e254(s32 index, char * str)
 {
     s32 x;
-    s32 base;
+    u32 base;
 
     data_0219771c->_0206eee0(0, 0, 64);
     data_0219771c->_0206ee78(&func_02006b18(data_020e4dd4)[index * 0x780], 64, 0x780);
