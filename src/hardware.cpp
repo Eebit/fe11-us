@@ -9,6 +9,7 @@
 extern vu8 gMainLoopBlocked;
 extern vu8 data_027e125c;
 extern vu32 gAnimClock;
+extern s32 data_020dd67c;
 extern const s16 data_020c53b0[]; // gSinLut?
 
 // TODO: "nds/io_reg.h"

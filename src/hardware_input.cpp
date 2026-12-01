@@ -24,6 +24,11 @@ struct HardwareProc
 #define REG_KEYINPUT (*(vu16 *)0x04000130)
 #define REG_DISPCNT_SUB *(vu32 *)(0x04001000)
 
+EC void func_020aab40(void);
+EC BOOL func_020aabd4(void *);
+EC void func_020aafb8(void *, void *);
+EC BOOL func_020ac04c(s32);
+
 u8 data_020e6a00[0x2060];
 u8 data_020e8a60[0x18];
 u8 data_020e8a78[0x1f88];

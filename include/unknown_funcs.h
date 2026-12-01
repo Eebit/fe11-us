@@ -4998,13 +4998,13 @@ EC void func_020aa650(void *);
 EC void func_020aa90c(void);
 EC BOOL func_020aa984(void *);
 EC void func_020aaa18(void *);
-EC void func_020aab40(void);
-EC BOOL func_020aabd4(void *);
+// EC ??? func_020aab40
+// EC ??? func_020aabd4
 // EC ??? func_020aac24
 // EC ??? func_020aad24
 // EC ??? func_020aadbc
 // EC ??? func_020aadcc
-EC void func_020aafb8(void *, void *);
+// EC ??? func_020aafb8
 // EC ??? func_020ab0dc
 // EC ??? func_020ab0f4
 // EC ??? func_020ab108
@@ -5043,7 +5043,7 @@ EC void func_020ab6c0(void);
 // EC ??? func_020abce8
 EC void func_020abd14(s32, s32, s32);
 // EC ??? func_020abf54
-EC BOOL func_020ac04c(s32);
+// EC ??? func_020ac04c
 // EC ??? func_020ac06c
 // EC ??? func_020ac088
 // EC ??? func_020ac0d0

@@ -2696,7 +2696,7 @@ extern s32 data_020d6254;
 // extern ??? data_020dd5a0
 // extern ??? data_020dd5b8
 // extern ??? data_020dd678
-extern s32 data_020dd67c;
+// extern ??? data_020dd67c
 // extern ??? data_020dd680
 // extern ??? data_020dd690
 // extern ??? data_020dd694
