@@ -65,10 +65,10 @@ struct PressStart : ProcEx
             this->unk_50 = data_02197718;
         }
 
-        func_0206fc44(this->unk_50, 0x10);
+        this->unk_50->_0206fc44(0x10);
 
-        func_0206eeb0(this->unk_50, this->unk_48->unk_04, 0x7800);
-        func_0206ef14(this->unk_50, this->unk_48->unk_0c, 0, 0, 0x20);
+        this->unk_50->_0206eeb0(this->unk_48->unk_04, 0x7800);
+        this->unk_50->_0206ef14(this->unk_48->unk_0c, 0, 0, 0x20);
     }
 
     virtual ~PressStart()
@@ -209,10 +209,10 @@ EC void func_ov008_02204f2c(u32 param_1)
             proc->unk_50 = data_02197718;
         }
 
-        func_0206fc44(proc->unk_50, 0x10);
+        proc->unk_50->_0206fc44(0x10);
 
-        func_0206eeb0(proc->unk_50, proc->unk_48->unk_04, 0x7800);
-        func_0206ef14(proc->unk_50, proc->unk_48->unk_0c, 0, 0, 0x20);
+        proc->unk_50->_0206eeb0(proc->unk_48->unk_04, 0x7800);
+        proc->unk_50->_0206ef14(proc->unk_48->unk_0c, 0, 0, 0x20);
     }
 
     return;

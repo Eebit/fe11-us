@@ -18,6 +18,13 @@ public:
     virtual u16 * vfunc_08(void);
     virtual void vfunc_0c(u32, u32, u32, u32);
     virtual void vfunc_10(s32, s32, s32, s32, u8);
+
+    void _0206ee78(void * src, s32 offset, s32 size);
+    void _0206eeb0(u32 src, u32 offset);
+    void _0206eee0(u32 value, u32 offset, u32 size);
+    void _0206ef14(u32 src, u32 srcOffset, u32 dstOffset, u32 size);
+    u32 _0206ef60(s32 block);
+    void _0206fc44(s32 mode);
 };
 
 class BGCtrl : public AbstCtrl
@@ -104,11 +111,11 @@ public:
 EC GfxEngine * GetGfxEngineA(void);
 EC GfxEngine * GetGfxEngineB(void);
 EC void func_0206ecbc(void);
-EC void func_0206ee78(struct AbstCtrl *, void *, s32, s32);
-EC void func_0206eeb0(struct AbstCtrl *, u32, u32);
-EC void func_0206eee0(struct AbstCtrl *, s32, s32, s32);
-EC void func_0206ef14(struct AbstCtrl *, u32, u32, u32, u32);
-EC u32 func_0206ef60(struct AbstCtrl *, s32);
+// EC ??? _ZN8AbstCtrl9_0206ee78EPvll
+// EC ??? _ZN8AbstCtrl9_0206eeb0Emm
+// EC ??? _ZN8AbstCtrl9_0206eee0Emmm
+// EC ??? _ZN8AbstCtrl9_0206ef14Emmmm
+// EC ??? _ZN8AbstCtrl9_0206ef60El
 EC void func_0206ef9c(struct AbstCtrl *, s32, s32, s32, s32, s32);
 EC void func_0206f0fc(struct AbstCtrl *, s32, s32, s32, s32);
 EC void func_0206f218(struct AbstCtrl *, s32, s32, s32, s32);
@@ -125,7 +132,7 @@ EC s32 func_0206f97c(struct BGCtrl *);
 // EC ??? _ZN6BGCtrl8vfunc_0cEmmmm
 // EC ??? _ZN6BGCtrl8vfunc_10Ellllh
 EC void func_0206fafc(struct AbstCtrl *, s32, s32, s32, s32, s32, s32, s32);
-EC void func_0206fc44(struct AbstCtrl *, s32);
+// EC ??? _ZN8AbstCtrl9_0206fc44El
 // EC ??? _ZN7ObjCtrl8vfunc_0cEmmmm
 // EC ??? _ZN7ObjCtrl8vfunc_10Ellllh
 EC void func_0206fe18(struct AbstCtrl *, s32);

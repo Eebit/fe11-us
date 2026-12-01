@@ -90,13 +90,13 @@ EC void func_0206ecbc(void)
     return;
 }
 
-EC void func_0206ee78(struct AbstCtrl * self, void * src, s32 offset, s32 size)
+void AbstCtrl::_0206ee78(void * src, s32 offset, s32 size)
 {
     s32 dst;
 
     if (src != NULL)
     {
-        dst = self->vfunc_00();
+        dst = this->vfunc_00();
         dst += offset;
         func_020a5780(src, (void *)dst, size);
     }
@@ -104,48 +104,48 @@ EC void func_0206ee78(struct AbstCtrl * self, void * src, s32 offset, s32 size)
     return;
 }
 
-EC void func_0206eeb0(struct AbstCtrl * self, u32 src, u32 offset)
+void AbstCtrl::_0206eeb0(u32 src, u32 offset)
 {
     u8 * vram;
 
     if (src != 0)
     {
-        vram = (u8 *)self->vfunc_00();
+        vram = (u8 *)this->vfunc_00();
         Decompress((void const *)src, vram + offset);
     }
 
     return;
 }
 
-EC void func_0206eee0(struct AbstCtrl * self, s32 value, s32 offset, s32 size)
+void AbstCtrl::_0206eee0(u32 value, u32 offset, u32 size)
 {
     s32 dst;
 
-    dst = self->vfunc_00();
+    dst = this->vfunc_00();
     dst += offset;
     func_020a5734(value, (void *)dst, size);
 
     return;
 }
 
-EC void func_0206ef14(struct AbstCtrl * self, u32 src, u32 srcOffset, u32 dstOffset, u32 size)
+void AbstCtrl::_0206ef14(u32 src, u32 srcOffset, u32 dstOffset, u32 size)
 {
     if (src != 0)
     {
-        func_020a5780((void *)(src + srcOffset), (void *)(dstOffset + self->vfunc_04()), size);
-        self->unk_04->unk_3e |= 0x10;
+        func_020a5780((void *)(src + srcOffset), (void *)(dstOffset + this->vfunc_04()), size);
+        this->unk_04->unk_3e |= 0x10;
     }
 
     return;
 }
 
-EC u32 func_0206ef60(struct AbstCtrl * self, s32 block)
+u32 AbstCtrl::_0206ef60(s32 block)
 {
     u32 offset;
 
-    offset = (block << 14) + (self->unk_04->dispIo->dispcnt.unk_02_bit_4 << 16);
+    offset = (block << 14) + (this->unk_04->dispIo->dispcnt.unk_02_bit_4 << 16);
 
-    return offset + (IsAddressInVramRange(self->unk_04->objVram) ? 0x6000000 : 0x6200000);
+    return offset + (IsAddressInVramRange(this->unk_04->objVram) ? 0x6000000 : 0x6200000);
 }
 
 EC void
@@ -166,7 +166,7 @@ func_0206ef9c(struct AbstCtrl * self, s32 screenSize, s32 colorMode, s32 screenB
     bg->unk_0c->areaOverflowMode = overflowMode;
     bg->unk_0c->mosaic = 0;
 
-    bg->unk_04->bgTiles[bg->unk_10] = (void *)func_0206ef60(self, charBase);
+    bg->unk_04->bgTiles[bg->unk_10] = (void *)self->_0206ef60(charBase);
 
     switch (screenSize)
     {
@@ -198,7 +198,7 @@ EC void func_0206f0fc(struct AbstCtrl * self, s32 screenSize, s32 colorMode, s32
     bg->unk_0c->areaOverflowMode = 0;
     bg->unk_0c->mosaic = 0;
 
-    bg->unk_04->bgTiles[bg->unk_10] = (void *)func_0206ef60(self, charBase);
+    bg->unk_04->bgTiles[bg->unk_10] = (void *)self->_0206ef60(charBase);
 
     switch (screenSize)
     {
@@ -230,7 +230,7 @@ EC void func_0206f218(struct AbstCtrl * self, s32 screenSize, s32 unused, s32 sc
     bg->unk_0c->areaOverflowMode = 0;
     bg->unk_0c->mosaic = 0;
 
-    bg->unk_04->bgTiles[bg->unk_10] = (void *)func_0206ef60(self, charBase);
+    bg->unk_04->bgTiles[bg->unk_10] = (void *)self->_0206ef60(charBase);
 
     switch (screenSize)
     {
@@ -268,7 +268,7 @@ EC void func_0206f33c(struct AbstCtrl * self, s32 screenSize, s32 overflowMode, 
     bg->unk_0c->areaOverflowMode = overflowMode;
     bg->unk_0c->mosaic = 0;
 
-    bg->unk_04->bgTiles[bg->unk_10] = (void *)func_0206ef60(self, charBase);
+    bg->unk_04->bgTiles[bg->unk_10] = (void *)self->_0206ef60(charBase);
 
     switch (screenSize)
     {
@@ -305,7 +305,7 @@ EC void func_0206f470(struct BGCtrl * self, BOOL colorMode)
 EC void func_0206f4a0(struct BGCtrl * self, s32 block)
 {
     self->unk_0c->charBaseBlock = block;
-    self->unk_04->bgTiles[self->unk_10] = (void *)func_0206ef60(self, block);
+    self->unk_04->bgTiles[self->unk_10] = (void *)self->_0206ef60(block);
 
     return;
 }
@@ -593,9 +593,9 @@ EC void func_0206fafc(struct AbstCtrl * self, s32 centerX, s32 centerY, s32 x, s
     return;
 }
 
-EC void func_0206fc44(struct AbstCtrl * self, s32 mode)
+void AbstCtrl::_0206fc44(s32 mode)
 {
-    struct DispIo * dispIo = self->unk_04->dispIo;
+    struct DispIo * dispIo = this->unk_04->dispIo;
 
     switch (mode)
     {
@@ -670,14 +670,14 @@ EC void func_0206fe18(struct AbstCtrl * self, s32 value)
 
 EC void func_0206fe20(struct AbstCtrl * self, s32 src, s32 size)
 {
-    func_0206ee78(self, (void *)src, static_cast<ObjCtrl *>(self)->unk_0c, size);
+    self->_0206ee78((void *)src, static_cast<ObjCtrl *>(self)->unk_0c, size);
     static_cast<ObjCtrl *>(self)->unk_0c += size;
     return;
 }
 
 EC void func_0206fe48(struct AbstCtrl * self, s32 size)
 {
-    func_0206eee0(self, 0, static_cast<ObjCtrl *>(self)->unk_0c, size);
+    self->_0206eee0(0, static_cast<ObjCtrl *>(self)->unk_0c, size);
     static_cast<ObjCtrl *>(self)->unk_0c += size;
     return;
 }

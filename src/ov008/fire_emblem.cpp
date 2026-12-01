@@ -59,9 +59,9 @@ public:
         SetDispEnable_Maybe(GetGfxEngineB(), 1, 1, 1, 1, 1);
         SetBgPriority_Maybe(GetGfxEngineB(), 2, 3, 1, 0);
 
-        func_0206fc44(data_02197718, 0x100010);
+        data_02197718->_0206fc44(0x100010);
         func_0206ef9c(data_02197700, 0, 0, 0x18, 0, 0);
-        func_0206eee0(data_02197700, 0, 0, 0x400);
+        data_02197700->_0206eee0(0, 0, 0x400);
         func_0206f580(data_02197700, 0);
         func_0206ef9c(data_02197704, 0, 1, 0x1a, 0, 0);
         func_0206f0fc(data_021976f8, 0, 0, 0x1c, 0);

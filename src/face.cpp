@@ -416,7 +416,7 @@ void Face::LoadGfx(char * fidStr)
     }
 
     // register the actual graphics to vram probably
-    func_0206ee78(data_02197718, faceFile + 0x200, this->chrBase << 6, 0x6400);
+    data_02197718->_0206ee78(faceFile + 0x200, this->chrBase << 6, 0x6400);
 
     palBuf = static_cast<u8 *>(gHeap._01ffb9bc(0xA00));
 
@@ -729,7 +729,7 @@ void Face::_02008454(void)
     data_0219771c->unk_04->dispIo->unk_38[data_0219771c->unk_10] = var_r2;
     data_0219771c->unk_04->dispIo->unk_40[data_0219771c->unk_10] = 0;
 
-    func_0206ee78(data_0219771c, (void *)(data_02197718->vfunc_00() + (this->chrBase << 6)), 0x4000, 0x4000);
+    data_0219771c->_0206ee78((void *)(data_02197718->vfunc_00() + (this->chrBase << 6)), 0x4000, 0x4000);
     func_0206f580(data_0219771c, 0);
 
     x = (this->xBase / 8) - 8;

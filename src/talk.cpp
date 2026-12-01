@@ -227,8 +227,8 @@ public:
     {
         func_0200452c(&this->unk_38, 0x1c0, 0);
         func_0200456c(&this->unk_38, data, 0);
-        func_0206eeb0(data_02197718, data->unk_04, 0xE000);
-        func_0206ef14(data_02197718, data->unk_0c, 0, 0, 0x20);
+        data_02197718->_0206eeb0(data->unk_04, 0xE000);
+        data_02197718->_0206ef14(data->unk_0c, 0, 0, 0x20);
     }
     /* 00 */ virtual ~KW();
     /* 08 */ virtual void Loop();
@@ -752,7 +752,7 @@ inline TalkLogViewer::TalkLogViewer(ILogStream * log) : unk_38(log)
     func_0206ef9c(data_0219770c, 0, 0, 26, 0, 0);
 
     data_0219770c->SetScroll(0, 0);
-    func_0206eee0(data_0219770c, 0, 0, 32);
+    data_0219770c->_0206eee0(0, 0, 32);
 
     this->unk_3c = new UnkStruct_0200d770(data_0219770c->vfunc_00() + 32, data_0219770c->vfunc_08(), 1);
     this->unk_40 = new UnkStruct_0200d628[16];
@@ -1181,7 +1181,7 @@ EC void func_02009864(void)
     SetDispEnable_Maybe(GetGfxEngineB(), 0, 1, 0, 0, 1);
     SetBgPriority_Maybe(GetGfxEngineB(), 1, 3, 1, 1);
 
-    func_0206fc44(data_02197718, 0x200010);
+    data_02197718->_0206fc44(0x200010);
     func_0206ef9c(data_02197700, 0, 0, 24, 0, 0);
 
     data_02197700->SetScroll(-32, -139);
@@ -1200,7 +1200,7 @@ EC void func_02009984(Talk * talk)
     SetDispEnable_Maybe(GetGfxEngineB(), 0, 1, 0, 0, 1);
     SetBgPriority_Maybe(GetGfxEngineB(), 1, 3, 1, 1);
 
-    func_0206fc44(data_02197718, 0x200010);
+    data_02197718->_0206fc44(0x200010);
     func_0206ef9c(data_02197700, 0, 0, 24, 0, 0);
 
     data_02197700->SetScroll(-32, -139);
@@ -1239,7 +1239,7 @@ EC void func_02009b3c(Talk * talk)
         func_020066ec(&loader, 0x100);
         func_02006808(&loader, 0, 17, TILEREF(0x100, 8));
         func_02006670(&loader);
-        func_0206eee0(data_02197700, 0, 0, 64);
+        data_02197700->_0206eee0(0, 0, 64);
         func_0206f580(data_02197700, 0);
 
         talk->pTalkWindow = new (Proc_Start(ProcScr_020ce750, talk)) TalkWindow();
@@ -1274,7 +1274,7 @@ EC void func_02009d38(Talk * talk)
         func_020066ec(&loader, 0x100);
         func_02006808(&loader, 0, 17, TILEREF(0x100, 8));
         func_02006670(&loader);
-        func_0206eee0(data_02197700, 0, 0, 64);
+        data_02197700->_0206eee0(0, 0, 64);
         func_0206f580(data_02197700, 0);
 
         talk->pTalkWindow = new (Proc_Start(ProcScr_020ce750, talk)) TalkWindow();
@@ -2685,8 +2685,8 @@ EC void func_0200e254(s32 index, char * str)
     s32 x;
     s32 base;
 
-    func_0206eee0(data_0219771c, 0, 0, 64);
-    func_0206ee78(data_0219771c, &func_02006b18(data_020e4dd4)[index * 0x780], 64, 0x780);
+    data_0219771c->_0206eee0(0, 0, 64);
+    data_0219771c->_0206ee78(&func_02006b18(data_020e4dd4)[index * 0x780], 64, 0x780);
 
     NameFont font(NULL);
     x = 48 - font._0200c628(str) / 2;
