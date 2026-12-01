@@ -25,13 +25,13 @@ struct HardwareProc
 #define REG_KEYINPUT (*(vu16 *)0x04000130)
 #define REG_DISPCNT_SUB *(vu32 *)(0x04001000)
 
-u8 data_020e6a00[0x2060] = {};
-u8 data_020e8a60[0x18] = {};
-u8 data_020e8a78[0x1f88] = {};
-u8 data_020eaa00[0x4000] = {};
-struct KeyState gKeyStObj = {};
-struct UnkStruct_020eea00 data_020eea00 = {};
-struct TouchState gTouchStObj = {};
+u8 data_020e6a00[0x2060];
+u8 data_020e8a60[0x18];
+u8 data_020e8a78[0x1f88];
+u8 data_020eaa00[0x4000];
+struct KeyState gKeyStObj;
+struct UnkStruct_020eea00 data_020eea00;
+struct TouchState gTouchStObj;
 
 // clang-format off
 
