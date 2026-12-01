@@ -25,12 +25,6 @@ struct HardwareProc
 #define REG_KEYINPUT (*(vu16 *)0x04000130)
 #define REG_DISPCNT_SUB *(vu32 *)(0x04001000)
 
-EC void func_02010600(ProcPtr proc);
-EC void func_020106d8(struct HardwareProc * proc);
-EC void func_02010704(ProcPtr proc);
-EC void func_0201076c(struct HardwareProc * proc);
-EC BOOL func_02010810(void);
-
 u8 data_020e6a00[0x2060] = {};
 u8 data_020e8a60[0x18] = {};
 u8 data_020e8a78[0x1f88] = {};
@@ -205,10 +199,6 @@ EC void func_0201032c(void)
     return;
 }
 
-EC void func_020aab40(void);
-EC BOOL func_020aabd4(void *);
-EC void func_020aafb8(void *, void *);
-
 EC void func_02010398(void)
 {
     u16 value;
@@ -309,8 +299,6 @@ EC void func_02010398(void)
     return;
 }
 
-EC BOOL func_020ac04c(s32);
-
 EC void func_02010600(ProcPtr proc)
 {
     if (!func_020ac04c(1))
@@ -341,10 +329,6 @@ EC void func_0201064c(void)
     func_020ac04c(0);
     return;
 }
-
-EC s32 func_0201239c(void);
-EC s32 func_0201f690(void);
-EC s32 func_020247d4(void);
 
 EC BOOL func_02010668(void)
 {

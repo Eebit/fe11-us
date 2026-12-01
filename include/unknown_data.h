@@ -2696,7 +2696,7 @@ extern s32 data_020d6254;
 // extern ??? data_020dd5a0
 // extern ??? data_020dd5b8
 // extern ??? data_020dd678
-// extern ??? data_020dd67c
+extern s32 data_020dd67c;
 // extern ??? data_020dd680
 // extern ??? data_020dd690
 // extern ??? data_020dd694
@@ -3315,12 +3315,12 @@ extern int data_027e00e0;
 // extern ??? gMainLoopBlocked
 // extern ??? data_027e125c
 // extern ??? gAnimClock
-// extern ??? gElapsedFrames
+extern vu32 gElapsedFrames;
 // extern ??? gpActiveScreenSt
 // extern ??? gMainScreenSt
 // extern ??? gSubScreenSt
-// extern ??? data_027e12f4
-// extern ??? data_027e16f4
+extern void * data_027e12f4;
+extern void * data_027e16f4;
 // extern ??? data_027e1af4
 // extern ??? data_027e1b48
 

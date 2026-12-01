@@ -9,7 +9,7 @@
 extern vu8 gMainLoopBlocked;
 extern vu8 data_027e125c;
 extern vu32 gAnimClock;
-extern vu32 gElapsedFrames;
+extern const s16 data_020c53b0[]; // gSinLut?
 
 // TODO: "nds/io_reg.h"
 #define REG_BG0OFS *(vu32 *)(0x04000010)
@@ -29,10 +29,6 @@ extern vu32 gElapsedFrames;
 EC u8 __DTCM_LO[];
 
 #define DTCM_IRQ_CHECK_BITS (*(vu32 *)((u32)__DTCM_LO + 0x3FF8))
-
-EC void func_0200f0f0(void);
-
-extern s32 data_020dd67c;
 
 EC void func_0200edf0(void)
 {
@@ -391,9 +387,6 @@ u8 data_020e5200[0x400] = {};
 u8 data_020e5600[0xa00] = {};
 u8 data_020e6000[0xa00] = {};
 
-extern void * data_027e12f4;
-extern void * data_027e16f4;
-
 EC void InitScreenStates(void)
 {
     gpActiveScreenSt = gpMainScreenSt;
@@ -477,8 +470,6 @@ EC BOOL IsAddressInVramRange(u32 param_1)
 
     return FALSE;
 }
-
-EC void BgAffineRotScaling(struct BgAffineSrcData *, struct BgAffineDstData *);
 
 // clang-format off
 
@@ -600,8 +591,6 @@ EC void InitWindowConfig(void)
 
     return;
 }
-
-extern const s16 data_020c53b0[]; // gSinLut?
 
 static inline s16 sin(u16 angle)
 {

@@ -39,8 +39,6 @@ static inline BOOL IsMainScreenActive(void)
 #define VRAM_MAIN ((u8 *)0x06000000)
 #define VRAM_SUB ((u8 *)0x06200000)
 
-EC void func_0200f700(void);
-EC void func_0200f864(void);
 EC void func_01ff9948(u8);
 
 // clang-format off

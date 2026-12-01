@@ -24,6 +24,9 @@ struct Event;
 struct JobData;
 struct MoveUnit;
 struct BgConfig;
+struct BgAffineSrcData;
+struct BgAffineDstData;
+struct HardwareProc;
 
 EXTERN_C
 
@@ -452,7 +455,7 @@ EC void func_0200eecc(void);
 EC void System_Init(void);
 EC void func_0200f028(void);
 EC void func_0200f04c(void);
-// EC ??? func_0200f0f0
+EC void func_0200f0f0(void);
 EC void Overlay_Init(void);
 EC void LoadOverlay(u32 overlayId);
 EC void UnloadOverlay(u32 overlayId);
@@ -467,11 +470,11 @@ EC void InitScreenStates(void);
 // EC ??? func_0200f570
 // EC ??? IsAddressInVramRange
 // EC ??? func_0200f630
-// EC ??? func_0200f700
-// EC ??? func_0200f864
+EC void func_0200f700(void);
+EC void func_0200f864(void);
 // EC ??? InitBlendConfig
 // EC ??? InitWindowConfig
-// EC ??? BgAffineRotScaling
+EC void BgAffineRotScaling(struct BgAffineSrcData *, struct BgAffineDstData *);
 EC void func_0200fcdc(void);
 // EC ??? func_0200fdd8
 // EC ??? func_0200ff50
@@ -482,18 +485,18 @@ EC BOOL func_020102d8(s32);
 EC BOOL func_02010310(void);
 EC void func_0201032c(void);
 EC void func_02010398(void);
-// EC ??? func_02010600
+EC void func_02010600(ProcPtr proc);
 // EC ??? func_02010624
 // EC ??? func_0201064c
 // EC ??? func_02010668
 // EC ??? func_020106a0
 // EC ??? func_020106bc
-// EC ??? func_020106d8
-// EC ??? func_02010704
-// EC ??? func_0201076c
+EC void func_020106d8(struct HardwareProc * proc);
+EC void func_02010704(ProcPtr proc);
+EC void func_0201076c(struct HardwareProc * proc);
 EC void func_0201079c(void);
 // EC ??? func_020107d8
-// EC ??? func_02010810
+EC BOOL func_02010810(void);
 EC void SetBackgroundTileDataOffset(u8, u8);
 EC void SetBackgroundMapDataOffset(u8, u8);
 EC void SetBackgroundScreenSize(u8, u8);
@@ -556,7 +559,7 @@ EC BOOL func_02012298(void);
 // EC ??? func_020122f8
 // EC ??? func_02012334
 EC BOOL func_0201236c(void);
-// EC ??? func_0201239c
+EC s32 func_0201239c(void);
 // EC ??? func_020123a8
 // EC ??? func_020123dc
 // EC ??? func_02012410
@@ -1301,7 +1304,7 @@ EC void func_0202454c(s32, s32, s32);
 // EC ??? func_020245f0
 // EC ??? func_02024704
 EC void func_020247a8(ProcPtr);
-// EC ??? func_020247d4
+EC s32 func_020247d4(void);
 // EC ??? func_02024854
 // EC ??? func_020248a8
 // EC ??? func_020248f4
@@ -4995,13 +4998,13 @@ EC void func_020aa650(void *);
 EC void func_020aa90c(void);
 EC BOOL func_020aa984(void *);
 EC void func_020aaa18(void *);
-// EC ??? func_020aab40
-// EC ??? func_020aabd4
+EC void func_020aab40(void);
+EC BOOL func_020aabd4(void *);
 // EC ??? func_020aac24
 // EC ??? func_020aad24
 // EC ??? func_020aadbc
 // EC ??? func_020aadcc
-// EC ??? func_020aafb8
+EC void func_020aafb8(void *, void *);
 // EC ??? func_020ab0dc
 // EC ??? func_020ab0f4
 // EC ??? func_020ab108
@@ -5040,7 +5043,7 @@ EC void func_020ab6c0(void);
 // EC ??? func_020abce8
 EC void func_020abd14(s32, s32, s32);
 // EC ??? func_020abf54
-// EC ??? func_020ac04c
+EC BOOL func_020ac04c(s32);
 // EC ??? func_020ac06c
 // EC ??? func_020ac088
 // EC ??? func_020ac0d0
