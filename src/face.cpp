@@ -325,7 +325,7 @@ void Face::Draw(void)
     if (fading)
     {
         GetGfxEngineB()->SetBlendEffect(1);
-        GetGfxEngineB()->SetBlendCoeffs(this->alpha);
+        GetGfxEngineB()->SetBlendCoeffs(this->alpha, 16 - this->alpha);
 
         GetGfxEngineB()->SetBldTargetA(0, 0, 0, 1, 0, -1);
         GetGfxEngineB()->SetBldTargetB(1, 1, 1, 0, 1, -1);

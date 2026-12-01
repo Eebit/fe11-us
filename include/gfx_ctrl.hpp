@@ -141,12 +141,6 @@ public:
         disp->bldcnt.effect = effect;
     }
 
-    inline void SetBlendCoeffs(s32 a)
-    {
-        this->pScreenSt->dispIo->blend_coeff_a = a;
-        this->pScreenSt->dispIo->blend_coeff_b = 16 - a;
-    }
-
     inline void SetBlendCoeffs(s32 a, s32 b)
     {
         this->pScreenSt->dispIo->blend_coeff_a = a;
