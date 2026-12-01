@@ -60,36 +60,37 @@ public:
     virtual void vfunc_10(s32, s32, s32, s32, u8);
 };
 
-struct UnkStruct_02197798
+class GfxEngine
 {
-    ScreenState * unk_00;
-    DispIo * unk_04;
-    BGCtrl unk_08[4];
-    ObjCtrl unk_68;
+public:
+    /* 00 */ ScreenState * pScreenSt;
+    /* 04 */ DispIo * pDispIo;
+    /* 08 */ BGCtrl bgCtrl[4];
+    /* 68 */ ObjCtrl objCtrl;
 
     inline void SetWinEnable(s32 win0, s32 win1, s32 objWin)
     {
-        this->unk_04->dispcnt.win0_on = win0;
-        this->unk_04->dispcnt.win1_on = win1;
-        this->unk_04->dispcnt.objWin_on = objWin;
+        this->pDispIo->dispcnt.win0_on = win0;
+        this->pDispIo->dispcnt.win1_on = win1;
+        this->pDispIo->dispcnt.objWin_on = objWin;
     }
 
-    void SetBlendEffect(s32 effect)
+    inline void SetBlendEffect(s32 effect)
     {
-        DispIo * disp = this->unk_00->dispIo;
+        DispIo * disp = this->pScreenSt->dispIo;
         disp->bldcnt.effect = effect;
     }
 
-    void SetBlendCoeffs(s32 a)
+    inline void SetBlendCoeffs(s32 a)
     {
-        this->unk_00->dispIo->blend_coeff_a = a;
-        this->unk_00->dispIo->blend_coeff_b = 16 - a;
+        this->pScreenSt->dispIo->blend_coeff_a = a;
+        this->pScreenSt->dispIo->blend_coeff_b = 16 - a;
     }
 
     inline void SetBlendCoeffs(s32 a, s32 b)
     {
-        this->unk_00->dispIo->blend_coeff_a = a;
-        this->unk_00->dispIo->blend_coeff_b = b;
+        this->pScreenSt->dispIo->blend_coeff_a = a;
+        this->pScreenSt->dispIo->blend_coeff_b = b;
     }
 };
 
@@ -100,8 +101,8 @@ struct UnkStruct_02197798
 // extern ??? gfxEngineA
 // extern ??? gfxEngineB
 
-EC struct UnkStruct_02197798 * func_0206eca4(void);
-EC struct UnkStruct_02197798 * func_0206ecb0(void);
+EC GfxEngine * func_0206eca4(void);
+EC GfxEngine * func_0206ecb0(void);
 EC void func_0206ecbc(void);
 EC void func_0206ee78(struct AbstCtrl *, void *, s32, s32);
 EC void func_0206eeb0(struct AbstCtrl *, u32, u32);
@@ -130,11 +131,11 @@ EC void func_0206fc44(struct AbstCtrl *, s32);
 EC void func_0206fe18(struct AbstCtrl *, s32);
 EC void func_0206fe20(struct AbstCtrl *, s32, s32);
 EC void func_0206fe48(struct AbstCtrl *, s32);
-EC void SetDispEnable_Maybe(struct UnkStruct_02197798 *, s32, s32, s32, s32, s32); // SetDispEnable
-EC void SetBgPriority_Maybe(struct UnkStruct_02197798 *, s32, s32, s32, s32); // SetBgPriority
-EC void SetBldTargetA_Maybe(struct UnkStruct_02197798 *, s32, s32, s32, s32, s32, s32); // SetBldTargetA
-EC void SetBldTargetB_Maybe(struct UnkStruct_02197798 *, s32, s32, s32, s32, s32, s32); // SetBldTargetB
-EC void func_02070148(struct UnkStruct_02197798 *, s32);
+EC void SetDispEnable_Maybe(GfxEngine *, s32, s32, s32, s32, s32); // SetDispEnable
+EC void SetBgPriority_Maybe(GfxEngine *, s32, s32, s32, s32); // SetBgPriority
+EC void SetBldTargetA_Maybe(GfxEngine *, s32, s32, s32, s32, s32, s32); // SetBldTargetA
+EC void SetBldTargetB_Maybe(GfxEngine *, s32, s32, s32, s32, s32, s32); // SetBldTargetB
+EC void func_02070148(GfxEngine *, s32);
 // EC ??? _ZN7ObjCtrl8vfunc_04Ev
 // EC ??? __sinit_gfx_ctrl.cpp
 

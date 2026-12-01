@@ -36,7 +36,7 @@ public:
 
     FireEmblem()
     {
-        struct UnkStruct_02197798 * iVar1;
+        GfxEngine * iVar1;
 
         this->unk_48 = 0;
         this->unk_4c = 0x1000;
@@ -49,12 +49,12 @@ public:
         func_ov008_02204f2c(1);
 
         iVar1 = func_0206ecb0();
-        iVar1->unk_04->dispcnt.mode = 3;
+        iVar1->pDispIo->dispcnt.mode = 3;
 
         iVar1 = func_0206ecb0();
-        iVar1->unk_04->dispcnt.win0_on = 0;
-        iVar1->unk_04->dispcnt.win1_on = 0;
-        iVar1->unk_04->dispcnt.objWin_on = 0;
+        iVar1->pDispIo->dispcnt.win0_on = 0;
+        iVar1->pDispIo->dispcnt.win1_on = 0;
+        iVar1->pDispIo->dispcnt.objWin_on = 0;
 
         SetDispEnable_Maybe(func_0206ecb0(), 1, 1, 1, 1, 1);
         SetBgPriority_Maybe(func_0206ecb0(), 2, 3, 1, 0);
@@ -93,7 +93,7 @@ extern struct TouchState * gTouchSt;
 // NONMATCHING: https://decomp.me/scratch/tvPca
 void FireEmblem::Loop()
 {
-    struct UnkStruct_02197798 * puVar4;
+    GfxEngine * puVar4;
     s32 r4;
 
     this->unk_54++;
@@ -103,12 +103,12 @@ void FireEmblem::Loop()
 
     // Maybe setting blend effect
     puVar4 = func_0206ecb0();
-    puVar4->unk_00->dispIo->bldcnt.effect = 1;
+    puVar4->pScreenSt->dispIo->bldcnt.effect = 1;
 
     // Maybe setting blend amount
     puVar4 = func_0206ecb0();
-    puVar4->unk_00->dispIo->blend_coeff_a = this->unk_56;
-    puVar4->unk_00->dispIo->blend_coeff_b = 0x10;
+    puVar4->pScreenSt->dispIo->blend_coeff_a = this->unk_56;
+    puVar4->pScreenSt->dispIo->blend_coeff_b = 0x10;
 
     if ((this->unk_50 < 0x64c) && (this->unk_50 >= 0))
     {

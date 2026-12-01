@@ -744,7 +744,7 @@ inline TalkLogViewer::TalkLogViewer(ILogStream * log) : unk_38(log)
         this->unk_50 = 0;
     }
 
-    func_0206eca4()->unk_04->dispcnt.mode = 0;
+    func_0206eca4()->pDispIo->dispcnt.mode = 0;
     func_0206eca4()->SetWinEnable(0, 0, 0);
     func_0206eca4()->SetBlendEffect(0);
     SetDispEnable_Maybe(func_0206eca4(), 1, 1, 0, 1, 1);
@@ -1497,7 +1497,7 @@ EC void func_0200a500(Talk * talk)
     s32 blend;
     u32 param;
 
-    blend = func_0206ecb0()->unk_00->dispIo->unk_50;
+    blend = func_0206ecb0()->pScreenSt->dispIo->unk_50;
     if (blend == -16 || blend == 16)
     {
         return;
@@ -2143,7 +2143,7 @@ EC void func_0200cab4(ProcPtr parent)
     func_0206eca4()->SetBlendEffect(3);
     SetBldTargetA_Maybe(func_0206eca4(), 1, 0, 0, 1, 0, 0);
     SetBldTargetB_Maybe(func_0206eca4(), 0, 0, 0, 0, 0, 0);
-    func_0206eca4()->unk_00->dispIo->blend_y = 0;
+    func_0206eca4()->pScreenSt->dispIo->blend_y = 0;
     func_020062e8(func_0206eca4(), 10, 10, parent);
     new (Proc_Start(ProcScr_020ce750, parent)) PalFader(8, 16, 0, 8);
 }

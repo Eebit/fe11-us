@@ -69,8 +69,8 @@ void SlideShow::Loop()
     {
         this->unk_38 = 0;
 
-        this->unk_3c = func_0206eca4()->unk_00->dispIo->unk_50;
-        this->unk_3d = func_0206ecb0()->unk_00->dispIo->unk_50;
+        this->unk_3c = func_0206eca4()->pScreenSt->dispIo->unk_50;
+        this->unk_3d = func_0206ecb0()->pScreenSt->dispIo->unk_50;
 
         gSoundManager->unk_ac->vfunc_64(0, 0x40);
         data_ov002_021faf40.unk_26 = 0;

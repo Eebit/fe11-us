@@ -20,8 +20,8 @@ struct UnkStruct_Func_0209dba4_Ret
     /* 0C */ s32 unk_0c;
 };
 
-UnkStruct_02197798 gfxEngineA;
-UnkStruct_02197798 gfxEngineB;
+GfxEngine gfxEngineA;
+GfxEngine gfxEngineB;
 
 extern const s16 data_020c53b0[];
 
@@ -35,33 +35,33 @@ static inline s16 cos(u16 angle)
     return data_020c53b0[(angle >> 4) * 2 + 1];
 }
 
-static inline void InitGfxEngine(UnkStruct_02197798 * engine, ScreenState * screenSt)
+static inline void InitGfxEngine(GfxEngine * engine, ScreenState * screenSt)
 {
     s32 i;
 
-    engine->unk_00 = screenSt;
-    engine->unk_04 = engine->unk_00->dispIo;
+    engine->pScreenSt = screenSt;
+    engine->pDispIo = engine->pScreenSt->dispIo;
 
     for (i = 0; i < 4; i++)
     {
-        engine->unk_08[i].unk_04 = engine->unk_00;
-        engine->unk_08[i].unk_08 = IsAddressInVramRange(engine->unk_08[i].unk_04->objVram);
-        engine->unk_08[i].unk_10 = i;
-        engine->unk_08[i].unk_0c = &engine->unk_08[i].unk_04->dispIo->bgcnt[i];
+        engine->bgCtrl[i].unk_04 = engine->pScreenSt;
+        engine->bgCtrl[i].unk_08 = IsAddressInVramRange(engine->bgCtrl[i].unk_04->objVram);
+        engine->bgCtrl[i].unk_10 = i;
+        engine->bgCtrl[i].unk_0c = &engine->bgCtrl[i].unk_04->dispIo->bgcnt[i];
     }
 
-    engine->unk_68.unk_04 = engine->unk_00;
-    engine->unk_68.unk_08 = IsAddressInVramRange(engine->unk_68.unk_04->objVram);
+    engine->objCtrl.unk_04 = engine->pScreenSt;
+    engine->objCtrl.unk_08 = IsAddressInVramRange(engine->objCtrl.unk_04->objVram);
 
     return;
 }
 
-EC UnkStruct_02197798 * func_0206eca4(void)
+EC GfxEngine * func_0206eca4(void)
 {
     return &gfxEngineA;
 }
 
-EC UnkStruct_02197798 * func_0206ecb0(void)
+EC GfxEngine * func_0206ecb0(void)
 {
     return &gfxEngineB;
 }
@@ -76,16 +76,16 @@ EC void func_0206ecbc(void)
     InitGfxEngine(func_0206eca4(), gpMainScreenSt);
     InitGfxEngine(func_0206ecb0(), gpSubScreenSt);
 
-    data_021976f8[6] = &func_0206eca4()->unk_08[0];
-    data_021976f8[5] = &func_0206eca4()->unk_08[1];
-    data_021976f8[7] = &func_0206eca4()->unk_08[2];
-    data_021976f8[4] = &func_0206eca4()->unk_08[3];
-    data_021976f8[1] = &func_0206eca4()->unk_68;
-    data_021976f8[2] = &func_0206ecb0()->unk_08[0];
-    data_021976f8[3] = &func_0206ecb0()->unk_08[1];
-    data_021976f8[0] = &func_0206ecb0()->unk_08[2];
-    data_021976f8[9] = &func_0206ecb0()->unk_08[3];
-    data_021976f8[8] = &func_0206ecb0()->unk_68;
+    data_021976f8[6] = &func_0206eca4()->bgCtrl[0];
+    data_021976f8[5] = &func_0206eca4()->bgCtrl[1];
+    data_021976f8[7] = &func_0206eca4()->bgCtrl[2];
+    data_021976f8[4] = &func_0206eca4()->bgCtrl[3];
+    data_021976f8[1] = &func_0206eca4()->objCtrl;
+    data_021976f8[2] = &func_0206ecb0()->bgCtrl[0];
+    data_021976f8[3] = &func_0206ecb0()->bgCtrl[1];
+    data_021976f8[0] = &func_0206ecb0()->bgCtrl[2];
+    data_021976f8[9] = &func_0206ecb0()->bgCtrl[3];
+    data_021976f8[8] = &func_0206ecb0()->objCtrl;
 
     return;
 }
@@ -682,32 +682,32 @@ EC void func_0206fe48(struct AbstCtrl * self, s32 size)
     return;
 }
 
-EC void SetDispEnable_Maybe(struct UnkStruct_02197798 * gfx, s32 bg0, s32 bg1, s32 bg2, s32 bg3, s32 obj)
+EC void SetDispEnable_Maybe(GfxEngine * gfx, s32 bg0, s32 bg1, s32 bg2, s32 bg3, s32 obj)
 {
-    gfx->unk_04->dispcnt.bg0_on = bg0;
-    gfx->unk_04->dispcnt.bg1_on = bg1;
-    gfx->unk_04->dispcnt.bg2_on = bg2;
-    gfx->unk_04->dispcnt.bg3_on = bg3;
-    gfx->unk_04->dispcnt.obj_on = obj;
+    gfx->pDispIo->dispcnt.bg0_on = bg0;
+    gfx->pDispIo->dispcnt.bg1_on = bg1;
+    gfx->pDispIo->dispcnt.bg2_on = bg2;
+    gfx->pDispIo->dispcnt.bg3_on = bg3;
+    gfx->pDispIo->dispcnt.obj_on = obj;
 
     return;
 }
 
-EC void SetBgPriority_Maybe(struct UnkStruct_02197798 * gfx, s32 bg0, s32 bg1, s32 bg2, s32 bg3)
+EC void SetBgPriority_Maybe(GfxEngine * gfx, s32 bg0, s32 bg1, s32 bg2, s32 bg3)
 {
-    gfx->unk_08[0].unk_0c->priority = bg0;
-    gfx->unk_08[1].unk_0c->priority = bg1;
-    gfx->unk_08[2].unk_0c->priority = bg2;
-    gfx->unk_08[3].unk_0c->priority = bg3;
+    gfx->bgCtrl[0].unk_0c->priority = bg0;
+    gfx->bgCtrl[1].unk_0c->priority = bg1;
+    gfx->bgCtrl[2].unk_0c->priority = bg2;
+    gfx->bgCtrl[3].unk_0c->priority = bg3;
 
     return;
 }
 
-EC void SetBldTargetA_Maybe(struct UnkStruct_02197798 * gfx, s32 bg0, s32 bg1, s32 bg2, s32 bg3, s32 obj, s32 bd)
+EC void SetBldTargetA_Maybe(GfxEngine * gfx, s32 bg0, s32 bg1, s32 bg2, s32 bg3, s32 obj, s32 bd)
 {
     DispIo * dispIo;
 
-    dispIo = gfx->unk_00->dispIo;
+    dispIo = gfx->pScreenSt->dispIo;
 
     dispIo->bldcnt.target1_bg0_on = bg0;
     dispIo->bldcnt.target1_bg1_on = bg1;
@@ -723,11 +723,11 @@ EC void SetBldTargetA_Maybe(struct UnkStruct_02197798 * gfx, s32 bg0, s32 bg1, s
     return;
 }
 
-EC void SetBldTargetB_Maybe(struct UnkStruct_02197798 * gfx, s32 bg0, s32 bg1, s32 bg2, s32 bg3, s32 obj, s32 bd)
+EC void SetBldTargetB_Maybe(GfxEngine * gfx, s32 bg0, s32 bg1, s32 bg2, s32 bg3, s32 obj, s32 bd)
 {
     DispIo * dispIo;
 
-    dispIo = gfx->unk_00->dispIo;
+    dispIo = gfx->pScreenSt->dispIo;
 
     dispIo->bldcnt.target2_bg0_on = bg0;
     dispIo->bldcnt.target2_bg1_on = bg1;
@@ -743,20 +743,20 @@ EC void SetBldTargetB_Maybe(struct UnkStruct_02197798 * gfx, s32 bg0, s32 bg1, s
     return;
 }
 
-EC void func_02070148(struct UnkStruct_02197798 * engine, s32 brightness)
+EC void func_02070148(GfxEngine * engine, s32 brightness)
 {
     ScreenState * activeSt;
     u8 enable;
     u8 isPositive;
 
-    engine->unk_00->dispIo->unk_50 = brightness;
+    engine->pScreenSt->dispIo->unk_50 = brightness;
 
     if (brightness == 0 || brightness == 16 || brightness == -16)
     {
         enable = brightness != 0 ? TRUE : FALSE;
         isPositive = brightness > 0 ? TRUE : FALSE;
 
-        if (IsAddressInVramRange(engine->unk_00->objVram))
+        if (IsAddressInVramRange(engine->pScreenSt->objVram))
         {
             activeSt = gpActiveScreenSt;
             gpActiveScreenSt = gpMainScreenSt;

@@ -36,7 +36,7 @@ struct PressStart : ProcEx
     STRUCT_PAD(0x3C, 0x44);
     u32 unk_44;
     struct PressStart_unk_48 * unk_48;
-    struct UnkStruct_02197798 * unk_4c;
+    GfxEngine * unk_4c;
     AbstCtrl * unk_50;
     u8 unk_54;
     u8 unk_55;
@@ -149,8 +149,8 @@ void PressStart::Loop(void)
         SetBldTargetA_Maybe(this->unk_4c, 0, 0, 0, 0, 0, 0);
         SetBldTargetB_Maybe(this->unk_4c, 0, 1, 0, 0, 0, 1);
 
-        this->unk_4c->unk_00->dispIo->blend_coeff_a = cVar1;
-        this->unk_4c->unk_00->dispIo->blend_coeff_b = 16 - cVar1;
+        this->unk_4c->pScreenSt->dispIo->blend_coeff_a = cVar1;
+        this->unk_4c->pScreenSt->dispIo->blend_coeff_b = 16 - cVar1;
 
         func_02004348(this->unk_48->unk_14, this->unk_50, 1, 0x80, 0x60, 0x3c0);
 
@@ -160,8 +160,8 @@ void PressStart::Loop(void)
     func_020045fc(this->unk_38);
     func_020049b4(this->unk_38, 0, 0x80, 0x60, 0, 4);
 
-    this->unk_4c->unk_00->dispIo->blend_coeff_a = 0x10;
-    this->unk_4c->unk_00->dispIo->blend_coeff_b = 0;
+    this->unk_4c->pScreenSt->dispIo->blend_coeff_a = 0x10;
+    this->unk_4c->pScreenSt->dispIo->blend_coeff_b = 0;
 
     if ((gAnimClock & 4) != 0)
     {

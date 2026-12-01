@@ -226,7 +226,7 @@ void Face::_02007874(char * fidStr, s32 x, s32 y)
 void Face::Update(void)
 {
     u8 alpha;
-    struct UnkStruct_02197798 * puVar2;
+    GfxEngine * puVar2;
 
     if (!this->HasFaceInfo())
     {
@@ -247,7 +247,7 @@ void Face::Update(void)
 
     puVar2 = func_0206ecb0();
 
-    if ((puVar2->unk_00->dispIo->unk_50 == -0x10 || puVar2->unk_00->dispIo->unk_50 == 0x10))
+    if ((puVar2->pScreenSt->dispIo->unk_50 == -0x10 || puVar2->pScreenSt->dispIo->unk_50 == 0x10))
     {
         if (this->unk_16 < 0)
         {
