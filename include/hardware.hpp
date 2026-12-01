@@ -3,6 +3,9 @@
 
 #include "global.h"
 
+#define VRAM_MAIN ((u8 *)0x06000000)
+#define VRAM_SUB ((u8 *)0x06200000)
+
 enum
 {
     OVERLAY_ID_0, // Battle Map

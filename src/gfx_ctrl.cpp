@@ -145,7 +145,7 @@ u32 AbstCtrl::_0206ef60(s32 block)
 
     offset = (block << 14) + (this->unk_04->dispIo->dispcnt.unk_02_bit_4 << 16);
 
-    return offset + (IsAddressInVramRange(this->unk_04->objVram) ? 0x6000000 : 0x6200000);
+    return offset + (u32)(IsAddressInVramRange(this->unk_04->objVram) ? VRAM_MAIN : VRAM_SUB);
 }
 
 void BGCtrl::_0206ef9c(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBase, s32 overflowMode)
