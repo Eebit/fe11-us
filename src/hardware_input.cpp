@@ -2,7 +2,6 @@
 
 #include "hardware.hpp"
 #include "proc.h"
-#include "unknown_data.h"
 #include "unknown_funcs.h"
 
 struct UnkStruct_020eea00
