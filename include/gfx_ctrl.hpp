@@ -98,8 +98,8 @@ public:
 // extern ??? _ZTI7ObjCtrl
 // extern ??? _ZTV6BGCtrl
 // extern ??? _ZTV7ObjCtrl
-// extern ??? gfxEngineA
-// extern ??? gfxEngineB
+// extern ??? gGfxEngineA
+// extern ??? gGfxEngineB
 
 EC GfxEngine * func_0206eca4(void);
 EC GfxEngine * func_0206ecb0(void);

@@ -20,8 +20,8 @@ struct UnkStruct_Func_0209dba4_Ret
     /* 0C */ s32 unk_0c;
 };
 
-GfxEngine gfxEngineA;
-GfxEngine gfxEngineB;
+GfxEngine gGfxEngineA;
+GfxEngine gGfxEngineB;
 
 extern const s16 data_020c53b0[];
 
@@ -58,12 +58,12 @@ static inline void InitGfxEngine(GfxEngine * engine, ScreenState * screenSt)
 
 EC GfxEngine * func_0206eca4(void)
 {
-    return &gfxEngineA;
+    return &gGfxEngineA;
 }
 
 EC GfxEngine * func_0206ecb0(void)
 {
-    return &gfxEngineB;
+    return &gGfxEngineB;
 }
 
 EC void func_0206ecbc(void)

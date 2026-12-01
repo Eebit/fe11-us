@@ -8703,8 +8703,8 @@ data_02197710 kind:bss addr:0x02197710
 data_02197714 kind:bss addr:0x02197714
 data_02197718 kind:bss addr:0x02197718
 data_0219771c kind:bss addr:0x0219771c
-gfxEngineA kind:bss addr:0x02197720
-gfxEngineB kind:bss addr:0x02197798
+gGfxEngineA kind:bss addr:0x02197720
+gGfxEngineB kind:bss addr:0x02197798
 data_02197810 kind:bss addr:0x02197810
 data_02197814 kind:bss addr:0x02197814
 data_02197858 kind:bss addr:0x02197858
