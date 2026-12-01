@@ -6,12 +6,6 @@
 
 extern AbstCtrl * data_021976f8[10];
 
-struct UnkStruct_027e12f4
-{
-    /* 000 */ STRUCT_PAD(0x000, 0x200);
-    /* 200 */ u16 unk_200[0x100];
-};
-
 struct UnkStruct_Func_0209dba4_Ret
 {
     /* 00 */ s32 unk_00;
@@ -761,11 +755,4 @@ void GfxEngine::SetBrightness(s32 brightness)
     }
 
     return;
-}
-
-u32 ObjCtrl::vfunc_04(void)
-{
-    UnkStruct_027e12f4 * buffer = static_cast<UnkStruct_027e12f4 *>(this->unk_04->unk_30);
-
-    return (u32)buffer->unk_200;
 }

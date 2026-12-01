@@ -175,7 +175,7 @@ EC void func_0200456c(void *, void *, u32);
 // EC ??? func_020045b8
 EC void func_020045fc(void *);
 // EC ??? func_02004734
-// EC ??? func_02004830
+// EC ??? _ZN7ObjCtrl8vfunc_00Ev
 // EC ??? func_0200483c
 // EC ??? func_0200493c
 // EC ??? func_02004990
@@ -255,8 +255,8 @@ EC void func_020066ec(struct UnkStruct_02006604 *, s32);
 // EC ??? func_0200674c
 // EC ??? func_0200677c
 EC void func_02006808(struct UnkStruct_02006604 *, s32, s32, s32);
-// EC ??? func_020069ec
-// EC ??? func_020069f4
+// EC ??? _ZN7ObjCtrl8vfunc_08Ev
+// EC ??? _ZN6BGCtrl8vfunc_08Ev
 // EC ??? func_02006a08
 // EC ??? func_02006ad0
 // EC ??? func_02006b00
@@ -328,8 +328,8 @@ EC void InitFaceInfo(void);
 // EC ??? FaceHandle_02008998
 EC void StartFaceHandle(ProcPtr);
 EC void EndFaceHandle(void);
-// EC ??? func_02008a28
-// EC ??? func_02008a3c
+// EC ??? _ZN6BGCtrl8vfunc_00Ev
+// EC ??? _ZN6BGCtrl8vfunc_04Ev
 /* talk.hpp */
 EC void func_0200edf0(void);
 EC void func_0200eecc(void);

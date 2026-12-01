@@ -139,7 +139,7 @@ func_0200456c kind:function(arm,size=0x4c) addr:0x0200456c
 func_020045b8 kind:function(arm,size=0x44) addr:0x020045b8
 func_020045fc kind:function(arm,size=0x138) addr:0x020045fc
 func_02004734 kind:function(arm,size=0xfc) addr:0x02004734
-func_02004830 kind:function(arm,size=0xc) addr:0x02004830
+_ZN7ObjCtrl8vfunc_00Ev kind:function(arm,size=0xc) addr:0x02004830
 func_0200483c kind:function(arm,size=0x100) addr:0x0200483c
 func_0200493c kind:function(arm,size=0x54) addr:0x0200493c
 func_02004990 kind:function(arm,size=0x24) addr:0x02004990
@@ -219,8 +219,8 @@ func_02006714 kind:function(arm,size=0x38) addr:0x02006714
 func_0200674c kind:function(arm,size=0x30) addr:0x0200674c
 func_0200677c kind:function(arm,size=0x8c) addr:0x0200677c
 func_02006808 kind:function(arm,size=0x1e4) addr:0x02006808
-func_020069ec kind:function(arm,size=0x8) addr:0x020069ec
-func_020069f4 kind:function(arm,size=0x14) addr:0x020069f4
+_ZN7ObjCtrl8vfunc_08Ev kind:function(arm,size=0x8) addr:0x020069ec
+_ZN6BGCtrl8vfunc_08Ev kind:function(arm,size=0x14) addr:0x020069f4
 func_02006a08 kind:function(arm,size=0xc8) addr:0x02006a08
 func_02006ad0 kind:function(arm,size=0x30) addr:0x02006ad0
 func_02006b00 kind:function(arm,size=0xc) addr:0x02006b00
@@ -292,8 +292,8 @@ FaceHandle_02008984 kind:function(arm,size=0x14) addr:0x02008984
 FaceHandle_02008998 kind:function(arm,size=0x14) addr:0x02008998
 StartFaceHandle kind:function(arm,size=0x58) addr:0x020089ac
 EndFaceHandle kind:function(arm,size=0x24) addr:0x02008a04
-func_02008a28 kind:function(arm,size=0x14) addr:0x02008a28
-func_02008a3c kind:function(arm,size=0xc) addr:0x02008a3c
+_ZN6BGCtrl8vfunc_00Ev kind:function(arm,size=0x14) addr:0x02008a28
+_ZN6BGCtrl8vfunc_04Ev kind:function(arm,size=0xc) addr:0x02008a3c
 func_02008a48 kind:function(arm,size=0x9c) addr:0x02008a48
 func_02008ae4 kind:function(arm,size=0xd4) addr:0x02008ae4
 func_02008bb8 kind:function(arm,size=0x34) addr:0x02008bb8
@@ -5786,10 +5786,10 @@ __typeinfo__5Fader kind:data(any) addr:0x020c9f5c
 __vt__5Fader kind:data(any) addr:0x020c9f70
 __vt__7MBFader kind:data(any) addr:0x020c9f88
 __vt__6YFader kind:data(any) addr:0x020c9fa0
-__typestr__6BGCtrl kind:data(any) addr:0x020c9fb0
-__typeinfo__8AbstCtrl kind:data(any) addr:0x020c9fb8
-__typestr__8AbstCtrl kind:data(any) addr:0x020c9fc0
-__typeinfo__6BGCtrl kind:data(any) addr:0x020c9fcc
+_ZTS6BGCtrl kind:data(any) addr:0x020c9fb0
+_ZTI8AbstCtrl kind:data(any) addr:0x020c9fb8
+_ZTS8AbstCtrl kind:data(any) addr:0x020c9fc0
+_ZTI6BGCtrl kind:data(any) addr:0x020c9fcc
 __typestr__4HDMA kind:data(any) addr:0x020c9fd8
 __typeinfo__16StageFocusCtrler kind:data(any) addr:0x020c9fe0
 __typeinfo__4HDMA kind:data(any) addr:0x020c9fec

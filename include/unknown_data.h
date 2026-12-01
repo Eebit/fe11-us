@@ -132,10 +132,10 @@ EXTERN_C
 // extern ??? __vt__5Fader
 // extern ??? __vt__7MBFader
 // extern ??? __vt__6YFader
-// extern ??? __typestr__6BGCtrl
-// extern ??? __typeinfo__8AbstCtrl
-// extern ??? __typestr__8AbstCtrl
-// extern ??? __typeinfo__6BGCtrl
+// extern ??? _ZTS6BGCtrl
+// extern ??? _ZTI8AbstCtrl
+// extern ??? _ZTS8AbstCtrl
+// extern ??? _ZTI6BGCtrl
 // extern ??? __typestr__4HDMA
 // extern ??? __typeinfo__16StageFocusCtrler
 // extern ??? __typeinfo__4HDMA

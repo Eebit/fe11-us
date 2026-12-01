@@ -5,6 +5,12 @@
 
 #include "hardware.hpp"
 
+struct UnkStruct_027e12f4
+{
+    /* 000 */ STRUCT_PAD(0x000, 0x200);
+    /* 200 */ u16 unk_200[0x100];
+};
+
 class AbstCtrl
 {
 public:
@@ -13,11 +19,11 @@ public:
     u8 unk_08;
     STRUCT_PAD(0x09, 0x0C);
 
-    virtual u32 vfunc_00(void);
-    virtual u32 vfunc_04(void);
-    virtual u16 * vfunc_08(void);
-    virtual void vfunc_0c(u32, u32, u32, u32);
-    virtual void vfunc_10(s32, s32, s32, s32, u8);
+    /* 00 */ virtual u32 vfunc_00(void);
+    /* 04 */ virtual u32 vfunc_04(void);
+    /* 08 */ virtual u16 * vfunc_08(void);
+    /* 0C */ virtual void vfunc_0c(u32, u32, u32, u32);
+    /* 10 */ virtual void vfunc_10(s32, s32, s32, s32, u8);
 
     void _0206ee78(void * src, s32 offset, s32 size);
     void _0206eeb0(u32 src, u32 offset);
@@ -48,11 +54,23 @@ public:
         this->unk_04->dispIo->unk_40[this->unk_10] = y;
     }
 
-    virtual u32 vfunc_00(void); // func_02008a28
-    virtual u32 vfunc_04(void); // func_02008a3c
-    virtual u16 * vfunc_08(void); // func_020069f4
-    virtual void vfunc_0c(u32, u32, u32, u32);
-    virtual void vfunc_10(s32, s32, s32, s32, u8);
+    /* 00 */ inline virtual u32 vfunc_00(void)
+    {
+        return (u32)this->unk_04->bgTiles[this->unk_10];
+    }
+
+    /* 04 */ inline virtual u32 vfunc_04(void)
+    {
+        return (u32)this->unk_04->unk_30;
+    }
+
+    /* 08 */ inline virtual u16 * vfunc_08(void)
+    {
+        return this->unk_04->tilemap[this->unk_10];
+    }
+
+    /* 0C */ virtual void vfunc_0c(u32, u32, u32, u32);
+    /* 10 */ virtual void vfunc_10(s32, s32, s32, s32, u8);
 
     void _0206ef9c(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBase, s32 overflowMode);
     void _0206f0fc(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBase);
@@ -75,11 +93,25 @@ class ObjCtrl : public AbstCtrl
 public:
     s32 unk_0c;
 
-    virtual u32 vfunc_00(void); // func_02004830
-    virtual u32 vfunc_04(void); // func_0207020c
-    virtual u16 * vfunc_08(void); // func_020069ec
-    virtual void vfunc_0c(u32, u32, u32, u32);
-    virtual void vfunc_10(s32, s32, s32, s32, u8);
+    /* 00 */ inline virtual u32 vfunc_00(void)
+    {
+        return this->unk_04->objVram;
+    }
+
+    /* 04 */ inline virtual u32 vfunc_04(void)
+    {
+        UnkStruct_027e12f4 * buffer = static_cast<UnkStruct_027e12f4 *>(this->unk_04->unk_30);
+
+        return (u32)buffer->unk_200;
+    }
+
+    /* 08 */ inline virtual u16 * vfunc_08(void)
+    {
+        return NULL;
+    }
+
+    /* 0C */ virtual void vfunc_0c(u32, u32, u32, u32);
+    /* 10 */ virtual void vfunc_10(s32, s32, s32, s32, u8);
 
     void _0206fe18(s32 value);
     void _0206fe20(u32 src, s32 size);
