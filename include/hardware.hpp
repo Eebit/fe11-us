@@ -248,61 +248,6 @@ struct TouchState
     u8 unk_15;
 };
 
-class AbstCtrl
-{
-public:
-    // vtable
-    /* 04 */ ScreenState * unk_04;
-    u8 unk_08;
-    STRUCT_PAD(0x09, 0x0C);
-
-    virtual s32 vfunc_00(void);
-    virtual s32 vfunc_04(void);
-    virtual u16 * vfunc_08(void);
-    virtual void vfunc_0c(u32, u32, u32, u32);
-    virtual void vfunc_10(s32, s32, s32, s32, u8);
-};
-
-class BGCtrl : public AbstCtrl
-{
-public:
-    struct BgCnt * unk_0c;
-    s16 unk_10;
-    u8 unk_12;
-    s16 unk_14;
-    s16 unk_16;
-
-    inline void SetScroll(s32 x, s32 y)
-    {
-        s32 value = x;
-
-        if (this->unk_12 != 0)
-        {
-            value = this->unk_16 - x;
-        }
-        this->unk_04->dispIo->unk_38[this->unk_10] = value;
-        this->unk_04->dispIo->unk_40[this->unk_10] = y;
-    }
-
-    virtual s32 vfunc_00(void); // func_02008a28
-    virtual s32 vfunc_04(void); // func_02008a3c
-    virtual u16 * vfunc_08(void); // func_020069f4
-    virtual void vfunc_0c(u32, u32, u32, u32);
-    virtual void vfunc_10(s32, s32, s32, s32, u8);
-};
-
-class ObjCtrl : public AbstCtrl
-{
-public:
-    s32 unk_0c;
-
-    virtual s32 vfunc_00(void); // func_02004830
-    virtual s32 vfunc_04(void); // func_0207020c
-    virtual u16 * vfunc_08(void); // func_020069ec
-    virtual void vfunc_0c(u32, u32, u32, u32);
-    virtual void vfunc_10(s32, s32, s32, s32, u8);
-};
-
 extern ScreenState * gpMainScreenSt; // DTCM ptr to gMainScreenSt
 extern ScreenState * gpSubScreenSt; // DTCM ptr to gSubScreenSt
 
