@@ -478,7 +478,7 @@ EC BOOL IsAddressInVramRange(u32 param_1)
     return FALSE;
 }
 
-EC void func_0200fbf0(struct BgAffineSrcData *, struct BgAffineDstData *);
+EC void BgAffineRotScaling(struct BgAffineSrcData *, struct BgAffineDstData *);
 
 // clang-format off
 
@@ -506,8 +506,8 @@ EC void func_0200f630(void)
     gpActiveScreenSt->dispIo->dispcnt.unk_02_bit_0 = 0;
     gpActiveScreenSt->dispIo->dispcnt.unk_02_bit_4 = 0;
 
-    func_0200fbf0(&data_020ca608, &gpActiveScreenSt->dispIo->bg2affin);
-    func_0200fbf0(&data_020ca608, &gpActiveScreenSt->dispIo->bg3affin);
+    BgAffineRotScaling(&data_020ca608, &gpActiveScreenSt->dispIo->bg2affin);
+    BgAffineRotScaling(&data_020ca608, &gpActiveScreenSt->dispIo->bg3affin);
 
     return;
 }
@@ -528,8 +528,8 @@ EC void func_0200f700(void)
     gpActiveScreenSt->dispIo->dispcnt.unk_02_bit_0 = 0;
     gpActiveScreenSt->dispIo->dispcnt.unk_02_bit_4 = 0;
 
-    func_0200fbf0(&data_020ca608, &gpActiveScreenSt->dispIo->bg2affin);
-    func_0200fbf0(&data_020ca608, &gpActiveScreenSt->dispIo->bg3affin);
+    BgAffineRotScaling(&data_020ca608, &gpActiveScreenSt->dispIo->bg2affin);
+    BgAffineRotScaling(&data_020ca608, &gpActiveScreenSt->dispIo->bg3affin);
 
     return;
 }
@@ -613,7 +613,7 @@ static inline s16 cos(u16 angle)
     return data_020c53b0[(angle >> 4) * 2 + 1];
 }
 
-EC void func_0200fbf0(struct BgAffineSrcData * src, struct BgAffineDstData * dst)
+EC void BgAffineRotScaling(struct BgAffineSrcData * src, struct BgAffineDstData * dst)
 {
     u16 angle = src->alpha << 8;
     s32 texX = src->texX;

@@ -471,7 +471,7 @@ EC void InitScreenStates(void);
 // EC ??? func_0200f864
 // EC ??? InitBlendConfig
 // EC ??? InitWindowConfig
-// EC ??? func_0200fbf0
+// EC ??? BgAffineRotScaling
 EC void func_0200fcdc(void);
 // EC ??? func_0200fdd8
 // EC ??? func_0200ff50
