@@ -523,7 +523,7 @@ EC MapLayer * Map_FindLayer(MapFile * map, s32 arg1, s32 arg2, s32 arg3)
     return NULL;
 }
 
-EC BOOL Map_SetLayerAlphaAt(MapFile * map, s32 param_2, s32 param_3, s32 alpha)
+EC BOOL Map_SetLayerFrameAt(MapFile * map, s32 param_2, s32 param_3, s32 frame)
 {
     MapLayer * layer = Map_FindLayer(map, 1, param_2, param_3);
 
@@ -532,12 +532,12 @@ EC BOOL Map_SetLayerAlphaAt(MapFile * map, s32 param_2, s32 param_3, s32 alpha)
         return FALSE;
     }
 
-    layer->alpha = alpha;
+    layer->alpha = frame;
 
     return TRUE;
 }
 
-EC void Map_SetAllKind3LayersAlpha(MapFile * map, s32 alpha)
+EC void Map_SetAllKind3LayersFrame(MapFile * map, s32 frame)
 {
     s32 i;
 
@@ -548,7 +548,7 @@ EC void Map_SetAllKind3LayersAlpha(MapFile * map, s32 alpha)
             continue;
         }
 
-        map->pLayers[i].alpha = alpha;
+        map->pLayers[i].alpha = frame;
     }
 
     return;
