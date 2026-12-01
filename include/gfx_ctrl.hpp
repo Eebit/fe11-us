@@ -94,6 +94,8 @@ public:
     /* 08 */ BGCtrl bgCtrl[4];
     /* 68 */ ObjCtrl objCtrl;
 
+    inline void Init(ScreenState * screenSt);
+
     inline void SetWinEnable(s32 win0, s32 win1, s32 objWin)
     {
         this->pDispIo->dispcnt.win0_on = win0;

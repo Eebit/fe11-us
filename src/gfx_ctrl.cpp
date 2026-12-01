@@ -35,23 +35,23 @@ static inline s16 cos(u16 angle)
     return data_020c53b0[(angle >> 4) * 2 + 1];
 }
 
-static inline void InitGfxEngine(GfxEngine * engine, ScreenState * screenSt)
+inline void GfxEngine::Init(ScreenState * screenSt)
 {
     s32 i;
 
-    engine->pScreenSt = screenSt;
-    engine->pDispIo = engine->pScreenSt->dispIo;
+    this->pScreenSt = screenSt;
+    this->pDispIo = this->pScreenSt->dispIo;
 
     for (i = 0; i < 4; i++)
     {
-        engine->bgCtrl[i].unk_04 = engine->pScreenSt;
-        engine->bgCtrl[i].unk_08 = IsAddressInVramRange(engine->bgCtrl[i].unk_04->objVram);
-        engine->bgCtrl[i].unk_10 = i;
-        engine->bgCtrl[i].unk_0c = &engine->bgCtrl[i].unk_04->dispIo->bgcnt[i];
+        this->bgCtrl[i].unk_04 = this->pScreenSt;
+        this->bgCtrl[i].unk_08 = IsAddressInVramRange(this->bgCtrl[i].unk_04->objVram);
+        this->bgCtrl[i].unk_10 = i;
+        this->bgCtrl[i].unk_0c = &this->bgCtrl[i].unk_04->dispIo->bgcnt[i];
     }
 
-    engine->objCtrl.unk_04 = engine->pScreenSt;
-    engine->objCtrl.unk_08 = IsAddressInVramRange(engine->objCtrl.unk_04->objVram);
+    this->objCtrl.unk_04 = this->pScreenSt;
+    this->objCtrl.unk_08 = IsAddressInVramRange(this->objCtrl.unk_04->objVram);
 
     return;
 }
@@ -73,8 +73,8 @@ EC void func_0206ecbc(void)
         return;
     }
 
-    InitGfxEngine(GetGfxEngineA(), gpMainScreenSt);
-    InitGfxEngine(GetGfxEngineB(), gpSubScreenSt);
+    GetGfxEngineA()->Init(gpMainScreenSt);
+    GetGfxEngineB()->Init(gpSubScreenSt);
 
     data_021976f8[6] = &GetGfxEngineA()->bgCtrl[0];
     data_021976f8[5] = &GetGfxEngineA()->bgCtrl[1];
