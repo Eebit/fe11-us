@@ -12,6 +12,13 @@ struct UnkStruct_02197798
     BGCtrl unk_08[4];
     ObjCtrl unk_68;
 
+    inline void SetWinEnable(s32 win0, s32 win1, s32 objWin)
+    {
+        this->unk_04->dispcnt.win0_on = win0;
+        this->unk_04->dispcnt.win1_on = win1;
+        this->unk_04->dispcnt.objWin_on = objWin;
+    }
+
     void SetBlendEffect(s32 effect)
     {
         DispIo * disp = this->unk_00->dispIo;
@@ -22,6 +29,12 @@ struct UnkStruct_02197798
     {
         this->unk_00->dispIo->blend_coeff_a = a;
         this->unk_00->dispIo->blend_coeff_b = 16 - a;
+    }
+
+    inline void SetBlendCoeffs(s32 a, s32 b)
+    {
+        this->unk_00->dispIo->blend_coeff_a = a;
+        this->unk_00->dispIo->blend_coeff_b = b;
     }
 };
 

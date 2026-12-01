@@ -213,6 +213,11 @@ public:
     u8 unk_40;
     STRUCT_PAD(0x41, 0x42);
     u8 unk_42;
+
+    void ResetBlendEffect(void)
+    {
+        this->dispIo->bldcnt.effect = 0;
+    }
 };
 
 struct KeyState
@@ -266,6 +271,18 @@ public:
     u8 unk_12;
     s16 unk_14;
     s16 unk_16;
+
+    inline void SetScroll(s32 x, s32 y)
+    {
+        s32 value = x;
+
+        if (this->unk_12 != 0)
+        {
+            value = this->unk_16 - x;
+        }
+        this->unk_04->dispIo->unk_38[this->unk_10] = value;
+        this->unk_04->dispIo->unk_40[this->unk_10] = y;
+    }
 
     virtual s32 vfunc_00(void); // func_02008a28
     virtual s32 vfunc_04(void); // func_02008a3c

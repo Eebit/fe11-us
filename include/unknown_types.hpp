@@ -152,6 +152,21 @@ public:
     }
 };
 
+enum
+{
+    MESSAGE_SPEED_SLOW = 0,
+    MESSAGE_SPEED_NORMAL = 1,
+    MESSAGE_SPEED_FAST = 2,
+    MESSAGE_SPEED_MAX = 3,
+};
+
+enum
+{
+    CONTROL_SETTINGS_BUTTONS = 0,
+    CONTROL_SETTINGS_AUTO = 1,
+    CONTROL_SETTINGS_STYLUS = 2,
+};
+
 struct UnkStruct_02196f24
 {
     /* 00 */ u8 gameSpeed;
