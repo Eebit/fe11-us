@@ -22,6 +22,18 @@ void Unit::Init(s32 id)
     return;
 }
 
+void Unit::InitFromPersonJob(struct PersonData * person, struct JobData * job)
+{
+    this->pPersonData = person;
+    this->pJobData = job;
+
+    this->hp = this->GetMaxHp();
+    this->state2 |= US_UNK_8;
+    this->unk_95 = 0xff;
+
+    return;
+}
+
 void Unit::Init(void)
 {
     s32 i;

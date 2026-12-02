@@ -312,6 +312,7 @@ public:
     Unit() {};
 
     void Init(s32 id);
+    void InitFromPersonJob(struct PersonData * person, struct JobData * job);
     void Init(void);
     Unit * Copy(Unit *);
     void Save(struct SaveBuffer *);
