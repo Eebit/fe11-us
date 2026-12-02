@@ -3,6 +3,12 @@
 
 #include "global.h"
 
+enum
+{
+    SPAWN_FLAG_UNK_4 = (1 << 4),
+    SPAWN_FLAG_UNK_8 = (1 << 8),
+};
+
 struct SpawnItem
 {
     /* 00 */ u8 unk_00; // id

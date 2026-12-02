@@ -1334,7 +1334,7 @@ extern struct ProcCmd ProcScr_020cec14[];
 // extern ??? data_020d4b68
 // extern ??? data_020d4b78
 // extern ??? data_020d4b88
-// extern ??? data_020d4bc0
+extern char ** data_020d4bc0[];
 // extern ??? data_020d4be4
 // extern ??? data_020d4bf4
 // extern ??? data_020d4c04
@@ -2836,7 +2836,7 @@ extern u8 data_020eaa00[];
 // extern ??? data_02196b2c
 // extern ??? gRandomSt
 // extern ??? data_02196e0c
-// extern ??? data_02196f0c
+extern struct UnkStruct_02196f0c * data_02196f0c;
 // extern ??? gWirelessSettings
 // extern ??? data_02196f14
 // extern ??? data_02196f18

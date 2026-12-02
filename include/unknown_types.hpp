@@ -38,6 +38,12 @@ enum
     GAME_STATE_UNK_25 = (1 << 25),
 };
 
+struct CpuSeqData
+{
+    /* 00 */ STRUCT_PAD(0x00, 0x04);
+    /* 04 */ u8 unk_04;
+};
+
 struct UnkStruct_02196f0c
 {
     /* 00 */ struct MapData * pCurrentMap;

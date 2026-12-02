@@ -412,6 +412,32 @@ public:
         return;
     }
 
+    inline void RaiseWeaponLevelTo(s32 type, ItemData * item)
+    {
+        s32 diff;
+        s32 level;
+
+        if (this->GetWeaponLevel(type) != 0)
+        {
+            level = item->wpnLevel;
+
+            if (level > this->GetWeaponLevel(type))
+            {
+                diff = item->wpnLevel;
+                diff -= this->GetWeaponLevel(type);
+
+                if (diff + this->unk_84[type] <= 0xff)
+                {
+                    this->unk_84[type] += diff;
+                }
+                else
+                {
+                    this->unk_84[type] = 0xff;
+                }
+            }
+        }
+    }
+
     inline void AddGrowthPoints(u32 stat, s16 points);
 
     inline void RaiseWeaponLevel(s32 type, s32 level)

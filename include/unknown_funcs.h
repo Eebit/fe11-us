@@ -1772,7 +1772,7 @@ EC s32 GetJobDBIndex(struct JobData *);
 // EC ??? func_02037fc8
 EC s32 GetJobMaxLevel(struct JobData *);
 EC s32 GetItemDBIndex(struct ItemData *);
-// EC ??? func_0203802c
+EC char * func_0203802c(struct ItemData *);
 // EC ??? func_02038060
 // EC ??? func_0203807c
 // EC ??? GetMapDBIndex
