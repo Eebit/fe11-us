@@ -2728,11 +2728,9 @@ public:
 
     virtual void vfunc_34(s32 index)
     {
-        struct Unit * unit;
         s32 bg;
         char * name;
         s32 i;
-        struct Item * item;
         struct ItemData * data;
         s32 color;
         s32 chr;
@@ -2741,6 +2739,9 @@ public:
         u8 face;
         struct FaceInfo * info;
         void * buf;
+        s32 ofs;
+        struct Item * item;
+        struct Unit * unit;
 
         unit = data_02197544[index];
         bg = GetFontBg();
@@ -2788,7 +2789,7 @@ public:
             if (data->weaponIcon != 0)
             {
                 func_0203565c(static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + chr * 0x20, data->weaponIcon, 1);
-                func_020113d0(gpActiveScreenSt->tilemap[bg] + 2 + y * 0x20, (u16)chr, 4);
+                func_020113d0(gpActiveScreenSt->tilemap[bg] + 2 + (y << 5), (u16)chr, 4);
             }
 
             if (unit == NULL)
@@ -2840,8 +2841,10 @@ public:
         gpActiveScreenSt->unk_3e |= 1 << bg;
 
         proc = func_020518d0();
-        proc->unk_5a = (proc->unk_5a + 1) & 1;
-        face = proc->unk_5a;
+        face = proc->unk_5a + 1;
+        face &= 1;
+        proc->unk_5a = face;
+        ofs = face * 0xa2 + 0x94;
 
         if (unit != NULL)
         {
@@ -2853,7 +2856,7 @@ public:
         }
 
         func_020a8f40("/sf");
-        func_0201177c(info->sfImgFile, gpActiveScreenSt->objVram + (face * 0xa2 + 0x94) * 0x20);
+        func_0201177c(info->sfImgFile, gpActiveScreenSt->objVram + ofs * 0x20);
 
         buf = gHeap.Alloc(0x100);
         LoadFileWithOffset(info->sfPalFile, static_cast<u16 *>(buf), gHeap.SizeOf(buf), 0);
