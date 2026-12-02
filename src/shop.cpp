@@ -2266,7 +2266,7 @@ public:
         return;
     }
 
-    virtual s32 vfunc_1c(s32 param_1, s32 index)
+    virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
     {
         struct ItemData * data;
         s32 price;
@@ -2281,7 +2281,7 @@ public:
 
         func_02039f40(0, price);
         func_020518d0()->unk_3c = index + 6;
-        func_02033fd8(param_1);
+        func_02033fd8(menu);
 
         return 0x40;
     }
@@ -2427,7 +2427,7 @@ public:
         return;
     }
 
-    virtual s32 vfunc_1c(s32 param_1, s32 index)
+    virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
     {
         struct Item * item;
         struct ItemData * data;
@@ -2440,7 +2440,7 @@ public:
         price = data->uses != 0 ? data->price * uses : data->price;
         func_02039f40(0, price >> 1);
         func_020518d0()->unk_3c = index + 6;
-        func_02033fd8(param_1);
+        func_02033fd8(menu);
         return 0x40;
     }
 
@@ -2571,10 +2571,10 @@ public:
         return;
     }
 
-    virtual s32 vfunc_1c(s32 param_1, s32 index)
+    virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
     {
         func_020518d0()->unk_3c = index + 6;
-        func_02033fd8(param_1);
+        func_02033fd8(menu);
         return 0x40;
     }
 
@@ -2659,9 +2659,25 @@ public:
         return;
     }
 
-    virtual s32 vfunc_1c(s32 unused, s32 index)
+    virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
     {
+        s32 x;
+        s32 y;
+        struct Unit * unit;
+
+        if (menu->unk_20[index] == 1)
+        {
+            return MENU_ACTION_x100;
+        }
+
+        x = menu->unk_52;
+        func_020518d0()->unk_50 = x;
+        y = menu->unk_54;
+        func_020518d0()->unk_54 = y;
+        unit = data_02197544[index];
+        func_020518d0()->unk_38 = unit;
         func_020518d0()->unk_3c = 1;
+
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
 

@@ -1659,7 +1659,7 @@ EC void func_02033f88(s32);
 // EC ??? func_02033f98
 // EC ??? func_02033fb4
 // EC ??? func_02033fc4
-EC void func_02033fd8(s32);
+EC void func_02033fd8(void *);
 EC void func_02033fe8(void);
 // EC ??? func_02033ff8
 EC s32 func_02034008(s32);
@@ -6332,7 +6332,7 @@ EC void StartTradeMenu(ProcPtr, struct Unit *);
 // EC ??? func_ov000_021c6368
 EC void func_ov000_021c63f8(void);
 EC void StartGuideMenu(ProcPtr);
-// EC ??? _ZN15TutListMenuItem8vfunc_1cEll
+// EC ??? _ZN15TutListMenuItem8vfunc_1cEPN4menu10ScrollMenuEl
 // EC ??? _ZN15TutListMenuItem8vfunc_48El
 // EC ??? _ZN15TutListMenuItem8vfunc_10Elllllll
 // EC ??? _ZN15TutListMenuItem8vfunc_00El

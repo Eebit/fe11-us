@@ -856,7 +856,7 @@ public:
     virtual void vfunc_10(s32, s32, s32, s32, s32, s32, s32); // func_02034054
     virtual void vfunc_14(ScrollMenu *, s32, s32, u16 *, s32, u32, s32, u32); // func_02032e20
     virtual void vfunc_18(/* ? */); // func_02031cc4
-    virtual s32 vfunc_1c(s32, s32); // ? func_02031cac
+    virtual s32 vfunc_1c(ScrollMenu *, s32); // func_02031cac
     virtual s32 vfunc_20(s32); // func_02031d24
     virtual s32 vfunc_24(s32, s32); // func_02031d0c
     virtual s32 vfunc_28(s32); // func_02031dcc

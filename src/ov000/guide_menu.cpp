@@ -73,7 +73,7 @@ public:
         return MENU_ENABLED;
     }
 
-    /* 1C */ virtual s32 vfunc_1c(s32 param_2, s32 param_3)
+    /* 1C */ virtual s32 vfunc_1c(menu::ScrollMenu * param_2, s32 param_3)
     {
         if (_IsProcTutCardActive())
         {
