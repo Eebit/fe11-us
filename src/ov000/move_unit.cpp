@@ -84,6 +84,11 @@ static inline s32 GetCameraX(void)
     return gMapStateManager->camera->x;
 }
 
+static inline void FollowMoveUnit(Camera * camera, MoveUnit * mu, s32 x, s32 y)
+{
+    camera->SetGoalPx(x * GetTileSize() + mu->xPos, y * GetTileSize() + mu->yPos, FALSE);
+}
+
 static inline u8 IsPathEnd(u8 dir)
 {
     return dir & MOVE_DIR_END;
@@ -614,6 +619,149 @@ void MoveUnit::ApplyPath(void)
     {
         this->alpha = 0x1f;
     }
+}
+
+BOOL MoveUnit::UpdateMove(void)
+{
+    s32 steps;
+    BOOL first;
+    s32 from;
+    s32 to;
+    s32 delta;
+    s32 y;
+    s32 x;
+    u8 * it;
+    s32 moved;
+    s32 speed;
+    s32 i;
+
+    speed = this->unk_64;
+    steps = 0;
+
+    if (this->flags & MOVE_UNIT_FLAG_CAMERA_FOLLOW)
+    {
+        if (gMapStateManager->camera->IsMoving())
+        {
+            return FALSE;
+        }
+    }
+
+    if (speed == 0)
+    {
+        speed = this->pUnit->pJobData->unk_4d;
+    }
+
+    if (!(this->flags & MOVE_UNIT_FLAG_UNK_12))
+    {
+        if (func_020252fc())
+        {
+            steps = 1;
+        }
+    }
+
+    first = FALSE;
+
+    if (this->pathIndex == 0 && this->unk_5d == 0)
+    {
+        first = TRUE;
+    }
+
+    moved = 0;
+
+    for (i = 0; i < steps + 1; i++)
+    {
+        it = &this->path[this->pathIndex];
+
+        if (this->unk_5d == 0)
+        {
+            if (IsPathEnd(*it))
+            {
+                this->unk_63 = 1;
+                break;
+            }
+
+            this->direction = *it;
+
+            if (!(this->flags & MOVE_UNIT_FLAG_KEEP_FACING))
+            {
+                this->facing = func_0203f030(this->direction);
+            }
+        }
+
+        this->unk_5d++;
+
+        delta = Interpolate(0, 0, GetTileSize(), this->unk_5d, speed) -
+            Interpolate(0, 0, GetTileSize(), this->unk_5d - 1, speed);
+
+        this->xPos += delta * GetDirX(*it);
+        this->yPos += delta * GetDirY(*it);
+        moved += delta;
+
+        from = this->IsHiddenAt(this->xCur, this->yCur) ? 0 : 0x1f;
+
+        if ((this->flags & MOVE_UNIT_FLAG_HIDE_ON_END) && IsPathEnd(it[1]))
+        {
+            to = 0;
+        }
+        else
+        {
+            to = this->IsHiddenAt(this->xCur + GetDirX(this->direction), this->yCur + GetDirY(this->direction)) ? 0
+                                                                                                                : 0x1f;
+        }
+
+        this->alpha = Interpolate(0, from, to, this->unk_5d, speed);
+
+        if (this->unk_5d == speed)
+        {
+            this->xCur += GetDirX(this->direction);
+            this->yCur += GetDirY(this->direction);
+            this->pathIndex++;
+            this->unk_5d = 0;
+        }
+    }
+
+    if (i != 0 && (this->flags & MOVE_UNIT_FLAG_CAMERA_FOLLOW))
+    {
+        gMapStateManager->camera->speed = moved;
+        y = this->pUnit->yPos;
+        x = this->pUnit->xPos;
+        FollowMoveUnit(gMapStateManager->camera, this, x, y);
+    }
+
+    if (this->unk_63 == 0)
+    {
+        x = this->xCur;
+        y = this->yCur;
+
+        if (this->unk_5d >= speed >> 1)
+        {
+            x += GetDirX(this->direction);
+            y += GetDirY(this->direction);
+        }
+
+        this->unk_63 = this->PlayStepSound(x, y, first);
+    }
+
+    if (this->unk_63 != 0)
+    {
+        this->unk_63--;
+    }
+
+    if (IsPathEnd(this->path[this->pathIndex]))
+    {
+        this->ApplyPath();
+        this->flags &= ~MOVE_UNIT_FLAG_MOVING;
+        this->flags &= ~MOVE_UNIT_FLAG_UNK_12;
+        gMapStateManager->camera->speed = gMapStateManager->camera->tileSize / 4;
+
+        if (this->flags & MOVE_UNIT_FLAG_END_ON_FINISH)
+        {
+            this->End();
+            return TRUE;
+        }
+    }
+
+    return FALSE;
 }
 
 void MoveUnit::Update(void)
