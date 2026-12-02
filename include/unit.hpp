@@ -311,6 +311,7 @@ public:
 
     Unit() {};
 
+    void Init(s32 id);
     void Init(void);
     Unit * Copy(Unit *);
     void Save(struct SaveBuffer *);

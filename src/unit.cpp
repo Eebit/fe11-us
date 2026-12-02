@@ -11,6 +11,17 @@
 
 EC void func_0203df78(struct Unit_unk_30 *);
 
+void Unit::Init(s32 id)
+{
+    this->unk_68 = id;
+    this->prev = NULL;
+    this->next = NULL;
+
+    this->Init();
+
+    return;
+}
+
 void Unit::Init(void)
 {
     s32 i;
