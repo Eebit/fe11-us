@@ -29,7 +29,7 @@ src/ov000/target_select.cpp:
 
 src/ov000/move_unit.cpp:
     .text       start:0x021ba9a8 end:0x021bc994
-    .rodata     start:0x021db668 end:0x021db674
+    .rodata     start:0x021db65c end:0x021db674
 
 src/ov000/map_menu_base.cpp:
     .text       start:0x021be21c end:0x021beaf4
