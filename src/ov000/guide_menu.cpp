@@ -17,34 +17,6 @@ EC BOOL func_02050304(s32);
 
 EC s32 func_020295ec(struct Font *, char *, void *, void *, u32, u32, u32, u32, u32, u32);
 
-namespace menu
-{
-class ScrollMenuItem
-{
-public:
-    virtual char * vfunc_00(s32); // func_020340d8
-    virtual s32 vfunc_04(void); // func_0205b454
-    virtual s32 vfunc_08(void); // func_0205b464
-    virtual void vfunc_0c(/* ? */); // func_0205b45c
-    virtual void vfunc_10(s32, s32, s32, s32, s32, s32, s32); // func_02034054
-    virtual void vfunc_14(/* ? */); // func_0205b46c
-    virtual void vfunc_18(/* ? */); // func_02031cc4
-    virtual s32 vfunc_1c(s32, s32); // func_0205ae94
-    virtual s32 vfunc_20(s32); // func_02031d24
-    virtual s32 vfunc_24(s32, s32); // func_02031d0c
-    virtual s32 vfunc_28(s32); // func_02031dcc
-    virtual s32 vfunc_2c(s32, s32); // func_02031db4
-    virtual void vfunc_30(/* ? */); // func_02031d6c
-    virtual void vfunc_34(/* ? */); // func_0205af88
-    virtual void vfunc_38(/* ? */); // func_0203127c
-    virtual void vfunc_3c(/* ? */); // func_0205af00
-    virtual void vfunc_40(/* ? */); // func_020311ec
-    virtual void vfunc_44(/* ? */); // func_020327fc
-    virtual s32 vfunc_48(s32); // func_0205aef8
-    virtual s32 vfunc_4c(s32, s32); // func_020340e0
-};
-} // namespace menu
-
 class TutListMenu : public map::BMapScrollMenu
 {
 public:

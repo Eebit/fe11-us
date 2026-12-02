@@ -1068,7 +1068,7 @@ EC void func_020205a4(u16 *, s32, s32, BOOL);
 // EC ??? func_02020624
 // EC ??? func_020206ac
 // EC ??? func_02020714
-// EC ??? func_0202079c
+EC void func_0202079c(s32, s32, s32, s32, u8);
 // EC ??? func_02020804
 // EC ??? func_02020820
 // EC ??? func_02020824
@@ -1699,7 +1699,7 @@ EC void func_02034c44(s32, s32, s32);
 // EC ??? _ZN6ButtonD0Ev
 // EC ??? _ZN6ButtonD1Ev
 EC void func_020355e4(void);
-// EC ??? func_0203565c
+EC void func_0203565c(void *, u32, s32);
 // EC ??? func_02035694
 // EC ??? func_020356c8
 // EC ??? func_020356dc

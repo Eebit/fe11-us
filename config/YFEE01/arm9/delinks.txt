@@ -113,5 +113,10 @@ src/state_manager.cpp:
     .text       start:0x020492a0 end:0x0204a0dc
     .data       start:0x020d5eb0 end:0x020d5f14
 
+src/shop.cpp:
+    .text       start:0x020514a4 end:0x0205cecc
+    .data       start:0x020d67e0 end:0x020d8ca0
+    .bss        start:0x02197510 end:0x021975c4
+
 src/code_02078808.c:
     .text       start:0x02078808 end:0x02078878
