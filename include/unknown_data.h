@@ -34,7 +34,7 @@ EXTERN_C
 // extern ??? data_020c47b4
 // extern ??? data_020c47dc
 // extern ??? data_020c47f0
-// extern ??? data_020c515c
+extern const u8 data_020c515c[];
 // extern ??? data_020c5164
 // extern ??? data_020c5168
 // extern ??? data_020c5178
@@ -3258,7 +3258,7 @@ extern int data_027e00e0;
 // extern ??? gMainLoopBlocked
 // extern ??? data_027e125c
 // extern ??? gAnimClock
-// extern ??? gElapsedFrames
+extern vu32 gElapsedFrames;
 // extern ??? gpActiveScreenSt
 // extern ??? gMainScreenSt
 // extern ??? gSubScreenSt

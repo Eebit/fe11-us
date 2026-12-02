@@ -35,7 +35,7 @@ public:
     void ClearImgBlocks(u32 addr, s32 size);
     void ClearPalBlocks(u32 addr, s32 size);
     BOOL LoadSprite(s32 jid, s32 arg2, s32 arg3, u8 arg4);
-    void UnloadSprite(s32 jid);
+    void UnloadSprite(s32 jid, s32 unused);
 
     void Init(void);
     void DrawSprite(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);

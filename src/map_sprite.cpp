@@ -387,7 +387,7 @@ BOOL IdleMapSpriteMgr::LoadSprite(s32 jid, s32 arg2, s32 arg3, u8 arg4)
     return TRUE;
 }
 
-void IdleMapSpriteMgr::UnloadSprite(s32 jid)
+void IdleMapSpriteMgr::UnloadSprite(s32 jid, s32 unused)
 {
     s32 imgAddr;
     s32 palAddr;
