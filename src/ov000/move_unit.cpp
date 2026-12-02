@@ -22,6 +22,43 @@
 
 EC void func_0206ce8c(u8, u8);
 
+enum
+{
+    MOVE_SOUND_NONE = 0,
+    MOVE_SOUND_HUMAN1 = 1,
+    MOVE_SOUND_HUMAN2 = 2,
+    MOVE_SOUND_ARMOR = 3,
+    MOVE_SOUND_HORSE1 = 4,
+    MOVE_SOUND_HORSE2 = 5,
+    MOVE_SOUND_PEGASUS = 6,
+    MOVE_SOUND_DRAGON = 7,
+    MOVE_SOUND_SHOOTER = 8,
+};
+
+enum
+{
+    TERRAIN_SOUND_FLAT = 0,
+    TERRAIN_SOUND_WATER = 1,
+    TERRAIN_SOUND_SAND = 2,
+    TERRAIN_SOUND_WOOD = 3,
+    TERRAIN_SOUND_STONE = 4,
+};
+
+static inline u8 TestFlag(u8 * arr, u32 i)
+{
+    return (arr[i / 8] & (1 << (i & 7)));
+}
+
+static inline s32 min(s32 a, s32 b)
+{
+    if (a < b)
+    {
+        return a;
+    }
+
+    return b;
+}
+
 static inline s32 GetJid(Unit * unit)
 {
     return GetJobDBIndex(unit->pJobData);
@@ -30,6 +67,56 @@ static inline s32 GetJid(Unit * unit)
 static inline s32 GetForceId(Unit * unit)
 {
     return unit->force->id;
+}
+
+static inline u8 IsPhaseForce(Unit * unit)
+{
+    return (unit->force->id == data_ov000_021e3324->unk_01) ? TRUE : FALSE;
+}
+
+static inline s32 TileToPixel(s32 tile)
+{
+    return tile * GetTileSize();
+}
+
+static inline s32 GetCameraX(void)
+{
+    return gMapStateManager->camera->x;
+}
+
+static inline u8 IsPathEnd(u8 dir)
+{
+    return dir & MOVE_DIR_END;
+}
+
+static inline s32 GetDirX(s32 dir)
+{
+    switch (dir)
+    {
+        case MOVE_DIR_LEFT:
+            return -1;
+
+        case MOVE_DIR_RIGHT:
+            return 1;
+
+        default:
+            return 0;
+    }
+}
+
+static inline s32 GetDirY(s32 dir)
+{
+    switch (dir)
+    {
+        case MOVE_DIR_DOWN:
+            return 1;
+
+        case MOVE_DIR_UP:
+            return -1;
+
+        default:
+            return 0;
+    }
 }
 
 static inline void Vertex16(s16 x, s16 y, s16 z)
@@ -432,4 +519,520 @@ void MapSpriteMgr::DrawMoveUnits(s32 depth, s32 arg2, s32 polygonId)
             this->moveUnits[i].Draw(depth, arg2, polygonId + i);
         }
     }
+}
+
+void MoveUnit::Init(Unit * unit, BOOL useFog)
+{
+    this->pUnit = unit;
+    this->pMovingMapSprite = new MovingMapSprite(GetJid(unit), GetForceId(unit), this->imgAddr, this->palAddr);
+
+    this->xFrom = unit->xPos;
+    this->yFrom = unit->yPos;
+    this->xCur = this->xFrom;
+    this->yCur = this->yFrom;
+
+    this->xPos = this->yPos = 0;
+    this->flags = 0;
+    this->alpha = 0x1f;
+    this->unk_5e = 0;
+
+    if ((unit->force->id & 1) == 0)
+    {
+        this->direction = MOVE_DIR_LEFT;
+    }
+    else
+    {
+        this->direction = MOVE_DIR_RIGHT;
+    }
+
+    this->facing = func_0203f030(this->direction);
+    this->unk_60 = -1;
+    this->unk_61 = 0;
+
+    this->unk_63 = 0;
+    this->unk_64 = 0;
+    this->unk_66 = 0;
+
+    if (useFog && !IsPhaseForce(unit))
+    {
+        this->unk_5e = 1;
+
+        if (!TestFlag(gMapStateManager->unk_d30, unit->xPos | unit->yPos << 5))
+        {
+            this->alpha = 0;
+        }
+    }
+
+    if (gMapStateManager->tst(unit->xPos, unit->yPos))
+    {
+        this->alpha = 0;
+    }
+}
+
+void MoveUnit::ApplyPath(void)
+{
+    u8 * it;
+    u8 dir;
+    s32 x;
+    s32 y;
+
+    dir = this->path[0];
+    it = this->path;
+    x = this->pUnit->xPos;
+    y = this->pUnit->yPos;
+
+    while (!IsPathEnd(dir))
+    {
+        x += GetDirX(dir);
+        y += GetDirY(dir);
+        this->direction = dir;
+        dir = *++it;
+    }
+
+    dir &= 0xf;
+
+    if (dir != 0)
+    {
+        this->direction = dir;
+    }
+
+    if (!(this->flags & MOVE_UNIT_FLAG_KEEP_FACING))
+    {
+        this->facing = func_0203f030(this->direction);
+    }
+
+    this->flags &= ~MOVE_UNIT_FLAG_KEEP_FACING;
+
+    this->pUnit->SetPos(x, y);
+    this->SetPos(0, 0);
+
+    if (this->flags & MOVE_UNIT_FLAG_HIDE_ON_END || this->IsHiddenAt(x, y))
+    {
+        this->alpha = 0;
+    }
+    else
+    {
+        this->alpha = 0x1f;
+    }
+}
+
+void MoveUnit::Update(void)
+{
+    if ((this->flags & MOVE_UNIT_FLAG_MOVING) && this->UpdateMove())
+    {
+        return;
+    }
+
+    if (this->flags & MOVE_UNIT_FLAG_UNK_1)
+    {
+        return;
+    }
+
+    this->pMovingMapSprite->timer++;
+
+    if (this->unk_61 != 0)
+    {
+        if (--this->unk_61 == 0)
+        {
+            this->facing = 0;
+            this->unk_60 = -1;
+        }
+    }
+
+    if (!(this->flags & MOVE_UNIT_FLAG_RESTORE_FACING))
+    {
+        return;
+    }
+
+    if (this->pMovingMapSprite->func_0203f6a0())
+    {
+        this->facing = this->prevFacing;
+        this->flags &= ~MOVE_UNIT_FLAG_RESTORE_FACING;
+    }
+}
+
+s32 MoveUnit::GetPixelX(void)
+{
+    return TileToPixel(this->pUnit->xPos) + this->xPos;
+}
+
+s32 MoveUnit::GetPixelY(void)
+{
+    return TileToPixel(this->pUnit->yPos) + this->yPos;
+}
+
+s32 MoveUnit::GetAlpha(void)
+{
+    return min(this->alpha, this->pUnit->alpha);
+}
+
+void MoveUnit::StartMove(MapStateManager_08 * path, s32 flags)
+{
+    if (IsPathEnd(path->unk_0000) && (flags & MOVE_UNIT_FLAG_END_ON_FINISH))
+    {
+        this->End();
+        return;
+    }
+
+    func_020a58b8(path, this->path, sizeof(this->path));
+
+    this->pathIndex = 0;
+    this->unk_5d = 0;
+    this->unk_63 = 0;
+
+    if (flags & MOVE_UNIT_FLAG_HIDE_ON_END)
+    {
+        this->flags |= MOVE_UNIT_FLAG_HIDE_ON_END;
+    }
+
+    if (flags & MOVE_UNIT_FLAG_UNK_11)
+    {
+        this->flags |= MOVE_UNIT_FLAG_UNK_11;
+    }
+
+    if (this->unk_5e != 0 && !(flags & MOVE_UNIT_FLAG_UNK_6) &&
+        func_02001de4(this->pUnit->xPos, this->pUnit->yPos, path))
+    {
+        if (!(flags & MOVE_UNIT_FLAG_UNK_5))
+        {
+            return;
+        }
+
+        this->ApplyPath();
+
+        if (!(flags & MOVE_UNIT_FLAG_END_ON_FINISH))
+        {
+            return;
+        }
+
+        this->End();
+        return;
+    }
+
+    this->flags |= MOVE_UNIT_FLAG_MOVING;
+
+    if (flags & MOVE_UNIT_FLAG_CAMERA_FOLLOW)
+    {
+        this->flags |= MOVE_UNIT_FLAG_CAMERA_FOLLOW;
+        gMapStateManager->camera->Scroll(this->pUnit->xPos, this->pUnit->yPos, 0, 0x20, 1);
+    }
+
+    if (flags & MOVE_UNIT_FLAG_UNK_6)
+    {
+        this->flags |= MOVE_UNIT_FLAG_UNK_6;
+    }
+
+    if (flags & MOVE_UNIT_FLAG_UNK_12)
+    {
+        this->flags |= MOVE_UNIT_FLAG_UNK_12;
+    }
+
+    if (flags & MOVE_UNIT_FLAG_KEEP_FACING)
+    {
+        this->flags |= MOVE_UNIT_FLAG_KEEP_FACING;
+    }
+
+    if (flags & MOVE_UNIT_FLAG_END_ON_FINISH)
+    {
+        this->flags |= MOVE_UNIT_FLAG_END_ON_FINISH;
+    }
+}
+
+void MoveUnit::StartMoveInstant(MapStateManager_08 * path, s32 flags)
+{
+    func_020a58b8(path, this->path, sizeof(this->path));
+
+    this->pathIndex = 0;
+    this->unk_5d = 0;
+    this->unk_63 = 0;
+
+    if (flags & MOVE_UNIT_FLAG_HIDE_ON_END)
+    {
+        this->flags |= MOVE_UNIT_FLAG_HIDE_ON_END;
+    }
+
+    if (this->unk_5e != 0 && !(flags & MOVE_UNIT_FLAG_UNK_6) &&
+        func_02001de4(this->pUnit->xPos, this->pUnit->yPos, path))
+    {
+        if (!(flags & MOVE_UNIT_FLAG_UNK_5))
+        {
+            return;
+        }
+
+        this->ApplyPath();
+
+        if (!(flags & MOVE_UNIT_FLAG_END_ON_FINISH))
+        {
+            return;
+        }
+
+        this->End();
+        return;
+    }
+
+    if ((flags & MOVE_UNIT_FLAG_UNK_6) && (flags & MOVE_UNIT_FLAG_CAMERA_FOLLOW))
+    {
+        gMapStateManager->camera->ScrollInstant(this->pUnit->xPos, this->pUnit->yPos, 0);
+    }
+
+    this->ApplyPath();
+
+    if ((flags & MOVE_UNIT_FLAG_UNK_6) && (flags & MOVE_UNIT_FLAG_CAMERA_FOLLOW))
+    {
+        gMapStateManager->camera->ScrollInstant(this->pUnit->xPos, this->pUnit->yPos, 0);
+    }
+
+    if (flags & MOVE_UNIT_FLAG_END_ON_FINISH)
+    {
+        this->End();
+    }
+}
+
+void MoveUnit::ResetPos(void)
+{
+    this->pUnit->SetPos(this->xFrom, this->yFrom);
+
+    this->xCur = this->xFrom;
+    this->yCur = this->yFrom;
+
+    if ((this->pUnit->force->id & 1) == 0)
+    {
+        this->direction = MOVE_DIR_LEFT;
+    }
+    else
+    {
+        this->direction = MOVE_DIR_RIGHT;
+    }
+
+    this->facing = func_0203f030(this->direction);
+    this->unk_60 = -1;
+    this->unk_61 = 0;
+}
+
+void MoveUnit::ResetFacing(void)
+{
+    if (this->unk_61 != 0)
+    {
+        this->unk_61 = 0;
+    }
+
+    this->facing = func_0203f030(this->direction);
+}
+
+s32 MoveUnit::PlayStepSound(s32 x, s32 y, BOOL first)
+{
+    s32 se;
+    s32 se2;
+    s32 frames;
+    s32 terrain;
+    s32 kind;
+    s32 pan;
+
+    kind = this->pUnit->pJobData->unk_4f;
+    terrain = gFE11Database->pTerrain[gMapStateManager->unk_828[x | y << 5]].unk_0d;
+
+    se = -1;
+    se2 = -1;
+    frames = 0;
+
+    switch (kind)
+    {
+        case MOVE_SOUND_HUMAN1:
+            switch (terrain)
+            {
+                case TERRAIN_SOUND_FLAT:
+                    se = SE_MAP_HUMAN1_FLAT1;
+                    frames = 18;
+                    break;
+
+                case TERRAIN_SOUND_WATER:
+                    se = SE_MAP_HUMAN1_WATER1;
+                    frames = 15;
+                    break;
+
+                case TERRAIN_SOUND_SAND:
+                    se = SE_MAP_HUMAN1_SAND1;
+                    frames = 15;
+                    break;
+
+                case TERRAIN_SOUND_WOOD:
+                    se = SE_MAP_HUMAN1_WOOD1;
+                    frames = 15;
+                    break;
+
+                case TERRAIN_SOUND_STONE:
+                    se = SE_MAP_HUMAN1_STON1;
+                    frames = 18;
+                    break;
+            }
+
+            break;
+
+        case MOVE_SOUND_HUMAN2:
+        case MOVE_SOUND_ARMOR:
+            switch (terrain)
+            {
+                case TERRAIN_SOUND_FLAT:
+                    se = SE_MAP_HUMAN2_FLAT1;
+                    frames = 24;
+                    break;
+
+                case TERRAIN_SOUND_WATER:
+                    se = SE_MAP_HUMAN2_WATER1;
+                    frames = 21;
+                    break;
+
+                case TERRAIN_SOUND_SAND:
+                    se = SE_MAP_HUMAN2_SAND1;
+                    frames = 24;
+                    break;
+
+                case TERRAIN_SOUND_WOOD:
+                    se = SE_MAP_HUMAN2_WOOD1;
+                    frames = 18;
+                    break;
+
+                case TERRAIN_SOUND_STONE:
+                    se = SE_MAP_HUMAN2_STON1;
+                    frames = 24;
+                    break;
+            }
+
+            if (kind == MOVE_SOUND_ARMOR)
+            {
+                se2 = SE_MAP_ARMOR1;
+                frames = 24;
+            }
+
+            break;
+
+        case MOVE_SOUND_HORSE1:
+            switch (terrain)
+            {
+                case TERRAIN_SOUND_FLAT:
+                    se = SE_MAP_HORSE1_FLAT1;
+                    break;
+
+                case TERRAIN_SOUND_WATER:
+                    se = SE_MAP_HORSE1_WATER1;
+                    break;
+
+                case TERRAIN_SOUND_SAND:
+                    se = SE_MAP_HORSE1_SAND1;
+                    break;
+
+                case TERRAIN_SOUND_WOOD:
+                    se = SE_MAP_HORSE1_WOOD1;
+                    break;
+
+                case TERRAIN_SOUND_STONE:
+                    se = SE_MAP_HORSE1_STON1;
+                    break;
+            }
+
+            frames = 27;
+            break;
+
+        case MOVE_SOUND_HORSE2:
+            switch (terrain)
+            {
+                case TERRAIN_SOUND_FLAT:
+                    se = SE_MAP_HORSE2_FLAT1;
+                    break;
+
+                case TERRAIN_SOUND_WATER:
+                    se = SE_MAP_HORSE2_WATER1;
+                    break;
+
+                case TERRAIN_SOUND_SAND:
+                    se = SE_MAP_HORSE2_SAND1;
+                    break;
+
+                case TERRAIN_SOUND_WOOD:
+                    se = SE_MAP_HORSE2_WOOD1;
+                    break;
+
+                case TERRAIN_SOUND_STONE:
+                    se = SE_MAP_HORSE2_STON1;
+                    break;
+            }
+
+            frames = 30;
+            break;
+
+        case MOVE_SOUND_PEGASUS:
+            se = SE_MAP_PEGASUS1;
+
+            if (first)
+            {
+                se2 = SE_MAP_PEGASUS_GLIDING1;
+            }
+
+            frames = 36;
+            break;
+
+        case MOVE_SOUND_DRAGON:
+            se = SE_MAP_DORAGON1;
+
+            if (first)
+            {
+                se2 = SE_MAP_DRAGON_GLIDING1;
+            }
+
+            frames = 36;
+            break;
+
+        case MOVE_SOUND_SHOOTER:
+            switch (terrain)
+            {
+                case TERRAIN_SOUND_FLAT:
+                    se = SE_MAP_SHOOTER1_FLAT1;
+                    break;
+
+                case TERRAIN_SOUND_SAND:
+                    se = SE_MAP_SHOOTER1_SAND1;
+                    break;
+
+                case TERRAIN_SOUND_WOOD:
+                    se = SE_MAP_SHOOTER1_WOOD1;
+                    break;
+
+                case TERRAIN_SOUND_STONE:
+                    se = SE_MAP_SHOOTER1_STON1;
+                    break;
+            }
+
+            frames = 60;
+            break;
+    }
+
+    if (this->pMovingMapSprite->unk_23 != 0)
+    {
+        frames = IntSys_Div(
+            frames * this->pMovingMapSprite->unk_23, gFE11Database->pJob[this->pMovingMapSprite->jid].unk_4c);
+    }
+
+    if (this->unk_66 > 0)
+    {
+        frames = IntSys_Div(frames * 100, this->unk_66);
+    }
+
+    if (this->IsHiddenAt(x, y))
+    {
+        return frames;
+    }
+
+    if (se != -1)
+    {
+        pan = func_ov000_021d6f7c(x * GetTileSize() - GetCameraX() + (GetTileSize() >> 1));
+
+        gSoundManager->unk_b0->vfunc_28(se, 0, pan);
+
+        if (se2 != -1)
+        {
+            gSoundManager->unk_b0->vfunc_28(se2, 0, pan);
+        }
+    }
+
+    return frames;
 }
