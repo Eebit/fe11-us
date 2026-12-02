@@ -3889,49 +3889,6 @@ EC void func_02051fc0(shop::Shop * proc)
     return;
 }
 
-EC void func_02051fec(shop::Shop * proc)
-{
-    struct ItemData * data;
-    s32 price;
-
-    data = data_02197564[proc->unk_44].unk_00;
-    price = data->uses != 0 ? data->price * data->uses : data->price;
-
-    if (func_020518d0()->HasSilverCard())
-    {
-        price >>= 1;
-    }
-
-    data_02197560 = TRUE;
-
-    if (proc->unk_38 == NULL || static_cast<u8>(proc->unk_38->items[4].id ? TRUE : FALSE))
-    {
-        if (CountConvoyItems() == 200)
-        {
-            Proc_Goto(proc, 9, 0);
-        }
-        else
-        {
-            AddNewItemToConvoy(data_02197564[proc->unk_44].unk_00);
-            data_02197564[proc->unk_44].TakeStock();
-            AddShopGold(-price);
-            gSoundManager->unk_b0->vfunc_28(SE_MAP_MONEY1, 0, 0);
-            Proc_Goto(proc, 10, 0);
-        }
-    }
-    else
-    {
-        proc->unk_38->AddItem(data_02197564[proc->unk_44].unk_00, 0);
-        proc->unk_38->EquipItem(-1);
-        data_02197564[proc->unk_44].TakeStock();
-        AddShopGold(-price);
-        gSoundManager->unk_b0->vfunc_28(SE_MAP_MONEY1, 0, 0);
-    }
-
-    DrawShopGold();
-    return;
-}
-
 EC void func_020523b0(shop::Shop * proc)
 {
     if (!IsBuyListSoldOut())
@@ -4015,39 +3972,6 @@ EC void func_02052640(shop::Shop * proc)
         Proc_Goto(proc, 17, 0);
     }
 
-    return;
-}
-
-EC void func_0205266c(shop::Shop * proc)
-{
-    struct Item * item;
-    u8 uses;
-    struct ItemData * data;
-    s32 price;
-
-    item = GetShopItem(proc->unk_44);
-    uses = item->uses;
-    data = item->GetData();
-    price = data->uses != 0 ? data->price * uses : data->price;
-
-    AddShopGold(price >> 1);
-    gSoundManager->unk_b0->vfunc_28(SE_MAP_MONEY1, 0, 0);
-
-    if (proc->unk_38 != NULL)
-    {
-        proc->unk_38->ClearItemAtSlot(proc->unk_44, TRUE);
-        proc->unk_38->CompactItems();
-        proc->unk_38->EquipItem(-1);
-    }
-    else
-    {
-        ConvoyRemoveItemAtIndex(data_0219758c[proc->unk_44]);
-
-        RefreshConvoyList();
-    }
-
-    data_02197560 = TRUE;
-    DrawShopGold();
     return;
 }
 
@@ -4310,31 +4234,6 @@ EC void func_020534cc(shop::Shop * proc)
     };
 
     StartChildMenu(new shop::ShopRefineYesNoMenu(), sShopRefineYesNoItems, proc, 1, 0);
-    return;
-}
-
-EC void func_020535a4(shop::Shop * proc)
-{
-    if (proc->unk_3c == 1)
-    {
-        AddShopGold(-GetRefinePrice());
-        gSoundManager->unk_b0->vfunc_28(SE_MAP_MONEY1, 0, 0);
-        ResetMoneyWindow();
-        DrawShopGold();
-        Proc_Goto(proc, 26, 0);
-        return;
-    }
-
-    if (func_020514a4())
-    {
-        gMapStateManager->inputHandler->HideButton(0);
-    }
-    else
-    {
-        func_020518d0()->unk_4c->func_020354a0();
-    }
-
-    Proc_Goto(proc, 29, 0);
     return;
 }
 
@@ -4937,16 +4836,6 @@ EC void func_02055200(UnkStruct_02197564 * a, UnkStruct_02197564 * b)
     *a = *b;
     *b = temp;
     return;
-}
-
-EC void func_02055224(struct Unit * unit, ProcPtr parent)
-{
-    new (Proc_StartBlocking(GetShopProcScript(), parent)) shop::Shop(unit, 1);
-}
-
-EC void func_02055ab0(struct Unit * unit, ProcPtr parent)
-{
-    new (Proc_StartBlocking(GetShopProcScript(), parent)) shop::Shop(unit, 2);
 }
 
 EC void func_0205633c(void)
