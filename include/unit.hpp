@@ -389,7 +389,7 @@ public:
     s32 GetSpawnY(void);
     void _0203db78(void);
     void _0203db94(s32);
-    static s32 _0203dbc0(void);
+    s32 _0203dbc0(void);
     s32 _0203dbd4(BOOL useMag, BOOL useRes);
     void _0203dd48(void);
     void _0203de10(void);
