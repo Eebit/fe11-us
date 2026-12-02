@@ -1,6 +1,8 @@
 #include "global.h"
 
+#include "unknown_data.h"
 #include "unknown_funcs.h"
+#include "unknown_types.hpp"
 
 #include "database.hpp"
 #include "item.hpp"
@@ -11,6 +13,15 @@
 
 EC void func_0203df78(struct Unit_unk_30 *);
 
+inline void Unit::AddGrowthPoints(u32 stat, s16 points)
+{
+    s8 gain;
+
+    this->unk_58[stat] += points;
+    gain = IntSys_Div(this->unk_58[stat], 100);
+    this->unk_50[stat] += gain;
+}
+
 void Unit::Init(s32 id)
 {
     this->unk_68 = id;
@@ -18,6 +29,76 @@ void Unit::Init(s32 id)
     this->next = NULL;
 
     this->Init();
+
+    return;
+}
+
+void Unit::InitFromPersonJob(struct PersonData * person, struct JobData * job, s32 level)
+{
+    s32 j;
+    s32 i;
+    s32 levels;
+    s32 growth;
+    s32 wlvl;
+    s32 difficulty;
+
+    this->pPersonData = person;
+    this->pJobData = job;
+
+    for (i = 0; i < UNIT_STAT_COUNT; i++)
+    {
+        levels = level - 1;
+
+        if (i != UNIT_STAT_DEF && i != UNIT_STAT_RES)
+        {
+            levels += data_02196f20->unk_199 * 3;
+        }
+
+        growth = 0;
+        growth += this->pPersonData->growths[i];
+        growth += this->pJobData->unk_18[i];
+
+        if (growth <= 0)
+        {
+            growth = 0;
+        }
+
+        this->AddGrowthPoints(i, growth * levels);
+
+        if (this->_0203dbc0() < IntSys_Mod(this->unk_58[i], 100))
+        {
+            this->unk_50[i]++;
+        }
+    }
+
+    difficulty = data_02196f20->unk_199;
+
+    if (difficulty >= 5)
+    {
+        wlvl = gFE11Database->pWeaponLevel[0];
+    }
+    else if (difficulty >= 3)
+    {
+        wlvl = gFE11Database->pWeaponLevel[1];
+    }
+    else
+    {
+        wlvl = difficulty >= 1 ? gFE11Database->pWeaponLevel[2] : 0;
+    }
+
+    if (wlvl != 0)
+    {
+        for (j = 0; j < 6; j++)
+        {
+            this->RaiseWeaponLevel(j, wlvl);
+        }
+    }
+
+    this->level = level;
+
+    this->hp = this->GetMaxHp();
+    this->state2 |= US_UNK_8;
+    this->unk_95 = 0xff;
 
     return;
 }
