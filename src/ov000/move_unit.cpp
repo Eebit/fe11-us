@@ -621,6 +621,23 @@ void MoveUnit::ApplyPath(void)
     }
 }
 
+BOOL MoveUnit::IsHiddenAt(s32 x, s32 y)
+{
+    u32 pos = x | y << 5;
+
+    if (gMapStateManager->tst(x, y))
+    {
+        return TRUE;
+    }
+
+    if (this->unk_5e != 0 && !TestFlag(gMapStateManager->unk_d30, pos))
+    {
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
 BOOL MoveUnit::UpdateMove(void)
 {
     s32 steps;
