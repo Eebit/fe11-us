@@ -7,6 +7,7 @@
 #include "hardware.hpp"
 #include "item.hpp"
 #include "map.hpp"
+#include "map_sprite.hpp"
 #include "proc_ex.hpp"
 #include "sound_manager.hpp"
 #include "unit.hpp"
@@ -25,32 +26,6 @@ EC struct PersonData * GetPersonByPidStr(char *);
 EC struct ItemData * GetItemByIidStr(char *);
 EC s32 GetJobDBIndex(struct JobData *);
 EC void StartSoundWaitTo_02017518(void *, void *, s32, s32, s32);
-
-struct MovingMapSprite
-{
-    /* 00 */ void * frames[6];
-    /* 18 */ u32 imgAddr;
-    /* 1C */ u32 palAddr;
-    /* 20 */ u16 jid;
-    /* 22 */ u8 unk_22;
-    /* 23 */ u8 unk_23;
-    /* 24 */ s8 animId;
-    /* 25 */ s8 frame;
-    /* 26 */ s8 prevAnimId;
-    /* 27 */ s8 prevFrame;
-    /* 28 */ u32 timer;
-
-    MovingMapSprite(s32, s32, s32, s32);
-    ~MovingMapSprite();
-
-    s32 DrawSpriteExt(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-    void DrawSprite(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-    void StartFlash(s32 arg1, s32 arg2);
-    s32 func_0203f6a0(void);
-    void UpdateJid(s32 arg1);
-    void func_0203f8a0(s32 arg1);
-    void Free(void);
-};
 
 class MapBattle_38;
 class MapBattle_3C;

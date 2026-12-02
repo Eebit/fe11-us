@@ -5,6 +5,7 @@
 #include "hardware.hpp"
 #include "map.hpp"
 #include "map_object.hpp"
+#include "map_sprite.hpp"
 #include "sound_manager.hpp"
 #include "unit.hpp"
 #include "unknown_data.h"
@@ -20,23 +21,6 @@ EC struct Proc * func_ov000_021ccaf8(Unit *, struct JobData *, ProcPtr);
 EC struct Proc * StartMapEffectQuake(s32, ProcPtr, s32);
 EC struct Proc * func_ov000_021d3b00(Unit *, ProcPtr, s32, s32);
 EC void func_ov000_021d4004(s32, s32);
-
-struct MovingMapSprite
-{
-    /* 00 */ void * frames[6];
-    /* 18 */ u32 imgAddr;
-    /* 1C */ u32 palAddr;
-    /* 20 */ u16 jid;
-    /* 22 */ u8 unk_22;
-    /* 23 */ u8 unk_23;
-    /* 24 */ s8 animId;
-    /* 25 */ s8 frame;
-    /* 26 */ s8 prevAnimId;
-    /* 27 */ s8 prevFrame;
-    /* 28 */ u32 timer;
-
-    void func_0203f8a0(s32 arg1);
-};
 
 struct CpuSeqData
 {

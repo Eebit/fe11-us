@@ -667,7 +667,7 @@ EC void func_ov000_021a8650(void)
 
 EC void func_ov000_021a48b0(u32 arg_0);
 EC void func_ov000_021b9660(MapStateManager_14 *, u32);
-EC void func_ov000_021baafc(MapStateManager_14_00 *, Unit *, BOOL);
+EC void func_ov000_021baafc(MapSpriteMgr *, Unit *, BOOL);
 
 EC void func_ov000_021a8868(void)
 {
