@@ -84,8 +84,6 @@ extern u16 Sprite_64x32[];
 extern u16 Sprite_16x16[];
 EC void func_020b6e08(char *, char *);
 EC void StartTalk(char *, ProcPtr, s32);
-EC void AddNewItemToConvoy(struct ItemData * itemData);
-EC void ConvoyRemoveItemAtIndex(s32 index);
 EC s32 func_020529b4(s16 * entry);
 EC void func_020529e4(s16 * list, s32 count, s32 (*getKey)(s16 *));
 EC void func_020529fc(s16 * list, s32 left, s32 right, s32 (*getKey)(s16 *));
@@ -169,14 +167,6 @@ struct UnkStruct_02197564
 
         return TRUE;
     }
-
-    inline void TakeStock(void)
-    {
-        if (unk_04 != 0)
-        {
-            data_02196f0c->valueMgr->SetByName((char *)unk_04, data_02196f0c->valueMgr->GetByName((char *)unk_04) - 1);
-        }
-    }
 };
 
 EC s32 func_020550f8(UnkStruct_02197564 * entry);
@@ -210,7 +200,6 @@ static inline u8 IsSameParam(s32 base, s32 value);
 static inline s32 GetRefinePrice(void);
 static inline void LoadShopWindowOutsideMap(void);
 inline void LoadShopMenuRect(Menu * menu);
-static inline void AddShopGold(s32 amount);
 inline void DrawShopGoldTo(s32 bg);
 static inline void DrawShopGold(void);
 static inline void RefreshConvoyList(void);
@@ -752,21 +741,6 @@ inline void LoadShopMenuRect(Menu * menu)
     {
         func_02011a30("menusally.rect", tilemap + 0x10B, (u16)menu->unk_1c, (u16)menu->unk_20);
         menu->unk_35 = 9;
-    }
-}
-
-static inline void AddShopGold(s32 amount)
-{
-    s32 gold;
-
-    gold = data_02196f20->unk_190 + amount;
-    if (gold > 999999)
-    {
-        data_02196f20->unk_190 = 999999;
-    }
-    else
-    {
-        data_02196f20->unk_190 = gold;
     }
 }
 
