@@ -5998,46 +5998,6 @@ EC void func_ov000_021b9978(void *);
 // EC ??? func_ov000_021ba598
 // EC ??? func_ov000_021ba63c
 // EC ??? func_ov000_021ba724
-// EC ??? func_ov000_021ba9a8
-// EC ??? func_ov000_021ba9cc
-// EC ??? func_ov000_021ba9ec
-// EC ??? func_ov000_021baab8
-// EC ??? func_ov000_021baafc
-EC void func_ov000_021bab40(void *, struct Unit *);
-// EC ??? func_ov000_021babd0
-// EC ??? func_ov000_021babf4
-// EC ??? func_ov000_021bac64
-// EC ??? func_ov000_021bac70
-// EC ??? func_ov000_021bad78
-// EC ??? func_ov000_021bb098
-// EC ??? func_ov000_021bb1d8
-EC struct MoveUnit * func_ov000_021bb210(void *, struct Unit *);
-EC s32 func_ov000_021bb248(void *);
-// EC ??? func_ov000_021bb2c0
-EC void func_ov000_021bb318(void *);
-// EC ??? func_ov000_021bb390
-EC struct MoveUnit * func_ov000_021bb4c8(void *);
-// EC ??? func_ov000_021bb518
-// EC ??? func_ov000_021bb560
-EC BOOL func_ov000_021bb5d4(void *, s32, s32);
-// EC ??? func_ov000_021bb67c
-// EC ??? func_ov000_021bb6cc
-EC void func_ov000_021bb734(struct MoveUnit *, struct Unit *, BOOL);
-EC void func_ov000_021bb8ac(struct MoveUnit *, s32);
-EC void func_ov000_021bb944(struct MoveUnit *);
-// EC ??? func_ov000_021bba30
-// EC ??? func_ov000_021bbb5c
-// EC ??? func_ov000_021bbbb4
-// EC ??? func_ov000_021bc064
-// EC ??? func_ov000_021bc100
-// EC ??? func_ov000_021bc120
-// EC ??? func_ov000_021bc140
-// EC ??? func_ov000_021bc158
-EC void func_ov000_021bc2b8(struct MoveUnit *, void *, s32);
-EC void func_ov000_021bc42c(struct MoveUnit *, void *, s32);
-EC void func_ov000_021bc540(void *);
-EC void func_ov000_021bc5a8(void *);
-// EC ??? func_ov000_021bc5d0
 EC void func_ov000_021bc994(void *, s32, s32, s32);
 EC void func_ov000_021bc9e4(void *);
 // EC ??? func_ov000_021bca00

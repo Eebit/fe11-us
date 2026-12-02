@@ -80,7 +80,7 @@ void Event::func_0204745c(void)
 
     if (gMapStateManager != NULL)
     {
-        func_ov000_021bb318(gMapStateManager->unk_14->unk_00);
+        gMapStateManager->unk_14->unk_00->_021bb318();
     }
 
     return;

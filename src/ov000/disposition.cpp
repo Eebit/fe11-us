@@ -135,17 +135,6 @@ struct DisposGroupProcessor
     void func_ov000_021db1f4(void);
 };
 
-struct TMP
-{
-    STRUCT_PAD(0x00, 0x54);
-    u16 unk_54;
-    STRUCT_PAD(0x56, 0x68);
-    u32 unk_68;
-};
-
-EC struct TMP * func_ov000_021bb4c8(void *);
-EC struct TMP * func_ov000_021bb210(void *, struct Unit *);
-
 EC s32 GetPersonDBIndex(struct PersonData *);
 
 EC void func_02039ff8(struct Unit *, Spawn *);
@@ -157,8 +146,6 @@ extern struct UnkStruct_02196f0c * data_02196f0c;
 EC BOOL FindUnitByPidAndFaction(s32, s32);
 
 EC BOOL IsLinkArena(void);
-
-EC BOOL func_ov000_021bb5d4(void *, s32, s32);
 
 EC void func_0204bf74(void);
 
@@ -193,28 +180,15 @@ static inline BOOL BoundsCheck(s32 param_1, s32 param_2)
     return FALSE;
 }
 
-EC BOOL func_ov000_021baafc(void *, struct Unit *, BOOL);
-
 EC void func_ov000_021a3974(void *, s32);
 EC void func_ov000_021a340c(void);
 EC void func_ov000_021a35a0(void);
 
 EC s32 IntSys_Div(s32, s32);
 
-EC BOOL func_ov000_021baafc(void *, struct Unit *, BOOL);
-
-EC s32 func_ov000_021bb518(void *);
-EC s32 func_ov000_021bb560(void *);
-
-EC void func_ov000_021bb944(void);
-
 EC void func_02001ca0(void *, s8, s8, s8, s8);
-EC void func_ov000_021bb734(void *, struct Unit *, BOOL);
-EC void func_ov000_021bc2b8(void *, void *, s32);
 
 EC BOOL func_020252fc(void);
-
-EC BOOL func_ov000_021baafc(void *, struct Unit *, BOOL);
 
 EC void func_ov000_021a340c(void);
 EC void func_ov000_021a36e0(void);
@@ -528,7 +502,7 @@ BOOL DisposGroupProcessor::func_ov000_021da088(s32 x, s32 y)
         }
     }
 
-    return func_ov000_021bb5d4(gMapStateManager->unk_14->unk_00, x, y) != 0;
+    return gMapStateManager->unk_14->unk_00->IsMoveUnitAt(x, y) != 0;
 }
 
 EC void DisposGroupProcessor::func_ov000_021da0fc(s32 index)
@@ -898,7 +872,7 @@ void DisposGroupProcessor::func_ov000_021da8f4(void)
 
             if ((this->flags & 1) != 0)
             {
-                func_ov000_021baafc(gMapStateManager->unk_14->unk_00, unit, 1);
+                gMapStateManager->unk_14->unk_00->LoadUnitSprite(unit, 1);
 
                 unit->SetPos(it->xPos, it->yPos);
                 unit->alpha = 0x1f;
@@ -1038,7 +1012,7 @@ void DisposGroupProcessor::func_ov000_021dac48(void)
 
         unit = GetUnit(it->unitId);
 
-        if (func_ov000_021baafc(gMapStateManager->unk_14->unk_00, unit, 0))
+        if (gMapStateManager->unk_14->unk_00->LoadUnitSprite(unit, 0))
         {
             this->proc->unk_40++;
         }
@@ -1084,7 +1058,7 @@ void DisposGroupProcessor::func_ov000_021dad04(void)
 
     if (this->unk_1e != 0)
     {
-        if (this->unk_1e <= func_ov000_021bb518(gMapStateManager->unk_14->unk_00))
+        if (this->unk_1e <= gMapStateManager->unk_14->unk_00->CountFree())
         {
             bVar1 = 1;
         }
@@ -1092,7 +1066,7 @@ void DisposGroupProcessor::func_ov000_021dad04(void)
         this->unk_1e = 0;
     }
 
-    if (!func_ov000_021bb560(gMapStateManager->unk_14->unk_00))
+    if (!gMapStateManager->unk_14->unk_00->_021bb560())
     {
         this->unk_1e = 0;
         bVar1 = TRUE;
@@ -1144,31 +1118,31 @@ void DisposGroupProcessor::func_ov000_021dad04(void)
 
             if (bVar1)
             {
-                struct TMP * iVar7 = func_ov000_021bb4c8(gMapStateManager->unk_14->unk_00);
+                MoveUnit * iVar7 = gMapStateManager->unk_14->unk_00->GetFreeMoveUnit();
 
                 if (iVar7 != NULL)
                 {
                     state->flags |= 8;
                     spawn->func_ov000_021d9bb0(unit->pJobData, unit->xPos, unit->yPos, 2);
                     func_02001ca0(gMapStateManager->unk_08, unit->xPos, unit->yPos, state->xPos, state->yPos);
-                    func_ov000_021bb734(iVar7, unit, 1);
+                    iVar7->Init(unit, 1);
                     iVar7->unk_68 = 0x1000;
-                    func_ov000_021bc2b8(iVar7, gMapStateManager->unk_08, 0x800);
+                    iVar7->StartMove(gMapStateManager->unk_08, 0x800);
                 }
             }
         }
 
         if ((state->flags & 8) != 0)
         {
-            struct TMP * iVar7 = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+            MoveUnit * iVar7 = gMapStateManager->unk_14->unk_00->GetMoveUnit(unit);
 
-            if ((iVar7 == NULL) || ((!(iVar7->unk_54 & 1) ? TRUE : FALSE) & 0xFF))
+            if ((iVar7 == NULL) || ((!(iVar7->flags & 1) ? TRUE : FALSE) & 0xFF))
             {
                 unit->state2 &= ~US_NOT_PRESENT;
 
                 if (iVar7 != 0)
                 {
-                    func_ov000_021bb944();
+                    iVar7->End();
                 }
 
                 state->flags &= ~8;
@@ -1256,7 +1230,7 @@ void DisposGroupProcessor::func_ov000_021db160(void)
             continue;
         }
 
-        func_ov000_021baafc(gMapStateManager->unk_14->unk_00, GetUnit(it->unitId), 1);
+        gMapStateManager->unk_14->unk_00->LoadUnitSprite(GetUnit(it->unitId), 1);
     }
 
     return;
@@ -1265,6 +1239,7 @@ void DisposGroupProcessor::func_ov000_021db160(void)
 void DisposGroupProcessor::func_ov000_021db1f4(void)
 {
     SpawnState * it;
+    MoveUnit * mu;
     s32 i;
 
     it = this->spawnStates;
@@ -1295,10 +1270,10 @@ void DisposGroupProcessor::func_ov000_021db1f4(void)
                 }
             }
 
-            if (((it->flags & 8) != 0) && (func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit) != 0))
+            if (((it->flags & 8) != 0) && ((mu = gMapStateManager->unk_14->unk_00->GetMoveUnit(unit)) != 0))
             {
                 unit->state2 &= ~US_NOT_PRESENT;
-                func_ov000_021bb944();
+                mu->End();
                 it->flags &= ~8;
                 it->flags |= 0x10;
 
