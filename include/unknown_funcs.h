@@ -1820,8 +1820,8 @@ EC void func_02039f40(char *, s32);
 // EC ??? func_02039f88
 // EC ??? func_02039fb8
 // EC ??? _ZN4Unit4InitEl
-// EC ??? func_02039ff8
-EC void func_0203a728(struct Unit *, struct PersonData *, struct JobData *, s32);
+// EC ??? _ZN4Unit13InitFromSpawnEP5Spawn
+// EC ??? _ZN4Unit17InitFromPersonJobEP10PersonDataP7JobDatal
 // EC ??? _ZN4Unit17InitFromPersonJobEP10PersonDataP7JobData
 EC void _ZN4Unit4InitEv(struct Unit *);
 // EC ??? _ZN4Unit4CopyEPS_

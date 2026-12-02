@@ -87,6 +87,7 @@ enum
 
 class Unit;
 struct PersonData;
+struct Spawn;
 
 struct SupportData
 {
@@ -312,6 +313,8 @@ public:
     Unit() {};
 
     void Init(s32 id);
+    void InitFromSpawn(struct Spawn * spawn);
+    void InitFromPersonJob(struct PersonData * person, struct JobData * job, s32 level);
     void InitFromPersonJob(struct PersonData * person, struct JobData * job);
     void Init(void);
     Unit * Copy(Unit *);
