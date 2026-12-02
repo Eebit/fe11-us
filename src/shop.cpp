@@ -12,6 +12,7 @@
 #include "unknown_types.h"
 #include "unknown_types.hpp"
 #include "button.hpp"
+#include "event.hpp"
 #include "map.hpp"
 #include "font.hpp"
 #include "face.hpp"
@@ -59,43 +60,21 @@ class ShopWhoMenu;
 } // namespace shop
 
 EC shop::Shop * func_020518d0(void);
-EC struct WirelessSettings_00_348 * func_02068ae4(void);
 EC s32 func_02041294(s32, struct WirelessSettings_00_348 *, s32, s32, s32, s32, s32, s32);
 EC void StartChildMenu(Menu * menu, MenuItem ** menuItems, ProcPtr parent, u32 param_4, u8 param_5);
-EC s32 CountConvoyItems(void);
 EC void func_02053bfc(shop::Shop * proc);
 EC void func_02053c38(shop::Shop * proc);
-EC void UnlockMenu(Menu * menu);
-EC void LockMenu(Menu * menu);
 EC void func_02031594(menu::ScrollMenu *, menu::ScrollMenuItem *, s32, s32, s32, ProcPtr, s32);
-EC void func_02033fd8(s32);
-EC BOOL func_0204151c(void);
-extern struct UnkStruct_02196f0c * data_02196f0c;
-EC void func_020356c8(s32);
-EC void func_020356dc(s32);
-EC void func_02011a30(char *, u16 *, u32, u32);
-EC struct Unit * GetLeaderUnitForFaction(s32 factionId);
 EC void func_020113d0(u16 * dst, u32 tile, u32 pal);
-EC void func_020208b0(s32, s32, s32 *, s32 *);
 EC BOOL func_020514dc(void);
 EC void func_02051964(shop::Shop * proc);
 EC void func_020518e4(shop::Shop * proc, char * label, s32 unk);
-extern u16 Sprite_64x32[];
-extern u16 Sprite_16x16[];
 EC void func_020b6e08(char *, char *);
-EC void StartTalk(char *, ProcPtr, s32);
 EC s32 func_020529b4(s16 * entry);
 EC void func_020529e4(s16 * list, s32 count, s32 (*getKey)(s16 *));
 EC void func_020529fc(s16 * list, s32 left, s32 right, s32 (*getKey)(s16 *));
 EC void func_02052ad4(s16 * a, s16 * b);
-EC s32 func_02034008(s32);
-EC void func_02033fe8(void);
-EC void func_020316a8(s32, s32, s32, s32, s32);
-EC Menu * func_0202ff8c(ProcMenu * proc);
-EC void func_02033f88(s32);
 EC void StartSoundWaitTo_02017518(SoundHandle *, SoundHandle *, s32, s32, s32);
-EC Menu * func_0202ffb4(ProcPtr proc);
-EC BOOL func_02034030(s32);
 EC void func_02051a60(shop::Shop * proc);
 EC void func_02051c1c(shop::Shop * proc);
 EC void func_02051cd8(shop::Shop * proc);
@@ -120,28 +99,14 @@ EC void func_020534cc(shop::Shop * proc);
 EC void func_020535a4(shop::Shop * proc);
 EC void func_02053a58(shop::Shop * proc);
 EC void func_02053aac(shop::Shop * proc);
-EC char * func_0203802c(struct ItemData *);
 EC void func_02069d74(shop::Shop *, char *, Button *);
-EC void func_0204b3d4(ProcPtr);
-EC void func_0204b40c(ProcPtr);
-EC void func_020111a4(u16 * dst, s32 w, s32 h, s32 scaleX, s32 scaleY);
 EC void func_0201122c(u16 * src, u16 * dst, s32 w, s32 h, s32 scaleX, s32 scaleY, s32 param_7, s32 param_8);
-EC Menu * func_0202ffd8(ProcPtr proc);
-EC void func_0202ab44(u16 * dst, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5, u32 arg6);
-EC void func_0202fd1c(Menu * menu, s32 param_2, s32 param_3);
 EC void func_01ff9948(u8);
-EC void func_0202a68c(void *, u32);
-EC void func_0202a6a8(s32, s32);
-extern u16 Sprite_8x8[];
-EC void func_02039854(struct ItemData *, s32, s32, s32, s32, s32);
 EC void func_02051858(s32);
 EC void func_020515c0(ProcPtr parent, s32 unk1, s32 unk2, s32 unk3);
 EC void func_02033efc(menu::ScrollMenu * menu);
-EC u16 * GetSmallFaceSprite(void);
-EC void * func_02037f88(struct PersonData * pPerson, struct Unit * pUnit);
 EC s32 func_02032f6c(menu::ScrollMenu *, s32);
 EC s32 func_02032f94(menu::ScrollMenu *, s32);
-EC void func_02010d98(u16 *, s32, u32, u32);
 
 struct UnkStruct_02197564
 {

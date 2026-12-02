@@ -93,7 +93,7 @@ EC char * func_02008ae4(char **);
 // EC ??? func_0200a618
 // EC ??? func_0200aaf0
 // EC ??? func_0200ab0c
-// EC ??? StartTalk
+EC void StartTalk(char *, ProcPtr, s32);
 // EC ??? IsTalkActive
 // EC ??? IsTalkFlag5Clear
 // EC ??? _ZN4TalkD0Ev

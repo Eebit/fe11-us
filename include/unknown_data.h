@@ -3247,9 +3247,9 @@ extern u16 Sprite_32x16[];
 // extern ??? Sprite_32x8
 // extern ??? Sprite_32x32
 // extern ??? Sprite_64x64
-// extern ??? Sprite_16x16
-// extern ??? Sprite_8x8
-// extern ??? Sprite_64x32
+extern u16 Sprite_16x16[];
+extern u16 Sprite_8x8[];
+extern u16 Sprite_64x32[];
 // extern ??? Sprite_8x16
 // extern ??? data_027e0058
 // extern ??? data_027e0078

@@ -29,6 +29,9 @@ struct BGCtrl;
 struct MapStateManager_14;
 struct PersonData;
 struct UnkStruct_02006604;
+struct Menu;
+struct ProcMenu;
+struct WirelessSettings_00_348;
 
 EXTERN_C
 
@@ -295,7 +298,7 @@ EC void func_02006e38(void *, char *, s32, s32);
 // EC ??? func_02007694
 EC void InitFaceInfo(void);
 // EC ??? GetLocalizedName
-// EC ??? GetSmallFaceSprite
+EC u16 * GetSmallFaceSprite(void);
 // EC ??? _ZN4Face6GetFidEv
 // EC ??? _ZN4Face7GetNameEv
 // EC ??? _ZN4Face9GetSpriteEv
@@ -395,7 +398,7 @@ EC void func_02010f98(u16 *, u16, u16);
 // EC ??? func_02010fdc
 // EC ??? func_02011078
 // EC ??? func_020110a8
-// EC ??? func_020111a4
+EC void func_020111a4(u16 * dst, s32 w, s32 h, s32 scaleX, s32 scaleY);
 // EC ??? func_0201122c
 // EC ??? func_020113d0
 // EC ??? func_02011408
@@ -410,7 +413,7 @@ EC void LoadFileWithOffset(char *, u16 *, s32, s32);
 EC void func_0201177c(char *, u32);
 EC void * LoadUncompressedFile(char *, s32);
 EC void * LoadCompressedFile(char *, BOOL);
-// EC ??? func_02011a30
+EC void func_02011a30(char *, u16 *, u32, u32);
 EC void func_02011a70(char *, u32, u32, u32);
 // EC ??? func_02011ab4
 // EC ??? func_02011bac
@@ -1074,7 +1077,7 @@ EC void func_0202079c(s32, s32, s32, s32, u8);
 // EC ??? func_02020824
 EC s32 IntSys_Div(s32, s32);
 EC s32 IntSys_Mod(s32, s32); // IntSys_Mod
-// EC ??? func_020208b0
+EC void func_020208b0(s32, s32, s32 *, s32 *);
 // EC ??? func_02020914
 // EC ??? func_02020954
 // EC ??? func_02020994
@@ -1378,10 +1381,10 @@ EC void func_02025344(void);
 // EC ??? func_0202a5f8
 // EC ??? func_0202a614
 // EC ??? func_0202a66c
-// EC ??? func_0202a68c
-// EC ??? func_0202a6a8
+EC void func_0202a68c(void *, u32);
+EC void func_0202a6a8(s32, s32);
 // EC ??? func_0202a718
-// EC ??? func_0202ab44
+EC void func_0202ab44(u16 * dst, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5, u32 arg6);
 // EC ??? func_0202ad68
 // EC ??? func_0202b014
 // EC ??? func_0202b1e4
@@ -1507,7 +1510,7 @@ EC void func_0202b688(void *, u32, u32, u32);
 // EC ??? StartMenu
 // EC ??? StartChildMenu
 // EC ??? func_0202fc30
-// EC ??? func_0202fd1c
+EC void func_0202fd1c(struct Menu * menu, s32 param_2, s32 param_3);
 // EC ??? func_0202fe14
 // EC ??? func_0202fe4c
 // EC ??? func_0202fe88
@@ -1515,14 +1518,14 @@ EC void func_0202b688(void *, u32, u32, u32);
 // EC ??? func_0202febc
 // EC ??? func_0202fef8
 // EC ??? func_0202ff08
-// EC ??? LockMenu
-// EC ??? UnlockMenu
+EC void LockMenu(struct Menu * menu);
+EC void UnlockMenu(struct Menu * menu);
 // EC ??? IsMenuLocked
 // EC ??? func_0202ff50
 // EC ??? IsMenuActive
-// EC ??? func_0202ff8c
-// EC ??? func_0202ffb4
-// EC ??? func_0202ffd8
+EC struct Menu * func_0202ff8c(struct ProcMenu * proc);
+EC struct Menu * func_0202ffb4(ProcPtr proc);
+EC struct Menu * func_0202ffd8(ProcPtr proc);
 // EC ??? _ZN9SplitMenu8vfunc_b0EP13MenuItemStatell
 // EC ??? _ZN9SplitMenu8vfunc_08Ev
 // EC ??? _ZN9SplitMenu8vfunc_0cEv
@@ -1581,7 +1584,7 @@ EC void _ZN6DialogC2Ev(void *);
 // EC ??? func_02031594
 // EC ??? func_0203169c
 // EC ??? func_020316a4
-// EC ??? func_020316a8
+EC void func_020316a8(s32, s32, s32, s32, s32);
 // EC ??? func_020317e8
 // EC ??? func_02031944
 // EC ??? func_02031a70
@@ -1652,15 +1655,15 @@ EC void _ZN6DialogC2Ev(void *);
 // EC ??? func_02033f0c
 // EC ??? func_02033f54
 // EC ??? func_02033f74
-// EC ??? func_02033f88
+EC void func_02033f88(s32);
 // EC ??? func_02033f98
 // EC ??? func_02033fb4
 // EC ??? func_02033fc4
-// EC ??? func_02033fd8
-// EC ??? func_02033fe8
+EC void func_02033fd8(s32);
+EC void func_02033fe8(void);
 // EC ??? func_02033ff8
-// EC ??? func_02034008
-// EC ??? func_02034030
+EC s32 func_02034008(s32);
+EC BOOL func_02034030(s32);
 // EC ??? func_02034054
 // EC ??? func_020340d8
 // EC ??? func_020340e0
@@ -1701,8 +1704,8 @@ EC void func_02034c44(s32, s32, s32);
 EC void func_020355e4(void);
 EC void func_0203565c(void *, u32, s32);
 // EC ??? func_02035694
-// EC ??? func_020356c8
-// EC ??? func_020356dc
+EC void func_020356c8(s32);
+EC void func_020356dc(s32);
 // EC ??? func_02035700
 // EC ??? func_02035724
 // EC ??? func_02035754
@@ -1767,12 +1770,12 @@ EC void * func_02037c9c(char * str);
 // EC ??? GetPersonDBIndex
 EC char * func_02037eb8(struct PersonData *);
 EC char * GetFidFor(struct PersonData *, struct Unit *);
-// EC ??? func_02037f88
+EC void * func_02037f88(struct PersonData * pPerson, struct Unit * pUnit);
 EC s32 GetJobDBIndex(struct JobData *);
 // EC ??? func_02037fc8
 EC s32 GetJobMaxLevel(struct JobData *);
 EC s32 GetItemDBIndex(struct ItemData *);
-// EC ??? func_0203802c
+EC char * func_0203802c(struct ItemData *);
 // EC ??? func_02038060
 // EC ??? func_0203807c
 // EC ??? GetMapDBIndex
@@ -1808,7 +1811,7 @@ EC s32 func_02039088(struct Unit * unit, int b, int c, int d, int e, u8 f, int g
 // EC ??? func_02039400
 // EC ??? func_0203944c
 // EC ??? func_0203983c
-// EC ??? func_02039854
+EC void func_02039854(struct ItemData *, s32, s32, s32, s32, s32);
 // EC ??? func_02039d4c
 EC char * GetText(char *);
 // EC ??? func_02039e4c
@@ -1965,7 +1968,7 @@ EC u8 GetAnimFrameCount(s32 animId);
 // EC ??? _ZN9UnitFlash4LoopEv
 EC void InitUnits(void);
 EC void ResetAllForces(void);
-// EC ??? GetLeaderUnitForFaction
+EC struct Unit * GetLeaderUnitForFaction(s32 factionId);
 // EC ??? func_0203fc20
 EC void func_0203fc88(void);
 EC struct Unit * func_0203fcb8(s32);
@@ -2006,7 +2009,7 @@ EC void ClearConvoyItems(void);
 EC void AddItemToConvoy(struct Item *);
 // EC ??? AddNewItemToConvoy
 // EC ??? ConvoyRemoveItemAtIndex
-// EC ??? CountConvoyItems
+EC s32 CountConvoyItems(void);
 // EC ??? SaveConvoy
 // EC ??? LoadConvoy
 EC void func_020411e8(void);
@@ -2014,7 +2017,7 @@ EC void func_02041234(void);
 // EC ??? func_02041294
 EC void func_02041458(void);
 // EC ??? func_020414e0
-// EC ??? func_0204151c
+EC BOOL func_0204151c(void);
 // EC ??? func_02041590
 // EC ??? func_02041644
 // EC ??? func_0204170c
@@ -3005,7 +3008,7 @@ EC void func_02067510(ProcPtr);
 // EC ??? func_02068978
 // EC ??? func_02068994
 // EC ??? func_02068adc
-// EC ??? func_02068ae4
+EC struct WirelessSettings_00_348 * func_02068ae4(void);
 // EC ??? func_02068af4
 // EC ??? func_02068b14
 // EC ??? func_02068b68
