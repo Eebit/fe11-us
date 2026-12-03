@@ -1629,9 +1629,10 @@ EC void func_ov000_021c2cc8(s32 amount, ProcPtr parent)
     return;
 }
 
-/* NONMATCHING */
 EC void StartWeaponBrokePopupMaybe(struct Unit * unit, struct ItemData * item, ProcPtr parent)
 {
+    s32 uses;
+
     if (data_ov000_021e3320[unit->force->id] != 1)
     {
         return;
@@ -1642,7 +1643,9 @@ EC void StartWeaponBrokePopupMaybe(struct Unit * unit, struct ItemData * item, P
         return;
     }
 
-    if (item->uses <= 1)
+    uses = item->uses;
+
+    if (uses <= 1)
     {
         return;
     }
