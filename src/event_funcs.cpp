@@ -4,6 +4,7 @@
 #include "event.hpp"
 #include "hardware.hpp"
 #include "map.hpp"
+#include "map_item_menu.hpp"
 #include "map_object.hpp"
 #include "sound_manager.hpp"
 #include "unit.hpp"

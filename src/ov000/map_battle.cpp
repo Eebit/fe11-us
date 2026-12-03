@@ -7,6 +7,7 @@
 #include "hardware.hpp"
 #include "item.hpp"
 #include "map.hpp"
+#include "map_item_menu.hpp"
 #include "proc_ex.hpp"
 #include "sound_manager.hpp"
 #include "unit.hpp"
@@ -1558,10 +1559,6 @@ void onbat::MapBattle::_021cc6b8(void)
 
 EC void func_0203ce08(struct Unit *, s32, BOOL);
 EC void func_ov000_021a820c(void);
-
-EC void func_ov000_021c2c60(Unit *, Item *);
-EC void func_ov000_021c2ab0(Unit *, Item *, void *);
-EC void StartWeaponBrokePopupMaybe(Unit *, struct ItemData *, ProcPtr);
 
 void onbat::MapBattle::HandleItemDrop(void)
 {

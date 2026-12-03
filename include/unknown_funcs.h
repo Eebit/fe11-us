@@ -1775,8 +1775,8 @@ EC s32 GetJobDBIndex(struct JobData *);
 // EC ??? func_02037fc8
 EC s32 GetJobMaxLevel(struct JobData *);
 EC s32 GetItemDBIndex(struct ItemData *);
-// EC ??? func_0203802c
-// EC ??? func_02038060
+EC char * func_0203802c(struct ItemData *);
+EC char * func_02038060(struct ItemData *);
 // EC ??? func_0203807c
 // EC ??? GetMapDBIndex
 // EC ??? func_0203812c
@@ -6229,84 +6229,7 @@ EC void StartUnitMenu(ProcPtr);
 // EC ??? _ZN3map8UnitMenu8vfunc_00Ev
 // EC ??? _ZN3map8UnitMenuD1Ev
 // EC ??? _ZN3map8UnitMenuD0Ev
-// EC ??? func_ov000_021c1e18
-// EC ??? func_ov000_021c1ea8
-// EC ??? func_ov000_021c213c
-// EC ??? func_ov000_021c2174
-// EC ??? func_ov000_021c21e0
-// EC ??? func_ov000_021c25e0
-// EC ??? func_ov000_021c25f8
-EC void func_ov000_021c266c(ProcPtr, s32, struct Unit *);
-// EC ??? func_ov000_021c27a8
-// EC ??? func_ov000_021c28d0
-// EC ??? func_ov000_021c2960
-// EC ??? func_ov000_021c2a24
-// EC ??? func_ov000_021c2ab0
-EC void func_ov000_021c2c38(struct Unit *, s32, struct Event *);
-// EC ??? func_ov000_021c2c60
-EC void func_ov000_021c2ca0(struct Unit *, s32);
-EC void func_ov000_021c2cc8(s32 a0, struct Event * a1);
-// EC ??? StartWeaponBrokePopupMaybe
-// EC ??? func_ov000_021c2e6c
-// EC ??? func_ov000_021c2eb8
-// EC ??? func_ov000_021c2f90
-// EC ??? func_ov000_021c3060
-// EC ??? func_ov000_021c3118
-// EC ??? func_ov000_021c319c
-// EC ??? func_ov000_021c3204
-// EC ??? func_ov000_021c3264
-// EC ??? func_ov000_021c32b8
-// EC ??? func_ov000_021c32e0
-// EC ??? func_ov000_021c32f4
-// EC ??? func_ov000_021c331c
-// EC ??? func_ov000_021c336c
-// EC ??? func_ov000_021c3380
-// EC ??? func_ov000_021c339c
-// EC ??? func_ov000_021c3508
-// EC ??? func_ov000_021c351c
-// EC ??? func_ov000_021c3578
-// EC ??? func_ov000_021c35e4
-// EC ??? func_ov000_021c35f8
-// EC ??? func_ov000_021c363c
-// EC ??? func_ov000_021c3674
-// EC ??? func_ov000_021c3688
-// EC ??? func_ov000_021c36e4
-// EC ??? func_ov000_021c3740
-// EC ??? func_ov000_021c3754
-// EC ??? func_ov000_021c375c
-// EC ??? func_ov000_021c3764
-// EC ??? func_ov000_021c37c0
-// EC ??? func_ov000_021c382c
-// EC ??? func_ov000_021c38d0
-// EC ??? func_ov000_021c38dc
-// EC ??? func_ov000_021c3910
-// EC ??? func_ov000_021c391c
-// EC ??? func_ov000_021c3ae8
-// EC ??? func_ov000_021c3b14
-// EC ??? func_ov000_021c3e0c
-// EC ??? func_ov000_021c3e38
-// EC ??? func_ov000_021c3e60
-// EC ??? func_ov000_021c463c
-// EC ??? func_ov000_021c4704
-// EC ??? func_ov000_021c470c
-// EC ??? func_ov000_021c4744
-// EC ??? func_ov000_021c4760
-// EC ??? func_ov000_021c4840
-// EC ??? func_ov000_021c4918
-// EC ??? func_ov000_021c4990
-// EC ??? func_ov000_021c4adc
-// EC ??? func_ov000_021c4b58
-// EC ??? func_ov000_021c4bf8
-// EC ??? func_ov000_021c4d10
-// EC ??? func_ov000_021c4eb4
-// EC ??? func_ov000_021c4ebc
-// EC ??? func_ov000_021c4ef4
-// EC ??? func_ov000_021c4f1c
-// EC ??? func_ov000_021c5080
-// EC ??? func_ov000_021c50ec
-// EC ??? func_ov000_021c5150
-// EC ??? func_ov000_021c51bc
-// EC ??? func_ov000_021c51f8
+/* map_item_menu.hpp */
 // EC ??? func_ov000_021c523c
 // EC ??? func_ov000_021c52a8
 EC void StartTradeMenu(ProcPtr, struct Unit *);
