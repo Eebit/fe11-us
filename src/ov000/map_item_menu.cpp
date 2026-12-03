@@ -732,12 +732,15 @@ public:
         return this->vfunc_24(menu, menuItemState);
     }
 
-    /* NONMATCHING */
     /* 74 */ virtual void vfunc_74(MenuItemState * menuItemState)
     {
-        s32 slot = menuItemState->unk_08;
+        struct Unit * unit;
+        struct ItemData * item;
         s32 range;
-        u8 kind;
+        s32 slot;
+        s32 kind;
+
+        slot = menuItemState->unk_08;
 
         func_ov000_021c25e0(GetItem(slot)->GetData());
 
@@ -752,7 +755,8 @@ public:
             return;
         }
 
-        range = GetItem(slot)->GetData()->GetMaxRange(sUnit);
+        unit = sUnit;
+        range = GetItem(slot)->GetData()->GetMaxRange(unit);
 
         if (range == 0)
         {
@@ -760,7 +764,8 @@ public:
             return;
         }
 
-        func_01ff9300(gMapStateManager->unk_08, sUnit->xPos, sUnit->yPos, GetItem(slot)->GetData()->minRange, range);
+        item = GetItem(slot)->GetData();
+        func_01ff9300(gMapStateManager->unk_08, sUnit->xPos, sUnit->yPos, item->minRange, range);
 
         kind = gMapStateManager->unk_14->unk_04->unk_10 != 0 ? 2 : 1;
 

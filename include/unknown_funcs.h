@@ -6041,7 +6041,7 @@ EC void func_ov000_021bc42c(struct MoveUnit *, void *, s32);
 EC void func_ov000_021bc540(void *);
 EC void func_ov000_021bc5a8(void *);
 // EC ??? func_ov000_021bc5d0
-EC void func_ov000_021bc994(void *, s32, s32, s32);
+EC void func_ov000_021bc994(void *, s32, u8, s32);
 EC void func_ov000_021bc9e4(void *);
 // EC ??? func_ov000_021bca00
 // EC ??? func_ov000_021bccd8
