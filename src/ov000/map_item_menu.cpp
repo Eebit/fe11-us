@@ -109,7 +109,7 @@ public:
         tilemap = gpActiveScreenSt->tilemap[2];
 
         func_020a8f40("/window");
-        func_0201177c("itemmenu.sc", reinterpret_cast<u32>(tilemap + 0x400));
+        func_0201177c("itemmenu.sc", (u32)(tilemap + 0x400));
         func_02010d98(tilemap + 0x400, 0x600, this->unk_1c, this->unk_20);
 
         vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_OBJFree2"));
@@ -163,7 +163,8 @@ public:
 
         func_01ffc5d4(
             0x100, 0x48,
-            OAM2_PAL(vm->unk_06 + 1) | OAM2_LAYER(2) | OAM2_CHR(vm->unk_04 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14),
+            OAM2_PAL(vm->unk_06 + 1) | OAM2_LAYER(2) |
+                OAM2_CHR(vm->unk_04 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14),
             Sprite_64x32, 0);
 
         return;
@@ -171,11 +172,11 @@ public:
 
     /* 0D8 */ virtual void vfunc_d8(void)
     {
-    VmMap_Common * vm;
-    s32 tile;
-    s32 pal;
-    s32 bg;
-    char * text;
+        VmMap_Common * vm;
+        s32 tile;
+        s32 pal;
+        s32 bg;
+        char * text;
 
         this->Menu::vfunc_d8();
 
@@ -753,14 +754,11 @@ EC void func_ov000_021c1e18(ProcPtr parent)
 {
     static map::DI_ReserveYes sReserveYes;
 
-    // clang-format off
-    static DialogItem * sItems[] =
-    {
+    static DialogItem * sItems[] = {
         &sReserveYes,
         &data_021970d4,
         NULL,
     };
-    // clang-format on
 
     func_020303bc(new map::BMapDialogYesNo(), GetText("MD_リザーブ"), sItems, parent, 1, 0);
     return;
@@ -814,13 +812,10 @@ EC void func_ov000_021c266c(ProcPtr parent, s32 mode, struct Unit * unit)
 {
     static map::MII_UnitItem sUnitItem;
 
-    // clang-format off
-    static MenuItem * sItems[] =
-    {
+    static MenuItem * sItems[] = {
         &sUnitItem,
         NULL,
     };
-    // clang-format on
 
     if (unit != NULL)
     {
@@ -856,17 +851,9 @@ EC void func_ov000_021c27a8(ProcPtr parent, s32 x, s32 y, s32 slot)
     static map::MIIS_Trade sTrade;
     static map::MIIS_PutOff sPutOff;
 
-    // clang-format off
-    static MenuItem * sItems[] =
-    {
-        &sEquip,
-        &sTakeOff,
-        &sUse,
-        &sTrade,
-        &sPutOff,
-        NULL,
+    static MenuItem * sItems[] = {
+        &sEquip, &sTakeOff, &sUse, &sTrade, &sPutOff, NULL,
     };
-    // clang-format on
 
     StartChildMenu(new map::ItemSubMenu(x, y, slot), sItems, parent, 1, 0);
     return;
@@ -876,14 +863,11 @@ EC void func_ov000_021c28d0(ProcPtr parent)
 {
     static map::DI_ItemPutOffYes sPutOffYes;
 
-    // clang-format off
-    static DialogItem * sItems[] =
-    {
+    static DialogItem * sItems[] = {
         &sPutOffYes,
         &data_021970d4,
         NULL,
     };
-    // clang-format on
 
     func_020303bc(new map::ItemPutOffDialogYesNo(), GetText("MD_捨てる"), sItems, parent, 1, 0);
     return;
@@ -893,14 +877,11 @@ EC void func_ov000_021c2960(ProcPtr parent)
 {
     static map::DI_ItemToTransporterYes sToTransporterYes;
 
-    // clang-format off
-    static DialogItem * sItems[] =
-    {
+    static DialogItem * sItems[] = {
         &sToTransporterYes,
         &data_021970d4,
         NULL,
     };
-    // clang-format on
 
     map::ItemOverflowPutOffDialogYesNo * dialog = new map::ItemOverflowPutOffDialogYesNo();
     char * text;
@@ -947,10 +928,7 @@ EC void func_ov000_021c2a24(ProcItemGet * proc)
     return;
 }
 
-// clang-format off
-
-struct ProcCmd ProcScr_ItemGet[] =
-{
+struct ProcCmd ProcScr_ItemGet[] = {
     PROC_NAME,
     PROC_SLEEP(0),
 
@@ -958,8 +936,6 @@ struct ProcCmd ProcScr_ItemGet[] =
 
     PROC_END,
 };
-
-// clang-format on
 
 EC void func_ov000_021c2ab0(struct Unit * unit, Item * item, ProcPtr parent)
 {
