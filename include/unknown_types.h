@@ -126,6 +126,7 @@ struct VmMap_Common
     u16 unk_04;
     u8 unk_06;
     u8 unk_07;
+    u16 * unk_08;
 };
 
 struct MapLayer_10

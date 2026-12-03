@@ -399,7 +399,7 @@ EC void func_02010f98(u16 *, u16, u16);
 // EC ??? func_02011078
 // EC ??? func_020110a8
 // EC ??? func_020111a4
-// EC ??? func_0201122c
+EC void func_0201122c(u16 *, u16 *, s32, s32, s32, s32, u8, u8);
 // EC ??? func_020113d0
 // EC ??? func_02011408
 
