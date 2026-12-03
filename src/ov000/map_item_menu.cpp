@@ -1031,14 +1031,15 @@ public:
     /* NONMATCHING */
     /* 14 */ virtual s32 vfunc_14(void)
     {
-        s32 ux;
-        s32 uy;
         s16 xMin;
         s16 yMin;
         s16 xMax;
         s16 yMax;
         s16 ix;
         s16 iy;
+        struct Unit * pUnit;
+        s32 xDiff;
+        s32 yDiff;
         struct Unit * unit;
 
         if (data_ov000_021e3340->unk_06 & 1)
@@ -1046,22 +1047,17 @@ public:
             return MENU_NOTSHOWN;
         }
 
-        ux = gMapStateManager->unk_04->pUnit->xPos;
-        uy = gMapStateManager->unk_04->pUnit->yPos;
+        xMin = MAX(gMapStateManager->unk_04->pUnit->xPos - 1, gMapStateManager->unk_24);
+        yMin = MAX(gMapStateManager->unk_04->pUnit->yPos - 1, gMapStateManager->unk_25);
 
-        xMin = MAX(ux - 1, gMapStateManager->unk_24);
-        yMin = MAX(uy - 1, gMapStateManager->unk_25);
-
-        xMax = MIN(ux + 1, gMapStateManager->unk_26 - 1);
-        yMax = MIN(uy + 1, gMapStateManager->unk_27 - 1);
+        xMax = MIN(gMapStateManager->unk_04->pUnit->xPos + 1, gMapStateManager->unk_26 - 1);
+        yMax = MIN(gMapStateManager->unk_04->pUnit->yPos + 1, gMapStateManager->unk_27 - 1);
 
         for (iy = yMin; iy <= yMax; iy++)
         {
             for (ix = xMin; ix <= xMax; ix++)
             {
-                struct Unit * pUnit = gMapStateManager->unk_04->pUnit;
-                s32 xDiff;
-                s32 yDiff;
+                pUnit = gMapStateManager->unk_04->pUnit;
 
                 yDiff = ABS(pUnit->yPos - iy);
                 xDiff = ABS(pUnit->xPos - ix);
