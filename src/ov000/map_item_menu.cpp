@@ -1337,7 +1337,6 @@ char * map::MII_UnitItem::vfunc_04(MenuItemState * menuItemState)
     return func_0203802c(GetItem(menuItemState->unk_08)->GetData());
 }
 
-/* NONMATCHING */
 EC void func_ov000_021c2174(struct ItemData * item)
 {
     static s32 sToggle;
@@ -1352,7 +1351,8 @@ EC void func_ov000_021c2174(struct ItemData * item)
         tile += 0x80;
     }
 
-    sToggle = (sToggle + 1) & 1;
+    sToggle++;
+    sToggle &= 1;
 
     func_02039854(item, bg, 0, 20, tile, pal);
     return;
