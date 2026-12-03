@@ -624,9 +624,9 @@ public:
         return this->vfunc_24(menu, menuItemState);
     }
 
-    /* NONMATCHING */
     /* 24 */ virtual s32 vfunc_24(Menu * menu, MenuItemState * menuItemState)
     {
+        struct Unit * unit;
         s32 slot = menuItemState->unk_08;
 
         switch (sMode)
@@ -646,7 +646,9 @@ public:
                     return MENU_ACTION_x100;
                 }
 
-                if (GetItem(slot)->GetData()->GetMaxRange(sUnit) != 0)
+                unit = sUnit;
+
+                if (GetItem(slot)->GetData()->GetMaxRange(unit) != 0)
                 {
                     PlayerPhase_GotoLabel(17, sMode, slot);
                 }
