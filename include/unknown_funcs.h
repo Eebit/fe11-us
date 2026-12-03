@@ -2011,7 +2011,7 @@ EC void AddItemToConvoy(struct Item *);
 // EC ??? LoadConvoy
 EC void func_020411e8(void);
 EC void func_02041234(void);
-// EC ??? func_02041294
+EC u16 func_02041294(s32, char *, s32, s32, s32, s32, s32, s32);
 EC void func_02041458(void);
 // EC ??? func_020414e0
 // EC ??? func_0204151c

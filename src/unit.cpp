@@ -13,7 +13,6 @@
 #include "unit.hpp"
 
 EC void func_0203df78(struct Unit_unk_30 *);
-EC u16 func_02041294(s32, char *, s32, s32, s32, s32, s32, s32);
 
 inline void Unit::AddGrowthPoints(u32 stat, s16 points)
 {
