@@ -60,6 +60,36 @@ static inline BOOL IsActionNone(s32 action)
     return (action & 0x3F) == 0;
 }
 
+static inline s32 GetX(struct Unit * unit)
+{
+    return unit->xPos;
+}
+
+static inline s32 GetY(struct Unit * unit)
+{
+    return unit->yPos;
+}
+
+static inline s32 GetXMin(void)
+{
+    return gMapStateManager->unk_24;
+}
+
+static inline s32 GetYMin(void)
+{
+    return gMapStateManager->unk_25;
+}
+
+static inline s32 GetXMax(void)
+{
+    return gMapStateManager->unk_26;
+}
+
+static inline s32 GetYMax(void)
+{
+    return gMapStateManager->unk_27;
+}
+
 static inline Item * GetItem(s32 slot)
 {
     if (slot == UNIT_ITEM_COUNT)
@@ -401,6 +431,7 @@ public:
     /* NONMATCHING */
     /* 18 */ virtual s32 vfunc_18(s32 slot)
     {
+        s32 dist;
         struct ItemData * item;
         s16 xMin;
         s16 yMin;
@@ -408,7 +439,6 @@ public:
         s16 yMax;
         s16 ix;
         s16 iy;
-        s32 dist;
 
         if (sMode != ITEM_MENU_MODE_12)
         {
@@ -423,16 +453,16 @@ public:
         switch (sMode)
         {
             case ITEM_MENU_MODE_0:
-                xMin = MAX(sUnit->xPos - item->GetMaxRange(sUnit), gMapStateManager->unk_24);
-                yMin = MAX(sUnit->yPos - item->GetMaxRange(sUnit), gMapStateManager->unk_25);
-                xMax = MIN(sUnit->xPos + item->GetMaxRange(sUnit), gMapStateManager->unk_26 - 1);
-                yMax = MIN(sUnit->yPos + item->GetMaxRange(sUnit), gMapStateManager->unk_27 - 1);
+                xMin = MAX(GetX(sUnit) - item->GetMaxRange(sUnit), GetXMin());
+                yMin = MAX(GetY(sUnit) - item->GetMaxRange(sUnit), GetYMin());
+                xMax = MIN(GetX(sUnit) + item->GetMaxRange(sUnit), GetXMax() - 1);
+                yMax = MIN(GetY(sUnit) + item->GetMaxRange(sUnit), GetYMax() - 1);
 
                 for (iy = yMin; iy <= yMax; iy++)
                 {
                     for (ix = xMin; ix <= xMax; ix++)
                     {
-                        dist = ABS(sUnit->yPos - iy) + ABS(sUnit->xPos - ix);
+                        dist = ABS(GetX(sUnit) - ix) + ABS(GetY(sUnit) - iy);
 
                         if (dist < item->minRange)
                         {
@@ -469,16 +499,16 @@ public:
             case ITEM_MENU_MODE_1:
                 if (item->GetMaxRange(sUnit) != 0)
                 {
-                    xMin = MAX(sUnit->xPos - item->GetMaxRange(sUnit), gMapStateManager->unk_24);
-                    yMin = MAX(sUnit->yPos - item->GetMaxRange(sUnit), gMapStateManager->unk_25);
-                    xMax = MIN(sUnit->xPos + item->GetMaxRange(sUnit), gMapStateManager->unk_26 - 1);
-                    yMax = MIN(sUnit->yPos + item->GetMaxRange(sUnit), gMapStateManager->unk_27 - 1);
+                    xMin = MAX(GetX(sUnit) - item->GetMaxRange(sUnit), GetXMin());
+                    yMin = MAX(GetY(sUnit) - item->GetMaxRange(sUnit), GetYMin());
+                    xMax = MIN(GetX(sUnit) + item->GetMaxRange(sUnit), GetXMax() - 1);
+                    yMax = MIN(GetY(sUnit) + item->GetMaxRange(sUnit), GetYMax() - 1);
 
                     for (iy = yMin; iy <= yMax; iy++)
                     {
                         for (ix = xMin; ix <= xMax; ix++)
                         {
-                            dist = ABS(sUnit->yPos - iy) + ABS(sUnit->xPos - ix);
+                            dist = ABS(GetX(sUnit) - ix) + ABS(GetY(sUnit) - iy);
 
                             if (dist < item->minRange)
                             {
