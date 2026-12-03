@@ -90,6 +90,21 @@ static inline s32 GetYMax(void)
     return gMapStateManager->unk_27;
 }
 
+static inline struct MapStateManager_08 * GetMap(void)
+{
+    return gMapStateManager->unk_08;
+}
+
+static inline s32 GetDecisionX(void)
+{
+    return gActionSt->xDecision;
+}
+
+static inline s32 GetDecisionY(void)
+{
+    return gActionSt->yDecision;
+}
+
 static inline Item * GetItem(s32 slot)
 {
     if (slot == UNIT_ITEM_COUNT)
@@ -223,9 +238,7 @@ public:
                 item = unit->items[gActionSt->unk_37].GetData();
                 minRange = gMapStateManager->unk_04->pUnit->items[gActionSt->unk_37].GetData()->minRange;
 
-                func_01ff9300(
-                    gMapStateManager->unk_08, gActionSt->xDecision, gActionSt->yDecision, minRange,
-                    item->GetMaxRange(unit));
+                func_01ff9300(GetMap(), GetDecisionX(), GetDecisionY(), minRange, item->GetMaxRange(unit));
 
                 func_ov000_021bc994(
                     gMapStateManager->unk_14->unk_04, 0, gMapStateManager->unk_14->unk_04->unk_10 != 0 ? 2 : 1, 2);
