@@ -105,6 +105,11 @@ static inline s32 GetDecisionY(void)
     return gActionSt->yDecision;
 }
 
+static inline struct Unit * GetCurUnit(void)
+{
+    return sUnit;
+}
+
 static inline Item * GetItem(s32 slot)
 {
     if (slot == UNIT_ITEM_COUNT)
@@ -441,7 +446,6 @@ public:
         return;
     }
 
-    /* NONMATCHING */
     /* 18 */ virtual s32 vfunc_18(s32 slot)
     {
         s32 dist;
@@ -512,6 +516,8 @@ public:
             case ITEM_MENU_MODE_1:
                 if (item->GetMaxRange(sUnit) != 0)
                 {
+                    s32 dist;
+
                     xMin = MAX(GetX(sUnit) - item->GetMaxRange(sUnit), GetXMin());
                     yMin = MAX(GetY(sUnit) - item->GetMaxRange(sUnit), GetYMin());
                     xMax = MIN(GetX(sUnit) + item->GetMaxRange(sUnit), GetXMax() - 1);
@@ -555,23 +561,16 @@ public:
                 }
                 else
                 {
-                    if (!sUnit->CanEquip(item, 1))
+                    if (sUnit->CanEquip(item, 1) && item->IsUsableOn(-1, -1))
                     {
-                        return MENU_DISABLED;
-                    }
+                        if (sSlot == -1)
+                        {
+                            sSlot = slot;
+                            return MENU_ACTIVE;
+                        }
 
-                    if (!item->IsUsableOn(-1, -1))
-                    {
-                        return MENU_DISABLED;
+                        return MENU_ENABLED;
                     }
-
-                    if (sSlot == -1)
-                    {
-                        sSlot = slot;
-                        return MENU_ACTIVE;
-                    }
-
-                    return MENU_ENABLED;
                 }
 
                 return MENU_DISABLED;
@@ -600,7 +599,7 @@ public:
             case ITEM_MENU_MODE_5:
                 if (slot == UNIT_ITEM_COUNT)
                 {
-                    if (sUnit->CanEquip(GetItem(slot)->GetData(), 1))
+                    if (GetCurUnit()->CanEquip(GetItem(slot)->GetData(), 1))
                     {
                         return MENU_ENABLED;
                     }
