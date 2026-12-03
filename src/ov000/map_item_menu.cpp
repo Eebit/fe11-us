@@ -1412,8 +1412,8 @@ EC void func_ov000_021c2174(struct ItemData * item)
 EC void func_ov000_021c21e0(struct ItemData * item)
 {
     s32 tile;
-    s32 bg;
-    s32 pal;
+    u8 bg;
+    u32 pal;
     s32 fontTile;
     VmMap_Common * vm;
     VmMap_Common * attr;
