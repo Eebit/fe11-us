@@ -5,6 +5,7 @@
 #include "unknown_types.hpp"
 
 #include "database.hpp"
+#include "disposition.hpp"
 #include "item.hpp"
 #include "map.hpp"
 #include "save.hpp"
@@ -12,6 +13,7 @@
 #include "unit.hpp"
 
 EC void func_0203df78(struct Unit_unk_30 *);
+EC u16 func_02041294(s32, char *, s32, s32, s32, s32, s32, s32);
 
 inline void Unit::AddGrowthPoints(u32 stat, s16 points)
 {
@@ -22,6 +24,39 @@ inline void Unit::AddGrowthPoints(u32 stat, s16 points)
     this->unk_50[stat] += gain;
 }
 
+inline struct ItemData * Item::Upgrade(s32 type, s32 level)
+{
+    struct ItemData * item;
+
+    item = GetItemByIidStr(data_020d4bc0[type][level > 3 ? 3 : level]);
+    this->InitFromItemData(item);
+
+    return item;
+}
+
+inline void Unit::InitItemFromSpawn(struct Item * it, struct Spawn * spawn, s32 idx)
+{
+    struct ItemData * item;
+    s32 type;
+
+    it->InitFromIid(spawn->unk_10[idx]);
+
+    if (spawn->unk_10[idx + 1] & 1)
+    {
+        it->flags |= ITEM_FLAG_DROPPABLE;
+    }
+    else if (spawn->flags & SPAWN_FLAG_UNK_4)
+    {
+        item = it->GetData();
+        type = item->type;
+
+        if (type < ITYPE_DRAGONSTONE)
+        {
+            this->RaiseWeaponLevelTo(item->type, item);
+        }
+    }
+}
+
 void Unit::Init(s32 id)
 {
     this->unk_68 = id;
@@ -29,6 +64,261 @@ void Unit::Init(s32 id)
     this->next = NULL;
 
     this->Init();
+
+    return;
+}
+
+void Unit::InitFromSpawn(struct Spawn * spawn)
+{
+    s32 slot;
+    s32 i;
+    s32 j;
+    s32 levels;
+    s32 growth;
+    s32 tier;
+    s32 val;
+    s32 wlvl;
+    s32 seq;
+    s32 difficulty;
+    struct ItemData * item;
+    s8 * bonuses;
+    struct Item * it;
+    struct SupportData support;
+    s32 idx;
+
+    this->SetPos(spawn->xLoad, spawn->yLoad);
+    this->belong = spawn->unk_0b;
+    this->pPersonData = gFE11Database->pPerson + spawn->pid;
+    this->pJobData = gFE11Database->pJob + spawn->jid;
+
+    bonuses = spawn->unk_1c;
+
+    for (i = 0; i < UNIT_STAT_COUNT; i++)
+    {
+        this->unk_50[i] = bonuses[i];
+    }
+
+    for (i = 0; i < UNIT_STAT_COUNT; i++)
+    {
+        this->unk_58[i] = 0;
+    }
+
+    for (slot = 0; slot < UNIT_ITEM_COUNT; slot++)
+    {
+        idx = slot * 2;
+        it = &this->items[slot];
+        this->InitItemFromSpawn(it, spawn, idx);
+    }
+
+    this->state1 |= spawn->unk_0c;
+    this->unk_00 |= spawn->unk_26;
+    this->unk_04 = spawn->unk_4c;
+    this->unk_08 = spawn->unk_49;
+    this->unk_0a = spawn->unk_4a;
+    this->unk_07 = spawn->unk_48;
+    this->unk_06 = spawn->unk_4d;
+
+    for (i = 0; i < 4; i++)
+    {
+        this->unk_0c[i] = func_02002180(spawn->unk_28[i])->unk_04;
+        seq = spawn->unk_38[i];
+
+        for (j = 0; j < 4; j++)
+        {
+            seq = func_0200218c(&this->unk_10[i * 4 + j], seq);
+        }
+    }
+
+    for (i = 0; i < 5; i++)
+    {
+        support = this->pPersonData->supports[i];
+        this->unk_8a[i] = support.startingPoints;
+    }
+
+    if (spawn->flags & (SPAWN_FLAG_UNK_4 | SPAWN_FLAG_UNK_8))
+    {
+        for (i = 0; i < UNIT_STAT_COUNT; i++)
+        {
+            levels = 0;
+
+            if (spawn->flags & SPAWN_FLAG_UNK_4)
+            {
+                levels += spawn->startingLevel - this->level;
+            }
+
+            if ((spawn->flags & (SPAWN_FLAG_UNK_4 | SPAWN_FLAG_UNK_8)) && i != UNIT_STAT_DEF && i != UNIT_STAT_RES)
+            {
+                if (data_02196f0c->pCurrentMap != NULL)
+                {
+                    levels += data_02196f20->unk_199 * data_02196f0c->pCurrentMap->unk_1c;
+                }
+                else
+                {
+                    levels += data_02196f20->unk_199 * 3;
+                }
+            }
+
+            growth = 0;
+            growth += this->pPersonData->growths[i];
+            growth += this->pJobData->unk_18[i];
+
+            if (growth <= 0)
+            {
+                growth = 0;
+            }
+
+            this->AddGrowthPoints(i, growth * levels);
+
+            if (this->_0203dbc0() < IntSys_Mod(this->unk_58[i], 100))
+            {
+                this->unk_50[i]++;
+            }
+        }
+
+        difficulty = data_02196f20->unk_199;
+
+        if (difficulty >= 5)
+        {
+            wlvl = gFE11Database->pWeaponLevel[0];
+        }
+        else if (difficulty >= 3)
+        {
+            wlvl = gFE11Database->pWeaponLevel[1];
+        }
+        else
+        {
+            wlvl = difficulty >= 1 ? gFE11Database->pWeaponLevel[2] : 0;
+        }
+
+        if (wlvl != 0)
+        {
+            for (i = 0; i < 6; i++)
+            {
+                this->RaiseWeaponLevel(i, wlvl);
+            }
+        }
+
+        tier = data_02196f0c->pCurrentMap->unk_1d;
+        difficulty = data_02196f20->unk_199;
+
+        if (difficulty < 3)
+        {
+            tier = 0;
+        }
+        else if (difficulty < 5)
+        {
+            tier--;
+        }
+
+        if (tier < 0)
+        {
+            tier = 0;
+        }
+
+        if (tier > 4)
+        {
+            tier = 4;
+        }
+
+        for (i = 0; i < UNIT_ITEM_COUNT; i++)
+        {
+            it = &this->items[i];
+
+            if ((it->id == 0 ? TRUE : FALSE) & 0xFF)
+            {
+                continue;
+            }
+
+            item = it->GetData();
+
+            if (item->unk_3a == 0x7f)
+            {
+                continue;
+            }
+
+            if (it->flags & ITEM_FLAG_DROPPABLE)
+            {
+                if (i != 0)
+                {
+                    continue;
+                }
+
+                if (!this->CanEquip(item, TRUE))
+                {
+                    continue;
+                }
+            }
+
+            if (item->unk_3a == 0x7e)
+            {
+                if (item->attributes & IA_UNK_62)
+                {
+                    continue;
+                }
+
+                if (tier < 2)
+                {
+                    continue;
+                }
+
+                difficulty = data_02196f20->unk_199;
+
+                if (difficulty < 4 && tier < 3)
+                {
+                    continue;
+                }
+
+                if (it->flags & ITEM_FLAG_DROPPABLE)
+                {
+                    this->AddItem(item, ITEM_FLAG_DROPPABLE);
+                    it->flags &= ~ITEM_FLAG_DROPPABLE;
+                }
+
+                val = 1;
+
+                if (tier >= 4)
+                {
+                    val = 2;
+                }
+
+                it->id = func_02041294(GetItemDBIndex(item), func_0203802c(item), val * 4, 20, 0, 0, 1, 1);
+            }
+            else if (tier > item->unk_3a)
+            {
+                val = item->type;
+
+                if (data_020d4bc0[val] == NULL)
+                {
+                    continue;
+                }
+
+                if (it->flags & ITEM_FLAG_DROPPABLE)
+                {
+                    this->AddItem(item, ITEM_FLAG_DROPPABLE);
+                    it->flags &= ~ITEM_FLAG_DROPPABLE;
+                }
+
+                item = it->Upgrade(val, tier);
+
+                if (val < ITYPE_DRAGONSTONE)
+                {
+                    this->RaiseWeaponLevelTo(val, item);
+                }
+
+                if (tier >= 4)
+                {
+                    it->id = func_02041294(GetItemDBIndex(item), func_0203802c(item), 4, 20, 0, 0, 1, 1);
+                }
+            }
+        }
+    }
+
+    this->level = spawn->unk_09;
+    this->EquipItem(-1);
+
+    this->hp = this->GetMaxHp();
+    this->state2 |= US_UNK_8;
+    this->unk_95 = 0xff;
 
     return;
 }

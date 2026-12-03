@@ -216,6 +216,7 @@ public:
     void InitFromIidStr(char *);
     void InitFromIid(s32);
     void Clear(void);
+    inline struct ItemData * Upgrade(s32 type, s32 level);
 
     Item * operator=(Item *);
     BOOL operator==(Item *);
@@ -412,7 +413,7 @@ public:
         return;
     }
 
-    inline void RaiseWeaponLevelTo(s32 type, ItemData * item)
+    inline void RaiseWeaponLevelTo(u32 type, ItemData * item)
     {
         s32 diff;
         s32 level;
@@ -439,6 +440,7 @@ public:
     }
 
     inline void AddGrowthPoints(u32 stat, s16 points);
+    inline void InitItemFromSpawn(struct Item * it, struct Spawn * spawn, s32 idx);
 
     inline void RaiseWeaponLevel(s32 type, s32 level)
     {

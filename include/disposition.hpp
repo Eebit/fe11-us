@@ -9,12 +9,6 @@ enum
     SPAWN_FLAG_UNK_8 = (1 << 8),
 };
 
-struct SpawnItem
-{
-    /* 00 */ u8 unk_00; // id
-    /* 01 */ u8 unk_01; // flags, &1 is droppable
-};
-
 struct Spawn
 {
     /* 00 */ u16 pid;
@@ -28,7 +22,7 @@ struct Spawn
     /* 0A */ u8 startingLevel;
     /* 0B */ u8 unk_0b;
     /* 0C */ s32 unk_0c;
-    /* 10 */ struct SpawnItem unk_10[5];
+    /* 10 */ u8 unk_10[10];
     /* 1A */ STRUCT_PAD(0x1A, 0x1C);
     /* 1C */ s8 unk_1c[8];
     /* 24 */ u16 flags;
