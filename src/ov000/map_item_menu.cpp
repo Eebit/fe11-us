@@ -55,6 +55,11 @@ static u32 sMode;
 static s32 sSlot;
 static Item sItem;
 
+static inline BOOL IsActionNone(s32 action)
+{
+    return (action & 0x3F) == 0;
+}
+
 static inline Item * GetItem(s32 slot)
 {
     if (slot == UNIT_ITEM_COUNT)
@@ -67,6 +72,7 @@ static inline Item * GetItem(s32 slot)
 
 namespace map
 {
+
 class DI_ReserveYes : public DialogItemYes
 {
 public:
@@ -96,6 +102,7 @@ public:
         }
     }
 
+    /* NONMATCHING */
     /* 000 */ virtual void vfunc_00(void)
     {
         u16 * tilemap;
@@ -157,6 +164,107 @@ public:
         return arg1;
     }
 
+    /* NONMATCHING */
+    /* 028 */ virtual s32 vfunc_28(s32 arg0)
+    {
+        struct Unit * unit;
+        struct ItemData * item;
+        s32 minRange;
+
+        if (IsActionNone(arg0))
+        {
+            return arg0;
+        }
+
+        if (sMode == ITEM_MENU_MODE_6)
+        {
+            gMapStateManager->unk_04->pUnit = NULL;
+            PlayerPhase_GotoLabel(36, 0, 0);
+            return arg0;
+        }
+
+        if (sMode == ITEM_MENU_MODE_11)
+        {
+            PlayerPhase_GotoLabel(18, 0, 0);
+
+            if (data_ov000_021e3340->unk_07 == 1)
+            {
+                unit = gMapStateManager->unk_04->pUnit;
+                item = unit->items[gActionSt->unk_37].GetData();
+                minRange = gMapStateManager->unk_04->pUnit->items[gActionSt->unk_37].GetData()->minRange;
+
+                func_01ff9300(
+                    gMapStateManager->unk_08, gActionSt->xDecision, gActionSt->yDecision, minRange,
+                    item->GetMaxRange(unit));
+
+                func_ov000_021bc994(
+                    gMapStateManager->unk_14->unk_04, 0, gMapStateManager->unk_14->unk_04->unk_10 != 0 ? 2 : 1, 2);
+            }
+
+            return arg0;
+        }
+
+        func_ov000_021bc9e4(gMapStateManager->unk_14->unk_04);
+        PlayerPhase_GotoLabel(11, -1, 0);
+
+        return arg0;
+    }
+
+    /* NONMATCHING */
+    /* 0E8 */ virtual void vfunc_e8(void)
+    {
+        s32 width;
+        u16 * src;
+
+        this->Menu::vfunc_e8();
+
+        src = gpActiveScreenSt->tilemap[2];
+
+        func_0201122c(
+            src + 0x590, gpActiveScreenSt->tilemap[this->unk_30] + 0x190, 0x10, 6,
+            Interpolate(0, 0, 0x100, this->vfunc_cc(), 4), 0x100, 0, 0);
+
+        if (sMode != ITEM_MENU_MODE_5)
+        {
+            return;
+        }
+
+        width = this->vfunc_d4(0x10);
+
+        if (width < 2)
+        {
+            return;
+        }
+
+        func_0202a718(
+            gpActiveScreenSt->tilemap[this->unk_30], 0x10 + (8 - (width >> 1)), 3, width, 6, this->unk_1c, this->unk_20,
+            6);
+
+        return;
+    }
+
+    /* NONMATCHING */
+    /* 0EC */ virtual void vfunc_ec(void)
+    {
+        s32 width;
+        s32 x;
+
+        this->Menu::vfunc_ec();
+
+        func_02010f98(gpActiveScreenSt->tilemap[this->unk_30] + 0x190, 0x10, 6);
+
+        if (sMode != ITEM_MENU_MODE_5)
+        {
+            return;
+        }
+
+        width = this->vfunc_d4(0x10);
+        x = 8 - (width >> 1);
+        func_0202b260(gpActiveScreenSt->tilemap[this->unk_30], x + 0x10, 3, width, 6);
+
+        return;
+    }
+
     /* 114 */ virtual void vfunc_114(void)
     {
         VmMap_Common * vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_OBJFree2"));
@@ -170,6 +278,7 @@ public:
         return;
     }
 
+    /* NONMATCHING */
     /* 0D8 */ virtual void vfunc_d8(void)
     {
         VmMap_Common * vm;
@@ -253,6 +362,7 @@ class MII_UnitItem : public MenuItem
 {
 public:
     /* 04 */ virtual char * vfunc_04(MenuItemState * menuItemState);
+    /* AC */ virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tile, s32 pal, s32 unused);
 
     /* D4 */ virtual u32 vfunc_d4(void)
     {
@@ -288,6 +398,207 @@ public:
         return;
     }
 
+    /* NONMATCHING */
+    /* 18 */ virtual s32 vfunc_18(s32 slot)
+    {
+        struct ItemData * item;
+        s16 xMin;
+        s16 yMin;
+        s16 xMax;
+        s16 yMax;
+        s16 ix;
+        s16 iy;
+        s32 dist;
+
+        if (sMode != ITEM_MENU_MODE_12)
+        {
+            if (GetItem(slot)->id == 0)
+            {
+                return MENU_NOTSHOWN;
+            }
+        }
+
+        item = GetItem(slot)->GetData();
+
+        switch (sMode)
+        {
+            case ITEM_MENU_MODE_0:
+                xMin = MAX(sUnit->xPos - item->GetMaxRange(sUnit), gMapStateManager->unk_24);
+                yMin = MAX(sUnit->yPos - item->GetMaxRange(sUnit), gMapStateManager->unk_25);
+                xMax = MIN(sUnit->xPos + item->GetMaxRange(sUnit), gMapStateManager->unk_26 - 1);
+                yMax = MIN(sUnit->yPos + item->GetMaxRange(sUnit), gMapStateManager->unk_27 - 1);
+
+                for (iy = yMin; iy <= yMax; iy++)
+                {
+                    for (ix = xMin; ix <= xMax; ix++)
+                    {
+                        dist = ABS(sUnit->yPos - iy) + ABS(sUnit->xPos - ix);
+
+                        if (dist < item->minRange)
+                        {
+                            continue;
+                        }
+
+                        if (dist > item->GetMaxRange(sUnit))
+                        {
+                            continue;
+                        }
+
+                        if (GetUnit(gMapStateManager->unk_028[ix | iy << 5]) == NULL)
+                        {
+                            continue;
+                        }
+
+                        if (func_02039088(sUnit, ix, iy, dist, 1, 0, slot) < 0)
+                        {
+                            continue;
+                        }
+
+                        if (sSlot == -1)
+                        {
+                            sSlot = slot;
+                            return MENU_ACTIVE;
+                        }
+
+                        return MENU_ENABLED;
+                    }
+                }
+
+                return MENU_DISABLED;
+
+            case ITEM_MENU_MODE_1:
+                if (item->GetMaxRange(sUnit) != 0)
+                {
+                    xMin = MAX(sUnit->xPos - item->GetMaxRange(sUnit), gMapStateManager->unk_24);
+                    yMin = MAX(sUnit->yPos - item->GetMaxRange(sUnit), gMapStateManager->unk_25);
+                    xMax = MIN(sUnit->xPos + item->GetMaxRange(sUnit), gMapStateManager->unk_26 - 1);
+                    yMax = MIN(sUnit->yPos + item->GetMaxRange(sUnit), gMapStateManager->unk_27 - 1);
+
+                    for (iy = yMin; iy <= yMax; iy++)
+                    {
+                        for (ix = xMin; ix <= xMax; ix++)
+                        {
+                            dist = ABS(sUnit->yPos - iy) + ABS(sUnit->xPos - ix);
+
+                            if (dist < item->minRange)
+                            {
+                                continue;
+                            }
+
+                            if (dist > item->GetMaxRange(sUnit))
+                            {
+                                continue;
+                            }
+
+                            if (func_02039400(ix, iy) == 0)
+                            {
+                                continue;
+                            }
+
+                            if (func_02039088(sUnit, ix, iy, dist, 0, 1, slot) < 0)
+                            {
+                                continue;
+                            }
+
+                            if (sSlot == -1)
+                            {
+                                sSlot = slot;
+                                return MENU_ACTIVE;
+                            }
+
+                            return MENU_ENABLED;
+                        }
+                    }
+                }
+                else
+                {
+                    if (!sUnit->CanEquip(item, 1))
+                    {
+                        return MENU_DISABLED;
+                    }
+
+                    if (!item->IsUsableOn(-1, -1))
+                    {
+                        return MENU_DISABLED;
+                    }
+
+                    if (sSlot == -1)
+                    {
+                        sSlot = slot;
+                        return MENU_ACTIVE;
+                    }
+
+                    return MENU_ENABLED;
+                }
+
+                return MENU_DISABLED;
+
+            case ITEM_MENU_MODE_4:
+                if (sUnit->CanEquip(slot, 1))
+                {
+                    return MENU_ENABLED;
+                }
+
+                if (!sUnit->items[slot].GetData()->IsUsableBy(sUnit))
+                {
+                    return MENU_DISABLED;
+                }
+
+                return MENU_ENABLED;
+
+            case ITEM_MENU_MODE_11:
+                if (GetItem(slot)->IsRepairable())
+                {
+                    return MENU_ENABLED;
+                }
+
+                return MENU_DISABLED;
+
+            case ITEM_MENU_MODE_5:
+                if (slot == UNIT_ITEM_COUNT)
+                {
+                    if (sUnit->CanEquip(GetItem(slot)->GetData(), 1))
+                    {
+                        return MENU_ENABLED;
+                    }
+
+                    if (GetItem(slot)->GetData()->IsUsableBy(sUnit))
+                    {
+                        return MENU_ENABLED;
+                    }
+                }
+                else
+                {
+                    if (sUnit->CanEquip(slot, 1))
+                    {
+                        return MENU_ENABLED;
+                    }
+
+                    if (sUnit->items[slot].GetData()->IsUsableBy(sUnit))
+                    {
+                        return MENU_ENABLED;
+                    }
+                }
+
+                return MENU_DISABLED;
+
+            case ITEM_MENU_MODE_6:
+                if (sUnit->CanEquip(slot, 1))
+                {
+                    return MENU_ENABLED;
+                }
+
+                if (!sUnit->items[slot].GetData()->IsUsableBy(sUnit))
+                {
+                    return MENU_DISABLED;
+                }
+
+                return MENU_ENABLED;
+        }
+
+        return MENU_NOTSHOWN;
+    }
+
     /* 28 */ virtual s32 vfunc_28(void)
     {
         if (sMode == ITEM_MENU_MODE_5)
@@ -313,6 +624,104 @@ public:
         return this->vfunc_24(menu, menuItemState);
     }
 
+    /* NONMATCHING */
+    /* 24 */ virtual s32 vfunc_24(Menu * menu, MenuItemState * menuItemState)
+    {
+        s32 slot = menuItemState->unk_08;
+
+        switch (sMode)
+        {
+            case ITEM_MENU_MODE_0:
+                if ((menuItemState->unk_09 & 7) == 1)
+                {
+                    return MENU_ACTION_x100;
+                }
+
+                PlayerPhase_GotoLabel(17, sMode, slot);
+                return MENU_ACTION_x40 | MENU_ACTION_x8;
+
+            case ITEM_MENU_MODE_1:
+                if ((menuItemState->unk_09 & 7) == 1)
+                {
+                    return MENU_ACTION_x100;
+                }
+
+                if (GetItem(slot)->GetData()->GetMaxRange(sUnit) != 0)
+                {
+                    PlayerPhase_GotoLabel(17, sMode, slot);
+                }
+                else
+                {
+                    gActionSt->unk_37 = slot;
+
+                    if (GetItem(slot)->GetData()->effect == ITEM_EFFECT_HEAL)
+                    {
+                        func_ov000_021c1e18(menu->unk_10);
+                        return MENU_ACTION_x40;
+                    }
+
+                    if (GetItem(slot)->GetData()->effect == ITEM_EFFECT_REVIVE)
+                    {
+                        PlayerPhase_GotoLabel(19, slot, 0);
+                    }
+                }
+
+                return MENU_ACTION_x40 | MENU_ACTION_x8;
+
+            case ITEM_MENU_MODE_4:
+                func_ov000_021c27a8(menu->unk_10, menu->unk_34 + menu->unk_36, menu->unk_35, slot);
+                return MENU_ACTION_x40;
+
+            case ITEM_MENU_MODE_11:
+                if ((menuItemState->unk_09 & 7) == 1)
+                {
+                    return MENU_ACTION_x100;
+                }
+
+                gActionSt->unk_35 = slot;
+
+                if (data_ov000_021e3340->unk_07 == 2)
+                {
+                    gMapStateManager->unk_14->unk_04->unk_15 = 0;
+
+                    if (func_02002038(gMapStateManager->unk_08, gMapStateManager->unk_04->pUnit))
+                    {
+                        func_ov000_021b0de8(
+                            gMapStateManager->unk_08->unk_0042, gMapStateManager->unk_08->unk_0043, ACTION_ENCOUNTER,
+                            0);
+                    }
+
+                    func_ov000_021a72a8(gMapStateManager->unk_04);
+                }
+
+                PlayerPhase_GotoLabel(40, 0, 0);
+                return MENU_ACTION_x40 | MENU_ACTION_x8;
+
+            case ITEM_MENU_MODE_5:
+                if (GetItem(slot)->GetData()->attributes & IA_FIRE_EMBLEM)
+                {
+                    return MENU_ACTION_x100;
+                }
+
+                if (data_02196f0c->state & GAME_STATE_SUPPLY_OFF)
+                {
+                    if (GetItem(slot)->GetData()->attributes & IA_UNSELLABLE)
+                    {
+                        return MENU_ACTION_x100;
+                    }
+                }
+
+                sSlot = slot;
+                func_ov000_021c2960(menu->unk_10);
+                return MENU_ACTION_x40;
+
+            case ITEM_MENU_MODE_6:
+                return 0;
+        }
+
+        return 0;
+    }
+
     /* 48 */ virtual s32 vfunc_48(Menu * menu, MenuItemState * menuItemState)
     {
         if (sMode > ITEM_MENU_MODE_1)
@@ -321,6 +730,58 @@ public:
         }
 
         return this->vfunc_24(menu, menuItemState);
+    }
+
+    /* NONMATCHING */
+    /* 74 */ virtual void vfunc_74(MenuItemState * menuItemState)
+    {
+        s32 slot = menuItemState->unk_08;
+        s32 range;
+        u8 kind;
+
+        func_ov000_021c25e0(GetItem(slot)->GetData());
+
+        if (sMode != ITEM_MENU_MODE_0 && sMode != ITEM_MENU_MODE_1)
+        {
+            return;
+        }
+
+        if ((menuItemState->unk_09 & 7) == 1)
+        {
+            func_ov000_021bc9e4(gMapStateManager->unk_14->unk_04);
+            return;
+        }
+
+        range = GetItem(slot)->GetData()->GetMaxRange(sUnit);
+
+        if (range == 0)
+        {
+            func_ov000_021bc9e4(gMapStateManager->unk_14->unk_04);
+            return;
+        }
+
+        func_01ff9300(gMapStateManager->unk_08, sUnit->xPos, sUnit->yPos, GetItem(slot)->GetData()->minRange, range);
+
+        kind = gMapStateManager->unk_14->unk_04->unk_10 != 0 ? 2 : 1;
+
+        if (sMode == ITEM_MENU_MODE_0)
+        {
+            func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 0, kind, 1);
+        }
+        else if (sMode == ITEM_MENU_MODE_1)
+        {
+            func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 0, kind, 2);
+        }
+        else if (GetItem(slot)->GetData()->type == ITYPE_STAFF)
+        {
+            func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 0, kind, 2);
+        }
+        else
+        {
+            func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 0, kind, 1);
+        }
+
+        return;
     }
 
     /* 80 */ virtual void vfunc_80(MenuItemState * menuItemState)
@@ -516,6 +977,63 @@ public:
     /* 00 */ virtual char * vfunc_00(void)
     {
         return GetText("MIM_交換");
+    }
+
+    /* NONMATCHING */
+    /* 14 */ virtual s32 vfunc_14(void)
+    {
+        s32 ux;
+        s32 uy;
+        s16 xMin;
+        s16 yMin;
+        s16 xMax;
+        s16 yMax;
+        s16 ix;
+        s16 iy;
+        struct Unit * unit;
+
+        if (data_ov000_021e3340->unk_06 & 1)
+        {
+            return MENU_NOTSHOWN;
+        }
+
+        ux = gMapStateManager->unk_04->pUnit->xPos;
+        uy = gMapStateManager->unk_04->pUnit->yPos;
+
+        xMin = MAX(ux - 1, gMapStateManager->unk_24);
+        yMin = MAX(uy - 1, gMapStateManager->unk_25);
+
+        xMax = MIN(ux + 1, gMapStateManager->unk_26 - 1);
+        yMax = MIN(uy + 1, gMapStateManager->unk_27 - 1);
+
+        for (iy = yMin; iy <= yMax; iy++)
+        {
+            for (ix = xMin; ix <= xMax; ix++)
+            {
+                s32 xDiff;
+                s32 yDiff;
+
+                yDiff = ABS(gMapStateManager->unk_04->pUnit->yPos - iy);
+                xDiff = ABS(gMapStateManager->unk_04->pUnit->xPos - ix);
+
+                if ((xDiff + yDiff >= 1) && (xDiff + yDiff <= 1))
+                {
+                    unit = GetUnit(gMapStateManager->unk_028[(ix | iy << 5)]);
+
+                    if (unit == NULL)
+                    {
+                        continue;
+                    }
+
+                    if (gMapStateManager->unk_04->pUnit->force->id == unit->force->id)
+                    {
+                        return MENU_ENABLED;
+                    }
+                }
+            }
+        }
+
+        return MENU_NOTSHOWN;
     }
 
     /* 1C */ virtual s32 vfunc_1c(void)
@@ -727,6 +1245,7 @@ public:
         }
     }
 
+    /* NONMATCHING */
     /* 00 */ virtual ~ProcItemGet()
     {
         gMapStateManager->inputHandler->SetButtonVisibility(0);
@@ -764,11 +1283,61 @@ EC void func_ov000_021c1e18(ProcPtr parent)
     return;
 }
 
+/* NONMATCHING */
+s32 map::MII_UnitItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tile, s32 pal, s32 unused)
+{
+    s32 slot = menuItemState->unk_08;
+    s32 x = menuItemState->unk_04;
+    s32 y = menuItemState->unk_05;
+    u16 icon;
+    s32 color;
+
+    icon = GetItem(slot)->GetData()->weaponIcon;
+
+    if (icon != 0)
+    {
+        VmMap_Common * vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_IconItem"));
+        func_0203565c(static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + tile * 0x20, icon, 1);
+        func_020113d0(gpActiveScreenSt->tilemap[bg] + x + y * 0x20, tile, vm->unk_06);
+    }
+
+    color = this->vfunc_10(menuItemState);
+
+    if (GetItem(slot)->flags & ITEM_FLAG_DROPPABLE)
+    {
+        data_021970c4->colorTable = data_021970cc[5];
+    }
+    else if (GetItem(slot)->GetData()->attributes & IA_UNK_63)
+    {
+        data_021970c4->colorTable = data_021970cc[3];
+    }
+    else
+    {
+        data_021970c4->colorTable = data_021970cc[color];
+    }
+
+    func_020295ec(
+        data_021970c4, this->vfunc_04(menuItemState), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
+        x + 2, y, tile + 4, pal, 0, 0);
+
+    data_021970c4->colorTable = data_021970cc[color];
+
+    if (GetItem(slot)->GetData()->uses != 0)
+    {
+        func_02029850(
+            data_021970c4, GetItem(slot)->uses, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 11, y,
+            tile + 18, pal, 0);
+    }
+
+    return 0x16;
+}
+
 char * map::MII_UnitItem::vfunc_04(MenuItemState * menuItemState)
 {
     return func_0203802c(GetItem(menuItemState->unk_08)->GetData());
 }
 
+/* NONMATCHING */
 EC void func_ov000_021c2174(struct ItemData * item)
 {
     static s32 sToggle;
@@ -786,6 +1355,84 @@ EC void func_ov000_021c2174(struct ItemData * item)
     sToggle = (sToggle + 1) & 1;
 
     func_02039854(item, bg, 0, 20, tile, pal);
+    return;
+}
+
+/* NONMATCHING */
+EC void func_ov000_021c21e0(struct ItemData * item)
+{
+    s32 tile;
+    s32 bg;
+    s32 pal;
+    s32 fontTile;
+    VmMap_Common * vm;
+    VmMap_Common * attr;
+
+    if (item->type == ITYPE_ITEM)
+    {
+        return;
+    }
+
+    bg = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuHelp"))->unk_07;
+
+    vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_NamePlate"));
+    tile = vm->unk_04 + 10;
+    pal = vm->unk_06 + 1;
+
+    attr = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_IconAttr"));
+
+    func_02035694(static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + tile * 0x20, item->type, 1);
+    func_020113d0(gpActiveScreenSt->tilemap[bg] + 17 + 14 * 0x20, tile, attr->unk_06);
+
+    tile += 4;
+
+    tile += func_0202972c(
+        data_021970c4, GetText("MP_ATK"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 19, 13, tile,
+        pal, 24, 0, 0);
+    tile += func_0202972c(
+        data_021970c4, GetText("MP_HIT"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 19, 15, tile,
+        pal, 24, 0, 0);
+    tile += func_0202972c(
+        data_021970c4, GetText("MP_CRIT"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 25, 13, tile,
+        pal, 24, 0, 0);
+    func_0202972c(
+        data_021970c4, GetText("MP_AVO"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 25, 15, tile,
+        pal, 24, 0, 0);
+
+    fontTile = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontSt"))->unk_04;
+
+    if (item->type == ITYPE_STAFF)
+    {
+        func_0202a208(data_021970c4, "−−", gpActiveScreenSt->tilemap[bg], 23, 13, fontTile, pal);
+    }
+    else
+    {
+        func_0202a30c(
+            data_021970c4, sUnit->ComputeMight(item, TRUE), gpActiveScreenSt->tilemap[bg], 24, 13, fontTile, pal, 0);
+    }
+
+    if (item->type == ITYPE_STAFF)
+    {
+        func_0202a208(data_021970c4, "−−", gpActiveScreenSt->tilemap[bg], 23, 15, fontTile, pal);
+    }
+    else
+    {
+        func_0202a30c(
+            data_021970c4, sUnit->ComputeHitRate(item, TRUE), gpActiveScreenSt->tilemap[bg], 24, 15, fontTile, pal, 0);
+    }
+
+    if (item->type == ITYPE_STAFF)
+    {
+        func_0202a208(data_021970c4, "−−", gpActiveScreenSt->tilemap[bg], 29, 13, fontTile, pal);
+    }
+    else
+    {
+        func_0202a30c(
+            data_021970c4, sUnit->ComputeCritRate(item), gpActiveScreenSt->tilemap[bg], 30, 13, fontTile, pal, 0);
+    }
+
+    func_0202a30c(data_021970c4, sUnit->ComputeAvoid(item), gpActiveScreenSt->tilemap[bg], 30, 15, fontTile, pal, 0);
+
     return;
 }
 
@@ -979,6 +1626,36 @@ EC void func_ov000_021c2ca0(struct Unit * unit, s32 iid)
 EC void func_ov000_021c2cc8(s32 amount, ProcPtr parent)
 {
     new (Proc_StartBlocking(ProcScr_ItemGet, parent)) ProcItemGet(amount);
+    return;
+}
+
+/* NONMATCHING */
+EC void StartWeaponBrokePopupMaybe(struct Unit * unit, struct ItemData * item, ProcPtr parent)
+{
+    if (data_ov000_021e3320[unit->force->id] != 1)
+    {
+        return;
+    }
+
+    if (item->type == ITYPE_ITEM)
+    {
+        return;
+    }
+
+    if (item->uses <= 1)
+    {
+        return;
+    }
+
+    if (func_ov000_021a8248())
+    {
+        return;
+    }
+
+    gSoundManager->unk_b0->vfunc_28(0x3a, 0, 0);
+    StartVolumeDownPlayingSE(0x3a, 0x20);
+    func_ov000_021d67e4(parent, item, "MNT_BROKEN", 1);
+
     return;
 }
 
