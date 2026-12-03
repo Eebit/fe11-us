@@ -1060,11 +1060,12 @@ public:
         {
             for (ix = xMin; ix <= xMax; ix++)
             {
+                struct Unit * pUnit = gMapStateManager->unk_04->pUnit;
                 s32 xDiff;
                 s32 yDiff;
 
-                yDiff = ABS(gMapStateManager->unk_04->pUnit->yPos - iy);
-                xDiff = ABS(gMapStateManager->unk_04->pUnit->xPos - ix);
+                yDiff = ABS(pUnit->yPos - iy);
+                xDiff = ABS(pUnit->xPos - ix);
 
                 if ((xDiff + yDiff >= 1) && (xDiff + yDiff <= 1))
                 {
@@ -1075,7 +1076,7 @@ public:
                         continue;
                     }
 
-                    if (gMapStateManager->unk_04->pUnit->force->id == unit->force->id)
+                    if (pUnit->force->id == unit->force->id)
                     {
                         return MENU_ENABLED;
                     }
