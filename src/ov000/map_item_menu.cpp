@@ -215,6 +215,7 @@ public:
     {
         s32 width;
         u16 * src;
+        s32 x;
 
         this->Menu::vfunc_e8();
 
@@ -236,9 +237,8 @@ public:
             return;
         }
 
-        func_0202a718(
-            gpActiveScreenSt->tilemap[this->unk_30], 0x10 + (8 - (width >> 1)), 3, width, 6, this->unk_1c, this->unk_20,
-            6);
+        x = 8 - (width >> 1);
+        func_0202a718(gpActiveScreenSt->tilemap[this->unk_30], x + 0x10, 3, width, 6, this->unk_1c, this->unk_20, 6);
 
         return;
     }
