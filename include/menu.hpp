@@ -69,12 +69,12 @@ public:
         return this->vfunc_00();
     }
 
-    /* 08 */ virtual s32 vfunc_08(void)
+    /* 08 */ virtual char * vfunc_08(void)
     {
-        return 0;
+        return NULL;
     }
 
-    /* 0C */ virtual s32 vfunc_0c(MenuItemState * menuItemState)
+    /* 0C */ virtual char * vfunc_0c(MenuItemState * menuItemState)
     {
         return this->vfunc_08();
     }
