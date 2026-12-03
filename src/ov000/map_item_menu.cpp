@@ -55,6 +55,11 @@ static u32 sMode;
 static s32 sSlot;
 static Item sItem;
 
+static inline BOOL IsActionNone(s32 action)
+{
+    return (action & 0x3F) == 0;
+}
+
 static inline Item * GetItem(s32 slot)
 {
     if (slot == UNIT_ITEM_COUNT)
@@ -161,8 +166,10 @@ public:
     /* 028 */ virtual s32 vfunc_28(s32 arg0)
     {
         struct Unit * unit;
+        struct ItemData * item;
+        s32 minRange;
 
-        if ((arg0 & 0x3f) == 0)
+        if (IsActionNone(arg0))
         {
             return arg0;
         }
@@ -181,11 +188,12 @@ public:
             if (data_ov000_021e3340->unk_07 == 1)
             {
                 unit = gMapStateManager->unk_04->pUnit;
+                item = unit->items[gActionSt->unk_37].GetData();
+                minRange = gMapStateManager->unk_04->pUnit->items[gActionSt->unk_37].GetData()->minRange;
 
                 func_01ff9300(
-                    gMapStateManager->unk_08, gActionSt->xDecision, gActionSt->yDecision,
-                    gMapStateManager->unk_04->pUnit->items[gActionSt->unk_37].GetData()->minRange,
-                    unit->items[gActionSt->unk_37].GetData()->GetMaxRange(unit));
+                    gMapStateManager->unk_08, gActionSt->xDecision, gActionSt->yDecision, minRange,
+                    item->GetMaxRange(unit));
 
                 func_ov000_021bc994(
                     gMapStateManager->unk_14->unk_04, 0, gMapStateManager->unk_14->unk_04->unk_10 != 0 ? 2 : 1, 2);
@@ -377,7 +385,7 @@ public:
 
         func_01ffc404(
             (menuItemState->unk_04 * 8 + 4) & 0x1FF, (menuItemState->unk_05 * 8 + 4) & 0xFF,
-            OAM2_CHR(vm->unk_04 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14) | OAM2_PAL(vm->unk_06), vm->unk_08,
+            OAM2_PAL(vm->unk_06) | OAM2_CHR(vm->unk_04 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14), vm->unk_08,
             vm->unk_07);
 
         return;
