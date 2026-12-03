@@ -685,6 +685,18 @@ public:
     {
     }
 
+    /* 008 */ virtual void vfunc_08(void);
+    /* 010 */ virtual void vfunc_10(void);
+    /* 014 */ virtual void vfunc_14(void);
+    /* 018 */ virtual void vfunc_18(void);
+    /* 0D8 */ virtual void vfunc_d8(void);
+    /* 0E8 */ virtual void vfunc_e8(void);
+    /* 0EC */ virtual void vfunc_ec(void);
+    /* 0F0 */ virtual void vfunc_f0(s32, s32, s32, s32);
+    /* 0F4 */ virtual void vfunc_f4(s32, s32, s32, s32);
+    /* 0FC */ virtual void vfunc_fc(s32, s32, s32, s32);
+    /* 100 */ virtual void vfunc_100(s32, s32, s32, s32);
+    /* 108 */ virtual void vfunc_108(s32, s32, s32, s32);
     /* 128 */ virtual void vfunc_128(void);
 };
 
