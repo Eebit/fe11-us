@@ -152,11 +152,11 @@ public:
         }
     }
 
-    /* NONMATCHING */
     /* 000 */ virtual void vfunc_00(void)
     {
         u16 * tilemap;
         VmMap_Common * vm;
+        u32 dst;
 
         this->BMapMenu::vfunc_00();
 
@@ -170,7 +170,9 @@ public:
         func_02010d98(tilemap + 0x400, 0x600, this->unk_1c, this->unk_20);
 
         vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_OBJFree2"));
-        func_0201177c("nameplate.cg", gpActiveScreenSt->objVram + vm->unk_04 * 0x20);
+        dst = gpActiveScreenSt->objVram;
+        dst += vm->unk_04 * 0x20;
+        func_0201177c("nameplate.cg", dst);
         func_02011a70("nameplate.cl", (vm->unk_06 + 0x11) * 0x20, 0, 0);
 
         if (sMode == ITEM_MENU_MODE_0)
