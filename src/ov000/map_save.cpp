@@ -90,6 +90,7 @@ public:
         s32 iVar3;
         u32 * uVar4;
         s32 iVar5;
+        s32 pal;
 
         iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenu"));
         this->unk_2c = iVar1->unk_07;
@@ -141,16 +142,16 @@ public:
         func_02011a70("savemenu.cl", this->unk_20 << 5, 0, 0);
         func_02010d98((u16 *)iVar3, 0x600, this->unk_1c, this->unk_20);
 
-        iVar3 = this->unk_28;
         iVar5 = this->unk_24 + 0x30;
+        pal = this->unk_28 + 2;
 
         func_0201177c("playtime.cg", gpActiveScreenSt->objVram + iVar5 * 0x20);
-        func_02011a70("playtime.cl", (iVar3 + 0x12) * 0x20, 0, 0);
+        func_02011a70("playtime.cl", (pal + 0x10) * 0x20, 0, 0);
 
         this->unk_50 = StartAnimByName(
             "playtime.anm", 0, 0x80, 0x60,
-            iVar3 + 2 | (this->unk_41 << 0xc) | (iVar5 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14 & 0x3ff),
-            this->unk_42, NULL);
+            pal | (this->unk_41 << 0xc) | (iVar5 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14 & 0x3ff), this->unk_42,
+            NULL);
 
         if (this->unk_50->interpreter != NULL)
         {
