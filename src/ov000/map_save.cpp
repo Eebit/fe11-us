@@ -85,6 +85,7 @@ public:
 
     /* 000 */ virtual void vfunc_00(void)
     {
+        u32 dst;
         VmMap_Common * iVar1;
         s32 iVar3;
         u32 * uVar4;
@@ -113,7 +114,9 @@ public:
         func_020a8f40("/mm");
 
         iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuSub"));
-        func_0201177c("gradefont.cg", (u32)((u16 *)(gpActiveScreenSt->bgTiles[iVar1->unk_07]) + iVar1->unk_04 * 0x20));
+        dst = (u32)gpActiveScreenSt->bgTiles[iVar1->unk_07];
+        dst += iVar1->unk_04 * 0x20;
+        func_0201177c("gradefont.cg", dst);
 
         iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Window"));
         func_02011a70("gradefont.cl", (iVar1->unk_06 + 7) * 0x20, 0, 0);
@@ -125,7 +128,9 @@ public:
         this->unk_30 = iVar1->unk_07;
         this->unk_1c = iVar1->unk_04;
 
-        func_0201177c("savemenu.cg", (u32)((u16 *)(gpActiveScreenSt->bgTiles[iVar1->unk_07]) + iVar1->unk_04 * 0x20));
+        dst = (u32)gpActiveScreenSt->bgTiles[iVar1->unk_07];
+        dst += iVar1->unk_04 * 0x20;
+        func_0201177c("savemenu.cg", dst);
 
         iVar3 = this->vfunc_138();
 
