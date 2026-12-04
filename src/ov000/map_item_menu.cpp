@@ -258,7 +258,6 @@ public:
         return arg0;
     }
 
-    /* NONMATCHING */
     /* 0E8 */ virtual void vfunc_e8(void)
     {
         s32 width;
@@ -280,13 +279,15 @@ public:
 
         width = this->vfunc_d4(0x10);
 
+        x = 0x10;
+
         if (width < 2)
         {
             return;
         }
 
-        x = 8 - (width >> 1);
-        func_0202a718(gpActiveScreenSt->tilemap[this->unk_30], x + 0x10, 3, width, 6, this->unk_1c, this->unk_20, 6);
+        x += 8 - (width >> 1);
+        func_0202a718(gpActiveScreenSt->tilemap[this->unk_30], x, 3, width, 6, this->unk_1c, this->unk_20, 6);
 
         return;
     }
