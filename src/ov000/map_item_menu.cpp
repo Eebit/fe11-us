@@ -90,21 +90,6 @@ static inline s32 GetYMax(void)
     return gMapStateManager->unk_27;
 }
 
-static inline struct MapStateManager_08 * GetMap(void)
-{
-    return gMapStateManager->unk_08;
-}
-
-static inline s32 GetDecisionX(void)
-{
-    return gActionSt->xDecision;
-}
-
-static inline s32 GetDecisionY(void)
-{
-    return gActionSt->yDecision;
-}
-
 static inline struct Unit * GetCurUnit(void)
 {
     return sUnit;
@@ -216,12 +201,15 @@ public:
         return arg1;
     }
 
-    /* NONMATCHING */
     /* 028 */ virtual s32 vfunc_28(s32 arg0)
     {
         struct Unit * unit;
         struct ItemData * item;
         s32 minRange;
+        s32 y;
+        s32 x;
+        struct MapStateManager_08 * map;
+        s32 maxRange;
 
         if (IsActionNone(arg0))
         {
@@ -242,10 +230,14 @@ public:
             if (data_ov000_021e3340->unk_07 == 1)
             {
                 unit = gMapStateManager->unk_04->pUnit;
-                item = unit->items[gActionSt->unk_37].GetData();
+                item = gMapStateManager->unk_04->pUnit->items[gActionSt->unk_37].GetData();
                 minRange = gMapStateManager->unk_04->pUnit->items[gActionSt->unk_37].GetData()->minRange;
+                y = gActionSt->yDecision;
+                x = gActionSt->xDecision;
+                map = gMapStateManager->unk_08;
+                maxRange = item->GetMaxRange(unit);
 
-                func_01ff9300(GetMap(), GetDecisionX(), GetDecisionY(), minRange, item->GetMaxRange(unit));
+                func_01ff9300(map, x, y, minRange, maxRange);
 
                 func_ov000_021bc994(
                     gMapStateManager->unk_14->unk_04, 0, gMapStateManager->unk_14->unk_04->unk_10 != 0 ? 2 : 1, 2);
