@@ -434,8 +434,6 @@ public:
 
     /* 14 */ virtual s32 vfunc_14(void)
     {
-        s32 ux;
-        s32 uy;
         s16 xMin;
         s16 yMin;
         s16 xMax;
@@ -446,6 +444,7 @@ public:
         s32 yDiff;
         s32 itemId;
         Unit * unit;
+        Unit * pUnit;
 
         if (data_ov000_021e3340->unk_06 & 1)
         {
@@ -454,21 +453,20 @@ public:
 
         itemId = (((gMapStateManager->unk_04->pUnit->items[0].id != 0) ? TRUE : FALSE) & 0xFF);
 
-        ux = gMapStateManager->unk_04->pUnit->xPos;
-        uy = gMapStateManager->unk_04->pUnit->yPos;
+        xMin = MAX(gMapStateManager->unk_04->pUnit->xPos - 1, gMapStateManager->unk_24);
+        yMin = MAX(gMapStateManager->unk_04->pUnit->yPos - 1, gMapStateManager->unk_25);
 
-        xMin = MAX(ux - 1, gMapStateManager->unk_24);
-        yMin = MAX(uy - 1, gMapStateManager->unk_25);
-
-        xMax = MIN(ux + 1, gMapStateManager->unk_26 - 1);
-        yMax = MIN(uy + 1, gMapStateManager->unk_27 - 1);
+        xMax = MIN(gMapStateManager->unk_04->pUnit->xPos + 1, gMapStateManager->unk_26 - 1);
+        yMax = MIN(gMapStateManager->unk_04->pUnit->yPos + 1, gMapStateManager->unk_27 - 1);
 
         for (iy = yMin; iy <= yMax; iy++)
         {
             for (ix = xMin; ix <= xMax; ix++)
             {
-                yDiff = ABS(gMapStateManager->unk_04->pUnit->yPos - iy);
-                xDiff = ABS(gMapStateManager->unk_04->pUnit->xPos - ix);
+                pUnit = gMapStateManager->unk_04->pUnit;
+
+                yDiff = ABS(pUnit->yPos - iy);
+                xDiff = ABS(pUnit->xPos - ix);
 
                 if (xDiff + yDiff < 1)
                 {
@@ -487,7 +485,7 @@ public:
                     continue;
                 }
 
-                if (gMapStateManager->unk_04->pUnit->force->id != unit->force->id)
+                if (pUnit->force->id != unit->force->id)
                 {
                     continue;
                 }
@@ -1053,7 +1051,8 @@ public:
         }
 
         if (gMapStateManager
-                ->unk_828[gMapStateManager->unk_04->pUnit->xPos | gMapStateManager->unk_04->pUnit->yPos << 5] != TERRAIN_ARENA)
+                ->unk_828[gMapStateManager->unk_04->pUnit->xPos | gMapStateManager->unk_04->pUnit->yPos << 5] !=
+            TERRAIN_ARENA)
         {
             return MENU_NOTSHOWN;
         }
