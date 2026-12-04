@@ -1291,7 +1291,6 @@ public:
         }
     }
 
-    /* NONMATCHING */
     /* 00 */ virtual ~ProcItemGet()
     {
         gMapStateManager->inputHandler->SetButtonVisibility(0);
