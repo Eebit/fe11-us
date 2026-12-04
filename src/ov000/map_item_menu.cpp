@@ -1333,8 +1333,8 @@ EC void func_ov000_021c1e18(ProcPtr parent)
 s32 map::MII_UnitItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tile, u32 pal, s32 unused)
 {
     s32 slot = menuItemState->unk_08;
-    s32 x = menuItemState->unk_04;
-    s32 y = menuItemState->unk_05;
+    u32 x = menuItemState->unk_04;
+    u32 y = menuItemState->unk_05;
     u16 icon;
     s32 color;
 
