@@ -411,7 +411,7 @@ class MII_UnitItem : public MenuItem
 {
 public:
     /* 04 */ virtual char * vfunc_04(MenuItemState * menuItemState);
-    /* AC */ virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tile, s32 pal, s32 unused);
+    /* AC */ virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tile, u32 pal, s32 unused);
 
     /* D4 */ virtual u32 vfunc_d4(void)
     {
@@ -1330,7 +1330,7 @@ EC void func_ov000_021c1e18(ProcPtr parent)
 }
 
 /* NONMATCHING */
-s32 map::MII_UnitItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tile, s32 pal, s32 unused)
+s32 map::MII_UnitItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tile, u32 pal, s32 unused)
 {
     s32 slot = menuItemState->unk_08;
     s32 x = menuItemState->unk_04;

@@ -135,7 +135,7 @@ void Menu::_0202d6fc(s32 param_2)
     return;
 }
 
-s32 MenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tileNum, s32 param_5, s32 param_6)
+s32 MenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tileNum, u32 param_5, s32 param_6)
 {
     s32 x;
     s32 y;

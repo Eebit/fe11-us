@@ -277,7 +277,7 @@ public:
     }
 
     /* A8 */ virtual void vfunc_a8(Menu *, MenuItemState *); //
-    /* AC */ virtual s32 vfunc_ac(MenuItemState *, s32, s32, s32, s32);
+    /* AC */ virtual s32 vfunc_ac(MenuItemState *, s32, s32, u32, s32);
 
     /* B0 */ virtual void vfunc_b0(Menu * menu, MenuItemState * menuItemState)
     {
@@ -670,7 +670,7 @@ class DialogItem : public MenuItem
 {
 public:
     /* A8 */ virtual void vfunc_a8(Menu *, MenuItemState *);
-    /* AC */ virtual s32 vfunc_ac(MenuItemState *, s32, s32, s32, s32);
+    /* AC */ virtual s32 vfunc_ac(MenuItemState *, s32, s32, u32, s32);
     /* C8 */ virtual u32 vfunc_c8(MenuItemState *);
 };
 

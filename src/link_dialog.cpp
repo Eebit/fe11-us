@@ -439,7 +439,7 @@ public:
 class LinkDialogItemNone : public DialogItem
 {
 public:
-    /* 0AC */ virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+    /* 0AC */ virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 arg1, s32 arg2, u32 arg3, s32 arg4)
     {
         return 0;
     }
