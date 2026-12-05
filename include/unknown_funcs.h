@@ -84,7 +84,7 @@ EC int func_02001bac(struct UnkStruct_Func_2000D2C * buf, int a);
 EC void func_02001ca0(void *, s32, s32, s32, s32);
 EC void func_02001cd0(void *, s32, s32, s32);
 // EC ??? func_02001dbc
-// EC ??? func_02001de4
+EC BOOL func_02001de4(s32, s32, void *);
 // EC ??? func_02001ed0
 // EC ??? func_02002038
 EC void func_02002058(struct UnkStruct_020e3ca0 *);
@@ -1932,7 +1932,7 @@ EC s32 GetTileSize(void);
 // EC ??? _ZN16IdleMapSpriteMgr14ClearImgBlocksEml
 // EC ??? _ZN16IdleMapSpriteMgr14ClearPalBlocksEml
 // EC ??? _ZN16IdleMapSpriteMgr10LoadSpriteElllh
-// EC ??? _ZN16IdleMapSpriteMgr12UnloadSpriteEl
+// EC ??? _ZN16IdleMapSpriteMgr12UnloadSpriteEll
 // EC ??? func_0203e9d4
 // EC ??? func_0203eacc
 // EC ??? func_0203eb50
@@ -1947,7 +1947,7 @@ EC s32 GetTileSize(void);
 // EC ??? func_0203ee78
 // EC ??? _ZN15MovingMapSpriteC1Ellll
 // EC ??? _ZN15MovingMapSpriteD1Ev
-// EC ??? func_0203f030
+EC u32 func_0203f030(s32);
 // EC ??? func_0203f088
 // EC ??? func_0203f1bc
 // EC ??? func_0203f2a0
@@ -3116,7 +3116,7 @@ EC void func_02067510(ProcPtr);
 // EC ??? func_0206ce8c
 // EC ??? func_0206cea8
 EC void func_0206cf30(s32, s32, s32, u32, u32, s32, s32);
-// EC ??? func_0206cfb0
+EC void func_0206cfb0(void);
 // EC ??? func_0206cfcc
 // EC ??? func_0206d088
 // EC ??? func_0206d1a4
@@ -6001,46 +6001,6 @@ EC void func_ov000_021b9978(void *);
 // EC ??? func_ov000_021ba598
 // EC ??? func_ov000_021ba63c
 // EC ??? func_ov000_021ba724
-// EC ??? func_ov000_021ba9a8
-// EC ??? func_ov000_021ba9cc
-// EC ??? func_ov000_021ba9ec
-// EC ??? func_ov000_021baab8
-// EC ??? func_ov000_021baafc
-EC void func_ov000_021bab40(void *, struct Unit *);
-// EC ??? func_ov000_021babd0
-// EC ??? func_ov000_021babf4
-// EC ??? func_ov000_021bac64
-// EC ??? func_ov000_021bac70
-// EC ??? func_ov000_021bad78
-// EC ??? func_ov000_021bb098
-// EC ??? func_ov000_021bb1d8
-EC struct MoveUnit * func_ov000_021bb210(void *, struct Unit *);
-EC s32 func_ov000_021bb248(void *);
-// EC ??? func_ov000_021bb2c0
-EC void func_ov000_021bb318(void *);
-// EC ??? func_ov000_021bb390
-EC struct MoveUnit * func_ov000_021bb4c8(void *);
-// EC ??? func_ov000_021bb518
-// EC ??? func_ov000_021bb560
-EC BOOL func_ov000_021bb5d4(void *, s32, s32);
-// EC ??? func_ov000_021bb67c
-// EC ??? func_ov000_021bb6cc
-EC void func_ov000_021bb734(struct MoveUnit *, struct Unit *, BOOL);
-EC void func_ov000_021bb8ac(struct MoveUnit *, s32);
-EC void func_ov000_021bb944(struct MoveUnit *);
-// EC ??? func_ov000_021bba30
-// EC ??? func_ov000_021bbb5c
-// EC ??? func_ov000_021bbbb4
-// EC ??? func_ov000_021bc064
-// EC ??? func_ov000_021bc100
-// EC ??? func_ov000_021bc120
-// EC ??? func_ov000_021bc140
-// EC ??? func_ov000_021bc158
-EC void func_ov000_021bc2b8(struct MoveUnit *, void *, s32);
-EC void func_ov000_021bc42c(struct MoveUnit *, void *, s32);
-EC void func_ov000_021bc540(void *);
-EC void func_ov000_021bc5a8(void *);
-// EC ??? func_ov000_021bc5d0
 EC void func_ov000_021bc994(void *, s32, s32, s32);
 EC void func_ov000_021bc9e4(void *);
 // EC ??? func_ov000_021bca00
@@ -6750,7 +6710,7 @@ EC void func_ov000_021d6dfc(u32);
 EC void func_ov000_021d6e30(u32);
 EC BOOL func_ov000_021d6ed4(void);
 EC void TryShowTutCardForMenu(ProcPtr, u32);
-// EC ??? func_ov000_021d6f7c
+EC s32 func_ov000_021d6f7c(s32);
 // EC ??? _ZN22ProcTutCardShowForMenu4InitEv
 // EC ??? _ZN12ProcLineHelpD0Ev
 // EC ??? _ZN12ProcLineHelpD1Ev

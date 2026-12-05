@@ -89,8 +89,6 @@ struct UnkStruct_021e332c
     STRUCT_PAD(0x00, 0x04);
 };
 
-EC void func_ov000_021bb2c0(void *);
-
 class CpSkip : public Skip
 {
 public:
@@ -140,7 +138,7 @@ public:
     {
         Proc_EndEachMarked(0xb);
         gMapStateManager->camera->StopScroll();
-        func_ov000_021bb2c0(gMapStateManager->unk_14->unk_00);
+        gMapStateManager->unk_14->unk_00->FinishAll();
         return;
     }
 };
@@ -667,7 +665,6 @@ EC void func_ov000_021a8650(void)
 
 EC void func_ov000_021a48b0(u32 arg_0);
 EC void func_ov000_021b9660(MapStateManager_14 *, u32);
-EC void func_ov000_021baafc(MapStateManager_14_00 *, Unit *, BOOL);
 
 EC void func_ov000_021a8868(void)
 {
@@ -697,7 +694,7 @@ EC void func_ov000_021a8868(void)
         if ((pUnit->state2 & US_UNK_15) && (pUnit->unk_93 == 0))
         {
             pUnit->_0203bf68();
-            func_ov000_021baafc(gMapStateManager->unk_14->unk_00, pUnit, FALSE);
+            gMapStateManager->unk_14->unk_00->LoadUnitSprite(pUnit, FALSE);
         }
     }
 
@@ -1137,7 +1134,7 @@ EC void func_ov000_021a93d0(ProcPtr proc)
             for (it = Force::Get(i)->head; it != NULL; it = it->next)
             {
                 it->_0203bcf4();
-                func_ov000_021baafc(gMapStateManager->unk_14->unk_00, it, 0);
+                gMapStateManager->unk_14->unk_00->LoadUnitSprite(it, 0);
                 it->_0203d874();
             }
         }
@@ -3362,7 +3359,7 @@ EC void func_ov000_021acd8c(void)
 
     data_ov000_021e3340->unk_09 = 1;
 
-    func_ov000_021bc540(gMapStateManager->unk_04->pMu);
+    gMapStateManager->unk_04->pMu->ResetPos();
     func_01ff8d88(gMapStateManager->unk_08, pUnit, -1, 6, 1, 1);
     func_ov000_021a3ee4(pUnit, 1);
 
@@ -3528,7 +3525,7 @@ EC void func_ov000_021ad49c(void)
         return;
     }
 
-    func_ov000_021bc5a8(gMapStateManager->unk_04->pMu);
+    gMapStateManager->unk_04->pMu->ResetFacing();
 
     Proc_Goto(gPlayerPhaseProc, 11, 0);
     data_ov000_021e3340->unk_02 = 0;
@@ -3556,7 +3553,7 @@ EC void func_ov000_021ad5bc(void)
     }
     else
     {
-        func_ov000_021bc5a8(gMapStateManager->unk_04->pMu);
+        gMapStateManager->unk_04->pMu->ResetFacing();
         Proc_Goto(gPlayerPhaseProc, 11, 0);
 
         data_ov000_021e3340->unk_02 = 0;

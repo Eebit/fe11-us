@@ -72,7 +72,9 @@ struct TerrainData
     char * unk_00;
     s8 * unk_04;
     s8 * unk_08;
-    s8 * unk_10;
+    u8 unk_0c;
+    u8 unk_0d;
+    STRUCT_PAD(0x0E, 0x10);
 };
 
 struct UnkStruct_021e3528

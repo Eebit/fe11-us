@@ -34,8 +34,6 @@ EC void func_ov000_021a3364(void);
 
 extern u8 data_ov000_021e3320[];
 
-EC void func_ov000_021baafc(void *, struct Unit *, BOOL);
-
 EC void func_ov000_021a3364(void);
 EC void func_ov000_021a340c(void);
 EC void func_ov000_021a35a0(void);
@@ -45,7 +43,6 @@ EC void func_ov000_021d4004(s8, s8);
 EC void func_02040094(struct MapStateManager_1C *, s32);
 EC void func_020401d8(struct MapStateManager_1C *, u8);
 EC void func_ov000_021a37c4(void);
-EC void func_ov000_021babf4(void *);
 
 EC void func_ov000_021a36f8(struct Unit *, BOOL, BOOL);
 
@@ -442,7 +439,7 @@ void MapStateManager::func_ov000_021a29f4(void)
 
         for (it = force->head; it != NULL; it = it->next)
         {
-            func_ov000_021baafc(gMapStateManager->unk_14->unk_00, it, 1);
+            gMapStateManager->unk_14->unk_00->LoadUnitSprite(it, 1);
         }
     }
 
@@ -674,7 +671,7 @@ EC void func_ov000_021a32c8(void)
 
     func_ov000_021a37c4();
     func_ov000_021a340c();
-    func_ov000_021babf4(gMapStateManager->unk_14->unk_00);
+    gMapStateManager->unk_14->unk_00->LoadAllUnitSprites();
 
     return;
 }

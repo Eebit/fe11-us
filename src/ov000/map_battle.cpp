@@ -7,6 +7,7 @@
 #include "hardware.hpp"
 #include "item.hpp"
 #include "map.hpp"
+#include "map_sprite.hpp"
 #include "proc_ex.hpp"
 #include "sound_manager.hpp"
 #include "unit.hpp"
@@ -25,32 +26,6 @@ EC struct PersonData * GetPersonByPidStr(char *);
 EC struct ItemData * GetItemByIidStr(char *);
 EC s32 GetJobDBIndex(struct JobData *);
 EC void StartSoundWaitTo_02017518(void *, void *, s32, s32, s32);
-
-struct MovingMapSprite
-{
-    /* 00 */ void * frames[6];
-    /* 18 */ u32 imgAddr;
-    /* 1C */ u32 palAddr;
-    /* 20 */ u16 jid;
-    /* 22 */ u8 unk_22;
-    /* 23 */ u8 unk_23;
-    /* 24 */ s8 animId;
-    /* 25 */ s8 frame;
-    /* 26 */ s8 prevAnimId;
-    /* 27 */ s8 prevFrame;
-    /* 28 */ u32 timer;
-
-    MovingMapSprite(s32, s32, s32, s32);
-    ~MovingMapSprite();
-
-    s32 DrawSpriteExt(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-    void DrawSprite(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-    void StartFlash(s32 arg1, s32 arg2);
-    s32 func_0203f6a0(void);
-    void UpdateJid(s32 arg1);
-    void func_0203f8a0(s32 arg1);
-    void Free(void);
-};
 
 class MapBattle_38;
 class MapBattle_3C;
@@ -223,9 +198,6 @@ public:
 EC s32 func_0203f650(s32 jid, s32 animId);
 
 EC void func_ov000_021d2c20(ProcPtr, BOOL);
-EC void func_ov000_021bab40(void *, Unit *);
-EC void func_ov000_021baafc(void *, Unit *, BOOL);
-EC void func_ov000_021bb944(MoveUnit *);
 
 namespace onbat
 {
@@ -289,10 +261,10 @@ public:
 
         if (this->unk_52)
         {
-            func_ov000_021bab40(gMapStateManager->unk_14->unk_00, this->pUnit);
+            gMapStateManager->unk_14->unk_00->UnloadUnitSprite(this->pUnit);
             this->pUnit->pJobData = this->pJobData;
             this->pUnit->state2 &= ~US_UNK_30;
-            func_ov000_021baafc(gMapStateManager->unk_14->unk_00, this->pUnit, FALSE);
+            gMapStateManager->unk_14->unk_00->LoadUnitSprite(this->pUnit, FALSE);
         }
 
         Proc_EndEachMarked(PROC_MARK_8);
@@ -300,7 +272,7 @@ public:
         if (this->unk_53)
         {
             this->pMu->pUnit->state2 &= ~US_HOVERED;
-            func_ov000_021bb944(this->pMu);
+            this->pMu->End();
         }
     }
 };
@@ -491,10 +463,10 @@ EC void UnitTransform_Loop(onbat::UnitTransform * self)
 
             if (self->unk_52)
             {
-                func_ov000_021bab40(gMapStateManager->unk_14->unk_00, self->pUnit);
+                gMapStateManager->unk_14->unk_00->UnloadUnitSprite(self->pUnit);
                 self->pUnit->pJobData = self->pJobData;
                 self->pUnit->state2 &= ~US_UNK_30;
-                func_ov000_021baafc(gMapStateManager->unk_14->unk_00, self->pUnit, FALSE);
+                gMapStateManager->unk_14->unk_00->LoadUnitSprite(self->pUnit, FALSE);
             }
         }
     }
@@ -561,8 +533,6 @@ EC BOOL func_ov000_021ca91c(MapBattle_38 *);
 EC s32 func_02012410(void);
 EC BOOL func_020146c4(s32);
 
-EC MoveUnit * func_ov000_021bb4c8(void *);
-EC void func_ov000_021bb734(MoveUnit *, Unit *, BOOL);
 EC BOOL func_ov000_021ca8ac(MapBattle_38 *);
 EC void func_ov000_021a820c(void);
 
@@ -584,8 +554,8 @@ void onbat::MapBattle::_021cae10(void)
     this->unk_44[0] = gMapStateManager->unk_04->pMu;
     this->unk_3c->unk_00[1]->state2 |= US_HOVERED;
 
-    this->unk_44[1] = func_ov000_021bb4c8(gMapStateManager->unk_14->unk_00);
-    func_ov000_021bb734(this->unk_44[1], this->unk_3c->unk_00[1], FALSE);
+    this->unk_44[1] = gMapStateManager->unk_14->unk_00->GetFreeMoveUnit();
+    this->unk_44[1]->Init(this->unk_3c->unk_00[1], FALSE);
 
     this->unk_44[1]->pMovingMapSprite->timer = this->unk_44[0]->pMovingMapSprite->timer;
 
@@ -633,8 +603,8 @@ void onbat::MapBattle::_021cae10(void)
 
                 unit->state2 |= US_HOVERED;
 
-                this->unk_4c[i] = func_ov000_021bb4c8(gMapStateManager->unk_14->unk_00);
-                func_ov000_021bb734(this->unk_4c[i], unit, FALSE);
+                this->unk_4c[i] = gMapStateManager->unk_14->unk_00->GetFreeMoveUnit();
+                this->unk_4c[i]->Init(unit, FALSE);
 
                 this->unk_4c[i]->pMovingMapSprite->timer++;
 
@@ -1516,14 +1486,14 @@ void onbat::MapBattle::_021cc5a8(void)
         this->unk_3c->unk_00[1]->state2 &= ~US_HOVERED;
     }
 
-    func_ov000_021bb944(this->unk_44[1]);
+    this->unk_44[1]->End();
 
     if (this->unk_3c->unk_38[0] & 0x100)
     {
         for (i = 0; i < 2; i++)
         {
             this->unk_4c[i]->pUnit->state2 &= ~US_HOVERED;
-            func_ov000_021bb944(this->unk_4c[i]);
+            this->unk_4c[i]->End();
         }
     }
 
@@ -2039,20 +2009,18 @@ EC void StartMapBattle(ProcPtr parent)
     new (Proc_StartBlocking(ProcScr_MapBattle, parent)) onbat::MapBattle();
 }
 
-EC MoveUnit * func_ov000_021bb210(void *, Unit *);
-
 EC void func_ov000_021ccaf8(Unit * pUnit, struct JobData * pJobData, ProcPtr parent)
 {
     MoveUnit * pMu;
     BOOL bVar3 = FALSE;
 
-    pMu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, pUnit);
+    pMu = gMapStateManager->unk_14->unk_00->GetMoveUnit(pUnit);
 
     if (pMu == NULL)
     {
         pUnit->state2 |= US_HOVERED;
-        pMu = func_ov000_021bb4c8(gMapStateManager->unk_14->unk_00);
-        func_ov000_021bb734(pMu, pUnit, 0);
+        pMu = gMapStateManager->unk_14->unk_00->GetFreeMoveUnit();
+        pMu->Init(pUnit, 0);
         bVar3 = TRUE;
     }
 
