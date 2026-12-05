@@ -87,6 +87,7 @@ enum
 
 class Unit;
 struct PersonData;
+struct Spawn;
 
 struct SupportData
 {
@@ -115,7 +116,7 @@ struct JobData
     /* 04 */ char * mjid; // "Message JID" - string for class name
     /* 08 */ s8 bases[UNIT_STAT_COUNT];
     /* 10 */ s8 growths[UNIT_STAT_COUNT];
-    /* 18 */ u8 unk_18[UNIT_STAT_COUNT]; // enemy growths
+    /* 18 */ s8 unk_18[UNIT_STAT_COUNT]; // enemy growths
     /* 20 */ s8 caps[UNIT_STAT_COUNT];
     /* 28 */ u8 unk_28;
     /* 29 */ u8 mov;
@@ -215,6 +216,7 @@ public:
     void InitFromIidStr(char *);
     void InitFromIid(s32);
     void Clear(void);
+    inline struct ItemData * Upgrade(s32 type, s32 level);
 
     Item * operator=(Item *);
     BOOL operator==(Item *);
@@ -311,6 +313,10 @@ public:
 
     Unit() {};
 
+    void Init(s32 id);
+    void InitFromSpawn(struct Spawn * spawn);
+    void InitFromPersonJob(struct PersonData * person, struct JobData * job, s32 level);
+    void InitFromPersonJob(struct PersonData * person, struct JobData * job);
     void Init(void);
     Unit * Copy(Unit *);
     void Save(struct SaveBuffer *);
@@ -384,7 +390,7 @@ public:
     s32 GetSpawnY(void);
     void _0203db78(void);
     void _0203db94(s32);
-    static s32 _0203dbc0(void);
+    s32 _0203dbc0(void);
     s32 _0203dbd4(BOOL useMag, BOOL useRes);
     void _0203dd48(void);
     void _0203de10(void);
@@ -405,6 +411,52 @@ public:
         this->hp = hp;
 
         return;
+    }
+
+    inline void RaiseWeaponLevelTo(u32 type, ItemData * item)
+    {
+        s32 diff;
+        s32 level;
+
+        if (this->GetWeaponLevel(type) != 0)
+        {
+            level = item->wpnLevel;
+
+            if (level > this->GetWeaponLevel(type))
+            {
+                diff = item->wpnLevel;
+                diff -= this->GetWeaponLevel(type);
+
+                if (diff + this->unk_84[type] <= 0xff)
+                {
+                    this->unk_84[type] += diff;
+                }
+                else
+                {
+                    this->unk_84[type] = 0xff;
+                }
+            }
+        }
+    }
+
+    inline void AddGrowthPoints(u32 stat, s16 points);
+    inline void InitItemFromSpawn(struct Item * it, struct Spawn * spawn, s32 idx);
+
+    inline void RaiseWeaponLevel(s32 type, s32 level)
+    {
+        if (this->GetWeaponLevel(type) != 0 && level > this->GetWeaponLevel(type))
+        {
+            s32 diff = level - this->GetWeaponLevel(type);
+
+            if (diff + this->unk_84[type] <= 0xff)
+            {
+                this->unk_84[type] += diff;
+            }
+            else
+            {
+                this->unk_84[type] = 0xff;
+            }
+        }
     }
 
     inline void SetPos(s32 x, s32 y)

@@ -38,12 +38,6 @@ struct MovingMapSprite
     void func_0203f8a0(s32 arg1);
 };
 
-struct CpuSeqData
-{
-    /* 00 */ STRUCT_PAD(0x00, 0x04);
-    /* 04 */ u8 unk_04;
-};
-
 EC s16 func_020424f4(EventEngine * self, s32 index)
 {
     return self->unk_08->args[index];

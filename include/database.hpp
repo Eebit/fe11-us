@@ -12,6 +12,9 @@ struct MapData
     STRUCT_PAD(0x0B, 0x0C);
     u8 unk_0c[12]; // max allowed per class
     u8 unk_18[2]; // bgm indexes
+    STRUCT_PAD(0x1A, 0x1C);
+    u8 unk_1c;
+    u8 unk_1d;
 };
 
 struct UnkData

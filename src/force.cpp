@@ -29,8 +29,6 @@ EC s32 func_02022f54(void);
 
 EC void func_02041644(WirelessSettings_00_348 *, SaveBuffer *, s32);
 
-EC void func_02039fdc(struct Unit *, s32);
-
 struct Unit * gUnitList = NULL;
 struct Force * gForces = NULL;
 
@@ -60,7 +58,7 @@ EC void ResetAllForces(void)
 
     for (i = 0; i < 0x8c; i++)
     {
-        func_02039fdc(&gUnitList[i], i + 1);
+        gUnitList[i].Init(i + 1);
         gForces[4].InsertTail(&gUnitList[i]);
     }
 
@@ -389,7 +387,7 @@ EC void func_0204026c(struct WirelessSettings_00 * arg0, u32 arg1)
 
     for (i = 0; i < 5; i++)
     {
-        func_02039fdc(&arg0->unk_000[i], i);
+        arg0->unk_000[i].Init(i);
         arg0->unk_000[i].force = Force::Get(4);
     }
 

@@ -1775,7 +1775,7 @@ EC s32 GetJobDBIndex(struct JobData *);
 // EC ??? func_02037fc8
 EC s32 GetJobMaxLevel(struct JobData *);
 EC s32 GetItemDBIndex(struct ItemData *);
-// EC ??? func_0203802c
+EC char * func_0203802c(struct ItemData *);
 // EC ??? func_02038060
 // EC ??? func_0203807c
 // EC ??? GetMapDBIndex
@@ -1822,10 +1822,10 @@ EC void func_02039f00(char *, s32);
 EC void func_02039f40(char *, s32);
 // EC ??? func_02039f88
 // EC ??? func_02039fb8
-// EC ??? func_02039fdc
-// EC ??? func_02039ff8
-EC void func_0203a728(struct Unit *, struct PersonData *, struct JobData *, s32);
-// EC ??? func_0203a91c
+// EC ??? _ZN4Unit4InitEl
+// EC ??? _ZN4Unit13InitFromSpawnEP5Spawn
+// EC ??? _ZN4Unit17InitFromPersonJobEP10PersonDataP7JobDatal
+// EC ??? _ZN4Unit17InitFromPersonJobEP10PersonDataP7JobData
 EC void _ZN4Unit4InitEv(struct Unit *);
 // EC ??? _ZN4Unit4CopyEPS_
 // EC ??? _ZN4Unit4SaveEP10SaveBuffer
@@ -2014,7 +2014,7 @@ EC void AddItemToConvoy(struct Item *);
 // EC ??? LoadConvoy
 EC void func_020411e8(void);
 EC void func_02041234(void);
-// EC ??? func_02041294
+EC u16 func_02041294(s32, char *, s32, s32, s32, s32, s32, s32);
 EC void func_02041458(void);
 // EC ??? func_020414e0
 // EC ??? func_0204151c
