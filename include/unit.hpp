@@ -161,7 +161,8 @@ public:
     STRUCT_PAD(0x2C, 0x30);
     /* 30 */ char * mapAnimFile;
     /* 34 */ char * battleAnimFile;
-    STRUCT_PAD(0x38, 0x3A);
+    /* 38 */ u8 unk_38;
+    STRUCT_PAD(0x39, 0x3A);
     /* 3A */ u8 unk_3a; // item difficulty adjustment
     /* 3B */ u8 unk_3b;
 
