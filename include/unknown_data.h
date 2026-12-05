@@ -3258,12 +3258,12 @@ extern int data_027e00e0;
 // extern ??? gMainLoopBlocked
 // extern ??? data_027e125c
 // extern ??? gAnimClock
-// extern ??? gElapsedFrames
+extern vu32 gElapsedFrames;
 // extern ??? gpActiveScreenSt
 // extern ??? gMainScreenSt
 // extern ??? gSubScreenSt
-// extern ??? data_027e12f4
-// extern ??? data_027e16f4
+extern void * data_027e12f4;
+extern void * data_027e16f4;
 // extern ??? data_027e1af4
 // extern ??? data_027e1b48
 

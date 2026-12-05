@@ -22,9 +22,18 @@ src/talk.cpp:
     .bss        start:0x020e3d48 end:0x020e4dcc
 
 src/hardware.cpp:
-    .text       start:0x0200edf0 end:0x02011458
-    .data       start:0x020ca5cc end:0x020ca624
+    .text       start:0x0200edf0 end:0x020100ac
+    .data       start:0x020ca5cc end:0x020ca61c
     .bss        start:0x020e4df4 end:0x020e6a00
+
+src/hardware_input.cpp:
+    .text       start:0x020100ac end:0x0201082c
+    .data       start:0x020ca61c end:0x020ca67c
+    .bss        start:0x020e6a00 end:0x020eea30
+
+src/hardware_bg.cpp:
+    .text       start:0x0201082c end:0x02011458
+    .data       start:0x020ca67c end:0x020ca694
 
 src/heap.cpp:
     .text       start:0x02011458 end:0x020115d4
