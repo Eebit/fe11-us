@@ -1036,23 +1036,27 @@ public:
         s32 xDiff;
         s32 yDiff;
         struct Unit * unit;
+        struct MapStateManager_04 * cur;
 
         if (data_ov000_021e3340->unk_06 & 1)
         {
             return MENU_NOTSHOWN;
         }
 
-        xMin = MAX(gMapStateManager->unk_04->pUnit->xPos - 1, gMapStateManager->unk_24);
-        yMin = MAX(gMapStateManager->unk_04->pUnit->yPos - 1, gMapStateManager->unk_25);
+        pUnit = gMapStateManager->unk_04->pUnit;
 
-        xMax = MIN(gMapStateManager->unk_04->pUnit->xPos + 1, gMapStateManager->unk_26 - 1);
-        yMax = MIN(gMapStateManager->unk_04->pUnit->yPos + 1, gMapStateManager->unk_27 - 1);
+        xMin = MAX(pUnit->xPos - 1, gMapStateManager->unk_24);
+        yMin = MAX(pUnit->yPos - 1, gMapStateManager->unk_25);
+
+        xMax = MIN(pUnit->xPos + 1, gMapStateManager->unk_26 - 1);
+        yMax = MIN(pUnit->yPos + 1, gMapStateManager->unk_27 - 1);
 
         for (iy = yMin; iy <= yMax; iy++)
         {
             for (ix = xMin; ix <= xMax; ix++)
             {
-                pUnit = gMapStateManager->unk_04->pUnit;
+                cur = gMapStateManager->unk_04;
+                pUnit = cur->pUnit;
 
                 yDiff = ABS(pUnit->yPos - iy);
                 xDiff = ABS(pUnit->xPos - ix);
@@ -1066,7 +1070,7 @@ public:
                         continue;
                     }
 
-                    if (pUnit->force->id == unit->force->id)
+                    if (cur->pUnit->force->id == unit->force->id)
                     {
                         return MENU_ENABLED;
                     }
