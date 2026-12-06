@@ -95,6 +95,11 @@ static inline struct Unit * GetCurUnit(void)
     return sUnit;
 }
 
+static inline struct MapStateManager_04 * GetMapState04(MapStateManager * manager)
+{
+    return manager->unk_04;
+}
+
 static inline Item * GetItem(s32 slot)
 {
     if (slot == UNIT_ITEM_COUNT)
@@ -1055,7 +1060,7 @@ public:
         {
             for (ix = xMin; ix <= xMax; ix++)
             {
-                cur = gMapStateManager->unk_04;
+                cur = GetMapState04(gMapStateManager);
                 pUnit = cur->pUnit;
 
                 yDiff = ABS(pUnit->yPos - iy);
