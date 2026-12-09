@@ -348,9 +348,7 @@ EC void func_ov000_021bad78(Unit * unit, s32 x, s32 y, s32 depth, s32 alpha)
 
 void MapSpriteMgr::UpdateIdleFrame(void)
 {
-    IdleMapSpriteMgr * mgr = this->pIdleMapSpriteMgr;
-
-    mgr->unk_0c = gMapSpriteFrameLut[IntSys_Mod(IntSys_Div(gElapsedFrames, 10), sizeof(gMapSpriteFrameLut))];
+    this->pIdleMapSpriteMgr->UpdateFrame();
 }
 
 MoveUnit * MapSpriteMgr::GetMoveUnit(Unit * unit)
