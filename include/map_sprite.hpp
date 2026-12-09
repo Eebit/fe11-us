@@ -71,4 +71,6 @@ public:
     void Free(void);
 };
 
+EC s32 GetTileSize(void);
+
 #endif // MAP_SPRITE_HPP

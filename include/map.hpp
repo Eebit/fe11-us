@@ -5,6 +5,7 @@
 
 #include "disposition.hpp"
 #include "heap.hpp"
+#include "map_sprite.hpp"
 #include "move_unit.hpp"
 
 class UnkStruct_021e334c

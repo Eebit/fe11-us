@@ -1920,7 +1920,7 @@ EC void _ZN4Unit9_0203df18Ev(struct Unit * unit);
 // EC ??? _ZN4Item4LoadEP10SaveBufferl
 EC void SetSpriteDirectoryForJob(s32, BOOL);
 // EC ??? GetTileSize_
-EC s32 GetTileSize(void);
+/* map_sprite.hpp */
 // EC ??? _ZN13IdleMapSprite8IsLoadedEv
 // EC ??? _ZN13IdleMapSprite3SetEmml
 // EC ??? _ZN13IdleMapSpriteC1Ev
