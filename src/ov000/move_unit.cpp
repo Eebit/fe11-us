@@ -161,9 +161,9 @@ MapSpriteMgr::MapSpriteMgr(s32 imgAddr, s32 palAddr)
     this->unk_08 = RGB(8, 8, 8);
     this->unk_0a = RGB(12, 2, 2);
 
-    this->moveUnits = new MoveUnit[4];
+    this->moveUnits = new MoveUnit[MOVE_UNIT_COUNT];
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MOVE_UNIT_COUNT; i++)
     {
         this->moveUnits[i].imgAddr = imgAddr;
         this->moveUnits[i].palAddr = palAddr;
@@ -367,7 +367,7 @@ MoveUnit * MapSpriteMgr::GetMoveUnit(Unit * unit)
 {
     s32 i;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MOVE_UNIT_COUNT; i++)
     {
         if (unit == this->moveUnits[i].pUnit)
         {
@@ -382,7 +382,7 @@ BOOL MapSpriteMgr::IsAnyMoving(void)
 {
     s32 i;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MOVE_UNIT_COUNT; i++)
     {
         if (this->moveUnits[i].HasUnit() && !this->moveUnits[i].CheckFlag1())
         {
@@ -397,7 +397,7 @@ void MapSpriteMgr::FinishAll(void)
 {
     s32 i;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MOVE_UNIT_COUNT; i++)
     {
         if (this->moveUnits[i].HasUnit())
         {
@@ -410,7 +410,7 @@ void MapSpriteMgr::_021bb318(void)
 {
     s32 i;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MOVE_UNIT_COUNT; i++)
     {
         if (this->moveUnits[i].HasUnit() && this->moveUnits[i].CheckFlag(MOVE_UNIT_FLAG_UNK_6))
         {
@@ -423,7 +423,7 @@ MoveUnit * MapSpriteMgr::GetFreeMoveUnit(void)
 {
     s32 i;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MOVE_UNIT_COUNT; i++)
     {
         if (!this->moveUnits[i].HasUnit())
         {
@@ -441,7 +441,7 @@ s32 MapSpriteMgr::CountFree(void)
 
     count = 0;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MOVE_UNIT_COUNT; i++)
     {
         if (!this->moveUnits[i].HasUnit())
         {
@@ -459,7 +459,7 @@ s32 MapSpriteMgr::_021bb560(void)
 
     count = 0;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MOVE_UNIT_COUNT; i++)
     {
         if (this->moveUnits[i].HasUnit() && this->moveUnits[i].CheckFlag(MOVE_UNIT_FLAG_UNK_11))
         {
@@ -474,7 +474,7 @@ BOOL MapSpriteMgr::IsMoveUnitAt(s32 x, s32 y)
 {
     s32 i;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MOVE_UNIT_COUNT; i++)
     {
         if (!this->moveUnits[i].HasUnit())
         {
@@ -504,7 +504,7 @@ void MapSpriteMgr::UpdateMoveUnits(void)
 {
     s32 i;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MOVE_UNIT_COUNT; i++)
     {
         if (this->moveUnits[i].HasUnit())
         {
@@ -517,7 +517,7 @@ void MapSpriteMgr::DrawMoveUnits(s32 depth, s32 arg2, s32 polygonId)
 {
     s32 i;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MOVE_UNIT_COUNT; i++)
     {
         if (this->moveUnits[i].HasUnit())
         {

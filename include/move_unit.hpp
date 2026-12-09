@@ -10,6 +10,11 @@ struct MapStateManager_08;
 
 enum
 {
+    MOVE_UNIT_COUNT = 4,
+};
+
+enum
+{
     MOVE_DIR_LEFT = (1 << 0),
     MOVE_DIR_RIGHT = (1 << 1),
     MOVE_DIR_DOWN = (1 << 2),
