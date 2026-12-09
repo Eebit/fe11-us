@@ -350,7 +350,7 @@ void MapSpriteMgr::UpdateIdleFrame(void)
 {
     IdleMapSpriteMgr * mgr = this->pIdleMapSpriteMgr;
 
-    mgr->unk_0c = data_020c515c[IntSys_Mod(IntSys_Div(gElapsedFrames, 10), 6)];
+    mgr->unk_0c = gMapSpriteFrameLut[IntSys_Mod(IntSys_Div(gElapsedFrames, 10), 6)];
 }
 
 MoveUnit * MapSpriteMgr::GetMoveUnit(Unit * unit)

@@ -5675,7 +5675,7 @@ __sinit_hashtable.cpp kind:function(arm,size=0x38) addr:0x020c5088
 __sinit_020c50c0 kind:function(arm,size=0x18) addr:0x020c50c0
 __sinit_020c50d8 kind:function(arm,size=0x18) addr:0x020c50d8
 __sinit_020c50f0 kind:function(arm,size=0x6c) addr:0x020c50f0
-data_020c515c kind:data(any) addr:0x020c515c
+gMapSpriteFrameLut kind:data(any) addr:0x020c515c
 data_020c5164 kind:data(any) addr:0x020c5164
 data_020c5168 kind:data(any) addr:0x020c5168
 data_020c5178 kind:data(any) addr:0x020c5178

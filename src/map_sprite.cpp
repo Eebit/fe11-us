@@ -94,7 +94,7 @@ public:
 
 extern vu32 gElapsedFrames;
 
-extern const u8 data_020c515c[];
+extern const u8 gMapSpriteFrameLut[];
 
 extern u16 Sprite_32x32[];
 
@@ -656,7 +656,7 @@ EC void func_0203ee78(s32 jid, s32 arg1, s32 x, s32 y, s32 arg4, s32 palId, s32 
 
     func_01ffc404(
         (x & 0x1ff) | isFlipped, (yOam0 & 0xff) | 0x2000,
-        (arg4 + data_020c515c[iVar2] * 0x20) >> (gpActiveScreenSt->dispIo->dispcnt.unk_02_bit_0 & 0x3ff) |
+        (arg4 + gMapSpriteFrameLut[iVar2] * 0x20) >> (gpActiveScreenSt->dispIo->dispcnt.unk_02_bit_0 & 0x3ff) |
             (palId << 0xc),
         Sprite_32x32, arg6);
 
@@ -928,17 +928,17 @@ EC s32 func_0203f6d0(s32 jid, s32 animId, s32 time, s32 arg3, u8 arg4)
             if (arg4 != 0)
             {
                 var_r3 = IntSys_Mod(IntSys_Div(time, 10), 6);
-                return data_020c515c[var_r3];
+                return gMapSpriteFrameLut[var_r3];
             }
             else
             {
                 var_r3 = IntSys_Mod(IntSys_Div(gElapsedFrames, 10), 6);
-                return data_020c515c[var_r3];
+                return gMapSpriteFrameLut[var_r3];
             }
 
         case 1:
             var_r3 = IntSys_Mod(IntSys_Div(time, 10), 6);
-            return data_020c515c[var_r3];
+            return gMapSpriteFrameLut[var_r3];
 
         case 6:
             if (arg3 == 0)
