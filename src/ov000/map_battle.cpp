@@ -63,8 +63,8 @@ public:
     /* 38 */ MapBattle_38 * unk_38;
     /* 3C */ MapBattle_3C * unk_3c;
     /* 40 */ BattleRound * pRound;
-    /* 44 */ MoveUnit * unk_44[2];
-    /* 4C */ MoveUnit * unk_4c[2];
+    /* 44 */ MoveUnit * combatantMoveUnits[2];
+    /* 4C */ MoveUnit * triAttackMoveUnits[2];
     /* 54 */ ProcPtr unk_54[2];
     /* 5C */ u32 timer; // frame counter within current round
     STRUCT_PAD(0x60, 0x64);
@@ -551,13 +551,13 @@ void onbat::MapBattle::_021cae10(void)
 
     this->unk_6a = 1;
 
-    this->unk_44[0] = gMapStateManager->unk_04->pMu;
+    this->combatantMoveUnits[0] = gMapStateManager->unk_04->pMu;
     this->unk_3c->unk_00[1]->state2 |= US_HOVERED;
 
-    this->unk_44[1] = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
-    this->unk_44[1]->Init(this->unk_3c->unk_00[1], FALSE);
+    this->combatantMoveUnits[1] = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
+    this->combatantMoveUnits[1]->Init(this->unk_3c->unk_00[1], FALSE);
 
-    this->unk_44[1]->pMovingMapSprite->timer = this->unk_44[0]->pMovingMapSprite->timer;
+    this->combatantMoveUnits[1]->pMovingMapSprite->timer = this->combatantMoveUnits[0]->pMovingMapSprite->timer;
 
     if (this->unk_3c->unk_38[0] & 0x100)
     {
@@ -603,10 +603,10 @@ void onbat::MapBattle::_021cae10(void)
 
                 unit->state2 |= US_HOVERED;
 
-                this->unk_4c[i] = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
-                this->unk_4c[i]->Init(unit, FALSE);
+                this->triAttackMoveUnits[i] = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
+                this->triAttackMoveUnits[i]->Init(unit, FALSE);
 
-                this->unk_4c[i]->pMovingMapSprite->timer++;
+                this->triAttackMoveUnits[i]->pMovingMapSprite->timer++;
 
                 i++;
 
@@ -626,26 +626,26 @@ L_021cb13c:
     {
         if (attacker->xPos > defender->xPos)
         {
-            this->unk_44[0]->SetFacingDirection(2);
-            this->unk_44[1]->SetFacingDirection(3);
+            this->combatantMoveUnits[0]->SetFacingDirection(2);
+            this->combatantMoveUnits[1]->SetFacingDirection(3);
         }
         else
         {
-            this->unk_44[0]->SetFacingDirection(3);
-            this->unk_44[1]->SetFacingDirection(2);
+            this->combatantMoveUnits[0]->SetFacingDirection(3);
+            this->combatantMoveUnits[1]->SetFacingDirection(2);
         }
     }
     else
     {
         if (attacker->yPos > defender->yPos)
         {
-            this->unk_44[0]->SetFacingDirection(5);
-            this->unk_44[1]->SetFacingDirection(4);
+            this->combatantMoveUnits[0]->SetFacingDirection(5);
+            this->combatantMoveUnits[1]->SetFacingDirection(4);
         }
         else
         {
-            this->unk_44[0]->SetFacingDirection(4);
-            this->unk_44[1]->SetFacingDirection(5);
+            this->combatantMoveUnits[0]->SetFacingDirection(4);
+            this->combatantMoveUnits[1]->SetFacingDirection(5);
         }
     }
 
@@ -655,27 +655,27 @@ L_021cb13c:
         {
             defender = this->unk_3c->unk_00[1];
 
-            if (ABS(this->unk_4c[i]->pUnit->xPos - defender->xPos) >=
-                ABS(this->unk_4c[i]->pUnit->yPos - defender->yPos))
+            if (ABS(this->triAttackMoveUnits[i]->pUnit->xPos - defender->xPos) >=
+                ABS(this->triAttackMoveUnits[i]->pUnit->yPos - defender->yPos))
             {
-                if (this->unk_4c[i]->pUnit->xPos > defender->xPos)
+                if (this->triAttackMoveUnits[i]->pUnit->xPos > defender->xPos)
                 {
-                    this->unk_4c[i]->SetFacingDirection(2);
+                    this->triAttackMoveUnits[i]->SetFacingDirection(2);
                 }
                 else
                 {
-                    this->unk_4c[i]->SetFacingDirection(3);
+                    this->triAttackMoveUnits[i]->SetFacingDirection(3);
                 }
             }
             else
             {
-                if (this->unk_4c[i]->pUnit->yPos > defender->yPos)
+                if (this->triAttackMoveUnits[i]->pUnit->yPos > defender->yPos)
                 {
-                    this->unk_4c[i]->SetFacingDirection(5);
+                    this->triAttackMoveUnits[i]->SetFacingDirection(5);
                 }
                 else
                 {
-                    this->unk_4c[i]->SetFacingDirection(4);
+                    this->triAttackMoveUnits[i]->SetFacingDirection(4);
                 }
             }
         }
@@ -869,8 +869,8 @@ void onbat::MapBattle::HandleTransformAttacker(void)
 
         if (job != this->unk_3c->unk_00[0]->pJobData)
         {
-            proc =
-                new (Proc_StartBlocking(ProcScr_onbat_UnitTransform, this)) onbat::UnitTransform(this->unk_44[0], job);
+            proc = new (Proc_StartBlocking(ProcScr_onbat_UnitTransform, this))
+                onbat::UnitTransform(this->combatantMoveUnits[0], job);
 
             if (func_ov000_021a8248())
             {
@@ -891,9 +891,9 @@ void onbat::MapBattle::HandleTransformAttacker(void)
         return;
     }
 
-    this->unk_68 = this->unk_44[1]->facing;
+    this->unk_68 = this->combatantMoveUnits[1]->facing;
 
-    this->unk_44[1]->SetFacingDirection(0);
+    this->combatantMoveUnits[1]->SetFacingDirection(0);
 
     return;
 }
@@ -915,9 +915,10 @@ void onbat::MapBattle::HandleTransformDefender(void)
         return;
     }
 
-    this->unk_44[1]->SetFacingDirection(this->unk_68);
+    this->combatantMoveUnits[1]->SetFacingDirection(this->unk_68);
 
-    proc = new (Proc_StartBlocking(ProcScr_onbat_UnitTransform, this)) onbat::UnitTransform(this->unk_44[1], job);
+    proc = new (Proc_StartBlocking(ProcScr_onbat_UnitTransform, this))
+        onbat::UnitTransform(this->combatantMoveUnits[1], job);
 
     if (func_ov000_021a8248())
     {
@@ -944,7 +945,7 @@ void onbat::MapBattle::_021cb9b8(void)
         }
 
         job = weapon->GetEffectiveJob(this->unk_3c->unk_00[i]);
-        moveUnit = this->unk_44[i];
+        moveUnit = this->combatantMoveUnits[i];
         moveUnit->pMovingMapSprite->UpdateJid(GetJobDBIndex(job));
     }
 
@@ -957,7 +958,7 @@ void onbat::MapBattle::_021cba08(void)
 
     for (i = 0; i < 2; i++)
     {
-        MoveUnit * moveUnit = this->unk_44[i];
+        MoveUnit * moveUnit = this->combatantMoveUnits[i];
         moveUnit->pMovingMapSprite->UpdateJid(GetJobDBIndex(this->unk_3c->unk_00[i]->pJobData));
     }
 
@@ -1217,20 +1218,20 @@ void onbat::MapBattle::Unwind(void)
         xOffset = xDelta * step;
 
         moveProc = new (Proc_Start(ProcScr_onbat_UnitMove, this))
-            onbat::UnitMove(this->unk_44[this->unk_66], xOffset, yOffset);
+            onbat::UnitMove(this->combatantMoveUnits[this->unk_66], xOffset, yOffset);
 
         if (this->pRound->flags & ROUND_FLAG_x80)
         {
             for (i = 0; i < 2; i++)
             {
-                xDelta = func_ov000_021cbd58(this->unk_4c[i]->pUnit, this->unk_3c->unk_00[this->unk_67]);
-                yDelta = func_ov000_021cbd78(this->unk_4c[i]->pUnit, this->unk_3c->unk_00[this->unk_67]);
+                xDelta = func_ov000_021cbd58(this->triAttackMoveUnits[i]->pUnit, this->unk_3c->unk_00[this->unk_67]);
+                yDelta = func_ov000_021cbd78(this->triAttackMoveUnits[i]->pUnit, this->unk_3c->unk_00[this->unk_67]);
 
                 yOffset = yDelta * step;
                 xOffset = xDelta * step;
 
-                moveProc =
-                    new (Proc_Start(ProcScr_onbat_UnitMove, this)) onbat::UnitMove(this->unk_4c[i], xOffset, yOffset);
+                moveProc = new (Proc_Start(ProcScr_onbat_UnitMove, this))
+                    onbat::UnitMove(this->triAttackMoveUnits[i], xOffset, yOffset);
             }
         }
     }
@@ -1241,7 +1242,7 @@ void onbat::MapBattle::Unwind(void)
 
         if (this->pRound->damage != 0)
         {
-            this->unk_44[this->unk_67]->pMovingMapSprite->StartFlash(12, 0x7fff);
+            this->combatantMoveUnits[this->unk_67]->pMovingMapSprite->StartFlash(12, 0x7fff);
         }
     }
 
@@ -1256,8 +1257,8 @@ void onbat::MapBattle::Unwind(void)
         {
             gSoundManager->unk_b0->vfunc_28(SE_MAP_HIT1, 0, 0);
 
-            surpriseProc =
-                new (Proc_Start(ProcScr_020ce750, this)) onbat::UnitSurprise(this->unk_44[this->unk_67], 0, 24);
+            surpriseProc = new (Proc_Start(ProcScr_020ce750, this))
+                onbat::UnitSurprise(this->combatantMoveUnits[this->unk_67], 0, 24);
 
             Proc_SetMark((struct Proc *)surpriseProc, PROC_MARK_8);
 
@@ -1280,8 +1281,8 @@ void onbat::MapBattle::Unwind(void)
 
             Proc_SetMark((struct Proc *)StartMapEffectQuake(24, this), PROC_MARK_8);
 
-            surpriseProc =
-                new (Proc_Start(ProcScr_020ce750, this)) onbat::UnitSurprise(this->unk_44[this->unk_67], 0, 24);
+            surpriseProc = new (Proc_Start(ProcScr_020ce750, this))
+                onbat::UnitSurprise(this->combatantMoveUnits[this->unk_67], 0, 24);
 
             Proc_SetMark((struct Proc *)surpriseProc, PROC_MARK_8);
 
@@ -1479,21 +1480,21 @@ void onbat::MapBattle::_021cc5a8(void)
 
     func_ov000_021c9b1c(this->unk_38);
 
-    this->unk_44[0]->SetFacingDirection(0);
+    this->combatantMoveUnits[0]->SetFacingDirection(0);
 
     if (!(this->unk_38->unk_30[1] & 1))
     {
         this->unk_3c->unk_00[1]->state2 &= ~US_HOVERED;
     }
 
-    this->unk_44[1]->End();
+    this->combatantMoveUnits[1]->End();
 
     if (this->unk_3c->unk_38[0] & 0x100)
     {
         for (i = 0; i < 2; i++)
         {
-            this->unk_4c[i]->pUnit->state2 &= ~US_HOVERED;
-            this->unk_4c[i]->End();
+            this->triAttackMoveUnits[i]->pUnit->state2 &= ~US_HOVERED;
+            this->triAttackMoveUnits[i]->End();
         }
     }
 
