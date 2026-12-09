@@ -104,7 +104,7 @@ public:
 
     inline u8 CheckFlag1(void)
     {
-        return (!(this->flags & 1)) & 0xFF;
+        return (!(this->flags & MOVE_UNIT_FLAG_MOVING)) & 0xFF;
     }
 
     inline u8 CheckFlag(s32 flag)
