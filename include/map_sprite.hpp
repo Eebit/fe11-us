@@ -3,8 +3,9 @@
 
 #include "global.h"
 
-struct IdleMapSprite
+class IdleMapSprite
 {
+public:
     /* 00 */ u32 imgAddr;
     /* 04 */ u16 palAddr;
     /* 06 */ u16 size;
@@ -41,8 +42,9 @@ public:
     void DrawSprite(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 };
 
-struct MovingMapSprite
+class MovingMapSprite
 {
+public:
     /* 00 */ void * frames[6];
     /* 18 */ u32 imgAddr;
     /* 1C */ u32 palAddr;

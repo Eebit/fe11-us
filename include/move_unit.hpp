@@ -5,7 +5,7 @@
 
 class Unit;
 class IdleMapSpriteMgr;
-struct MovingMapSprite;
+class MovingMapSprite;
 struct MapStateManager_08;
 
 enum
