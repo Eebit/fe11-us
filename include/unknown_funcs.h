@@ -5399,7 +5399,7 @@ EC void * __cxa_vec_new(s32, s32, s32, s32, s32);
 // EC ??? func_020c3dac
 // EC ??? func_020c3df4
 // EC ??? func_020c3e3c
-// EC ??? func_020c3e50
+EC void __cxa_vec_delete(void *, s32, s32, s32);
 // EC ??? func_020c3e84
 // EC ??? func_020c3e88
 // EC ??? func_020c3eb8
