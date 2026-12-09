@@ -1118,31 +1118,31 @@ void DisposGroupProcessor::func_ov000_021dad04(void)
 
             if (bVar1)
             {
-                MoveUnit * iVar7 = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
+                MoveUnit * mu = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
 
-                if (iVar7 != NULL)
+                if (mu != NULL)
                 {
                     state->flags |= 8;
                     spawn->func_ov000_021d9bb0(unit->pJobData, unit->xPos, unit->yPos, 2);
                     func_02001ca0(gMapStateManager->unk_08, unit->xPos, unit->yPos, state->xPos, state->yPos);
-                    iVar7->Init(unit, 1);
-                    iVar7->unk_68 = 0x1000;
-                    iVar7->StartMove(gMapStateManager->unk_08, 0x800);
+                    mu->Init(unit, TRUE);
+                    mu->unk_68 = 0x1000;
+                    mu->StartMove(gMapStateManager->unk_08, 0x800);
                 }
             }
         }
 
         if ((state->flags & 8) != 0)
         {
-            MoveUnit * iVar7 = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
+            MoveUnit * mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
 
-            if ((iVar7 == NULL) || ((!(iVar7->flags & 1) ? TRUE : FALSE) & 0xFF))
+            if ((mu == NULL) || ((!(mu->flags & 1) ? TRUE : FALSE) & 0xFF))
             {
                 unit->state2 &= ~US_NOT_PRESENT;
 
-                if (iVar7 != 0)
+                if (mu != NULL)
                 {
-                    iVar7->End();
+                    mu->End();
                 }
 
                 state->flags &= ~8;
