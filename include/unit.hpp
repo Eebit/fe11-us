@@ -441,6 +441,11 @@ public:
         this->pJobData = job;
         this->state2 &= ~US_UNK_30;
     }
+
+    inline s32 GetForceId(void)
+    {
+        return this->force->id;
+    }
 };
 
 inline BOOL func_0203b714(struct Unit * unit, s32 state)

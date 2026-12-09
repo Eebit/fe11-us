@@ -64,11 +64,6 @@ static inline s32 GetJid(Unit * unit)
     return GetJobDBIndex(unit->pJobData);
 }
 
-static inline s32 GetForceId(Unit * unit)
-{
-    return unit->force->id;
-}
-
 static inline u8 IsPhaseForce(Unit * unit)
 {
     return (unit->force->id == data_ov000_021e3324->unk_01) ? TRUE : FALSE;
@@ -182,7 +177,7 @@ MapSpriteMgr::~MapSpriteMgr()
 
 BOOL MapSpriteMgr::LoadUnitSprite(Unit * unit, BOOL arg2)
 {
-    return this->pIdleMapSpriteMgr->LoadSprite(GetJid(unit), GetForceId(unit), arg2, 0);
+    return this->pIdleMapSpriteMgr->LoadSprite(GetJid(unit), unit->GetForceId(), arg2, 0);
 }
 
 BOOL MapSpriteMgr::UnloadUnitSprite(Unit * unit)
@@ -201,7 +196,7 @@ BOOL MapSpriteMgr::UnloadUnitSprite(Unit * unit)
         }
     }
 
-    gMapStateManager->unk_14->pMapSpriteMgr->pIdleMapSpriteMgr->UnloadSprite(GetJid(unit), GetForceId(unit));
+    gMapStateManager->unk_14->pMapSpriteMgr->pIdleMapSpriteMgr->UnloadSprite(GetJid(unit), unit->GetForceId());
 
     return TRUE;
 }
@@ -529,7 +524,7 @@ void MapSpriteMgr::DrawMoveUnits(s32 depth, s32 arg2, s32 polygonId)
 void MoveUnit::Init(Unit * unit, BOOL useFog)
 {
     this->pUnit = unit;
-    this->pMovingMapSprite = new MovingMapSprite(GetJid(unit), GetForceId(unit), this->imgAddr, this->palAddr);
+    this->pMovingMapSprite = new MovingMapSprite(GetJid(unit), unit->GetForceId(), this->imgAddr, this->palAddr);
 
     this->xFrom = unit->xPos;
     this->yFrom = unit->yPos;
