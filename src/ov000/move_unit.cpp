@@ -738,7 +738,7 @@ BOOL MoveUnit::UpdateMove(void)
 
     if (speed == 0)
     {
-        speed = this->pUnit->pJobData->unk_4d;
+        speed = this->pUnit->pJobData->moveFramesPerTile;
     }
 
     if (!(this->flags & MOVE_UNIT_FLAG_UNK_12))
@@ -1066,7 +1066,7 @@ s32 MoveUnit::PlayStepSound(s32 x, s32 y, BOOL first)
     s32 kind;
     s32 pan;
 
-    kind = this->pUnit->pJobData->unk_4f;
+    kind = this->pUnit->pJobData->moveSoundType;
     terrain = gFE11Database->pTerrain[gMapStateManager->unk_828[x | y << 5]].unk_0d;
 
     se = -1;

@@ -131,9 +131,9 @@ struct JobData
     /* 44 */ char * msji; // "Message String Job Intro" - string for description on class reel
     /* 48 */ char * unk_48; // "FID_P" -> generic portrait?
     /* 4C */ u8 unk_4c; // moving map sprite speed?
-    /* 4D */ u8 unk_4d;
+    /* 4D */ u8 moveFramesPerTile;
     /* 4E */ STRUCT_PAD(0x4E, 0x4F);
-    /* 4F */ u8 unk_4f;
+    /* 4F */ u8 moveSoundType;
     /* 50 */ STRUCT_PAD(0x50, 0x54);
     /* 54 */ s8 unk_54; // moving map sprite base Y position?
     STRUCT_PAD(0x55, 0x5C);
