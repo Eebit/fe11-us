@@ -69,11 +69,6 @@ static inline s32 TileToPixel(s32 tile)
     return tile * GetTileSize();
 }
 
-static inline void FollowMoveUnit(Camera * camera, MoveUnit * mu, s32 x, s32 y)
-{
-    camera->SetGoalPx(x * GetTileSize() + mu->xPos, y * GetTileSize() + mu->yPos, FALSE);
-}
-
 static inline u8 IsPathEnd(u8 dir)
 {
     return dir & MOVE_DIR_END;
@@ -803,7 +798,7 @@ BOOL MoveUnit::UpdateMove(void)
         gMapStateManager->camera->speed = moved;
         y = this->pUnit->yPos;
         x = this->pUnit->xPos;
-        FollowMoveUnit(gMapStateManager->camera, this, x, y);
+        gMapStateManager->camera->FollowMoveUnit(this, x, y);
     }
 
     if (this->unk_63 == 0)

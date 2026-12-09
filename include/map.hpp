@@ -120,6 +120,11 @@ public:
     {
         return this->x;
     }
+
+    inline void FollowMoveUnit(MoveUnit * mu, s32 x, s32 y)
+    {
+        this->SetGoalPx(x * GetTileSize() + mu->xPos, y * GetTileSize() + mu->yPos, FALSE);
+    }
 };
 
 class MapStateManager_04
