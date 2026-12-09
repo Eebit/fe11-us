@@ -1270,16 +1270,21 @@ void DisposGroupProcessor::func_ov000_021db1f4(void)
                 }
             }
 
-            if (((it->flags & 8) != 0) && ((mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit)) != 0))
+            if (it->flags & 8)
             {
-                unit->state2 &= ~US_NOT_PRESENT;
-                mu->End();
-                it->flags &= ~8;
-                it->flags |= 0x10;
+                mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
 
-                if (gMapStateManager->tst(unit->xPos, unit->yPos))
+                if (mu != NULL)
                 {
-                    unit->state2 |= US_UNK_5;
+                    unit->state2 &= ~US_NOT_PRESENT;
+                    mu->End();
+                    it->flags &= ~8;
+                    it->flags |= 0x10;
+
+                    if (gMapStateManager->tst(unit->xPos, unit->yPos))
+                    {
+                        unit->state2 |= US_UNK_5;
+                    }
                 }
             }
         }
