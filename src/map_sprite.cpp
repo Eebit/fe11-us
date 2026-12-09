@@ -94,7 +94,7 @@ public:
 
 extern vu32 gElapsedFrames;
 
-extern const u8 gMapSpriteFrameLut[];
+extern const u8 gMapSpriteFrameLut[6];
 
 extern u16 Sprite_32x32[];
 
