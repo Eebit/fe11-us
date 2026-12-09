@@ -574,6 +574,79 @@ void MoveUnit::Init(Unit * unit, BOOL useFog)
     }
 }
 
+void MoveUnit::Finish(BOOL end)
+{
+    if (this->flags & MOVE_UNIT_FLAG_MOVING)
+    {
+        this->ApplyPath();
+        gMapStateManager->camera->speed = gMapStateManager->camera->tileSize / 4;
+        this->flags &= ~MOVE_UNIT_FLAG_MOVING;
+        this->flags &= ~MOVE_UNIT_FLAG_UNK_12;
+    }
+
+    if (this->flags & MOVE_UNIT_FLAG_RESTORE_FACING)
+    {
+        this->facing = this->prevFacing;
+        this->flags &= ~MOVE_UNIT_FLAG_RESTORE_FACING;
+    }
+
+    if (end && (this->flags & MOVE_UNIT_FLAG_END_ON_FINISH))
+    {
+        this->End();
+    }
+}
+
+void MoveUnit::End(void)
+{
+    BOOL refresh;
+    BOOL refreshFog;
+
+    refresh = FALSE;
+    refreshFog = FALSE;
+
+    delete this->pMovingMapSprite;
+
+    if (this->flags & MOVE_UNIT_FLAG_MOVING)
+    {
+        this->Finish(FALSE);
+    }
+
+    if (this->flags & MOVE_UNIT_FLAG_HIDE_ON_END)
+    {
+        this->pUnit->alpha = 0;
+    }
+
+    if (this->unk_68 & this->pUnit->state2 & (US_UNK_5 | US_NOT_PRESENT | US_HOVERED))
+    {
+        refresh = TRUE;
+
+        if (this->flags & MOVE_UNIT_FLAG_UNK_6)
+        {
+            if (data_ov000_021e3324->unk_03 != 0 || (this->pUnit->state2 & US_DANGER_ZONE_ACTIVE))
+            {
+                refreshFog = TRUE;
+            }
+        }
+    }
+
+    // TODO: the original computes ~x as x ^ 0xFFFFFFFF here; revisit
+    this->pUnit->state2 &= this->unk_68 ^ 0xFFFFFFFF;
+
+    this->pUnit = NULL;
+    this->pMovingMapSprite = NULL;
+    this->flags = 0;
+
+    if (refresh)
+    {
+        func_ov000_021a340c();
+
+        if (refreshFog)
+        {
+            func_ov000_021a35a0();
+        }
+    }
+}
+
 void MoveUnit::ApplyPath(void)
 {
     u8 * it;
