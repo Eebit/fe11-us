@@ -1152,7 +1152,7 @@ EC BOOL UnitMovePosEx(EventEngine * unused, s32 id, s32 x, s32 y, s32 flags)
 
     func_02001ca0(gMapStateManager->unk_08, unit->xPos, unit->yPos, x, y);
 
-    flags |= 0x40;
+    flags |= MOVE_UNIT_FLAG_UNK_6;
     mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
     if (mu == NULL)
     {
@@ -1164,7 +1164,7 @@ EC BOOL UnitMovePosEx(EventEngine * unused, s32 id, s32 x, s32 y, s32 flags)
         mu->Init(unit, 1);
         unit->state2 |= US_NOT_PRESENT;
         mu->unk_68 = 0x1000;
-        flags |= 0x8;
+        flags |= MOVE_UNIT_FLAG_END_ON_FINISH;
         func_ov000_021a354c(unit, -1, -1);
     }
 
@@ -1201,7 +1201,7 @@ EC BOOL UnitMoveRouteEx(EventEngine * unused, s32 id, s32 arg, s32 flags)
 
     func_02001cd0(gMapStateManager->unk_08, unit->xPos, unit->yPos, arg);
 
-    flags |= 0x40;
+    flags |= MOVE_UNIT_FLAG_UNK_6;
     mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
     if (mu == NULL)
     {
@@ -1213,7 +1213,7 @@ EC BOOL UnitMoveRouteEx(EventEngine * unused, s32 id, s32 arg, s32 flags)
         mu->Init(unit, 1);
         unit->state2 |= US_NOT_PRESENT;
         mu->unk_68 = 0x1000;
-        flags |= 0x8;
+        flags |= MOVE_UNIT_FLAG_END_ON_FINISH;
     }
 
     if (EventSkip::IsSkipState4())
@@ -1732,7 +1732,7 @@ EC BOOL MotionBegin(EventEngine * unused, s32 id)
 
     mu->Init(unit, TRUE);
 
-    mu->flags |= 0x2000;
+    mu->flags |= MOVE_UNIT_FLAG_UNK_13;
     unit->state2 |= US_NOT_PRESENT;
     mu->unk_68 = 0x1000;
     mu->SetFacingDirection(0);
@@ -1804,7 +1804,7 @@ EC BOOL MotionSetActionOnce(EventEngine * unused, s32 id, s32 dir)
     mu->prevFacing = mu->facing;
     mu->facing = dir;
     mu->pMovingMapSprite->timer = 0;
-    mu->flags |= 0x200;
+    mu->flags |= MOVE_UNIT_FLAG_RESTORE_FACING;
 
     return TRUE;
 }
@@ -1828,7 +1828,7 @@ EC BOOL MotionIsActionOnce(EventEngine * unused, s32 id)
         return 0;
     }
 
-    return mu->CheckFlag(0x200);
+    return mu->CheckFlag(MOVE_UNIT_FLAG_RESTORE_FACING);
 }
 
 EC BOOL MotionSetLoopOut(EventEngine * unused, s32 id, s32 dir)
@@ -1890,12 +1890,12 @@ EC BOOL MotionSetStasis(EventEngine * unused, s32 id, s32 on)
 
     if (on != 0)
     {
-        mu->flags |= 2;
+        mu->flags |= MOVE_UNIT_FLAG_UNK_1;
         mu->pMovingMapSprite->timer = 0;
     }
     else
     {
-        mu->flags &= ~2;
+        mu->flags &= ~MOVE_UNIT_FLAG_UNK_1;
     }
 
     return 1;
@@ -1919,7 +1919,7 @@ EC BOOL MotionSetMoveSpeed(EventEngine * unused, s32 id, s32 speed)
         return EventSkip::IsSkipState4() ? TRUE : FALSE;
     }
 
-    if (!(mu->flags & 1) || mu->unk_5d == 0)
+    if (!(mu->flags & MOVE_UNIT_FLAG_MOVING) || mu->unk_5d == 0)
     {
         mu->unk_64 = speed;
     }

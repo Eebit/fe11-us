@@ -1127,7 +1127,7 @@ void DisposGroupProcessor::func_ov000_021dad04(void)
                     func_02001ca0(gMapStateManager->unk_08, unit->xPos, unit->yPos, state->xPos, state->yPos);
                     mu->Init(unit, TRUE);
                     mu->unk_68 = 0x1000;
-                    mu->StartMove(gMapStateManager->unk_08, 0x800);
+                    mu->StartMove(gMapStateManager->unk_08, MOVE_UNIT_FLAG_UNK_11);
                 }
             }
         }

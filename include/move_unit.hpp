@@ -36,6 +36,7 @@ enum
     MOVE_UNIT_FLAG_KEEP_FACING = (1 << 10),
     MOVE_UNIT_FLAG_UNK_11 = (1 << 11),
     MOVE_UNIT_FLAG_UNK_12 = (1 << 12),
+    MOVE_UNIT_FLAG_UNK_13 = (1 << 13),
 };
 
 class MoveUnit
