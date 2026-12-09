@@ -3,9 +3,6 @@
 
 #include "global.h"
 
-#include "unknown_data.h"
-#include "unknown_funcs.h"
-
 class IdleMapSprite
 {
 public:
@@ -44,10 +41,7 @@ public:
     void Init(void);
     void DrawSprite(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
-    inline void UpdateFrame(void)
-    {
-        this->unk_0c = gMapSpriteFrameLut[IntSys_Mod(IntSys_Div(gElapsedFrames, 10), sizeof(gMapSpriteFrameLut))];
-    }
+    inline void UpdateFrame(void);
 };
 
 class MovingMapSprite

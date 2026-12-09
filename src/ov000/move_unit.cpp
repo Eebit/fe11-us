@@ -125,6 +125,11 @@ static inline void VertexXY(s16 x, s16 y)
     GFX_FIFO_VERTEX_XY = (u16)x | ((u16)y << 16);
 }
 
+inline void IdleMapSpriteMgr::UpdateFrame(void)
+{
+    this->unk_0c = gMapSpriteFrameLut[IntSys_Mod(IntSys_Div(gElapsedFrames, 10), sizeof(gMapSpriteFrameLut))];
+}
+
 MoveUnit::MoveUnit()
 {
     this->pUnit = NULL;
