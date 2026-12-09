@@ -443,6 +443,11 @@ public:
         this->state2 &= ~US_UNK_30;
     }
 
+    inline s32 GetJid(void)
+    {
+        return GetJobDBIndex(this->pJobData);
+    }
+
     inline s32 GetForceId(void)
     {
         return this->force->id;
