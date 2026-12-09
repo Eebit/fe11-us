@@ -6001,6 +6001,7 @@ EC void func_ov000_021b9978(void *);
 // EC ??? func_ov000_021ba598
 // EC ??? func_ov000_021ba63c
 // EC ??? func_ov000_021ba724
+/* move_unit.hpp */
 EC void func_ov000_021bc994(void *, s32, s32, s32);
 EC void func_ov000_021bc9e4(void *);
 // EC ??? func_ov000_021bca00
