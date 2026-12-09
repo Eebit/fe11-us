@@ -114,6 +114,11 @@ public:
     {
         return this->state >= 2;
     }
+
+    inline s32 GetX(void)
+    {
+        return this->x;
+    }
 };
 
 class MapStateManager_04

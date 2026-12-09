@@ -74,11 +74,6 @@ static inline s32 TileToPixel(s32 tile)
     return tile * GetTileSize();
 }
 
-static inline s32 GetCameraX(void)
-{
-    return gMapStateManager->camera->x;
-}
-
 static inline void FollowMoveUnit(Camera * camera, MoveUnit * mu, s32 x, s32 y)
 {
     camera->SetGoalPx(x * GetTileSize() + mu->xPos, y * GetTileSize() + mu->yPos, FALSE);
@@ -1257,7 +1252,7 @@ s32 MoveUnit::PlayStepSound(s32 x, s32 y, BOOL first)
 
     if (se != -1)
     {
-        pan = func_ov000_021d6f7c(x * GetTileSize() - GetCameraX() + (GetTileSize() >> 1));
+        pan = func_ov000_021d6f7c(x * GetTileSize() - gMapStateManager->camera->GetX() + (GetTileSize() >> 1));
 
         gSoundManager->unk_b0->vfunc_28(se, 0, pan);
 
