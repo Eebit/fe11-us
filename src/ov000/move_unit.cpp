@@ -32,7 +32,7 @@ enum
     MOVE_SOUND_HORSE2 = 5,
     MOVE_SOUND_PEGASUS = 6,
     MOVE_SOUND_DRAGON = 7,
-    MOVE_SOUND_SHOOTER = 8,
+    MOVE_SOUND_BALLISTA = 8,
 };
 
 enum
@@ -1220,7 +1220,7 @@ s32 MoveUnit::PlayStepSound(s32 x, s32 y, BOOL first)
             frames = 36;
             break;
 
-        case MOVE_SOUND_SHOOTER:
+        case MOVE_SOUND_BALLISTA:
             switch (terrain)
             {
                 case TERRAIN_SOUND_FLAT:
