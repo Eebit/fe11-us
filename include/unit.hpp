@@ -1,8 +1,8 @@
 #ifndef UNIT_HPP
 #define UNIT_HPP
 
-#include "global.h"
 #include "database.hpp"
+#include "global.h"
 #include "save.hpp"
 
 EXTERN_C
