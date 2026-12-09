@@ -502,7 +502,7 @@ BOOL DisposGroupProcessor::func_ov000_021da088(s32 x, s32 y)
         }
     }
 
-    return gMapStateManager->unk_14->unk_00->IsMoveUnitAt(x, y) != 0;
+    return gMapStateManager->unk_14->pMapSpriteMgr->IsMoveUnitAt(x, y) != 0;
 }
 
 EC void DisposGroupProcessor::func_ov000_021da0fc(s32 index)
@@ -872,7 +872,7 @@ void DisposGroupProcessor::func_ov000_021da8f4(void)
 
             if ((this->flags & 1) != 0)
             {
-                gMapStateManager->unk_14->unk_00->LoadUnitSprite(unit, 1);
+                gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(unit, 1);
 
                 unit->SetPos(it->xPos, it->yPos);
                 unit->alpha = 0x1f;
@@ -1012,7 +1012,7 @@ void DisposGroupProcessor::func_ov000_021dac48(void)
 
         unit = GetUnit(it->unitId);
 
-        if (gMapStateManager->unk_14->unk_00->LoadUnitSprite(unit, 0))
+        if (gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(unit, 0))
         {
             this->proc->unk_40++;
         }
@@ -1058,7 +1058,7 @@ void DisposGroupProcessor::func_ov000_021dad04(void)
 
     if (this->unk_1e != 0)
     {
-        if (this->unk_1e <= gMapStateManager->unk_14->unk_00->CountFree())
+        if (this->unk_1e <= gMapStateManager->unk_14->pMapSpriteMgr->CountFree())
         {
             bVar1 = 1;
         }
@@ -1066,7 +1066,7 @@ void DisposGroupProcessor::func_ov000_021dad04(void)
         this->unk_1e = 0;
     }
 
-    if (!gMapStateManager->unk_14->unk_00->_021bb560())
+    if (!gMapStateManager->unk_14->pMapSpriteMgr->_021bb560())
     {
         this->unk_1e = 0;
         bVar1 = TRUE;
@@ -1118,7 +1118,7 @@ void DisposGroupProcessor::func_ov000_021dad04(void)
 
             if (bVar1)
             {
-                MoveUnit * iVar7 = gMapStateManager->unk_14->unk_00->GetFreeMoveUnit();
+                MoveUnit * iVar7 = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
 
                 if (iVar7 != NULL)
                 {
@@ -1134,7 +1134,7 @@ void DisposGroupProcessor::func_ov000_021dad04(void)
 
         if ((state->flags & 8) != 0)
         {
-            MoveUnit * iVar7 = gMapStateManager->unk_14->unk_00->GetMoveUnit(unit);
+            MoveUnit * iVar7 = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
 
             if ((iVar7 == NULL) || ((!(iVar7->flags & 1) ? TRUE : FALSE) & 0xFF))
             {
@@ -1230,7 +1230,7 @@ void DisposGroupProcessor::func_ov000_021db160(void)
             continue;
         }
 
-        gMapStateManager->unk_14->unk_00->LoadUnitSprite(GetUnit(it->unitId), 1);
+        gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(GetUnit(it->unitId), 1);
     }
 
     return;
@@ -1270,7 +1270,7 @@ void DisposGroupProcessor::func_ov000_021db1f4(void)
                 }
             }
 
-            if (((it->flags & 8) != 0) && ((mu = gMapStateManager->unk_14->unk_00->GetMoveUnit(unit)) != 0))
+            if (((it->flags & 8) != 0) && ((mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit)) != 0))
             {
                 unit->state2 &= ~US_NOT_PRESENT;
                 mu->End();

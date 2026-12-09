@@ -201,14 +201,14 @@ BOOL MapSpriteMgr::UnloadUnitSprite(Unit * unit)
         }
     }
 
-    gMapStateManager->unk_14->unk_00->pIdleMapSpriteMgr->UnloadSprite(GetJid(unit), GetForceId(unit));
+    gMapStateManager->unk_14->pMapSpriteMgr->pIdleMapSpriteMgr->UnloadSprite(GetJid(unit), GetForceId(unit));
 
     return TRUE;
 }
 
 void MapSpriteMgr::InitIdleSprites(void)
 {
-    gMapStateManager->unk_14->unk_00->pIdleMapSpriteMgr->Init();
+    gMapStateManager->unk_14->pMapSpriteMgr->pIdleMapSpriteMgr->Init();
 }
 
 void MapSpriteMgr::LoadAllUnitSprites(void)
@@ -216,13 +216,13 @@ void MapSpriteMgr::LoadAllUnitSprites(void)
     s32 i;
     Unit * unit;
 
-    gMapStateManager->unk_14->unk_00->InitIdleSprites();
+    gMapStateManager->unk_14->pMapSpriteMgr->InitIdleSprites();
 
     for (i = 0; i < 2; i++)
     {
         for (unit = Force::Get(i)->head; unit != NULL; unit = unit->next)
         {
-            gMapStateManager->unk_14->unk_00->LoadUnitSprite(unit, TRUE);
+            gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(unit, TRUE);
         }
     }
 }

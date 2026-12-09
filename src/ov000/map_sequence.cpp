@@ -138,7 +138,7 @@ public:
     {
         Proc_EndEachMarked(0xb);
         gMapStateManager->camera->StopScroll();
-        gMapStateManager->unk_14->unk_00->FinishAll();
+        gMapStateManager->unk_14->pMapSpriteMgr->FinishAll();
         return;
     }
 };
@@ -694,7 +694,7 @@ EC void func_ov000_021a8868(void)
         if ((pUnit->state2 & US_UNK_15) && (pUnit->unk_93 == 0))
         {
             pUnit->_0203bf68();
-            gMapStateManager->unk_14->unk_00->LoadUnitSprite(pUnit, FALSE);
+            gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(pUnit, FALSE);
         }
     }
 
@@ -1000,13 +1000,13 @@ EC void func_ov000_021a9044(ProcSeq * proc)
 
     cVar1 = Interpolate(0, 0x10, 0, proc->unk_38, 4);
 
-    gMapStateManager->unk_14->unk_00->unk_08 = func_0202025c(0x2108, 0x7fff, cVar1, 0x10 - cVar1);
-    gMapStateManager->unk_14->unk_00->unk_0a = func_0202025c(0x84c, 0x211f, cVar1, 0x10 - cVar1);
+    gMapStateManager->unk_14->pMapSpriteMgr->unk_08 = func_0202025c(0x2108, 0x7fff, cVar1, 0x10 - cVar1);
+    gMapStateManager->unk_14->pMapSpriteMgr->unk_0a = func_0202025c(0x84c, 0x211f, cVar1, 0x10 - cVar1);
 
     if (proc->unk_38 == 4)
     {
-        gMapStateManager->unk_14->unk_00->unk_08 = 0x2108;
-        gMapStateManager->unk_14->unk_00->unk_0a = 0x84c;
+        gMapStateManager->unk_14->pMapSpriteMgr->unk_08 = 0x2108;
+        gMapStateManager->unk_14->pMapSpriteMgr->unk_0a = 0x84c;
 
         proc->unk_38 = 0;
 
@@ -1066,14 +1066,14 @@ EC void func_ov000_021a9230(ProcSeq * proc)
     {
         cVar1 = Interpolate(0, 0x10, 0, proc->unk_38, 8);
 
-        gMapStateManager->unk_14->unk_00->unk_08 = func_0202025c(0x2108, 0x7fff, cVar1, 0x10 - cVar1);
-        gMapStateManager->unk_14->unk_00->unk_0a = func_0202025c(0x84c, 0x7fff, cVar1, 0x10 - cVar1);
+        gMapStateManager->unk_14->pMapSpriteMgr->unk_08 = func_0202025c(0x2108, 0x7fff, cVar1, 0x10 - cVar1);
+        gMapStateManager->unk_14->pMapSpriteMgr->unk_0a = func_0202025c(0x84c, 0x7fff, cVar1, 0x10 - cVar1);
         gMapStateManager->unk_14->unk_04->unk_1a = Interpolate(0, 0x1f, 0, proc->unk_38, 8);
     }
     if (proc->unk_38 == 0x10)
     {
-        gMapStateManager->unk_14->unk_00->unk_08 = 0x2108;
-        gMapStateManager->unk_14->unk_00->unk_0a = 0x84c;
+        gMapStateManager->unk_14->pMapSpriteMgr->unk_08 = 0x2108;
+        gMapStateManager->unk_14->pMapSpriteMgr->unk_0a = 0x84c;
         gMapStateManager->unk_14->unk_04->unk_1a = 0x1f;
 
         proc->unk_38 = 0;
@@ -1134,7 +1134,7 @@ EC void func_ov000_021a93d0(ProcPtr proc)
             for (it = Force::Get(i)->head; it != NULL; it = it->next)
             {
                 it->_0203bcf4();
-                gMapStateManager->unk_14->unk_00->LoadUnitSprite(it, 0);
+                gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(it, 0);
                 it->_0203d874();
             }
         }

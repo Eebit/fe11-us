@@ -306,7 +306,7 @@ public:
 class MapStateManager_14
 {
 public:
-    /* 00 */ MapSpriteMgr * unk_00;
+    /* 00 */ MapSpriteMgr * pMapSpriteMgr;
     /* 04 */ MapStateManager_14_04 * unk_04;
     /* 08 */ u32 unk_08;
     /* 0C */ u32 unk_0c;
@@ -327,7 +327,7 @@ public:
 
     MapStateManager_14()
     {
-        this->unk_00 = 0;
+        this->pMapSpriteMgr = 0;
         this->unk_04 = 0;
         this->unk_08 = 0;
         this->unk_0c = 0;

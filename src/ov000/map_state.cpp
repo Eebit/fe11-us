@@ -439,7 +439,7 @@ void MapStateManager::func_ov000_021a29f4(void)
 
         for (it = force->head; it != NULL; it = it->next)
         {
-            gMapStateManager->unk_14->unk_00->LoadUnitSprite(it, 1);
+            gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(it, 1);
         }
     }
 
@@ -671,7 +671,7 @@ EC void func_ov000_021a32c8(void)
 
     func_ov000_021a37c4();
     func_ov000_021a340c();
-    gMapStateManager->unk_14->unk_00->LoadAllUnitSprites();
+    gMapStateManager->unk_14->pMapSpriteMgr->LoadAllUnitSprites();
 
     return;
 }

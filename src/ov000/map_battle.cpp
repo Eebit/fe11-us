@@ -261,10 +261,10 @@ public:
 
         if (this->unk_52)
         {
-            gMapStateManager->unk_14->unk_00->UnloadUnitSprite(this->pUnit);
+            gMapStateManager->unk_14->pMapSpriteMgr->UnloadUnitSprite(this->pUnit);
             this->pUnit->pJobData = this->pJobData;
             this->pUnit->state2 &= ~US_UNK_30;
-            gMapStateManager->unk_14->unk_00->LoadUnitSprite(this->pUnit, FALSE);
+            gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(this->pUnit, FALSE);
         }
 
         Proc_EndEachMarked(PROC_MARK_8);
@@ -463,10 +463,10 @@ EC void UnitTransform_Loop(onbat::UnitTransform * self)
 
             if (self->unk_52)
             {
-                gMapStateManager->unk_14->unk_00->UnloadUnitSprite(self->pUnit);
+                gMapStateManager->unk_14->pMapSpriteMgr->UnloadUnitSprite(self->pUnit);
                 self->pUnit->pJobData = self->pJobData;
                 self->pUnit->state2 &= ~US_UNK_30;
-                gMapStateManager->unk_14->unk_00->LoadUnitSprite(self->pUnit, FALSE);
+                gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(self->pUnit, FALSE);
             }
         }
     }
@@ -554,7 +554,7 @@ void onbat::MapBattle::_021cae10(void)
     this->unk_44[0] = gMapStateManager->unk_04->pMu;
     this->unk_3c->unk_00[1]->state2 |= US_HOVERED;
 
-    this->unk_44[1] = gMapStateManager->unk_14->unk_00->GetFreeMoveUnit();
+    this->unk_44[1] = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
     this->unk_44[1]->Init(this->unk_3c->unk_00[1], FALSE);
 
     this->unk_44[1]->pMovingMapSprite->timer = this->unk_44[0]->pMovingMapSprite->timer;
@@ -603,7 +603,7 @@ void onbat::MapBattle::_021cae10(void)
 
                 unit->state2 |= US_HOVERED;
 
-                this->unk_4c[i] = gMapStateManager->unk_14->unk_00->GetFreeMoveUnit();
+                this->unk_4c[i] = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
                 this->unk_4c[i]->Init(unit, FALSE);
 
                 this->unk_4c[i]->pMovingMapSprite->timer++;
@@ -2014,12 +2014,12 @@ EC void func_ov000_021ccaf8(Unit * pUnit, struct JobData * pJobData, ProcPtr par
     MoveUnit * pMu;
     BOOL bVar3 = FALSE;
 
-    pMu = gMapStateManager->unk_14->unk_00->GetMoveUnit(pUnit);
+    pMu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(pUnit);
 
     if (pMu == NULL)
     {
         pUnit->state2 |= US_HOVERED;
-        pMu = gMapStateManager->unk_14->unk_00->GetFreeMoveUnit();
+        pMu = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
         pMu->Init(pUnit, 0);
         bVar3 = TRUE;
     }
