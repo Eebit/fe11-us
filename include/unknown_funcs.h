@@ -1771,7 +1771,7 @@ EC void * func_02037c9c(char * str);
 EC char * func_02037eb8(struct PersonData *);
 EC char * GetFidFor(struct PersonData *, struct Unit *);
 // EC ??? func_02037f88
-EC s32 GetJobDBIndex(struct JobData *);
+/* database.hpp */
 // EC ??? func_02037fc8
 EC s32 GetJobMaxLevel(struct JobData *);
 EC s32 GetItemDBIndex(struct ItemData *);

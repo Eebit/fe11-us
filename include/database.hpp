@@ -84,5 +84,6 @@ public:
 extern struct FE11Database * gFE11Database;
 
 EC s32 GetMapDBIndex(struct MapData * pMap);
+EC s32 GetJobDBIndex(struct JobData *);
 
 #endif // DATABASE_HPP
