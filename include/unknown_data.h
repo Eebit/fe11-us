@@ -1329,11 +1329,12 @@ extern struct ProcCmd ProcScr_020cec14[];
 // extern ??? data_020d4b18
 // extern ??? data_020d4b28
 // extern ??? data_020d4b38
-// extern ??? data_020d4b48
-// extern ??? data_020d4b58
-// extern ??? data_020d4b68
-// extern ??? data_020d4b78
-// extern ??? data_020d4b88
+// extern ??? gLanceUpgradeLut
+// extern ??? gMagicUpgradeLut
+// extern ??? gAxeUpgradeLut
+// extern ??? gBowUpgradeLut
+// extern ??? gSwordUpgradeLut
+// extern ??? data_020d4b98
 /* unit.hpp */
 // extern ??? data_020d4be4
 // extern ??? data_020d4bf4

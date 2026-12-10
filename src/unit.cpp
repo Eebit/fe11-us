@@ -16,6 +16,21 @@
 
 EC void func_0203df78(struct Unit_unk_30 *);
 
+char * gSwordUpgradeLut[] = { "IID_IRONSWORD", "IID_STEELSWORD", "IID_SILVERSWORD", "IID_BRAVESWORD" };
+char * gLanceUpgradeLut[] = { "IID_IRONLANCE", "IID_STEELLANCE", "IID_SILVERLANCE", "IID_BRAVELANCE" };
+char * gAxeUpgradeLut[] = { "IID_IRONAXE", "IID_STEELAXE", "IID_SILVERAXE", "IID_BRAVEAXE" };
+char * gBowUpgradeLut[] = { "IID_IRONBOW", "IID_STEELBOW", "IID_SILVERBOW", "IID_BRAVEBOW" };
+char * gMagicUpgradeLut[] = { "IID_FIRE", "IID_ELFIRE", "IID_BOLGANONE", "IID_THORON" };
+
+char * data_020d4b98[] = {
+    "MCM_待機", "MCM_攻撃", "MCM_護衛", "MCM_追従", "MCM_回避",
+    "MCMH_待機", "MCMH_攻撃", "MCMH_護衛", "MCMH_追従", "MCMH_回避",
+};
+
+char ** gWeaponUpgradeLut[] = {
+    gSwordUpgradeLut, gLanceUpgradeLut, gAxeUpgradeLut, gBowUpgradeLut, gMagicUpgradeLut, NULL, NULL, NULL, NULL,
+};
+
 inline void Unit::AddGrowthPoints(u32 stat, s16 points)
 {
     s8 gain;

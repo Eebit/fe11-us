@@ -7049,11 +7049,12 @@ data_020d4b08 kind:data(any) addr:0x020d4b08
 data_020d4b18 kind:data(any) addr:0x020d4b18
 data_020d4b28 kind:data(any) addr:0x020d4b28
 data_020d4b38 kind:data(any) addr:0x020d4b38
-data_020d4b48 kind:data(any) addr:0x020d4b48
-data_020d4b58 kind:data(any) addr:0x020d4b58
-data_020d4b68 kind:data(any) addr:0x020d4b68
-data_020d4b78 kind:data(any) addr:0x020d4b78
-data_020d4b88 kind:data(any) addr:0x020d4b88
+gLanceUpgradeLut kind:data(any) addr:0x020d4b48
+gMagicUpgradeLut kind:data(any) addr:0x020d4b58
+gAxeUpgradeLut kind:data(any) addr:0x020d4b68
+gBowUpgradeLut kind:data(any) addr:0x020d4b78
+gSwordUpgradeLut kind:data(any) addr:0x020d4b88
+data_020d4b98 kind:data(any) addr:0x020d4b98
 gWeaponUpgradeLut kind:data(any) addr:0x020d4bc0
 data_020d4be4 kind:data(any) addr:0x020d4be4
 data_020d4bf4 kind:data(any) addr:0x020d4bf4
