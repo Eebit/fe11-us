@@ -58,6 +58,29 @@ inline void Unit::InitItemFromSpawn(struct Item * it, struct Spawn * spawn, s32 
     }
 }
 
+inline s32 UnkStruct_02196f20::GetDifficultyWeaponLevel(void)
+{
+    s32 difficulty;
+    s32 wlvl;
+
+    difficulty = this->difficulty;
+
+    if (difficulty >= DIFFICULTY_MERCILESS)
+    {
+        wlvl = gFE11Database->pWeaponLevel[0];
+    }
+    else if (difficulty >= DIFFICULTY_SAVAGE)
+    {
+        wlvl = gFE11Database->pWeaponLevel[1];
+    }
+    else
+    {
+        wlvl = difficulty >= DIFFICULTY_HARD ? gFE11Database->pWeaponLevel[2] : 0;
+    }
+
+    return wlvl;
+}
+
 void Unit::Init(s32 id)
 {
     this->unk_68 = id;
@@ -80,7 +103,6 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
     s32 val;
     s32 wlvl;
     s32 seq;
-    s32 difficulty;
     struct ItemData * item;
     s8 * bonuses;
     struct Item * it;
@@ -176,20 +198,7 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
             }
         }
 
-        difficulty = data_02196f20->difficulty;
-
-        if (difficulty >= DIFFICULTY_MERCILESS)
-        {
-            wlvl = gFE11Database->pWeaponLevel[0];
-        }
-        else if (difficulty >= DIFFICULTY_SAVAGE)
-        {
-            wlvl = gFE11Database->pWeaponLevel[1];
-        }
-        else
-        {
-            wlvl = difficulty >= DIFFICULTY_HARD ? gFE11Database->pWeaponLevel[2] : 0;
-        }
+        wlvl = data_02196f20->GetDifficultyWeaponLevel();
 
         if (wlvl != 0)
         {
@@ -200,13 +209,12 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
         }
 
         tier = data_02196f0c->pCurrentMap->unk_1d;
-        difficulty = data_02196f20->difficulty;
 
-        if (difficulty < DIFFICULTY_SAVAGE)
+        if (data_02196f20->GetDifficulty() < DIFFICULTY_SAVAGE)
         {
             tier = 0;
         }
-        else if (difficulty < DIFFICULTY_MERCILESS)
+        else if (data_02196f20->GetDifficulty() < DIFFICULTY_MERCILESS)
         {
             tier--;
         }
@@ -262,9 +270,7 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
                     continue;
                 }
 
-                difficulty = data_02196f20->difficulty;
-
-                if (difficulty < DIFFICULTY_FIENDISH && tier < 3)
+                if (data_02196f20->GetDifficulty() < DIFFICULTY_FIENDISH && tier < 3)
                 {
                     continue;
                 }
@@ -331,7 +337,6 @@ void Unit::InitFromPersonJob(struct PersonData * person, struct JobData * job, s
     s32 levels;
     s32 growth;
     s32 wlvl;
-    s32 difficulty;
 
     this->pPersonData = person;
     this->pJobData = job;
@@ -362,20 +367,7 @@ void Unit::InitFromPersonJob(struct PersonData * person, struct JobData * job, s
         }
     }
 
-    difficulty = data_02196f20->difficulty;
-
-    if (difficulty >= DIFFICULTY_MERCILESS)
-    {
-        wlvl = gFE11Database->pWeaponLevel[0];
-    }
-    else if (difficulty >= DIFFICULTY_SAVAGE)
-    {
-        wlvl = gFE11Database->pWeaponLevel[1];
-    }
-    else
-    {
-        wlvl = difficulty >= DIFFICULTY_HARD ? gFE11Database->pWeaponLevel[2] : 0;
-    }
+    wlvl = data_02196f20->GetDifficultyWeaponLevel();
 
     if (wlvl != 0)
     {

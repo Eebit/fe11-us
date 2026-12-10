@@ -193,8 +193,9 @@ struct UnkStruct_02196f24
     STRUCT_PAD(0x0F, 0x10);
 };
 
-struct UnkStruct_02196f20
+class UnkStruct_02196f20
 {
+public:
     STRUCT_PAD(0x000, 0x180);
     /* 180 */ FlagManager * flagMgr;
     s32 unk_184;
@@ -211,6 +212,13 @@ struct UnkStruct_02196f20
     STRUCT_PAD(0x19E, 0x1A1);
     u8 unk_1a1;
     STRUCT_PAD(0x1A2, 0x1A4);
+
+    inline s32 GetDifficulty(void)
+    {
+        return this->difficulty;
+    }
+
+    inline s32 GetDifficultyWeaponLevel(void);
 };
 
 struct UnkStruct_02196f1c
