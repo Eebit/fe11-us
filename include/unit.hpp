@@ -314,7 +314,7 @@ public:
     /* 6E */ s8 xPos;
     /* 6F */ s8 yPos;
     /* 70 */ struct Item items[UNIT_ITEM_COUNT];
-    u8 unk_84[UNIT_WEAPON_LEVEL_COUNT];
+    /* 84 */ u8 unk_84[UNIT_WEAPON_LEVEL_COUNT];
     /* 8A */ u8 unk_8a[UNIT_SUPPORT_COUNT]; // Support points?
     /* 8F */ u8 alpha;
     u8 unk_90;
