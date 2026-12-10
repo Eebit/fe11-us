@@ -2,6 +2,7 @@
 #define UNIT_HPP
 
 #include "global.h"
+
 #include "database.hpp"
 #include "disposition.hpp"
 #include "item.hpp"

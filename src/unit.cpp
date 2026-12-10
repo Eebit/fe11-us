@@ -23,7 +23,7 @@ char * gBowUpgradeLut[] = { "IID_IRONBOW", "IID_STEELBOW", "IID_SILVERBOW", "IID
 char * gMagicUpgradeLut[] = { "IID_FIRE", "IID_ELFIRE", "IID_BOLGANONE", "IID_THORON" };
 
 char * data_020d4b98[] = {
-    "MCM_待機", "MCM_攻撃", "MCM_護衛", "MCM_追従", "MCM_回避",
+    "MCM_待機",  "MCM_攻撃",  "MCM_護衛",  "MCM_追従",  "MCM_回避",
     "MCMH_待機", "MCMH_攻撃", "MCMH_護衛", "MCMH_追従", "MCMH_回避",
 };
 
