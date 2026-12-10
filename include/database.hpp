@@ -5,16 +5,16 @@
 
 struct MapData
 {
-    char * unk_00; // pointer to "bmap_###" or "arena_###" identifier
-    char * unk_04; // pointer to MCT_### string id
+    /* 00 */ char * unk_00; // pointer to "bmap_###" or "arena_###" identifier
+    /* 04 */ char * unk_04; // pointer to MCT_### string id
     STRUCT_PAD(0x08, 0x0A);
-    s8 unk_0a; // max allowed units?
+    /* 0A */ s8 unk_0a; // max allowed units?
     STRUCT_PAD(0x0B, 0x0C);
-    u8 unk_0c[12]; // max allowed per class
-    u8 unk_18[2]; // bgm indexes
+    /* 0C */ u8 unk_0c[12]; // max allowed per class
+    /* 18 */ u8 unk_18[2]; // bgm indexes
     STRUCT_PAD(0x1A, 0x1C);
-    u8 unk_1c;
-    u8 unk_1d;
+    /* 1C */ u8 unk_1c;
+    /* 1D */ u8 unk_1d;
 };
 
 struct UnkData
@@ -86,7 +86,7 @@ public:
 
 extern struct FE11Database * gFE11Database;
 
-EC struct ItemData * GetItemByIidStr(char * iidStr);
+EC ItemData * GetItemByIidStr(char * iidStr);
 EC s32 GetMapDBIndex(struct MapData * pMap);
 
 #endif // DATABASE_HPP

@@ -74,7 +74,7 @@ void Unit::Init(s32 id)
     return;
 }
 
-void Unit::InitFromSpawn(struct Spawn * spawn)
+void Unit::InitFromSpawn(Spawn * spawn)
 {
     s32 slot;
     s32 i;
@@ -85,9 +85,9 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
     s32 val;
     s32 wlvl;
     s32 seq;
-    struct ItemData * item;
+    ItemData * item;
     s8 * bonuses;
-    struct Item * it;
+    Item * it;
     struct SupportData support;
     s32 idx;
 
@@ -134,7 +134,7 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
         }
     }
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < UNIT_SUPPORT_COUNT; i++)
     {
         support = this->pPersonData->supports[i];
         this->unk_8a[i] = support.startingPoints;
@@ -184,7 +184,7 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
 
         if (wlvl != 0)
         {
-            for (i = 0; i < 6; i++)
+            for (i = 0; i < UNIT_WEAPON_LEVEL_COUNT; i++)
             {
                 this->RaiseWeaponLevel(i, wlvl);
             }
@@ -312,7 +312,7 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
     return;
 }
 
-void Unit::InitFromPersonJob(struct PersonData * person, struct JobData * job, s32 level)
+void Unit::InitFromPersonJob(struct PersonData * person, JobData * job, s32 level)
 {
     s32 j;
     s32 i;
@@ -353,7 +353,7 @@ void Unit::InitFromPersonJob(struct PersonData * person, struct JobData * job, s
 
     if (wlvl != 0)
     {
-        for (j = 0; j < 6; j++)
+        for (j = 0; j < UNIT_WEAPON_LEVEL_COUNT; j++)
         {
             this->RaiseWeaponLevel(j, wlvl);
         }
@@ -368,7 +368,7 @@ void Unit::InitFromPersonJob(struct PersonData * person, struct JobData * job, s
     return;
 }
 
-void Unit::InitFromPersonJob(struct PersonData * person, struct JobData * job)
+void Unit::InitFromPersonJob(struct PersonData * person, JobData * job)
 {
     this->pPersonData = person;
     this->pJobData = job;
@@ -412,12 +412,12 @@ void Unit::Init(void)
         this->items[j].Clear();
     }
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < UNIT_WEAPON_LEVEL_COUNT; i++)
     {
         this->unk_84[i] = 0;
     }
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < UNIT_SUPPORT_COUNT; i++)
     {
         this->unk_8a[i] = 0;
     }
@@ -479,12 +479,12 @@ Unit * Unit::Copy(Unit * src)
         this->items[j] = &src->items[j];
     }
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < UNIT_WEAPON_LEVEL_COUNT; i++)
     {
         this->unk_84[i] = src->unk_84[i];
     }
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < UNIT_SUPPORT_COUNT; i++)
     {
         this->unk_8a[i] = src->unk_8a[i];
     }
@@ -566,12 +566,12 @@ void Unit::Save(struct SaveBuffer * buf)
         this->items[i].Save(buf);
     }
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < UNIT_WEAPON_LEVEL_COUNT; i++)
     {
         buf->WriteByte(this->unk_84[i]);
     }
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < UNIT_SUPPORT_COUNT; i++)
     {
         buf->WriteByte(this->unk_8a[i]);
     }
@@ -670,12 +670,12 @@ void Unit::Load(struct SaveBuffer * buf, s32 param_3)
         this->items[i].Load(buf, param_3);
     }
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < UNIT_WEAPON_LEVEL_COUNT; i++)
     {
         this->unk_84[i] = buf->ReadByte();
     }
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < UNIT_SUPPORT_COUNT; i++)
     {
         this->unk_8a[i] = buf->ReadByte();
     }
@@ -804,7 +804,7 @@ void Unit::_0203b720(struct SaveBuffer * buf)
     buf->WriteByte(this->mov);
     buf->WriteByte(this->force->id);
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < UNIT_WEAPON_LEVEL_COUNT; i++)
     {
         buf->WriteByte(this->unk_84[i]);
     }
@@ -874,7 +874,7 @@ BOOL Unit::_0203ba20(struct SaveBuffer * buf)
 
     this->force = Force::Get(buf->ReadByte());
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < UNIT_WEAPON_LEVEL_COUNT; i++)
     {
         this->unk_84[i] = buf->ReadByte();
     }
@@ -2442,7 +2442,7 @@ void Unit::_0203d874(void)
     s32 points;
     s32 i;
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < UNIT_SUPPORT_COUNT; i++)
     {
         support = &this->pPersonData->supports[i];
 

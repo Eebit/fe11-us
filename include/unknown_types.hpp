@@ -198,19 +198,19 @@ class UnkStruct_02196f20
 public:
     STRUCT_PAD(0x000, 0x180);
     /* 180 */ FlagManager * flagMgr;
-    s32 unk_184;
-    u32 unk_188;
-    u32 unk_18c;
-    s32 unk_190; // gold
-    u32 unk_194;
-    u8 unk_198;
-    u8 difficulty;
-    u8 unk_19a;
-    u8 unk_19b;
-    s8 unk_19c;
-    s8 unk_19d;
+    /* 184 */ s32 unk_184;
+    /* 188 */ u32 unk_188;
+    /* 18C */ u32 unk_18c;
+    /* 190 */ s32 unk_190; // gold
+    /* 194 */ u32 unk_194;
+    /* 198 */ u8 unk_198;
+    /* 199 */ u8 difficulty;
+    /* 19A */ u8 unk_19a;
+    /* 19B */ u8 unk_19b;
+    /* 19C */ s8 unk_19c;
+    /* 19D */ s8 unk_19d;
     STRUCT_PAD(0x19E, 0x1A1);
-    u8 unk_1a1;
+    /* 1A1 */ u8 unk_1a1;
     STRUCT_PAD(0x1A2, 0x1A4);
 
     inline s32 GetDifficulty(void)

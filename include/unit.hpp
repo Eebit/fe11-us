@@ -10,6 +10,8 @@
 EXTERN_C
 
 #define UNIT_ITEM_COUNT 5
+#define UNIT_WEAPON_LEVEL_COUNT 6
+#define UNIT_SUPPORT_COUNT 5
 #define MAX_MOV 32
 
 enum
@@ -109,7 +111,7 @@ struct PersonData
     /* 14 */ s8 growths[UNIT_STAT_COUNT];
     /* 1C */ u8 weaponLevels[8];
     /* 24 */ u32 attributes;
-    /* 28 */ struct SupportData supports[5];
+    /* 28 */ struct SupportData supports[UNIT_SUPPORT_COUNT];
 };
 
 struct JobData
@@ -220,9 +222,9 @@ public:
     void InitFromIidStr(char *);
     void InitFromIid(s32);
     void Clear(void);
-    inline struct ItemData * Upgrade(s32 type, s32 level)
+    inline ItemData * Upgrade(s32 type, s32 level)
     {
-        struct ItemData * item;
+        ItemData * item;
 
         item = GetItemByIidStr(gWeaponUpgradeLut[type][level > 3 ? 3 : level]);
         this->InitFromItemData(item);
@@ -312,8 +314,8 @@ public:
     /* 6E */ s8 xPos;
     /* 6F */ s8 yPos;
     /* 70 */ struct Item items[UNIT_ITEM_COUNT];
-    u8 unk_84[6];
-    /* 8A */ u8 unk_8a[5]; // Support points?
+    u8 unk_84[UNIT_WEAPON_LEVEL_COUNT];
+    /* 8A */ u8 unk_8a[UNIT_SUPPORT_COUNT]; // Support points?
     /* 8F */ u8 alpha;
     u8 unk_90;
     u8 unk_91; // pure water duration
@@ -331,9 +333,9 @@ public:
     Unit() {};
 
     void Init(s32 id);
-    void InitFromSpawn(struct Spawn * spawn);
-    void InitFromPersonJob(struct PersonData * person, struct JobData * job, s32 level);
-    void InitFromPersonJob(struct PersonData * person, struct JobData * job);
+    void InitFromSpawn(Spawn * spawn);
+    void InitFromPersonJob(struct PersonData * person, JobData * job, s32 level);
+    void InitFromPersonJob(struct PersonData * person, JobData * job);
     void Init(void);
     Unit * Copy(Unit *);
     void Save(struct SaveBuffer *);
@@ -458,9 +460,9 @@ public:
 
     inline void AddGrowthPoints(u32 stat, s16 points);
 
-    inline void InitItemFromSpawn(struct Item * it, struct Spawn * spawn, s32 idx)
+    inline void InitItemFromSpawn(Item * it, Spawn * spawn, s32 idx)
     {
-        struct ItemData * item;
+        ItemData * item;
         s32 type;
 
         it->InitFromIid(spawn->unk_10[idx]);
