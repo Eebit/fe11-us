@@ -1759,7 +1759,7 @@ EC void * LoadFileAndCache(char *, u32);
 // EC ??? _ZN12FE11Database4InitEv
 EC struct PersonData * GetPersonByPidStr(char *);
 EC struct JobData * GetJobByJidStr(char *);
-EC struct ItemData * GetItemByIidStr(char *);
+/* database.hpp */
 // EC ??? GetMapByMidStr
 // EC ??? func_02037c80
 EC void * func_02037c9c(char * str);

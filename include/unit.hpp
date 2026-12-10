@@ -2,6 +2,9 @@
 #define UNIT_HPP
 
 #include "global.h"
+#include "database.hpp"
+#include "disposition.hpp"
+#include "item.hpp"
 #include "save.hpp"
 
 EXTERN_C
@@ -87,7 +90,6 @@ enum
 
 class Unit;
 struct PersonData;
-struct Spawn;
 
 struct SupportData
 {
@@ -199,6 +201,8 @@ enum
     ITEM_FLAG_DROPPABLE = (1 << 5),
 };
 
+extern char ** gWeaponUpgradeLut[];
+
 class Item
 {
 public:
@@ -216,7 +220,15 @@ public:
     void InitFromIidStr(char *);
     void InitFromIid(s32);
     void Clear(void);
-    inline struct ItemData * Upgrade(s32 type, s32 level);
+    inline struct ItemData * Upgrade(s32 type, s32 level)
+    {
+        struct ItemData * item;
+
+        item = GetItemByIidStr(gWeaponUpgradeLut[type][level > 3 ? 3 : level]);
+        this->InitFromItemData(item);
+
+        return item;
+    }
 
     inline u8 IsEmpty(void)
     {
@@ -445,7 +457,29 @@ public:
     }
 
     inline void AddGrowthPoints(u32 stat, s16 points);
-    inline void InitItemFromSpawn(struct Item * it, struct Spawn * spawn, s32 idx);
+
+    inline void InitItemFromSpawn(struct Item * it, struct Spawn * spawn, s32 idx)
+    {
+        struct ItemData * item;
+        s32 type;
+
+        it->InitFromIid(spawn->unk_10[idx]);
+
+        if (spawn->unk_10[idx + 1] & 1)
+        {
+            it->flags |= ITEM_FLAG_DROPPABLE;
+        }
+        else if (spawn->flags & SPAWN_FLAG_UNK_4)
+        {
+            item = it->GetData();
+            type = item->type;
+
+            if (type < ITYPE_DRAGONSTONE)
+            {
+                this->RaiseWeaponLevelTo(item->type, item);
+            }
+        }
+    }
 
     inline void RaiseWeaponLevel(s32 type, s32 level)
     {

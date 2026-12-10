@@ -86,6 +86,7 @@ public:
 
 extern struct FE11Database * gFE11Database;
 
+EC struct ItemData * GetItemByIidStr(char * iidStr);
 EC s32 GetMapDBIndex(struct MapData * pMap);
 
 #endif // DATABASE_HPP

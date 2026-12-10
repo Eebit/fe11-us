@@ -25,39 +25,6 @@ inline void Unit::AddGrowthPoints(u32 stat, s16 points)
     this->unk_50[stat] += gain;
 }
 
-inline struct ItemData * Item::Upgrade(s32 type, s32 level)
-{
-    struct ItemData * item;
-
-    item = GetItemByIidStr(gWeaponUpgradeLut[type][level > 3 ? 3 : level]);
-    this->InitFromItemData(item);
-
-    return item;
-}
-
-inline void Unit::InitItemFromSpawn(struct Item * it, struct Spawn * spawn, s32 idx)
-{
-    struct ItemData * item;
-    s32 type;
-
-    it->InitFromIid(spawn->unk_10[idx]);
-
-    if (spawn->unk_10[idx + 1] & 1)
-    {
-        it->flags |= ITEM_FLAG_DROPPABLE;
-    }
-    else if (spawn->flags & SPAWN_FLAG_UNK_4)
-    {
-        item = it->GetData();
-        type = item->type;
-
-        if (type < ITYPE_DRAGONSTONE)
-        {
-            this->RaiseWeaponLevelTo(item->type, item);
-        }
-    }
-}
-
 inline s32 UnkStruct_02196f20::GetDifficultyWeaponLevel(void)
 {
     s32 difficulty;
