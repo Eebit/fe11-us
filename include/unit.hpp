@@ -218,6 +218,11 @@ public:
     void Clear(void);
     inline struct ItemData * Upgrade(s32 type, s32 level);
 
+    inline u8 IsEmpty(void)
+    {
+        return this->id == 0 ? TRUE : FALSE;
+    }
+
     Item * operator=(Item *);
     BOOL operator==(Item *);
 

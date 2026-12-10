@@ -1047,7 +1047,7 @@ EC void func_02022588(void)
 
             for (j = 0, pUnitItem = pUnit->items; j < UNIT_ITEM_COUNT; j++, pUnitItem++)
             {
-                if (((pUnitItem->id == 0) ? TRUE : FALSE) & 0xFF)
+                if (pUnitItem->IsEmpty())
                 {
                     continue;
                 }

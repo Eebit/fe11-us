@@ -233,7 +233,7 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
         {
             it = &this->items[i];
 
-            if ((it->id == 0 ? TRUE : FALSE) & 0xFF)
+            if (it->IsEmpty())
             {
                 continue;
             }
