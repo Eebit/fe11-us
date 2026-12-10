@@ -430,7 +430,7 @@ BOOL EventCaller::CheckReinforcementEventTrigger(struct EventInfo * arg_0, struc
 {
     if (arg_0->args[2] >= 0)
     {
-        if (data_02196f20->unk_199 != 0)
+        if (data_02196f20->difficulty != 0)
         {
             if (arg_0->args[2] != data_ov000_021e3324->phase)
             {

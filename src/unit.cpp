@@ -27,7 +27,7 @@ inline struct ItemData * Item::Upgrade(s32 type, s32 level)
 {
     struct ItemData * item;
 
-    item = GetItemByIidStr(data_020d4bc0[type][level > 3 ? 3 : level]);
+    item = GetItemByIidStr(gWeaponUpgradeLut[type][level > 3 ? 3 : level]);
     this->InitFromItemData(item);
 
     return item;
@@ -86,7 +86,7 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
     s32 idx;
 
     this->SetPos(spawn->xLoad, spawn->yLoad);
-    this->belong = spawn->unk_0b;
+    this->belong = spawn->belong;
     this->pPersonData = gFE11Database->pPerson + spawn->pid;
     this->pJobData = gFE11Database->pJob + spawn->jid;
 
@@ -109,7 +109,7 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
         this->InitItemFromSpawn(it, spawn, idx);
     }
 
-    this->state1 |= spawn->unk_0c;
+    this->state1 |= spawn->attributes;
     this->unk_00 |= spawn->unk_26;
     this->unk_04 = spawn->unk_4c;
     this->unk_08 = spawn->unk_49;
@@ -149,11 +149,11 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
             {
                 if (data_02196f0c->pCurrentMap != NULL)
                 {
-                    levels += data_02196f20->unk_199 * data_02196f0c->pCurrentMap->unk_1c;
+                    levels += data_02196f20->difficulty * data_02196f0c->pCurrentMap->unk_1c;
                 }
                 else
                 {
-                    levels += data_02196f20->unk_199 * 3;
+                    levels += data_02196f20->difficulty * 3;
                 }
             }
 
@@ -174,7 +174,7 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
             }
         }
 
-        difficulty = data_02196f20->unk_199;
+        difficulty = data_02196f20->difficulty;
 
         if (difficulty >= 5)
         {
@@ -198,7 +198,7 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
         }
 
         tier = data_02196f0c->pCurrentMap->unk_1d;
-        difficulty = data_02196f20->unk_199;
+        difficulty = data_02196f20->difficulty;
 
         if (difficulty < 3)
         {
@@ -260,7 +260,7 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
                     continue;
                 }
 
-                difficulty = data_02196f20->unk_199;
+                difficulty = data_02196f20->difficulty;
 
                 if (difficulty < 4 && tier < 3)
                 {
@@ -286,7 +286,7 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
             {
                 val = item->type;
 
-                if (data_020d4bc0[val] == NULL)
+                if (gWeaponUpgradeLut[val] == NULL)
                 {
                     continue;
                 }
@@ -340,7 +340,7 @@ void Unit::InitFromPersonJob(struct PersonData * person, struct JobData * job, s
 
         if (i != UNIT_STAT_DEF && i != UNIT_STAT_RES)
         {
-            levels += data_02196f20->unk_199 * 3;
+            levels += data_02196f20->difficulty * 3;
         }
 
         growth = 0;
@@ -360,7 +360,7 @@ void Unit::InitFromPersonJob(struct PersonData * person, struct JobData * job, s
         }
     }
 
-    difficulty = data_02196f20->unk_199;
+    difficulty = data_02196f20->difficulty;
 
     if (difficulty >= 5)
     {

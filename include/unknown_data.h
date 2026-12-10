@@ -1334,7 +1334,7 @@ extern struct ProcCmd ProcScr_020cec14[];
 // extern ??? data_020d4b68
 // extern ??? data_020d4b78
 // extern ??? data_020d4b88
-extern char ** data_020d4bc0[];
+extern char ** gWeaponUpgradeLut[];
 // extern ??? data_020d4be4
 // extern ??? data_020d4bf4
 // extern ??? data_020d4c04

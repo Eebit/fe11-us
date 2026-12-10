@@ -20,8 +20,8 @@ struct Spawn
     /* 08 */ u8 faction;
     /* 09 */ u8 unk_09;
     /* 0A */ u8 startingLevel;
-    /* 0B */ u8 unk_0b;
-    /* 0C */ s32 unk_0c;
+    /* 0B */ u8 belong;
+    /* 0C */ s32 attributes;
     /* 10 */ u8 unk_10[10];
     /* 1A */ STRUCT_PAD(0x1A, 0x1C);
     /* 1C */ s8 unk_1c[8];
