@@ -12,6 +12,8 @@
 
 #include "unit.hpp"
 
+#include "constants/difficulties.h"
+
 EC void func_0203df78(struct Unit_unk_30 *);
 
 inline void Unit::AddGrowthPoints(u32 stat, s16 points)
@@ -176,17 +178,17 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
 
         difficulty = data_02196f20->difficulty;
 
-        if (difficulty >= 5)
+        if (difficulty >= DIFFICULTY_MERCILESS)
         {
             wlvl = gFE11Database->pWeaponLevel[0];
         }
-        else if (difficulty >= 3)
+        else if (difficulty >= DIFFICULTY_SAVAGE)
         {
             wlvl = gFE11Database->pWeaponLevel[1];
         }
         else
         {
-            wlvl = difficulty >= 1 ? gFE11Database->pWeaponLevel[2] : 0;
+            wlvl = difficulty >= DIFFICULTY_HARD ? gFE11Database->pWeaponLevel[2] : 0;
         }
 
         if (wlvl != 0)
@@ -200,11 +202,11 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
         tier = data_02196f0c->pCurrentMap->unk_1d;
         difficulty = data_02196f20->difficulty;
 
-        if (difficulty < 3)
+        if (difficulty < DIFFICULTY_SAVAGE)
         {
             tier = 0;
         }
-        else if (difficulty < 5)
+        else if (difficulty < DIFFICULTY_MERCILESS)
         {
             tier--;
         }
@@ -262,7 +264,7 @@ void Unit::InitFromSpawn(struct Spawn * spawn)
 
                 difficulty = data_02196f20->difficulty;
 
-                if (difficulty < 4 && tier < 3)
+                if (difficulty < DIFFICULTY_FIENDISH && tier < 3)
                 {
                     continue;
                 }
@@ -362,17 +364,17 @@ void Unit::InitFromPersonJob(struct PersonData * person, struct JobData * job, s
 
     difficulty = data_02196f20->difficulty;
 
-    if (difficulty >= 5)
+    if (difficulty >= DIFFICULTY_MERCILESS)
     {
         wlvl = gFE11Database->pWeaponLevel[0];
     }
-    else if (difficulty >= 3)
+    else if (difficulty >= DIFFICULTY_SAVAGE)
     {
         wlvl = gFE11Database->pWeaponLevel[1];
     }
     else
     {
-        wlvl = difficulty >= 1 ? gFE11Database->pWeaponLevel[2] : 0;
+        wlvl = difficulty >= DIFFICULTY_HARD ? gFE11Database->pWeaponLevel[2] : 0;
     }
 
     if (wlvl != 0)
