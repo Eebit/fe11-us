@@ -77,6 +77,28 @@ struct DispStat
     /* bit  8 */ u16 vcountCompare : 8;
 };
 
+enum
+{
+    BG_COLOR_MODE_16x16 = 0,
+    BG_COLOR_MODE_256x1 = 1,
+};
+
+enum
+{
+    BG_TEXT_SIZE_256x256 = 0,
+    BG_TEXT_SIZE_512x256 = 1,
+    BG_TEXT_SIZE_256x512 = 2,
+    BG_TEXT_SIZE_512x512 = 3,
+};
+
+enum
+{
+    BG_AFFINE_SIZE_128x128 = 0,
+    BG_AFFINE_SIZE_256x256 = 1,
+    BG_AFFINE_SIZE_512x512 = 2,
+    BG_AFFINE_SIZE_1024x1024 = 3,
+};
+
 struct BgCnt
 {
     /* bit  0 */ u16 priority : 2;

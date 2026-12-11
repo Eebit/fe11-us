@@ -48,11 +48,11 @@ public:
         GetGfxEngineB()->SetBgPriority(2, 3, 1, 0);
 
         gObjCtrl_EngineB->_0206fc44(0x100010);
-        gBg0Ctrl_EngineB->_0206ef9c(0, 0, 0x18, 0, 0);
+        gBg0Ctrl_EngineB->_0206ef9c(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_16x16, 0x18, 0, 0);
         gBg0Ctrl_EngineB->_0206eee0(0, 0, 0x400);
         gBg0Ctrl_EngineB->_0206f580(0);
-        gBg1Ctrl_EngineB->_0206ef9c(0, 1, 0x1a, 0, 0);
-        gBg2Ctrl_EngineB->_0206f0fc(0, 0, 0x1c, 0);
+        gBg1Ctrl_EngineB->_0206ef9c(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_256x1, 0x1a, 0, 0);
+        gBg2Ctrl_EngineB->_0206f0fc(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_16x16, 0x1c, 0);
 
         // TODO: Complete as part of `StartTitleFireEmblem`
     }

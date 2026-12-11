@@ -170,13 +170,13 @@ void BGCtrl::_0206ef9c(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBa
 
     switch (screenSize)
     {
-        case 0:
-        case 2:
+        case BG_TEXT_SIZE_256x256:
+        case BG_TEXT_SIZE_256x512:
             this->unk_16 = 0x100;
             break;
 
-        case 1:
-        case 3:
+        case BG_TEXT_SIZE_512x256:
+        case BG_TEXT_SIZE_512x512:
             this->unk_16 = 0x200;
             break;
     }
@@ -200,13 +200,13 @@ void BGCtrl::_0206f0fc(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBa
 
     switch (screenSize)
     {
-        case 0:
-        case 2:
+        case BG_TEXT_SIZE_256x256:
+        case BG_TEXT_SIZE_256x512:
             this->unk_16 = 0x100;
             break;
 
-        case 1:
-        case 3:
+        case BG_TEXT_SIZE_512x256:
+        case BG_TEXT_SIZE_512x512:
             this->unk_16 = 0x100;
             break;
     }
@@ -230,19 +230,19 @@ void BGCtrl::_0206f218(s32 screenSize, s32 unused, s32 screenBase, s32 charBase)
 
     switch (screenSize)
     {
-        case 0:
+        case BG_AFFINE_SIZE_128x128:
             this->unk_16 = 0x80;
             break;
 
-        case 1:
+        case BG_AFFINE_SIZE_256x256:
             this->unk_16 = 0x100;
             break;
 
-        case 2:
+        case BG_AFFINE_SIZE_512x512:
             this->unk_16 = 0x200;
             break;
 
-        case 3:
+        case BG_AFFINE_SIZE_1024x1024:
             this->unk_16 = 0x400;
             break;
     }
@@ -266,19 +266,19 @@ void BGCtrl::_0206f33c(s32 screenSize, s32 overflowMode, s32 screenBase, s32 cha
 
     switch (screenSize)
     {
-        case 0:
+        case BG_AFFINE_SIZE_128x128:
             this->unk_16 = 0x80;
             break;
 
-        case 1:
+        case BG_AFFINE_SIZE_256x256:
             this->unk_16 = 0x100;
             break;
 
-        case 2:
+        case BG_AFFINE_SIZE_512x512:
             this->unk_16 = 0x200;
             break;
 
-        case 3:
+        case BG_AFFINE_SIZE_1024x1024:
             this->unk_16 = 0x400;
             break;
     }
@@ -289,9 +289,9 @@ void BGCtrl::_0206f33c(s32 screenSize, s32 overflowMode, s32 screenBase, s32 cha
     return;
 }
 
-void BGCtrl::_0206f470(BOOL colorMode)
+void BGCtrl::_0206f470(s32 colorMode)
 {
-    this->unk_0c->colorMode = colorMode ? TRUE : FALSE;
+    this->unk_0c->colorMode = colorMode ? BG_COLOR_MODE_256x1 : BG_COLOR_MODE_16x16;
 
     return;
 }

@@ -748,7 +748,7 @@ inline TalkLogViewer::TalkLogViewer(ILogStream * log) : unk_38(log)
     GetGfxEngineA()->SetBlendEffect(0);
     GetGfxEngineA()->SetDispEnable(1, 1, 0, 1, 1);
     GetGfxEngineA()->SetBgPriority(2, 0, 3, 2);
-    gBg1Ctrl_EngineA->_0206ef9c(0, 0, 26, 0, 0);
+    gBg1Ctrl_EngineA->_0206ef9c(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_16x16, 26, 0, 0);
 
     gBg1Ctrl_EngineA->SetScroll(0, 0);
     gBg1Ctrl_EngineA->_0206eee0(0, 0, 32);
@@ -1181,11 +1181,11 @@ EC void func_02009864(void)
     GetGfxEngineB()->SetBgPriority(1, 3, 1, 1);
 
     gObjCtrl_EngineB->_0206fc44(0x200010);
-    gBg0Ctrl_EngineB->_0206ef9c(0, 0, 24, 0, 0);
+    gBg0Ctrl_EngineB->_0206ef9c(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_16x16, 24, 0, 0);
 
     gBg0Ctrl_EngineB->SetScroll(-32, -139);
 
-    gBg2Ctrl_EngineB->_0206f0fc(0, 0, 28, 0);
+    gBg2Ctrl_EngineB->_0206f0fc(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_16x16, 28, 0);
 }
 
 EC void func_02009984(Talk * talk)
@@ -1200,11 +1200,11 @@ EC void func_02009984(Talk * talk)
     GetGfxEngineB()->SetBgPriority(1, 3, 1, 1);
 
     gObjCtrl_EngineB->_0206fc44(0x200010);
-    gBg0Ctrl_EngineB->_0206ef9c(0, 0, 24, 0, 0);
+    gBg0Ctrl_EngineB->_0206ef9c(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_16x16, 24, 0, 0);
 
     gBg0Ctrl_EngineB->SetScroll(-32, -139);
 
-    gBg2Ctrl_EngineB->_0206f0fc(0, 0, 28, 0);
+    gBg2Ctrl_EngineB->_0206f0fc(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_16x16, 28, 0);
 
     if (IsWirelessBattle())
     {
@@ -2744,7 +2744,7 @@ EC void func_0200e4cc(TalkName * name)
 {
     s32 value;
 
-    gBg3Ctrl_EngineB->_0206f0fc(0, 1, 30, 2);
+    gBg3Ctrl_EngineB->_0206f0fc(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_256x1, 30, 2);
     gBg3Ctrl_EngineB->SetBgEnable(1);
     gBg3Ctrl_EngineB->_0206f580(0);
     gBg3Ctrl_EngineB->unk_0c->priority = 0;
@@ -2782,7 +2782,7 @@ EC void func_0200e674(TalkName * name)
     s32 value;
 
     name->unk_3c = 1;
-    gBg3Ctrl_EngineB->_0206f0fc(0, 1, 30, 2);
+    gBg3Ctrl_EngineB->_0206f0fc(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_256x1, 30, 2);
     gBg3Ctrl_EngineB->SetBgEnable(1);
     gBg3Ctrl_EngineB->_0206f580(0);
     gBg3Ctrl_EngineB->unk_0c->priority = 0;

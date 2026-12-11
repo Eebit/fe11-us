@@ -714,7 +714,7 @@ void Face::_02008454(void)
     s32 x;
     s32 y;
 
-    gBg3Ctrl_EngineB->_0206f0fc(0, 1, 30, 0);
+    gBg3Ctrl_EngineB->_0206f0fc(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_256x1, 30, 0);
     gBg3Ctrl_EngineB->SetBgEnable(1);
 
     var_r2 = 0;

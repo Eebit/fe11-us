@@ -76,7 +76,7 @@ public:
     void _0206f0fc(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBase);
     void _0206f218(s32 screenSize, s32 unused, s32 screenBase, s32 charBase);
     void _0206f33c(s32 screenSize, s32 overflowMode, s32 screenBase, s32 charBase);
-    void _0206f470(BOOL colorMode);
+    void _0206f470(s32 colorMode);
     void _0206f4a0(s32 block);
     void SetBgEnable(u8 enable);
     void _0206f580(s32 value);
