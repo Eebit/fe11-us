@@ -292,4 +292,6 @@ extern ScreenState * gpActiveScreenSt;
 extern DispIo * gpMainDispIo;
 extern DispIo * gpSubDispIo;
 
+EC BOOL IsAddressInVramRange(u32);
+
 #endif // HARDWARE_HPP

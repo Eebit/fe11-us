@@ -126,7 +126,26 @@ public:
     /* 08 */ BGCtrl bgCtrl[BG_COUNT];
     /* 68 */ ObjCtrl objCtrl;
 
-    inline void Init(ScreenState * screenSt);
+    inline void Init(ScreenState * screenSt)
+    {
+        s32 i;
+
+        this->pScreenSt = screenSt;
+        this->pDispIo = this->pScreenSt->dispIo;
+
+        for (i = 0; i < BG_COUNT; i++)
+        {
+            this->bgCtrl[i].pScreenSt = this->pScreenSt;
+            this->bgCtrl[i].unk_08 = IsAddressInVramRange(this->bgCtrl[i].pScreenSt->objVram);
+            this->bgCtrl[i].unk_10 = i;
+            this->bgCtrl[i].unk_0c = &this->bgCtrl[i].pScreenSt->dispIo->bgcnt[i];
+        }
+
+        this->objCtrl.pScreenSt = this->pScreenSt;
+        this->objCtrl.unk_08 = IsAddressInVramRange(this->objCtrl.pScreenSt->objVram);
+
+        return;
+    }
 
     inline void SetWinEnable(s32 win0, s32 win1, s32 objWin)
     {

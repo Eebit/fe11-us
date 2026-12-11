@@ -292,7 +292,6 @@ void Face::Update(void)
     return;
 }
 
-EC s32 IsAddressInVramRange(s32);
 EC void func_01ffc404(u16, u16, u16, void *, s32);
 
 static inline void PutSpriteActiveScreen(u16 xOam1, u16 yOam0, u16 oam2, u16 * sprite, u8 temp_r4)

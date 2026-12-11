@@ -38,27 +38,6 @@ static inline s16 cos(u16 angle)
     return data_020c53b0[(angle >> 4) * 2 + 1];
 }
 
-inline void GfxEngine::Init(ScreenState * screenSt)
-{
-    s32 i;
-
-    this->pScreenSt = screenSt;
-    this->pDispIo = this->pScreenSt->dispIo;
-
-    for (i = 0; i < BG_COUNT; i++)
-    {
-        this->bgCtrl[i].pScreenSt = this->pScreenSt;
-        this->bgCtrl[i].unk_08 = IsAddressInVramRange(this->bgCtrl[i].pScreenSt->objVram);
-        this->bgCtrl[i].unk_10 = i;
-        this->bgCtrl[i].unk_0c = &this->bgCtrl[i].pScreenSt->dispIo->bgcnt[i];
-    }
-
-    this->objCtrl.pScreenSt = this->pScreenSt;
-    this->objCtrl.unk_08 = IsAddressInVramRange(this->objCtrl.pScreenSt->objVram);
-
-    return;
-}
-
 EC GfxEngine * GetGfxEngineA(void)
 {
     return &gGfxEngineA;

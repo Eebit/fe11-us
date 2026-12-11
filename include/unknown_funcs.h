@@ -353,7 +353,7 @@ EC void func_0200f350(s32);
 EC void InitScreenStates(void);
 // EC ??? func_0200f4f0
 // EC ??? func_0200f570
-EC BOOL IsAddressInVramRange(u32);
+/* hardware.hpp */
 // EC ??? func_0200f630
 EC void func_0200f700(void);
 EC void func_0200f864(void);
