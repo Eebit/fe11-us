@@ -32,7 +32,7 @@ struct PressStart : ProcEx
     /* 38 */ void * unk_38;
     /* 3C */ STRUCT_PAD(0x3C, 0x44);
     /* 44 */ u32 unk_44;
-    /* 48 */ struct PressStart_unk_48 * unk_48;
+    /* 48 */ PressStart_unk_48 * unk_48;
     /* 4C */ GfxEngine * pGfxEngine;
     /* 50 */ AbstCtrl * unk_50;
     /* 54 */ u8 unk_54;

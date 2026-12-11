@@ -146,12 +146,12 @@ void FireEmblem::Loop()
 
     if (r4 < 15)
     {
-        s32 iVar7;
-        s32 iVar11;
+        s32 i;
+        s32 j;
 
         u16 * tile = gBg2Ctrl_EngineB->GetTilemapAddr();
 
-        for (iVar7 = 0; iVar7 < 0xc0; iVar7++)
+        for (i = 0; i < 0xc0; i++)
         {
             *tile &= 0xFFF;
             tile++;
@@ -161,11 +161,11 @@ void FireEmblem::Loop()
         {
             u16 * tilemap = gBg2Ctrl_EngineB->pScreenSt->tilemap[gBg2Ctrl_EngineB->unk_10];
 
-            for (iVar7 = 0; iVar7 < 6; iVar7++)
+            for (i = 0; i < 6; i++)
             {
-                for (iVar11 = 0; iVar11 < 4; iVar11++)
+                for (j = 0; j < 4; j++)
                 {
-                    tilemap[iVar7 * 0x20 + iVar11] |= 0xC000;
+                    tilemap[i * 0x20 + j] |= 0xC000;
                 }
             }
         }
