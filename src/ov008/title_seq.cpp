@@ -124,7 +124,7 @@ void PressStart::Init(void)
 // NONMATCHING: https://decomp.me/scratch/c3y91
 void PressStart::Loop(void)
 {
-    s32 cVar1;
+    s32 blend;
     s32 uVar2;
 
     if (this->unk_55 == 0)
@@ -133,11 +133,11 @@ void PressStart::Loop(void)
 
         if ((uVar2) > 0x40)
         {
-            cVar1 = Interpolate(4, 0, 0x10, uVar2, 0x40);
+            blend = Interpolate(4, 0, 0x10, uVar2, 0x40);
         }
         else
         {
-            cVar1 = Interpolate(1, 0x10, 0, uVar2 - 0x40, 0x40);
+            blend = Interpolate(1, 0x10, 0, uVar2 - 0x40, 0x40);
         }
 
         this->unk_48->unk_12 &= ~0xc0;
@@ -146,8 +146,7 @@ void PressStart::Loop(void)
         this->pGfxEngine->SetBldTargetA(0, 0, 0, 0, 0, 0);
         this->pGfxEngine->SetBldTargetB(0, 1, 0, 0, 0, 1);
 
-        this->pGfxEngine->pScreenSt->dispIo->blend_coeff_a = cVar1;
-        this->pGfxEngine->pScreenSt->dispIo->blend_coeff_b = 16 - cVar1;
+        this->pGfxEngine->SetBlendCoeffs(blend, 16 - blend);
 
         func_02004348(this->unk_48->unk_14, this->unk_50, 1, 0x80, 0x60, 0x3c0);
 
@@ -157,8 +156,7 @@ void PressStart::Loop(void)
     func_020045fc(this->unk_38);
     func_020049b4(this->unk_38, 0, 0x80, 0x60, 0, 4);
 
-    this->pGfxEngine->pScreenSt->dispIo->blend_coeff_a = 0x10;
-    this->pGfxEngine->pScreenSt->dispIo->blend_coeff_b = 0;
+    this->pGfxEngine->SetBlendCoeffs(0x10, 0);
 
     if ((gAnimClock & 4) != 0)
     {

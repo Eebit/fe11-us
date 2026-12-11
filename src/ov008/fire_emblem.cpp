@@ -30,8 +30,6 @@ public:
 
     FireEmblem()
     {
-        GfxEngine * iVar1;
-
         this->unk_48 = 0;
         this->unk_4c = 0x1000;
         this->unk_52 = 0x7fff;
@@ -42,13 +40,9 @@ public:
 
         func_ov008_02204f2c(1);
 
-        iVar1 = GetGfxEngineB();
-        iVar1->pDispIo->dispcnt.mode = 3;
+        GetGfxEngineB()->pDispIo->dispcnt.mode = 3;
 
-        iVar1 = GetGfxEngineB();
-        iVar1->pDispIo->dispcnt.win0_on = 0;
-        iVar1->pDispIo->dispcnt.win1_on = 0;
-        iVar1->pDispIo->dispcnt.objWin_on = 0;
+        GetGfxEngineB()->SetWinEnable(0, 0, 0);
 
         GetGfxEngineB()->SetDispEnable(1, 1, 1, 1, 1);
         GetGfxEngineB()->SetBgPriority(2, 3, 1, 0);
@@ -85,7 +79,6 @@ extern struct TouchState * gTouchSt;
 // NONMATCHING: https://decomp.me/scratch/tvPca
 void FireEmblem::Loop()
 {
-    GfxEngine * puVar4;
     s32 r4;
 
     this->unk_54++;
@@ -93,14 +86,9 @@ void FireEmblem::Loop()
     GetGfxEngineB()->SetBldTargetA(0, 0, 0, 1, 0, 0);
     GetGfxEngineB()->SetBldTargetB(1, 1, 1, 0, 1, 1);
 
-    // Maybe setting blend effect
-    puVar4 = GetGfxEngineB();
-    puVar4->pScreenSt->dispIo->bldcnt.effect = 1;
+    GetGfxEngineB()->SetBlendEffect(1);
 
-    // Maybe setting blend amount
-    puVar4 = GetGfxEngineB();
-    puVar4->pScreenSt->dispIo->blend_coeff_a = this->unk_56;
-    puVar4->pScreenSt->dispIo->blend_coeff_b = 0x10;
+    GetGfxEngineB()->SetBlendCoeffs(this->unk_56, 0x10);
 
     if ((this->unk_50 < 0x64c) && (this->unk_50 >= 0))
     {
