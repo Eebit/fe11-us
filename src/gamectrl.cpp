@@ -534,7 +534,7 @@ EC void func_020217b4(void)
     }
 
     func_02024f34();
-    func_0206ecbc();
+    InitGfxEngines();
     func_ov002_021e69ac();
     InitFaceInfo();
     func_02015f64();

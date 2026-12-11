@@ -69,7 +69,7 @@ EC GfxEngine * GetGfxEngineB(void)
     return &gGfxEngineB;
 }
 
-EC void func_0206ecbc(void)
+EC void InitGfxEngines(void)
 {
     if (gBg0Ctrl_EngineA != NULL)
     {
@@ -99,7 +99,7 @@ void AbstCtrl::_0206ee78(void * src, s32 offset, s32 size)
 
     if (src != NULL)
     {
-        dst = this->vfunc_00();
+        dst = this->GetVramAddr();
         dst += offset;
         func_020a5780(src, (void *)dst, size);
     }
@@ -113,7 +113,7 @@ void AbstCtrl::_0206eeb0(u32 src, u32 offset)
 
     if (src != 0)
     {
-        vram = (u8 *)this->vfunc_00();
+        vram = (u8 *)this->GetVramAddr();
         Decompress((void const *)src, vram + offset);
     }
 
@@ -124,7 +124,7 @@ void AbstCtrl::_0206eee0(u32 value, u32 offset, u32 size)
 {
     u32 dst;
 
-    dst = this->vfunc_00();
+    dst = this->GetVramAddr();
     dst += offset;
     func_020a5734(value, (void *)dst, size);
 
@@ -304,7 +304,7 @@ void BGCtrl::_0206f4a0(s32 block)
     return;
 }
 
-void BGCtrl::_0206f4e0(u8 enable)
+void BGCtrl::SetBgEnable(u8 enable)
 {
     struct DispIo * dispIo;
 
@@ -348,7 +348,7 @@ void BGCtrl::_0206f580(s32 value)
     u16 * dst;
 
     size = (this->unk_14 + 1) << 6;
-    dst = this->vfunc_08();
+    dst = this->GetTilemapAddr();
     func_020a5734(value, dst, size);
 
     this->pScreenSt->unk_3e |= 1 << this->unk_10;
@@ -367,12 +367,12 @@ void BGCtrl::_0206f5d0(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileO
 
     if (this->unk_12 == 0 && tileOffset == 0 && width == 0x20 && x == 0)
     {
-        func_020a5780(src + y * 0x20, this->vfunc_08(), width * height * 2);
+        func_020a5780(src + y * 0x20, this->GetTilemapAddr(), width * height * 2);
         this->pScreenSt->unk_3e |= 1 << this->unk_10;
         return;
     }
 
-    map = this->vfunc_08();
+    map = this->GetTilemapAddr();
     flip = this->unk_12;
 
     for (i = y; i < y + height; i++)
@@ -406,7 +406,7 @@ void BGCtrl::_0206f718(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileO
     u8 flip;
 
     flip = this->unk_12;
-    map = this->vfunc_08();
+    map = this->GetTilemapAddr();
 
     for (i = 0; i < height; i++)
     {
@@ -430,7 +430,7 @@ void BGCtrl::_0206f7cc(s32 x, s32 y, s32 width, s32 height, u16 tile)
     u8 flip;
 
     flip = this->unk_12;
-    map = this->vfunc_08();
+    map = this->GetTilemapAddr();
 
     for (i = y; i < y + height; i++)
     {
@@ -463,7 +463,7 @@ void BGCtrl::_0206f8a0(s32 x, s32 y, s32 width, s32 height, u16 tile)
     u8 flip;
 
     flip = this->unk_12;
-    map = this->vfunc_08();
+    map = this->GetTilemapAddr();
 
     for (i = y; i < y + height; i++)
     {

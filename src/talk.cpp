@@ -753,7 +753,7 @@ inline TalkLogViewer::TalkLogViewer(ILogStream * log) : unk_38(log)
     gBg1Ctrl_EngineA->SetScroll(0, 0);
     gBg1Ctrl_EngineA->_0206eee0(0, 0, 32);
 
-    this->unk_3c = new UnkStruct_0200d770(gBg1Ctrl_EngineA->vfunc_00() + 32, gBg1Ctrl_EngineA->vfunc_08(), 1);
+    this->unk_3c = new UnkStruct_0200d770(gBg1Ctrl_EngineA->GetVramAddr() + 32, gBg1Ctrl_EngineA->GetTilemapAddr(), 1);
     this->unk_40 = new UnkStruct_0200d628[16];
     for (i = 0; i < 16; i++)
     {
@@ -2282,7 +2282,7 @@ TalkLogViewer::~TalkLogViewer()
 
 BG1Clr::~BG1Clr()
 {
-    gBg1Ctrl_EngineA->_0206f4e0(0);
+    gBg1Ctrl_EngineA->SetBgEnable(0);
 }
 
 void BG1Clr::Loop()
@@ -2421,7 +2421,7 @@ TalkWindow::TalkWindow()
 
     this->count = 3;
     this->unk_61 = 0;
-    this->unk_38 = new UnkStruct_0200d770(gBg0Ctrl_EngineB->vfunc_00() + 64, gBg0Ctrl_EngineB->vfunc_08(), 2);
+    this->unk_38 = new UnkStruct_0200d770(gBg0Ctrl_EngineB->GetVramAddr() + 64, gBg0Ctrl_EngineB->GetTilemapAddr(), 2);
 
     for (i = 0; i < this->count; i++)
     {
@@ -2689,9 +2689,9 @@ EC void func_0200e254(s32 index, char * str)
 
     NameFont font(NULL);
     x = 48 - font._0200c628(str) / 2;
-    font._0200c4d0((u32 *)gBg3Ctrl_EngineB->vfunc_00(), x, str);
+    font._0200c4d0((u32 *)gBg3Ctrl_EngineB->GetVramAddr(), x, str);
 
-    base = gBg3Ctrl_EngineB->vfunc_00();
+    base = gBg3Ctrl_EngineB->GetVramAddr();
     gObjCtrl_EngineB->_0206fe18(0xC800);
     gObjCtrl_EngineB->_0206fe20(base + 0x40, 0x200);
     gObjCtrl_EngineB->_0206fe20(base + 0x2C0, 0x200);
@@ -2745,7 +2745,7 @@ EC void func_0200e4cc(TalkName * name)
     s32 value;
 
     gBg3Ctrl_EngineB->_0206f0fc(0, 1, 30, 2);
-    gBg3Ctrl_EngineB->_0206f4e0(1);
+    gBg3Ctrl_EngineB->SetBgEnable(1);
     gBg3Ctrl_EngineB->_0206f580(0);
     gBg3Ctrl_EngineB->unk_0c->priority = 0;
     gBg3Ctrl_EngineB->pScreenSt->dispIo->unk_40[gBg3Ctrl_EngineB->unk_10] = -120;
@@ -2783,7 +2783,7 @@ EC void func_0200e674(TalkName * name)
 
     name->unk_3c = 1;
     gBg3Ctrl_EngineB->_0206f0fc(0, 1, 30, 2);
-    gBg3Ctrl_EngineB->_0206f4e0(1);
+    gBg3Ctrl_EngineB->SetBgEnable(1);
     gBg3Ctrl_EngineB->_0206f580(0);
     gBg3Ctrl_EngineB->unk_0c->priority = 0;
     gBg3Ctrl_EngineB->pScreenSt->dispIo->unk_40[gBg3Ctrl_EngineB->unk_10] = -120;
@@ -2816,7 +2816,7 @@ EC void func_0200e674(TalkName * name)
 
 EC void func_0200e814(struct Proc * proc)
 {
-    gBg3Ctrl_EngineB->_0206f4e0(0);
+    gBg3Ctrl_EngineB->SetBgEnable(0);
     func_02019124(proc);
 }
 

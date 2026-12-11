@@ -19,9 +19,9 @@ public:
     /* 08 */ u8 unk_08;
     /* 09 */ STRUCT_PAD(0x09, 0x0C);
 
-    /* 00 */ virtual u32 vfunc_00(void);
+    /* 00 */ virtual u32 GetVramAddr(void);
     /* 04 */ virtual u32 vfunc_04(void);
-    /* 08 */ virtual u16 * vfunc_08(void);
+    /* 08 */ virtual u16 * GetTilemapAddr(void);
     /* 0C */ virtual void vfunc_0c(u32, u32, u32, u32);
     /* 10 */ virtual void vfunc_10(s32, s32, s32, s32, u8);
 
@@ -54,7 +54,7 @@ public:
         this->pScreenSt->dispIo->unk_40[this->unk_10] = y;
     }
 
-    /* 00 */ inline virtual u32 vfunc_00(void)
+    /* 00 */ inline virtual u32 GetVramAddr(void)
     {
         return (u32)this->pScreenSt->bgTiles[this->unk_10];
     }
@@ -64,7 +64,7 @@ public:
         return (u32)this->pScreenSt->unk_30;
     }
 
-    /* 08 */ inline virtual u16 * vfunc_08(void)
+    /* 08 */ inline virtual u16 * GetTilemapAddr(void)
     {
         return this->pScreenSt->tilemap[this->unk_10];
     }
@@ -78,7 +78,7 @@ public:
     void _0206f33c(s32 screenSize, s32 overflowMode, s32 screenBase, s32 charBase);
     void _0206f470(BOOL colorMode);
     void _0206f4a0(s32 block);
-    void _0206f4e0(u8 enable);
+    void SetBgEnable(u8 enable);
     void _0206f580(s32 value);
     void _0206f5d0(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileOffset);
     void _0206f718(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileOffset);
@@ -93,7 +93,7 @@ class ObjCtrl : public AbstCtrl
 public:
     /* 0C */ s32 unk_0c;
 
-    /* 00 */ inline virtual u32 vfunc_00(void)
+    /* 00 */ inline virtual u32 GetVramAddr(void)
     {
         return this->pScreenSt->objVram;
     }
@@ -105,7 +105,7 @@ public:
         return (u32)buffer->unk_200;
     }
 
-    /* 08 */ inline virtual u16 * vfunc_08(void)
+    /* 08 */ inline virtual u16 * GetTilemapAddr(void)
     {
         return NULL;
     }
@@ -173,7 +173,7 @@ extern BGCtrl * gBg3Ctrl_EngineB;
 
 EC GfxEngine * GetGfxEngineA(void);
 EC GfxEngine * GetGfxEngineB(void);
-EC void func_0206ecbc(void);
+EC void InitGfxEngines(void);
 // EC ??? _ZN8AbstCtrl9_0206ee78EPvll
 // EC ??? _ZN8AbstCtrl9_0206eeb0Emm
 // EC ??? _ZN8AbstCtrl9_0206eee0Emmm
@@ -185,7 +185,7 @@ EC void func_0206ecbc(void);
 // EC ??? _ZN6BGCtrl9_0206f33cEllll
 // EC ??? _ZN6BGCtrl9_0206f470El
 // EC ??? _ZN6BGCtrl9_0206f4a0El
-// EC ??? _ZN6BGCtrl9_0206f4e0Eh
+// EC ??? _ZN6BGCtrl11SetBgEnableEh
 // EC ??? _ZN6BGCtrl9_0206f580El
 // EC ??? _ZN6BGCtrl9_0206f5d0EPtlllll
 // EC ??? _ZN6BGCtrl9_0206f718EPtlllll

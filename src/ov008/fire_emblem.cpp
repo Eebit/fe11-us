@@ -161,7 +161,7 @@ void FireEmblem::Loop()
         s32 iVar7;
         s32 iVar11;
 
-        u16 * puVar5 = gBg2Ctrl_EngineB->vfunc_08();
+        u16 * puVar5 = gBg2Ctrl_EngineB->GetTilemapAddr();
 
         for (iVar7 = 0; iVar7 < 0xc0; iVar7++)
         {
@@ -209,7 +209,7 @@ EC void FireEmblem_ov008_02205f10(FireEmblem * proc)
     proc->unk_54 = 0xe8;
     proc->unk_56 = 0x10;
 
-    gBg2Ctrl_EngineB->_0206f4e0(1);
+    gBg2Ctrl_EngineB->SetBgEnable(1);
 
     return;
 }
