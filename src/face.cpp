@@ -710,21 +710,13 @@ EC void func_02008414(u16 *, u32);
 
 void Face::_02008454(void)
 {
-    s16 var_r2;
     s32 x;
     s32 y;
 
     gBg3Ctrl_EngineB->_0206f0fc(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_256x1, 30, 0);
     gBg3Ctrl_EngineB->SetBgEnable(1);
 
-    var_r2 = 0;
-    if (gBg3Ctrl_EngineB->hFlip != 0)
-    {
-        var_r2 = gBg3Ctrl_EngineB->unk_16;
-    }
-
-    gBg3Ctrl_EngineB->pScreenSt->dispIo->unk_38[gBg3Ctrl_EngineB->unk_10] = var_r2;
-    gBg3Ctrl_EngineB->pScreenSt->dispIo->unk_40[gBg3Ctrl_EngineB->unk_10] = 0;
+    gBg3Ctrl_EngineB->SetScroll(0, 0);
 
     gBg3Ctrl_EngineB->_0206ee78((void *)(gObjCtrl_EngineB->GetVramAddr() + (this->chrBase << 6)), 0x4000, 0x4000);
     gBg3Ctrl_EngineB->_0206f580(0);
