@@ -181,7 +181,7 @@ void BGCtrl::_0206ef9c(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBa
             break;
     }
 
-    this->unk_14 = this->unk_16 / 8 - 1;
+    this->maxTileX = this->unk_16 / 8 - 1;
     this->unk_16 -= 0x100;
 
     return;
@@ -211,7 +211,7 @@ void BGCtrl::_0206f0fc(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBa
             break;
     }
 
-    this->unk_14 = this->unk_16 / 8 - 1;
+    this->maxTileX = this->unk_16 / 8 - 1;
     this->unk_16 -= 0x100;
 
     return;
@@ -247,7 +247,7 @@ void BGCtrl::_0206f218(s32 screenSize, s32 unused, s32 screenBase, s32 charBase)
             break;
     }
 
-    this->unk_14 = this->unk_16 / 8 - 1;
+    this->maxTileX = this->unk_16 / 8 - 1;
     this->unk_16 -= 0x100;
 
     return;
@@ -283,7 +283,7 @@ void BGCtrl::_0206f33c(s32 screenSize, s32 overflowMode, s32 screenBase, s32 cha
             break;
     }
 
-    this->unk_14 = this->unk_16 / 8 - 1;
+    this->maxTileX = this->unk_16 / 8 - 1;
     this->unk_16 -= 0x100;
 
     return;
@@ -347,7 +347,7 @@ void BGCtrl::_0206f580(s32 value)
     s32 size;
     u16 * dst;
 
-    size = (this->unk_14 + 1) << 6;
+    size = (this->maxTileX + 1) << 6;
     dst = this->GetTilemapAddr();
     func_020a5734(value, dst, size);
 
@@ -365,7 +365,7 @@ void BGCtrl::_0206f5d0(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileO
     u8 flip;
     s32 tile;
 
-    if (this->unk_12 == 0 && tileOffset == 0 && width == 0x20 && x == 0)
+    if (this->hFlip == 0 && tileOffset == 0 && width == 0x20 && x == 0)
     {
         func_020a5780(src + y * 0x20, this->GetTilemapAddr(), width * height * 2);
         this->pScreenSt->unk_3e |= 1 << this->unk_10;
@@ -373,13 +373,13 @@ void BGCtrl::_0206f5d0(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileO
     }
 
     map = this->GetTilemapAddr();
-    flip = this->unk_12;
+    flip = this->hFlip;
 
     for (i = y; i < y + height; i++)
     {
         for (j = x; j < x + width; j++)
         {
-            col = this->unk_12 ? this->unk_14 - j : j;
+            col = this->hFlip ? this->maxTileX - j : j;
             tile = (*src++ + tileOffset) ^ (flip << 10);
 
             if (col & 0x20)
@@ -405,7 +405,7 @@ void BGCtrl::_0206f718(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileO
     s32 j;
     u8 flip;
 
-    flip = this->unk_12;
+    flip = this->hFlip;
     map = this->GetTilemapAddr();
 
     for (i = 0; i < height; i++)
@@ -429,14 +429,14 @@ void BGCtrl::_0206f7cc(s32 x, s32 y, s32 width, s32 height, u16 tile)
     u16 * map;
     u8 flip;
 
-    flip = this->unk_12;
+    flip = this->hFlip;
     map = this->GetTilemapAddr();
 
     for (i = y; i < y + height; i++)
     {
         for (j = x; j < x + width; j++)
         {
-            col = this->unk_12 ? this->unk_14 - j : j;
+            col = this->hFlip ? this->maxTileX - j : j;
 
             if (col & 0x20)
             {
@@ -462,14 +462,14 @@ void BGCtrl::_0206f8a0(s32 x, s32 y, s32 width, s32 height, u16 tile)
     u16 * map;
     u8 flip;
 
-    flip = this->unk_12;
+    flip = this->hFlip;
     map = this->GetTilemapAddr();
 
     for (i = y; i < y + height; i++)
     {
         for (j = x; j < x + width; j++)
         {
-            col = this->unk_12 ? this->unk_14 - j : j;
+            col = this->hFlip ? this->maxTileX - j : j;
 
             if (col & 0x20)
             {

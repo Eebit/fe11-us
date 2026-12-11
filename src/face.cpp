@@ -718,7 +718,7 @@ void Face::_02008454(void)
     gBg3Ctrl_EngineB->SetBgEnable(1);
 
     var_r2 = 0;
-    if (gBg3Ctrl_EngineB->unk_12 != 0)
+    if (gBg3Ctrl_EngineB->hFlip != 0)
     {
         var_r2 = gBg3Ctrl_EngineB->unk_16;
     }

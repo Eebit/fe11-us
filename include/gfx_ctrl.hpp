@@ -38,15 +38,15 @@ class BGCtrl : public AbstCtrl
 public:
     /* 0C */ struct BgCnt * unk_0c;
     /* 10 */ s16 unk_10;
-    /* 12 */ u8 unk_12;
-    /* 14 */ s16 unk_14;
+    /* 12 */ u8 hFlip;
+    /* 14 */ s16 maxTileX;
     /* 16 */ s16 unk_16;
 
     inline void SetScroll(s32 x, s32 y)
     {
         s32 value = x;
 
-        if (this->unk_12 != 0)
+        if (this->hFlip != 0)
         {
             value = this->unk_16 - x;
         }

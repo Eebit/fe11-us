@@ -2665,7 +2665,7 @@ EC void func_0200e0dc(void)
     func_0200c7ac((s32)&palBuf[240], RGB(13, 11, 8), RGB(31, 31, 31));
     gBg3Ctrl_EngineB->vfunc_10((s32)palBuf, 0, 0x1E00, 512, 0);
     gObjCtrl_EngineB->vfunc_10((s32)palBuf, 0, 0x1400, 512, 1);
-    gBg3Ctrl_EngineB->unk_12 = 0;
+    gBg3Ctrl_EngineB->hFlip = 0;
 }
 
 EC void func_0200e208(void)
