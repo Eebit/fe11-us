@@ -28,16 +28,6 @@ GfxEngine gGfxEngineB;
 
 extern const s16 data_020c53b0[];
 
-static inline s16 sin(u16 angle)
-{
-    return data_020c53b0[(angle >> 4) * 2];
-}
-
-static inline s16 cos(u16 angle)
-{
-    return data_020c53b0[(angle >> 4) * 2 + 1];
-}
-
 EC GfxEngine * GetGfxEngineA(void)
 {
     return &gGfxEngineA;
@@ -358,7 +348,14 @@ void BGCtrl::_0206f5d0(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileO
     {
         for (j = x; j < x + width; j++)
         {
-            col = this->hFlip ? this->maxTileX - j : j;
+            if (this->hFlip)
+            {
+                col = this->maxTileX - j;
+            }
+            else
+            {
+                col = j;
+            }
             tile = (*src++ + tileOffset) ^ (flip << 10);
 
             if (col & 0x20)
@@ -415,7 +412,14 @@ void BGCtrl::_0206f7cc(s32 x, s32 y, s32 width, s32 height, u16 tile)
     {
         for (j = x; j < x + width; j++)
         {
-            col = this->hFlip ? this->maxTileX - j : j;
+            if (this->hFlip)
+            {
+                col = this->maxTileX - j;
+            }
+            else
+            {
+                col = j;
+            }
 
             if (col & 0x20)
             {
@@ -448,7 +452,14 @@ void BGCtrl::_0206f8a0(s32 x, s32 y, s32 width, s32 height, u16 tile)
     {
         for (j = x; j < x + width; j++)
         {
-            col = this->hFlip ? this->maxTileX - j : j;
+            if (this->hFlip)
+            {
+                col = this->maxTileX - j;
+            }
+            else
+            {
+                col = j;
+            }
 
             if (col & 0x20)
             {
@@ -529,7 +540,7 @@ void BGCtrl::_0206fafc(s32 centerX, s32 centerY, s32 x, s32 y, s32 scaleX, s32 s
     s32 dy;
 
     func_0209dba4(&scale, scaleX, scaleY);
-    func_0209dbb0(&rotation, sin(angle), cos(angle));
+    func_0209dbb0(&rotation, data_020c53b0[((u16)angle >> 4) * 2], data_020c53b0[((u16)angle >> 4) * 2 + 1]);
     func_0209dbbc(&scale, &rotation, &scale);
 
     switch (this->unk_10 + this->unk_08 * 4)
