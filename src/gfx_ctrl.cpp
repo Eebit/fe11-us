@@ -4,16 +4,16 @@
 #include "hardware.hpp"
 #include "unknown_funcs.h"
 
-BGCtrl * data_02197710;
-ObjCtrl * data_02197718;
-BGCtrl * data_02197714;
-BGCtrl * data_02197708;
-BGCtrl * data_0219770c;
-BGCtrl * data_02197700;
-ObjCtrl * data_021976fc;
-BGCtrl * data_02197704;
-BGCtrl * data_021976f8;
-BGCtrl * data_0219771c;
+BGCtrl * gBg0Ctrl_EngineA;
+ObjCtrl * gObjCtrl_EngineB;
+BGCtrl * gBg2Ctrl_EngineA;
+BGCtrl * gBg3Ctrl_EngineA;
+BGCtrl * gBg1Ctrl_EngineA;
+BGCtrl * gBg0Ctrl_EngineB;
+ObjCtrl * gObjCtrl_EngineA;
+BGCtrl * gBg1Ctrl_EngineB;
+BGCtrl * gBg2Ctrl_EngineB;
+BGCtrl * gBg3Ctrl_EngineB;
 
 struct UnkStruct_Func_0209dba4_Ret
 {
@@ -71,7 +71,7 @@ EC GfxEngine * GetGfxEngineB(void)
 
 EC void func_0206ecbc(void)
 {
-    if (data_02197710 != NULL)
+    if (gBg0Ctrl_EngineA != NULL)
     {
         return;
     }
@@ -79,16 +79,16 @@ EC void func_0206ecbc(void)
     GetGfxEngineA()->Init(gpMainScreenSt);
     GetGfxEngineB()->Init(gpSubScreenSt);
 
-    data_02197710 = &GetGfxEngineA()->bgCtrl[0];
-    data_0219770c = &GetGfxEngineA()->bgCtrl[1];
-    data_02197714 = &GetGfxEngineA()->bgCtrl[2];
-    data_02197708 = &GetGfxEngineA()->bgCtrl[3];
-    data_021976fc = &GetGfxEngineA()->objCtrl;
-    data_02197700 = &GetGfxEngineB()->bgCtrl[0];
-    data_02197704 = &GetGfxEngineB()->bgCtrl[1];
-    data_021976f8 = &GetGfxEngineB()->bgCtrl[2];
-    data_0219771c = &GetGfxEngineB()->bgCtrl[3];
-    data_02197718 = &GetGfxEngineB()->objCtrl;
+    gBg0Ctrl_EngineA = &GetGfxEngineA()->bgCtrl[0];
+    gBg1Ctrl_EngineA = &GetGfxEngineA()->bgCtrl[1];
+    gBg2Ctrl_EngineA = &GetGfxEngineA()->bgCtrl[2];
+    gBg3Ctrl_EngineA = &GetGfxEngineA()->bgCtrl[3];
+    gObjCtrl_EngineA = &GetGfxEngineA()->objCtrl;
+    gBg0Ctrl_EngineB = &GetGfxEngineB()->bgCtrl[0];
+    gBg1Ctrl_EngineB = &GetGfxEngineB()->bgCtrl[1];
+    gBg2Ctrl_EngineB = &GetGfxEngineB()->bgCtrl[2];
+    gBg3Ctrl_EngineB = &GetGfxEngineB()->bgCtrl[3];
+    gObjCtrl_EngineB = &GetGfxEngineB()->objCtrl;
 
     return;
 }

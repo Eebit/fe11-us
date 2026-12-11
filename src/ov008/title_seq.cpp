@@ -54,12 +54,12 @@ struct PressStart : ProcEx
         if (this->unk_54)
         {
             this->pGfxEngine = GetGfxEngineA();
-            this->unk_50 = data_021976fc;
+            this->unk_50 = gObjCtrl_EngineA;
         }
         else
         {
             this->pGfxEngine = GetGfxEngineB();
-            this->unk_50 = data_02197718;
+            this->unk_50 = gObjCtrl_EngineB;
         }
 
         this->unk_50->_0206fc44(0x10);
@@ -198,12 +198,12 @@ EC void func_ov008_02204f2c(u32 param_1)
         if ((param_1 & 0xff) != 0)
         {
             proc->pGfxEngine = GetGfxEngineA();
-            proc->unk_50 = data_021976fc;
+            proc->unk_50 = gObjCtrl_EngineA;
         }
         else
         {
             proc->pGfxEngine = GetGfxEngineB();
-            proc->unk_50 = data_02197718;
+            proc->unk_50 = gObjCtrl_EngineB;
         }
 
         proc->unk_50->_0206fc44(0x10);

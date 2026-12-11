@@ -298,7 +298,7 @@ EC void func_01ffc404(u16, u16, u16, void *, s32);
 static inline void PutSpriteActiveScreen(u16 xOam1, u16 yOam0, u16 oam2, u16 * sprite, u8 temp_r4)
 {
     ScreenState * saved = gpActiveScreenSt;
-    gpActiveScreenSt = IsAddressInVramRange(data_02197718->pScreenSt->objVram) ? gpMainScreenSt : gpSubScreenSt;
+    gpActiveScreenSt = IsAddressInVramRange(gObjCtrl_EngineB->pScreenSt->objVram) ? gpMainScreenSt : gpSubScreenSt;
     func_01ffc404(xOam1, yOam0, oam2, sprite, temp_r4);
     gpActiveScreenSt = saved;
 }
@@ -413,7 +413,7 @@ void Face::LoadGfx(char * fidStr)
     }
 
     // register the actual graphics to vram probably
-    data_02197718->_0206ee78(faceFile + 0x200, this->chrBase << 6, 0x6400);
+    gObjCtrl_EngineB->_0206ee78(faceFile + 0x200, this->chrBase << 6, 0x6400);
 
     palBuf = static_cast<u8 *>(gHeap._01ffb9bc(0xA00));
 
@@ -431,8 +431,8 @@ void Face::LoadGfx(char * fidStr)
         func_0206ebd4(palBuf, 0x280);
     }
 
-    data_02197718->vfunc_10((s32)palBuf, 0, this->palBase << 9, 0xA00, 0);
-    data_0219771c->vfunc_10((s32)palBuf, 0, this->palBase << 9, 0xA00, 1);
+    gObjCtrl_EngineB->vfunc_10((s32)palBuf, 0, this->palBase << 9, 0xA00, 0);
+    gBg3Ctrl_EngineB->vfunc_10((s32)palBuf, 0, this->palBase << 9, 0xA00, 1);
 
     gHeap.Free(faceFile);
 
@@ -714,20 +714,20 @@ void Face::_02008454(void)
     s32 x;
     s32 y;
 
-    data_0219771c->_0206f0fc(0, 1, 30, 0);
-    data_0219771c->_0206f4e0(1);
+    gBg3Ctrl_EngineB->_0206f0fc(0, 1, 30, 0);
+    gBg3Ctrl_EngineB->_0206f4e0(1);
 
     var_r2 = 0;
-    if (data_0219771c->unk_12 != 0)
+    if (gBg3Ctrl_EngineB->unk_12 != 0)
     {
-        var_r2 = data_0219771c->unk_16;
+        var_r2 = gBg3Ctrl_EngineB->unk_16;
     }
 
-    data_0219771c->pScreenSt->dispIo->unk_38[data_0219771c->unk_10] = var_r2;
-    data_0219771c->pScreenSt->dispIo->unk_40[data_0219771c->unk_10] = 0;
+    gBg3Ctrl_EngineB->pScreenSt->dispIo->unk_38[gBg3Ctrl_EngineB->unk_10] = var_r2;
+    gBg3Ctrl_EngineB->pScreenSt->dispIo->unk_40[gBg3Ctrl_EngineB->unk_10] = 0;
 
-    data_0219771c->_0206ee78((void *)(data_02197718->vfunc_00() + (this->chrBase << 6)), 0x4000, 0x4000);
-    data_0219771c->_0206f580(0);
+    gBg3Ctrl_EngineB->_0206ee78((void *)(gObjCtrl_EngineB->vfunc_00() + (this->chrBase << 6)), 0x4000, 0x4000);
+    gBg3Ctrl_EngineB->_0206f580(0);
 
     x = (this->xBase / 8) - 8;
     y = ((this->yBase + 1) / 8) - 16;
@@ -735,43 +735,43 @@ void Face::_02008454(void)
     if (this->isFlipped == 1)
     {
         func_02008414(
-            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + 8 + (y << 5)],
+            &gBg3Ctrl_EngineB->pScreenSt->tilemap[gBg3Ctrl_EngineB->unk_10][x + 8 + (y << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x500);
         func_02008414(
-            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + (y << 5)],
+            &gBg3Ctrl_EngineB->pScreenSt->tilemap[gBg3Ctrl_EngineB->unk_10][x + (y << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x540);
         func_02008414(
-            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + 8 + ((y + 8) << 5)],
+            &gBg3Ctrl_EngineB->pScreenSt->tilemap[gBg3Ctrl_EngineB->unk_10][x + 8 + ((y + 8) << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x580);
         func_02008414(
-            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + ((y + 8) << 5)],
+            &gBg3Ctrl_EngineB->pScreenSt->tilemap[gBg3Ctrl_EngineB->unk_10][x + ((y + 8) << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x5C0);
     }
     else
     {
         func_020083d0(
-            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + (y << 5)],
+            &gBg3Ctrl_EngineB->pScreenSt->tilemap[gBg3Ctrl_EngineB->unk_10][x + (y << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x100);
         func_020083d0(
-            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + 8 + (y << 5)],
+            &gBg3Ctrl_EngineB->pScreenSt->tilemap[gBg3Ctrl_EngineB->unk_10][x + 8 + (y << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x140);
         func_020083d0(
-            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + ((y + 8) << 5)],
+            &gBg3Ctrl_EngineB->pScreenSt->tilemap[gBg3Ctrl_EngineB->unk_10][x + ((y + 8) << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x180);
         func_020083d0(
-            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + 8 + ((y + 8) << 5)],
+            &gBg3Ctrl_EngineB->pScreenSt->tilemap[gBg3Ctrl_EngineB->unk_10][x + 8 + ((y + 8) << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x1C0);
     }
 
-    data_0219771c->pScreenSt->unk_3e |= (1 << data_0219771c->unk_10);
+    gBg3Ctrl_EngineB->pScreenSt->unk_3e |= (1 << gBg3Ctrl_EngineB->unk_10);
 
     return;
 }
 
 void Face::_02008780(void)
 {
-    data_0219771c->_0206f580(0);
-    data_0219771c->_0206f4e0(0);
+    gBg3Ctrl_EngineB->_0206f580(0);
+    gBg3Ctrl_EngineB->_0206f4e0(0);
     return;
 }
 

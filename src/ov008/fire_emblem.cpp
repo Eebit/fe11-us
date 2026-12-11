@@ -53,12 +53,12 @@ public:
         GetGfxEngineB()->SetDispEnable(1, 1, 1, 1, 1);
         GetGfxEngineB()->SetBgPriority(2, 3, 1, 0);
 
-        data_02197718->_0206fc44(0x100010);
-        data_02197700->_0206ef9c(0, 0, 0x18, 0, 0);
-        data_02197700->_0206eee0(0, 0, 0x400);
-        data_02197700->_0206f580(0);
-        data_02197704->_0206ef9c(0, 1, 0x1a, 0, 0);
-        data_021976f8->_0206f0fc(0, 0, 0x1c, 0);
+        gObjCtrl_EngineB->_0206fc44(0x100010);
+        gBg0Ctrl_EngineB->_0206ef9c(0, 0, 0x18, 0, 0);
+        gBg0Ctrl_EngineB->_0206eee0(0, 0, 0x400);
+        gBg0Ctrl_EngineB->_0206f580(0);
+        gBg1Ctrl_EngineB->_0206ef9c(0, 1, 0x1a, 0, 0);
+        gBg2Ctrl_EngineB->_0206f0fc(0, 0, 0x1c, 0);
 
         // TODO: Complete as part of `StartTitleFireEmblem`
     }
@@ -107,7 +107,7 @@ void FireEmblem::Loop()
         GetGfxEngineA()->SetBrightness(this->unk_56 / 2);
     }
 
-    data_0219771c->_0206fafc(0x6a, 0x16, -0x14, -0x34, this->unk_4c, this->unk_4c, 0);
+    gBg3Ctrl_EngineB->_0206fafc(0x6a, 0x16, -0x14, -0x34, this->unk_4c, this->unk_4c, 0);
 
     func_020045fc(this->unk_3c);
     func_020049b4(this->unk_3c, 0x20, 0x80, 0x60, 0, 0);
@@ -161,7 +161,7 @@ void FireEmblem::Loop()
         s32 iVar7;
         s32 iVar11;
 
-        u16 * puVar5 = data_021976f8->vfunc_08();
+        u16 * puVar5 = gBg2Ctrl_EngineB->vfunc_08();
 
         for (iVar7 = 0; iVar7 < 0xc0; iVar7++)
         {
@@ -171,7 +171,7 @@ void FireEmblem::Loop()
 
         if (r4 != 15)
         {
-            u16 * iVar8 = data_021976f8->pScreenSt->tilemap[data_021976f8->unk_10];
+            u16 * iVar8 = gBg2Ctrl_EngineB->pScreenSt->tilemap[gBg2Ctrl_EngineB->unk_10];
 
             for (iVar7 = 0; iVar7 < 6; iVar7++)
             {
@@ -182,7 +182,7 @@ void FireEmblem::Loop()
             }
         }
 
-        data_021976f8->pScreenSt->unk_3e |= 1 << data_021976f8->unk_10;
+        gBg2Ctrl_EngineB->pScreenSt->unk_3e |= 1 << gBg2Ctrl_EngineB->unk_10;
     }
 
     return;
@@ -209,7 +209,7 @@ EC void FireEmblem_ov008_02205f10(FireEmblem * proc)
     proc->unk_54 = 0xe8;
     proc->unk_56 = 0x10;
 
-    data_021976f8->_0206f4e0(1);
+    gBg2Ctrl_EngineB->_0206f4e0(1);
 
     return;
 }
