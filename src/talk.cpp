@@ -760,7 +760,7 @@ inline TalkLogViewer::TalkLogViewer(ILogStream * log) : unk_38(log)
         this->unk_40[i]._0200d628(this->unk_3c, 26);
     }
 
-    data_0219770c->unk_04->unk_3e |= 1 << data_0219770c->unk_10;
+    data_0219770c->pScreenSt->unk_3e |= 1 << data_0219770c->unk_10;
     data_0219770c->_0206f580(0);
 
     this->DrawLines();
@@ -2312,7 +2312,7 @@ void PalFader::Loop()
             (u8 *)(data_0219770c->vfunc_04() + 384), (void *)(data_0219770c->vfunc_04() + 384), level, 128);
     }
 
-    data_0219770c->unk_04->unk_3e |= 0x10;
+    data_0219770c->pScreenSt->unk_3e |= 0x10;
 
     if (this->unk_40 == this->unk_44)
     {
@@ -2429,7 +2429,7 @@ TalkWindow::TalkWindow()
     }
 
     func_0200c7ac(data_02197700->vfunc_04(), RGB(8, 0, 0), RGB(31, 31, 31));
-    data_02197700->unk_04->unk_3e |= 16;
+    data_02197700->pScreenSt->unk_3e |= 16;
     this->_0200db64();
     this->Init();
 }
@@ -2453,7 +2453,7 @@ void TalkWindow::Init()
         this->unk_3c[i]._0200d73c(0, i * 2, 0);
     }
 
-    data_02197700->unk_04->unk_3e |= 1 << data_02197700->unk_10;
+    data_02197700->pScreenSt->unk_3e |= 1 << data_02197700->unk_10;
 }
 
 void TalkWindow::_0200db64()
@@ -2734,7 +2734,7 @@ void TalkName::Loop()
     }
 
     saved = gpActiveScreenSt;
-    gpActiveScreenSt = IsAddressInVramRange(data_02197718->unk_04->objVram) ? gpMainScreenSt : gpSubScreenSt;
+    gpActiveScreenSt = IsAddressInVramRange(data_02197718->pScreenSt->objVram) ? gpMainScreenSt : gpSubScreenSt;
     func_01ffc404((index << 3) & 0x1FF, 120, 400, data_020ca54c, 15);
     gpActiveScreenSt = saved;
     this->unk_3c = 0;
@@ -2748,7 +2748,7 @@ EC void func_0200e4cc(TalkName * name)
     data_0219771c->_0206f4e0(1);
     data_0219771c->_0206f580(0);
     data_0219771c->unk_0c->priority = 0;
-    data_0219771c->unk_04->dispIo->unk_40[data_0219771c->unk_10] = -120;
+    data_0219771c->pScreenSt->dispIo->unk_40[data_0219771c->unk_10] = -120;
 
     switch (name->unk_38)
     {
@@ -2786,7 +2786,7 @@ EC void func_0200e674(TalkName * name)
     data_0219771c->_0206f4e0(1);
     data_0219771c->_0206f580(0);
     data_0219771c->unk_0c->priority = 0;
-    data_0219771c->unk_04->dispIo->unk_40[data_0219771c->unk_10] = -120;
+    data_0219771c->pScreenSt->dispIo->unk_40[data_0219771c->unk_10] = -120;
 
     switch (name->unk_38)
     {

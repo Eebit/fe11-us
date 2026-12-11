@@ -47,14 +47,14 @@ inline void GfxEngine::Init(ScreenState * screenSt)
 
     for (i = 0; i < 4; i++)
     {
-        this->bgCtrl[i].unk_04 = this->pScreenSt;
-        this->bgCtrl[i].unk_08 = IsAddressInVramRange(this->bgCtrl[i].unk_04->objVram);
+        this->bgCtrl[i].pScreenSt = this->pScreenSt;
+        this->bgCtrl[i].unk_08 = IsAddressInVramRange(this->bgCtrl[i].pScreenSt->objVram);
         this->bgCtrl[i].unk_10 = i;
-        this->bgCtrl[i].unk_0c = &this->bgCtrl[i].unk_04->dispIo->bgcnt[i];
+        this->bgCtrl[i].unk_0c = &this->bgCtrl[i].pScreenSt->dispIo->bgcnt[i];
     }
 
-    this->objCtrl.unk_04 = this->pScreenSt;
-    this->objCtrl.unk_08 = IsAddressInVramRange(this->objCtrl.unk_04->objVram);
+    this->objCtrl.pScreenSt = this->pScreenSt;
+    this->objCtrl.unk_08 = IsAddressInVramRange(this->objCtrl.pScreenSt->objVram);
 
     return;
 }
@@ -136,7 +136,7 @@ void AbstCtrl::_0206ef14(u32 src, u32 srcOffset, u32 dstOffset, u32 size)
     if (src != 0)
     {
         func_020a5780((void *)(src + srcOffset), (void *)(dstOffset + this->vfunc_04()), size);
-        this->unk_04->unk_3e |= 0x10;
+        this->pScreenSt->unk_3e |= 0x10;
     }
 
     return;
@@ -146,9 +146,9 @@ u32 AbstCtrl::_0206ef60(s32 block)
 {
     u32 offset;
 
-    offset = (block << 14) + (this->unk_04->dispIo->dispcnt.unk_02_bit_4 << 16);
+    offset = (block << 14) + (this->pScreenSt->dispIo->dispcnt.unk_02_bit_4 << 16);
 
-    return offset + (u32)(IsAddressInVramRange(this->unk_04->objVram) ? VRAM_MAIN : VRAM_SUB);
+    return offset + (u32)(IsAddressInVramRange(this->pScreenSt->objVram) ? VRAM_MAIN : VRAM_SUB);
 }
 
 void BGCtrl::_0206ef9c(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBase, s32 overflowMode)
@@ -166,7 +166,7 @@ void BGCtrl::_0206ef9c(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBa
     this->unk_0c->areaOverflowMode = overflowMode;
     this->unk_0c->mosaic = 0;
 
-    this->unk_04->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
+    this->pScreenSt->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
 
     switch (screenSize)
     {
@@ -196,7 +196,7 @@ void BGCtrl::_0206f0fc(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBa
     this->unk_0c->areaOverflowMode = 0;
     this->unk_0c->mosaic = 0;
 
-    this->unk_04->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
+    this->pScreenSt->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
 
     switch (screenSize)
     {
@@ -226,7 +226,7 @@ void BGCtrl::_0206f218(s32 screenSize, s32 unused, s32 screenBase, s32 charBase)
     this->unk_0c->areaOverflowMode = 0;
     this->unk_0c->mosaic = 0;
 
-    this->unk_04->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
+    this->pScreenSt->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
 
     switch (screenSize)
     {
@@ -262,7 +262,7 @@ void BGCtrl::_0206f33c(s32 screenSize, s32 overflowMode, s32 screenBase, s32 cha
     this->unk_0c->areaOverflowMode = overflowMode;
     this->unk_0c->mosaic = 0;
 
-    this->unk_04->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
+    this->pScreenSt->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
 
     switch (screenSize)
     {
@@ -299,7 +299,7 @@ void BGCtrl::_0206f470(BOOL colorMode)
 void BGCtrl::_0206f4a0(s32 block)
 {
     this->unk_0c->charBaseBlock = block;
-    this->unk_04->bgTiles[this->unk_10] = (void *)this->_0206ef60(block);
+    this->pScreenSt->bgTiles[this->unk_10] = (void *)this->_0206ef60(block);
 
     return;
 }
@@ -312,28 +312,28 @@ void BGCtrl::_0206f4e0(u8 enable)
     {
         case 0:
         {
-            dispIo = this->unk_04->dispIo;
+            dispIo = this->pScreenSt->dispIo;
             dispIo->dispcnt.bg0_on = enable;
             break;
         }
 
         case 1:
         {
-            dispIo = this->unk_04->dispIo;
+            dispIo = this->pScreenSt->dispIo;
             dispIo->dispcnt.bg1_on = enable;
             break;
         }
 
         case 2:
         {
-            dispIo = this->unk_04->dispIo;
+            dispIo = this->pScreenSt->dispIo;
             dispIo->dispcnt.bg2_on = enable;
             break;
         }
 
         case 3:
         {
-            dispIo = this->unk_04->dispIo;
+            dispIo = this->pScreenSt->dispIo;
             dispIo->dispcnt.bg3_on = enable;
             break;
         }
@@ -351,7 +351,7 @@ void BGCtrl::_0206f580(s32 value)
     dst = this->vfunc_08();
     func_020a5734(value, dst, size);
 
-    this->unk_04->unk_3e |= 1 << this->unk_10;
+    this->pScreenSt->unk_3e |= 1 << this->unk_10;
 
     return;
 }
@@ -368,7 +368,7 @@ void BGCtrl::_0206f5d0(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileO
     if (this->unk_12 == 0 && tileOffset == 0 && width == 0x20 && x == 0)
     {
         func_020a5780(src + y * 0x20, this->vfunc_08(), width * height * 2);
-        this->unk_04->unk_3e |= 1 << this->unk_10;
+        this->pScreenSt->unk_3e |= 1 << this->unk_10;
         return;
     }
 
@@ -393,7 +393,7 @@ void BGCtrl::_0206f5d0(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileO
         }
     }
 
-    this->unk_04->unk_3e |= 1 << this->unk_10;
+    this->pScreenSt->unk_3e |= 1 << this->unk_10;
 
     return;
 }
@@ -416,7 +416,7 @@ void BGCtrl::_0206f718(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileO
         }
     }
 
-    this->unk_04->unk_3e |= 1 << this->unk_10;
+    this->pScreenSt->unk_3e |= 1 << this->unk_10;
 
     return;
 }
@@ -449,7 +449,7 @@ void BGCtrl::_0206f7cc(s32 x, s32 y, s32 width, s32 height, u16 tile)
         }
     }
 
-    this->unk_04->unk_3e |= 1 << this->unk_10;
+    this->pScreenSt->unk_3e |= 1 << this->unk_10;
 
     return;
 }
@@ -482,7 +482,7 @@ void BGCtrl::_0206f8a0(s32 x, s32 y, s32 width, s32 height, u16 tile)
         }
     }
 
-    this->unk_04->unk_3e |= 1 << this->unk_10;
+    this->pScreenSt->unk_3e |= 1 << this->unk_10;
 
     return;
 }
@@ -511,7 +511,7 @@ void BGCtrl::vfunc_0c(u32 src, u32 srcOffset, u32 dstOffset, u32 size)
 {
     func_020a3d8c(src, size);
 
-    if (IsAddressInVramRange(this->unk_04->objVram))
+    if (IsAddressInVramRange(this->pScreenSt->objVram))
     {
         func_020a1ca4();
         func_020a1d44(src + srcOffset, dstOffset + this->_0206f97c(), size);
@@ -532,7 +532,7 @@ void BGCtrl::vfunc_10(s32 src, s32 srcOffset, s32 dstOffset, s32 size, u8 param_
     ScreenState * activeSt;
 
     activeSt = gpActiveScreenSt;
-    gpActiveScreenSt = IsAddressInVramRange(this->unk_04->objVram) ? gpMainScreenSt : gpSubScreenSt;
+    gpActiveScreenSt = IsAddressInVramRange(this->pScreenSt->objVram) ? gpMainScreenSt : gpSubScreenSt;
 
     func_020206ac(src + srcOffset, 0, dstOffset + this->_0206f97c(), size, param_5);
 
@@ -557,12 +557,12 @@ void BGCtrl::_0206fafc(s32 centerX, s32 centerY, s32 x, s32 y, s32 scaleX, s32 s
     {
         case 2:
         case 6:
-            dst = &this->unk_04->dispIo->bg2affin;
+            dst = &this->pScreenSt->dispIo->bg2affin;
             break;
 
         case 3:
         case 7:
-            dst = &this->unk_04->dispIo->bg3affin;
+            dst = &this->pScreenSt->dispIo->bg3affin;
             break;
 
         default:
@@ -584,7 +584,7 @@ void BGCtrl::_0206fafc(s32 centerX, s32 centerY, s32 x, s32 y, s32 scaleX, s32 s
 
 void AbstCtrl::_0206fc44(s32 mode)
 {
-    struct DispIo * dispIo = this->unk_04->dispIo;
+    struct DispIo * dispIo = this->pScreenSt->dispIo;
 
     switch (mode)
     {
@@ -621,7 +621,7 @@ void ObjCtrl::vfunc_0c(u32 src, u32 srcOffset, u32 dstOffset, u32 size)
 {
     func_020a3d8c(src, size);
 
-    if (IsAddressInVramRange(this->unk_04->objVram))
+    if (IsAddressInVramRange(this->pScreenSt->objVram))
     {
         func_020a1dfc();
         func_020a1e44(src + srcOffset, dstOffset, size);
@@ -642,7 +642,7 @@ void ObjCtrl::vfunc_10(s32 src, s32 srcOffset, s32 dstOffset, s32 size, u8 param
     ScreenState * activeSt;
 
     activeSt = gpActiveScreenSt;
-    gpActiveScreenSt = IsAddressInVramRange(this->unk_04->objVram) ? gpMainScreenSt : gpSubScreenSt;
+    gpActiveScreenSt = IsAddressInVramRange(this->pScreenSt->objVram) ? gpMainScreenSt : gpSubScreenSt;
 
     func_0202079c(src + srcOffset, 0, dstOffset, size, param_5);
 

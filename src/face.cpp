@@ -223,7 +223,7 @@ void Face::_02007874(char * fidStr, s32 x, s32 y)
 void Face::Update(void)
 {
     u8 alpha;
-    GfxEngine * puVar2;
+    GfxEngine * pGfxEngine;
 
     if (!this->HasFaceInfo())
     {
@@ -242,9 +242,9 @@ void Face::Update(void)
 
     alpha = this->alpha;
 
-    puVar2 = GetGfxEngineB();
+    pGfxEngine = GetGfxEngineB();
 
-    if ((puVar2->pScreenSt->dispIo->unk_50 == -0x10 || puVar2->pScreenSt->dispIo->unk_50 == 0x10))
+    if ((pGfxEngine->pScreenSt->dispIo->unk_50 == -0x10 || pGfxEngine->pScreenSt->dispIo->unk_50 == 0x10))
     {
         if (this->unk_16 < 0)
         {
@@ -298,7 +298,7 @@ EC void func_01ffc404(u16, u16, u16, void *, s32);
 static inline void PutSpriteActiveScreen(u16 xOam1, u16 yOam0, u16 oam2, u16 * sprite, u8 temp_r4)
 {
     ScreenState * saved = gpActiveScreenSt;
-    gpActiveScreenSt = IsAddressInVramRange(data_02197718->unk_04->objVram) ? gpMainScreenSt : gpSubScreenSt;
+    gpActiveScreenSt = IsAddressInVramRange(data_02197718->pScreenSt->objVram) ? gpMainScreenSt : gpSubScreenSt;
     func_01ffc404(xOam1, yOam0, oam2, sprite, temp_r4);
     gpActiveScreenSt = saved;
 }
@@ -723,8 +723,8 @@ void Face::_02008454(void)
         var_r2 = data_0219771c->unk_16;
     }
 
-    data_0219771c->unk_04->dispIo->unk_38[data_0219771c->unk_10] = var_r2;
-    data_0219771c->unk_04->dispIo->unk_40[data_0219771c->unk_10] = 0;
+    data_0219771c->pScreenSt->dispIo->unk_38[data_0219771c->unk_10] = var_r2;
+    data_0219771c->pScreenSt->dispIo->unk_40[data_0219771c->unk_10] = 0;
 
     data_0219771c->_0206ee78((void *)(data_02197718->vfunc_00() + (this->chrBase << 6)), 0x4000, 0x4000);
     data_0219771c->_0206f580(0);
@@ -735,35 +735,35 @@ void Face::_02008454(void)
     if (this->isFlipped == 1)
     {
         func_02008414(
-            &data_0219771c->unk_04->tilemap[data_0219771c->unk_10][x + 8 + (y << 5)],
+            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + 8 + (y << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x500);
         func_02008414(
-            &data_0219771c->unk_04->tilemap[data_0219771c->unk_10][x + (y << 5)],
+            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + (y << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x540);
         func_02008414(
-            &data_0219771c->unk_04->tilemap[data_0219771c->unk_10][x + 8 + ((y + 8) << 5)],
+            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + 8 + ((y + 8) << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x580);
         func_02008414(
-            &data_0219771c->unk_04->tilemap[data_0219771c->unk_10][x + ((y + 8) << 5)],
+            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + ((y + 8) << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x5C0);
     }
     else
     {
         func_020083d0(
-            &data_0219771c->unk_04->tilemap[data_0219771c->unk_10][x + (y << 5)],
+            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + (y << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x100);
         func_020083d0(
-            &data_0219771c->unk_04->tilemap[data_0219771c->unk_10][x + 8 + (y << 5)],
+            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + 8 + (y << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x140);
         func_020083d0(
-            &data_0219771c->unk_04->tilemap[data_0219771c->unk_10][x + ((y + 8) << 5)],
+            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + ((y + 8) << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x180);
         func_020083d0(
-            &data_0219771c->unk_04->tilemap[data_0219771c->unk_10][x + 8 + ((y + 8) << 5)],
+            &data_0219771c->pScreenSt->tilemap[data_0219771c->unk_10][x + 8 + ((y + 8) << 5)],
             GetOam2Pal(this->GetPaletteIndex()) + 0x1C0);
     }
 
-    data_0219771c->unk_04->unk_3e |= (1 << data_0219771c->unk_10);
+    data_0219771c->pScreenSt->unk_3e |= (1 << data_0219771c->unk_10);
 
     return;
 }

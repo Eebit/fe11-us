@@ -33,7 +33,7 @@ struct PressStart : ProcEx
     STRUCT_PAD(0x3C, 0x44);
     u32 unk_44;
     struct PressStart_unk_48 * unk_48;
-    GfxEngine * unk_4c;
+    GfxEngine * pGfxEngine;
     AbstCtrl * unk_50;
     u8 unk_54;
     u8 unk_55;
@@ -53,12 +53,12 @@ struct PressStart : ProcEx
 
         if (this->unk_54)
         {
-            this->unk_4c = GetGfxEngineA();
+            this->pGfxEngine = GetGfxEngineA();
             this->unk_50 = data_021976fc;
         }
         else
         {
-            this->unk_4c = GetGfxEngineB();
+            this->pGfxEngine = GetGfxEngineB();
             this->unk_50 = data_02197718;
         }
 
@@ -143,11 +143,11 @@ void PressStart::Loop(void)
         this->unk_48->unk_12 &= ~0xc0;
         this->unk_48->unk_12 |= 0x40;
 
-        this->unk_4c->SetBldTargetA(0, 0, 0, 0, 0, 0);
-        this->unk_4c->SetBldTargetB(0, 1, 0, 0, 0, 1);
+        this->pGfxEngine->SetBldTargetA(0, 0, 0, 0, 0, 0);
+        this->pGfxEngine->SetBldTargetB(0, 1, 0, 0, 0, 1);
 
-        this->unk_4c->pScreenSt->dispIo->blend_coeff_a = cVar1;
-        this->unk_4c->pScreenSt->dispIo->blend_coeff_b = 16 - cVar1;
+        this->pGfxEngine->pScreenSt->dispIo->blend_coeff_a = cVar1;
+        this->pGfxEngine->pScreenSt->dispIo->blend_coeff_b = 16 - cVar1;
 
         func_02004348(this->unk_48->unk_14, this->unk_50, 1, 0x80, 0x60, 0x3c0);
 
@@ -157,8 +157,8 @@ void PressStart::Loop(void)
     func_020045fc(this->unk_38);
     func_020049b4(this->unk_38, 0, 0x80, 0x60, 0, 4);
 
-    this->unk_4c->pScreenSt->dispIo->blend_coeff_a = 0x10;
-    this->unk_4c->pScreenSt->dispIo->blend_coeff_b = 0;
+    this->pGfxEngine->pScreenSt->dispIo->blend_coeff_a = 0x10;
+    this->pGfxEngine->pScreenSt->dispIo->blend_coeff_b = 0;
 
     if ((gAnimClock & 4) != 0)
     {
@@ -197,12 +197,12 @@ EC void func_ov008_02204f2c(u32 param_1)
 
         if ((param_1 & 0xff) != 0)
         {
-            proc->unk_4c = GetGfxEngineA();
+            proc->pGfxEngine = GetGfxEngineA();
             proc->unk_50 = data_021976fc;
         }
         else
         {
-            proc->unk_4c = GetGfxEngineB();
+            proc->pGfxEngine = GetGfxEngineB();
             proc->unk_50 = data_02197718;
         }
 

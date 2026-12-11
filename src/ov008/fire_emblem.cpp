@@ -171,7 +171,7 @@ void FireEmblem::Loop()
 
         if (r4 != 15)
         {
-            u16 * iVar8 = data_021976f8->unk_04->tilemap[data_021976f8->unk_10];
+            u16 * iVar8 = data_021976f8->pScreenSt->tilemap[data_021976f8->unk_10];
 
             for (iVar7 = 0; iVar7 < 6; iVar7++)
             {
@@ -182,7 +182,7 @@ void FireEmblem::Loop()
             }
         }
 
-        data_021976f8->unk_04->unk_3e |= 1 << data_021976f8->unk_10;
+        data_021976f8->pScreenSt->unk_3e |= 1 << data_021976f8->unk_10;
     }
 
     return;

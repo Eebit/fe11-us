@@ -14,10 +14,10 @@ struct UnkStruct_027e12f4
 class AbstCtrl
 {
 public:
-    // vtable
-    /* 04 */ ScreenState * unk_04;
-    u8 unk_08;
-    STRUCT_PAD(0x09, 0x0C);
+    /* 00 */ // vtable
+    /* 04 */ ScreenState * pScreenSt;
+    /* 08 */ u8 unk_08;
+    /* 09 */ STRUCT_PAD(0x09, 0x0C);
 
     /* 00 */ virtual u32 vfunc_00(void);
     /* 04 */ virtual u32 vfunc_04(void);
@@ -36,11 +36,11 @@ public:
 class BGCtrl : public AbstCtrl
 {
 public:
-    struct BgCnt * unk_0c;
-    s16 unk_10;
-    u8 unk_12;
-    s16 unk_14;
-    s16 unk_16;
+    /* 0C */ struct BgCnt * unk_0c;
+    /* 10 */ s16 unk_10;
+    /* 12 */ u8 unk_12;
+    /* 14 */ s16 unk_14;
+    /* 16 */ s16 unk_16;
 
     inline void SetScroll(s32 x, s32 y)
     {
@@ -50,23 +50,23 @@ public:
         {
             value = this->unk_16 - x;
         }
-        this->unk_04->dispIo->unk_38[this->unk_10] = value;
-        this->unk_04->dispIo->unk_40[this->unk_10] = y;
+        this->pScreenSt->dispIo->unk_38[this->unk_10] = value;
+        this->pScreenSt->dispIo->unk_40[this->unk_10] = y;
     }
 
     /* 00 */ inline virtual u32 vfunc_00(void)
     {
-        return (u32)this->unk_04->bgTiles[this->unk_10];
+        return (u32)this->pScreenSt->bgTiles[this->unk_10];
     }
 
     /* 04 */ inline virtual u32 vfunc_04(void)
     {
-        return (u32)this->unk_04->unk_30;
+        return (u32)this->pScreenSt->unk_30;
     }
 
     /* 08 */ inline virtual u16 * vfunc_08(void)
     {
-        return this->unk_04->tilemap[this->unk_10];
+        return this->pScreenSt->tilemap[this->unk_10];
     }
 
     /* 0C */ virtual void vfunc_0c(u32, u32, u32, u32);
@@ -91,16 +91,16 @@ public:
 class ObjCtrl : public AbstCtrl
 {
 public:
-    s32 unk_0c;
+    /* 0C */ s32 unk_0c;
 
     /* 00 */ inline virtual u32 vfunc_00(void)
     {
-        return this->unk_04->objVram;
+        return this->pScreenSt->objVram;
     }
 
     /* 04 */ inline virtual u32 vfunc_04(void)
     {
-        UnkStruct_027e12f4 * buffer = static_cast<UnkStruct_027e12f4 *>(this->unk_04->unk_30);
+        UnkStruct_027e12f4 * buffer = static_cast<UnkStruct_027e12f4 *>(this->pScreenSt->unk_30);
 
         return (u32)buffer->unk_200;
     }
