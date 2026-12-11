@@ -30,7 +30,7 @@ public:
     void _0206eee0(u32 value, u32 offset, u32 size);
     void _0206ef14(u32 src, u32 srcOffset, u32 dstOffset, u32 size);
     u32 _0206ef60(s32 block);
-    void _0206fc44(s32 mode);
+    void SetObjVramMode(s32 mode);
 };
 
 class BGCtrl : public AbstCtrl
@@ -195,7 +195,7 @@ EC void InitGfxEngines(void);
 // EC ??? _ZN6BGCtrl8vfunc_0cEmmmm
 // EC ??? _ZN6BGCtrl8vfunc_10Ellllh
 // EC ??? _ZN6BGCtrl9_0206fafcElllllll
-// EC ??? _ZN8AbstCtrl9_0206fc44El
+// EC ??? _ZN8AbstCtrl14SetObjVramModeEl
 // EC ??? _ZN7ObjCtrl8vfunc_0cEmmmm
 // EC ??? _ZN7ObjCtrl8vfunc_10Ellllh
 // EC ??? _ZN7ObjCtrl9_0206fe18El

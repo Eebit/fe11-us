@@ -46,6 +46,15 @@ enum
 #define KEY_SOFT_RESET (KEY_BUTTON_L | KEY_BUTTON_R | KEY_BUTTON_START | KEY_BUTTON_SELECT)
 #define KEY_ALL_BUTTONS 0x2FFF
 
+enum
+{
+    OBJ_VRAM_MODE_2D = 0,
+    OBJ_VRAM_MODE_1D_32K = 0x10,
+    OBJ_VRAM_MODE_1D_64K = 0x100010,
+    OBJ_VRAM_MODE_1D_128K = 0x200010,
+    OBJ_VRAM_MODE_1D_256K = 0x300010,
+};
+
 struct DispCnt
 {
     /* bit  0 */ u16 mode : 3;

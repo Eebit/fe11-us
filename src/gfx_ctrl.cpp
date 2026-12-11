@@ -582,33 +582,33 @@ void BGCtrl::_0206fafc(s32 centerX, s32 centerY, s32 x, s32 y, s32 scaleX, s32 s
     return;
 }
 
-void AbstCtrl::_0206fc44(s32 mode)
+void AbstCtrl::SetObjVramMode(s32 mode)
 {
     struct DispIo * dispIo = this->pScreenSt->dispIo;
 
     switch (mode)
     {
-        case 0:
+        case OBJ_VRAM_MODE_2D:
             dispIo->dispcnt.bit_12 = 0;
             dispIo->dispcnt.bit_13_14 = 0;
             break;
 
-        case 0x10:
+        case OBJ_VRAM_MODE_1D_32K:
             dispIo->dispcnt.bit_12 = 1;
             dispIo->dispcnt.bit_13_14 = 0;
             break;
 
-        case 0x100010:
+        case OBJ_VRAM_MODE_1D_64K:
             dispIo->dispcnt.bit_12 = 1;
             dispIo->dispcnt.bit_13_14 = 1;
             break;
 
-        case 0x200010:
+        case OBJ_VRAM_MODE_1D_128K:
             dispIo->dispcnt.bit_12 = 1;
             dispIo->dispcnt.bit_13_14 = 2;
             break;
 
-        case 0x300010:
+        case OBJ_VRAM_MODE_1D_256K:
             dispIo->dispcnt.bit_12 = 1;
             dispIo->dispcnt.bit_13_14 = 3;
             break;

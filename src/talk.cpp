@@ -1180,7 +1180,7 @@ EC void func_02009864(void)
     GetGfxEngineB()->SetDispEnable(0, 1, 0, 0, 1);
     GetGfxEngineB()->SetBgPriority(1, 3, 1, 1);
 
-    gObjCtrl_EngineB->_0206fc44(0x200010);
+    gObjCtrl_EngineB->SetObjVramMode(OBJ_VRAM_MODE_1D_128K);
     gBg0Ctrl_EngineB->_0206ef9c(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_16x16, 24, 0, 0);
 
     gBg0Ctrl_EngineB->SetScroll(-32, -139);
@@ -1199,7 +1199,7 @@ EC void func_02009984(Talk * talk)
     GetGfxEngineB()->SetDispEnable(0, 1, 0, 0, 1);
     GetGfxEngineB()->SetBgPriority(1, 3, 1, 1);
 
-    gObjCtrl_EngineB->_0206fc44(0x200010);
+    gObjCtrl_EngineB->SetObjVramMode(OBJ_VRAM_MODE_1D_128K);
     gBg0Ctrl_EngineB->_0206ef9c(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_16x16, 24, 0, 0);
 
     gBg0Ctrl_EngineB->SetScroll(-32, -139);

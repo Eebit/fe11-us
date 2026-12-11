@@ -47,7 +47,7 @@ public:
         GetGfxEngineB()->SetDispEnable(1, 1, 1, 1, 1);
         GetGfxEngineB()->SetBgPriority(2, 3, 1, 0);
 
-        gObjCtrl_EngineB->_0206fc44(0x100010);
+        gObjCtrl_EngineB->SetObjVramMode(OBJ_VRAM_MODE_1D_64K);
         gBg0Ctrl_EngineB->_0206ef9c(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_16x16, 0x18, 0, 0);
         gBg0Ctrl_EngineB->_0206eee0(0, 0, 0x400);
         gBg0Ctrl_EngineB->_0206f580(0);

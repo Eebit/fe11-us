@@ -62,7 +62,7 @@ struct PressStart : ProcEx
             this->unk_50 = gObjCtrl_EngineB;
         }
 
-        this->unk_50->_0206fc44(0x10);
+        this->unk_50->SetObjVramMode(OBJ_VRAM_MODE_1D_32K);
 
         this->unk_50->_0206eeb0(this->unk_48->unk_04, 0x7800);
         this->unk_50->_0206ef14(this->unk_48->unk_0c, 0, 0, 0x20);
@@ -204,7 +204,7 @@ EC void func_ov008_02204f2c(u32 param_1)
             proc->unk_50 = gObjCtrl_EngineB;
         }
 
-        proc->unk_50->_0206fc44(0x10);
+        proc->unk_50->SetObjVramMode(OBJ_VRAM_MODE_1D_32K);
 
         proc->unk_50->_0206eeb0(proc->unk_48->unk_04, 0x7800);
         proc->unk_50->_0206ef14(proc->unk_48->unk_0c, 0, 0, 0x20);
