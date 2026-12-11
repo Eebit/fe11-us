@@ -45,7 +45,7 @@ inline void GfxEngine::Init(ScreenState * screenSt)
     this->pScreenSt = screenSt;
     this->pDispIo = this->pScreenSt->dispIo;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < BG_COUNT; i++)
     {
         this->bgCtrl[i].pScreenSt = this->pScreenSt;
         this->bgCtrl[i].unk_08 = IsAddressInVramRange(this->bgCtrl[i].pScreenSt->objVram);
@@ -527,14 +527,14 @@ void BGCtrl::vfunc_0c(u32 src, u32 srcOffset, u32 dstOffset, u32 size)
     return;
 }
 
-void BGCtrl::vfunc_10(s32 src, s32 srcOffset, s32 dstOffset, s32 size, u8 param_5)
+void BGCtrl::vfunc_10(s32 src, s32 srcOffset, s32 dstOffset, s32 size, u8 freeSrc)
 {
     ScreenState * activeSt;
 
     activeSt = gpActiveScreenSt;
     gpActiveScreenSt = IsAddressInVramRange(this->pScreenSt->objVram) ? gpMainScreenSt : gpSubScreenSt;
 
-    func_020206ac(src + srcOffset, 0, dstOffset + this->_0206f97c(), size, param_5);
+    func_020206ac(src + srcOffset, 0, dstOffset + this->_0206f97c(), size, freeSrc);
 
     gpActiveScreenSt = activeSt;
 
@@ -637,14 +637,14 @@ void ObjCtrl::vfunc_0c(u32 src, u32 srcOffset, u32 dstOffset, u32 size)
     return;
 }
 
-void ObjCtrl::vfunc_10(s32 src, s32 srcOffset, s32 dstOffset, s32 size, u8 param_5)
+void ObjCtrl::vfunc_10(s32 src, s32 srcOffset, s32 dstOffset, s32 size, u8 freeSrc)
 {
     ScreenState * activeSt;
 
     activeSt = gpActiveScreenSt;
     gpActiveScreenSt = IsAddressInVramRange(this->pScreenSt->objVram) ? gpMainScreenSt : gpSubScreenSt;
 
-    func_0202079c(src + srcOffset, 0, dstOffset, size, param_5);
+    func_0202079c(src + srcOffset, 0, dstOffset, size, freeSrc);
 
     gpActiveScreenSt = activeSt;
 

@@ -149,23 +149,23 @@ void FireEmblem::Loop()
         s32 iVar7;
         s32 iVar11;
 
-        u16 * puVar5 = gBg2Ctrl_EngineB->GetTilemapAddr();
+        u16 * tile = gBg2Ctrl_EngineB->GetTilemapAddr();
 
         for (iVar7 = 0; iVar7 < 0xc0; iVar7++)
         {
-            *puVar5 &= 0xFFF;
-            puVar5++;
+            *tile &= 0xFFF;
+            tile++;
         }
 
         if (r4 != 15)
         {
-            u16 * iVar8 = gBg2Ctrl_EngineB->pScreenSt->tilemap[gBg2Ctrl_EngineB->unk_10];
+            u16 * tilemap = gBg2Ctrl_EngineB->pScreenSt->tilemap[gBg2Ctrl_EngineB->unk_10];
 
             for (iVar7 = 0; iVar7 < 6; iVar7++)
             {
                 for (iVar11 = 0; iVar11 < 4; iVar11++)
                 {
-                    iVar8[iVar7 * 0x20 + iVar11] |= 0xC000;
+                    tilemap[iVar7 * 0x20 + iVar11] |= 0xC000;
                 }
             }
         }

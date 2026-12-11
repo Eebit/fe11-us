@@ -123,7 +123,7 @@ class GfxEngine
 public:
     /* 00 */ ScreenState * pScreenSt;
     /* 04 */ DispIo * pDispIo;
-    /* 08 */ BGCtrl bgCtrl[4];
+    /* 08 */ BGCtrl bgCtrl[BG_COUNT];
     /* 68 */ ObjCtrl objCtrl;
 
     inline void Init(ScreenState * screenSt);

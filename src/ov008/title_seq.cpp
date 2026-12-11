@@ -29,14 +29,14 @@ struct PressStart : ProcEx
 {
     /* 00 - 35 */ // ProcEx
 
-    void * unk_38;
-    STRUCT_PAD(0x3C, 0x44);
-    u32 unk_44;
-    struct PressStart_unk_48 * unk_48;
-    GfxEngine * pGfxEngine;
-    AbstCtrl * unk_50;
-    u8 unk_54;
-    u8 unk_55;
+    /* 38 */ void * unk_38;
+    /* 3C */ STRUCT_PAD(0x3C, 0x44);
+    /* 44 */ u32 unk_44;
+    /* 48 */ struct PressStart_unk_48 * unk_48;
+    /* 4C */ GfxEngine * pGfxEngine;
+    /* 50 */ AbstCtrl * unk_50;
+    /* 54 */ u8 unk_54;
+    /* 55 */ u8 unk_55;
 
     PressStart()
     {
@@ -125,19 +125,19 @@ void PressStart::Init(void)
 void PressStart::Loop(void)
 {
     s32 blend;
-    s32 uVar2;
+    s32 phase;
 
     if (this->unk_55 == 0)
     {
-        uVar2 = gAnimClock % 0x80;
+        phase = gAnimClock % 0x80;
 
-        if ((uVar2) > 0x40)
+        if (phase > 0x40)
         {
-            blend = Interpolate(4, 0, 0x10, uVar2, 0x40);
+            blend = Interpolate(4, 0, 0x10, phase, 0x40);
         }
         else
         {
-            blend = Interpolate(1, 0x10, 0, uVar2 - 0x40, 0x40);
+            blend = Interpolate(1, 0x10, 0, phase - 0x40, 0x40);
         }
 
         this->unk_48->unk_12 &= ~0xc0;
