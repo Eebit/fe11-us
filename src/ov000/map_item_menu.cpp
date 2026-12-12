@@ -4,6 +4,7 @@
 
 #include "action.hpp"
 #include "anime.hpp"
+#include "constants/sounds.h"
 #include "event.hpp"
 #include "font.hpp"
 #include "hardware.hpp"
@@ -1247,12 +1248,12 @@ public:
 
         if (unit->force->id == 1)
         {
-            this->songId = 0x3a;
+            this->songId = FF_ITEM_LOST1;
             text = "MNT_GETI_E";
         }
         else
         {
-            this->songId = (item->GetData()->attributes & IA_UNK_35) ? 0x3c : 0x39;
+            this->songId = (item->GetData()->attributes & IA_UNK_35) ? FF_ITEM_GET2 : FF_ITEM_GET1;
             text = "MNT_GETI_P";
         }
 
