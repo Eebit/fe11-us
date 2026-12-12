@@ -135,7 +135,7 @@ void Menu::_0202d6fc(s32 param_2)
     return;
 }
 
-s32 MenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tileNum, u32 param_5, s32 param_6)
+s32 MenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tileNum, u32 pal, s32 width)
 {
     s32 x;
     s32 y;
@@ -152,17 +152,17 @@ s32 MenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tileNum, u32 p
 
         screenSt = gpActiveScreenSt;
 
-        if (param_6 != 0)
+        if (width != 0)
         {
             uVar6 = func_0202972c(
                 data_021970c4, this->vfunc_04(menuItemState), screenSt->bgTiles[bg], screenSt->tilemap[bg], x,
-                y, tileNum, param_5, param_6, 0, 0);
+                y, tileNum, pal, width, 0, 0);
         }
         else
         {
             uVar6 = func_020295ec(
                 data_021970c4, this->vfunc_04(menuItemState), screenSt->bgTiles[bg], screenSt->tilemap[bg], x,
-                y, tileNum, param_5, 0, 0);
+                y, tileNum, pal, 0, 0);
         }
     }
 
