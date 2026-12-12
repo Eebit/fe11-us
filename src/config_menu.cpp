@@ -18,7 +18,7 @@
 
 #include "constants/sounds.h"
 
-EC s32 func_02028e7c(struct Font * self, char * str, s32 tabbed);
+EC s32 func_02028e7c(Font * self, char * str, s32 tabbed);
 
 #define CONFIG_ITEM_COUNT 15
 
