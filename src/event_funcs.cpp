@@ -1480,11 +1480,11 @@ EC BOOL UnitSetDontMove(EventEngine * unused, s32 id, s32 flag)
 
     if (flag)
     {
-        unit->state1 |= CA_UNK_27;
+        unit->attributes |= CA_UNK_27;
     }
     else
     {
-        unit->state1 &= ~CA_UNK_27;
+        unit->attributes &= ~CA_UNK_27;
     }
 
     return TRUE;
@@ -1518,11 +1518,11 @@ EC BOOL UnitSetFaceChange(EventEngine * unused, s32 id, s32 flag)
 
     if (flag)
     {
-        unit->state1 |= CA_UNK_26;
+        unit->attributes |= CA_UNK_26;
     }
     else
     {
-        unit->state1 &= ~CA_UNK_26;
+        unit->attributes &= ~CA_UNK_26;
     }
 
     return TRUE;

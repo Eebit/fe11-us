@@ -327,7 +327,7 @@ public:
     u8 unk_95;
     u8 unk_96;
     u8 unk_97;
-    /* 98 */ s32 state1;
+    /* 98 */ s32 attributes;
     /* 9C */ s32 state2;
     /* A0 */ struct Unit * unk_a0;
     struct Unit_unk_a4 * unk_a4;
