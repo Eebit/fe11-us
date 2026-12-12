@@ -770,16 +770,26 @@ BOOL MoveUnit::UpdateMove(void)
         this->yPos += delta * GetDirY(*it);
         moved += delta;
 
-        from = this->IsHiddenAt(this->xCur, this->yCur) ? 0 : 0x1f;
+        if (this->IsHiddenAt(this->xCur, this->yCur))
+        {
+            from = 0;
+        }
+        else
+        {
+            from = 0x1f;
+        }
 
         if ((this->flags & MOVE_UNIT_FLAG_HIDE_ON_END) && IsPathEnd(it[1]))
         {
             to = 0;
         }
+        else if (this->IsHiddenAt(this->xCur + GetDirX(this->direction), this->yCur + GetDirY(this->direction)))
+        {
+            to = 0;
+        }
         else
         {
-            to = this->IsHiddenAt(this->xCur + GetDirX(this->direction), this->yCur + GetDirY(this->direction)) ? 0
-                                                                                                                : 0x1f;
+            to = 0x1f;
         }
 
         this->alpha = Interpolate(0, from, to, this->unk_5d, speed);
