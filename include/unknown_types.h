@@ -69,12 +69,12 @@ struct Unknown_func_01ffb934_ret
 
 struct TerrainData
 {
-    char * unk_00;
-    s8 * unk_04;
-    s8 * unk_08;
-    u8 unk_0c;
-    u8 unk_0d;
-    STRUCT_PAD(0x0E, 0x10);
+    /* 00 */ char * unk_00;
+    /* 04 */ s8 * unk_04;
+    /* 08 */ s8 * unk_08;
+    /* 0C */ u8 unk_0c;
+    /* 0D */ u8 unk_0d;
+    /* 0E */ STRUCT_PAD(0x0E, 0x10);
 };
 
 struct UnkStruct_021e3528
