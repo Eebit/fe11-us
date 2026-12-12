@@ -678,6 +678,8 @@ public:
 class DialogYesNo : public Dialog
 {
 public:
+    u32 unk_58;
+
     DialogYesNo() {};
     virtual ~DialogYesNo()
     {
