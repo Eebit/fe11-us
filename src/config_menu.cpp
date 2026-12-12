@@ -22,8 +22,8 @@ public:
     STRUCT_PAD(0x04, 0x14);
     /* 14 */ s32 value;
 
-    /* 00 */ virtual char * GetName(void) = 0;
-    /* 04 */ virtual char * GetHelp(void) = 0;
+    /* 00 */ virtual char * GetNameKey(void) = 0;
+    /* 04 */ virtual char * GetHelpKey(void) = 0;
     /* 08 */ virtual s32 GetCount(void) = 0;
     /* 0C */ virtual char * GetLabel(s32 index) = 0;
     /* 10 */ virtual BOOL IsSlider(void);
@@ -66,8 +66,8 @@ public:
 class CI_BattleAnim : public CnfItem
 {
 public:
-    /* 00 */ virtual char * GetName(void);
-    /* 04 */ virtual char * GetHelp(void);
+    /* 00 */ virtual char * GetNameKey(void);
+    /* 04 */ virtual char * GetHelpKey(void);
     /* 08 */ virtual s32 GetCount(void);
     /* 0C */ virtual char * GetLabel(s32 index);
     /* 20 */ virtual void Load(void);
@@ -79,8 +79,8 @@ public:
 class CI_GameSpeed : public CnfItem
 {
 public:
-    /* 00 */ virtual char * GetName(void);
-    /* 04 */ virtual char * GetHelp(void);
+    /* 00 */ virtual char * GetNameKey(void);
+    /* 04 */ virtual char * GetHelpKey(void);
     /* 08 */ virtual s32 GetCount(void);
     /* 0C */ virtual char * GetLabel(s32 index);
     /* 20 */ virtual void Load(void);
@@ -90,8 +90,8 @@ public:
 class CI_MessSpeed : public CnfItem
 {
 public:
-    /* 00 */ virtual char * GetName(void);
-    /* 04 */ virtual char * GetHelp(void);
+    /* 00 */ virtual char * GetNameKey(void);
+    /* 04 */ virtual char * GetHelpKey(void);
     /* 08 */ virtual s32 GetCount(void);
     /* 0C */ virtual char * GetLabel(s32 index);
     /* 20 */ virtual void Load(void);
@@ -101,8 +101,8 @@ public:
 class CI_CPTurn : public CnfItem
 {
 public:
-    /* 00 */ virtual char * GetName(void);
-    /* 04 */ virtual char * GetHelp(void);
+    /* 00 */ virtual char * GetNameKey(void);
+    /* 04 */ virtual char * GetHelpKey(void);
     /* 08 */ virtual s32 GetCount(void);
     /* 0C */ virtual char * GetLabel(s32 index);
     /* 20 */ virtual void Load(void);
@@ -112,8 +112,8 @@ public:
 class CI_Control : public CnfItem
 {
 public:
-    /* 00 */ virtual char * GetName(void);
-    /* 04 */ virtual char * GetHelp(void);
+    /* 00 */ virtual char * GetNameKey(void);
+    /* 04 */ virtual char * GetHelpKey(void);
     /* 08 */ virtual s32 GetCount(void);
     /* 0C */ virtual char * GetLabel(s32 index);
     /* 20 */ virtual void Load(void);
@@ -123,12 +123,12 @@ public:
 class CI_AutoCursor : public CnfItemOnOff
 {
 public:
-    /* 00 */ virtual char * GetName(void)
+    /* 00 */ virtual char * GetNameKey(void)
     {
         return "MC_ACUR";
     }
 
-    /* 04 */ virtual char * GetHelp(void)
+    /* 04 */ virtual char * GetHelpKey(void)
     {
         return "MCH_ACUR";
     }
@@ -147,12 +147,12 @@ public:
 class CI_AutoTurnend : public CnfItemOnOff
 {
 public:
-    /* 00 */ virtual char * GetName(void)
+    /* 00 */ virtual char * GetNameKey(void)
     {
         return "MC_AEND";
     }
 
-    /* 04 */ virtual char * GetHelp(void)
+    /* 04 */ virtual char * GetHelpKey(void)
     {
         return "MCH_AEND";
     }
@@ -172,8 +172,8 @@ public:
 class CI_Sound : public CnfItem
 {
 public:
-    /* 00 */ virtual char * GetName(void);
-    /* 04 */ virtual char * GetHelp(void);
+    /* 00 */ virtual char * GetNameKey(void);
+    /* 04 */ virtual char * GetHelpKey(void);
     /* 08 */ virtual s32 GetCount(void);
     /* 0C */ virtual char * GetLabel(s32 index);
     /* 20 */ virtual void Load(void);
@@ -184,12 +184,12 @@ public:
 class CI_BGM : public CnfItemOnOff
 {
 public:
-    /* 00 */ virtual char * GetName(void)
+    /* 00 */ virtual char * GetNameKey(void)
     {
         return "MC_BGM";
     }
 
-    /* 04 */ virtual char * GetHelp(void)
+    /* 04 */ virtual char * GetHelpKey(void)
     {
         return "MCH_BGM";
     }
@@ -213,12 +213,12 @@ public:
 class CI_SE : public CnfItemOnOff
 {
 public:
-    /* 00 */ virtual char * GetName(void)
+    /* 00 */ virtual char * GetNameKey(void)
     {
         return "MC_SE";
     }
 
-    /* 04 */ virtual char * GetHelp(void)
+    /* 04 */ virtual char * GetHelpKey(void)
     {
         return "MCH_SE";
     }
@@ -242,12 +242,12 @@ public:
 class CI_Bright : public CnfSliderItem
 {
 public:
-    /* 00 */ virtual char * GetName(void)
+    /* 00 */ virtual char * GetNameKey(void)
     {
         return "MC_BRI";
     }
 
-    /* 04 */ virtual char * GetHelp(void)
+    /* 04 */ virtual char * GetHelpKey(void)
     {
         return "MCH_BRI";
     }
@@ -276,12 +276,12 @@ public:
 class CI_Grid : public CnfSliderItem
 {
 public:
-    /* 00 */ virtual char * GetName(void)
+    /* 00 */ virtual char * GetNameKey(void)
     {
         return "MC_GRID";
     }
 
-    /* 04 */ virtual char * GetHelp(void)
+    /* 04 */ virtual char * GetHelpKey(void)
     {
         return "MCH_GRID";
     }
@@ -310,12 +310,12 @@ public:
 class CI_Tut : public CnfItemOnOff
 {
 public:
-    /* 00 */ virtual char * GetName(void)
+    /* 00 */ virtual char * GetNameKey(void)
     {
         return "MC_TUT";
     }
 
-    /* 04 */ virtual char * GetHelp(void)
+    /* 04 */ virtual char * GetHelpKey(void)
     {
         return "MCH_TUT";
     }
@@ -334,12 +334,12 @@ public:
 class CI_Linehelp : public CnfItemOnOff
 {
 public:
-    /* 00 */ virtual char * GetName(void)
+    /* 00 */ virtual char * GetNameKey(void)
     {
         return "MC_LINE";
     }
 
-    /* 04 */ virtual char * GetHelp(void)
+    /* 04 */ virtual char * GetHelpKey(void)
     {
         return "MCH_LINE";
     }
@@ -359,12 +359,12 @@ public:
 class CI_HP : public CnfItemOnOff
 {
 public:
-    /* 00 */ virtual char * GetName(void)
+    /* 00 */ virtual char * GetNameKey(void)
     {
         return "MC_HP";
     }
 
-    /* 04 */ virtual char * GetHelp(void)
+    /* 04 */ virtual char * GetHelpKey(void)
     {
         return "MCH_HP";
     }
