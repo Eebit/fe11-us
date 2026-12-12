@@ -226,7 +226,7 @@ struct UnkStruct_02196f20
     s32 unk_190;
     u32 unk_194;
     u8 unk_198;
-    u8 unk_199;
+    /* 199 */ u8 difficulty;
     u8 unk_19a;
     u8 unk_19b;
     s8 unk_19c;

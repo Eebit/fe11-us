@@ -41,7 +41,7 @@ EC void AddItemToConvoy(Item * item)
 
     for (i = 0, it = gConvoy; i < 200; i++, it++)
     {
-        if (!((it->id == 0 ? TRUE : FALSE) & 0xFF))
+        if (!it->IsEmpty())
         {
             continue;
         }
@@ -132,7 +132,7 @@ EC s32 CountConvoyItems(void)
 
     for (i = 0, item = gConvoy; i < 200; i++, item++)
     {
-        if (((item->id == 0 ? TRUE : FALSE) & 0xFF))
+        if (item->IsEmpty())
         {
             continue;
         }
