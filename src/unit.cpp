@@ -22,7 +22,7 @@ char * gAxeUpgradeLut[] = { "IID_IRONAXE", "IID_STEELAXE", "IID_SILVERAXE", "IID
 char * gBowUpgradeLut[] = { "IID_IRONBOW", "IID_STEELBOW", "IID_SILVERBOW", "IID_BRAVEBOW" };
 char * gMagicUpgradeLut[] = { "IID_FIRE", "IID_ELFIRE", "IID_BOLGANONE", "IID_THORON" };
 
-// Unused: the names, then the helps, of the scrapped "Order" commands (https://tcrf.net/Fire_Emblem:_Shadow_Dragon#Order_Function)
+// The scrapped "Order" commands' names, then helps: https://tcrf.net/Fire_Emblem:_Shadow_Dragon#Order_Function
 char * gOrderCommandMsgKeys[] = {
     "MCM_待機",  "MCM_攻撃",  "MCM_護衛",  "MCM_追従",  "MCM_回避",
     "MCMH_待機", "MCMH_攻撃", "MCMH_護衛", "MCMH_追従", "MCMH_回避",

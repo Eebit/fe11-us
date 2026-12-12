@@ -197,6 +197,8 @@ EC void func_ov000_021a3974(void *, s32);
 EC void func_ov000_021a340c(void);
 EC void func_ov000_021a35a0(void);
 
+EC s32 IntSys_Div(s32, s32);
+
 EC BOOL func_ov000_021baafc(void *, struct Unit *, BOOL);
 
 EC s32 func_ov000_021bb518(void *);
