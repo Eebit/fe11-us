@@ -15,6 +15,7 @@
 #include "hashtable.hpp"
 #include "heap.hpp"
 #include "map.hpp"
+#include "options.hpp"
 #include "sound_manager.hpp"
 #include "state_manager.hpp"
 #include "talk.hpp"

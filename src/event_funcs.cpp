@@ -5,6 +5,7 @@
 #include "hardware.hpp"
 #include "map.hpp"
 #include "map_object.hpp"
+#include "options.hpp"
 #include "sound_manager.hpp"
 #include "unit.hpp"
 #include "unknown_data.h"
@@ -2841,9 +2842,9 @@ EC BOOL _Dialog_02046168(EventEngine * self, char * arg)
     return FALSE;
 }
 
-EC BOOL IncRound(EventEngine * self)
+EC BOOL IncRound(EventEngine * unused)
 {
-    func_0202518c(self);
+    func_0202518c();
     return FALSE;
 }
 

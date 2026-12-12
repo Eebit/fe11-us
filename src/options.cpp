@@ -5,6 +5,7 @@
 
 #include "unknown_types.hpp"
 
+#include "options.hpp"
 #include "state_manager.hpp"
 
 UnkStruct_02196f20 * data_02196f20;

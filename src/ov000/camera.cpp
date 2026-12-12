@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "map.hpp"
+#include "options.hpp"
 #include "unknown_funcs.h"
 
 // TODO: Constants for screen height, width, and tile size
