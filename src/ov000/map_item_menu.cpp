@@ -29,16 +29,16 @@ EC void StartChildMenu(Menu *, void *, ProcPtr, u32, u32);
 EC void func_020303bc(Dialog *, char *, void *, ProcPtr, s32, s32);
 EC void PlayerPhase_GotoLabel(s32, s32, s32);
 EC void func_ov000_021d67d0(ProcPtr, char *);
-EC void func_ov000_021d67e4(ProcPtr, struct ItemData *, char *, s32);
+EC void func_ov000_021d67e4(ProcPtr, ItemData *, char *, s32);
 EC void func_0203565c(void *, u16, s32);
 EC void func_02035694(void *, u8, s32);
 EC void func_020113d0(u16 *, u16, s32);
-EC void func_02039854(struct ItemData *, s32, s32, s32, s32, s32);
-EC void func_0202a208(struct Font *, char *, u16 *, s32, s32, u32, u32);
-EC void func_0202a30c(struct Font *, s32, u16 *, s32, s32, u32, u32, s32);
-EC void func_01ff9420(struct MapStateManager_08 *, struct Unit *, s32, s32);
-EC void func_01ff95a4(struct MapStateManager_08 *, struct Unit *, s32, s32);
-EC void func_ov000_021b9660(struct MapStateManager_14 *, u32);
+EC void func_02039854(ItemData *, s32, s32, s32, s32, s32);
+EC void func_0202a208(Font *, char *, u16 *, s32, s32, u32, u32);
+EC void func_0202a30c(Font *, s32, u16 *, s32, s32, u32, u32, s32);
+EC void func_01ff9420(MapStateManager_08 *, Unit *, s32, s32);
+EC void func_01ff95a4(MapStateManager_08 *, Unit *, s32, s32);
+EC void func_ov000_021b9660(MapStateManager_14 *, u32);
 EC BOOL func_0202ff50(Menu *);
 EC void func_0202ab44(u16 *, s32, s32, s32, s32, s32, s32);
 EC void func_0202b260(void *, s32, s32, s32, s32);
@@ -50,7 +50,7 @@ EC UnkStruct_Func_021d33f4_Ret * func_ov000_021d33f4(char *, s32, s32, s32, u16,
 EC void func_ov000_021d2c58(UnkStruct_Func_021d33f4_Ret *, s32);
 EC s32 func_02039400(s32, s32);
 
-static struct Unit * sUnit;
+static Unit * sUnit;
 static u32 sMode;
 static s32 sSlot;
 static Item sItem;
@@ -60,12 +60,12 @@ static inline BOOL IsActionNone(s32 action)
     return (action & 0x3F) == 0;
 }
 
-static inline s32 GetX(struct Unit * unit)
+static inline s32 GetX(Unit * unit)
 {
     return unit->xPos;
 }
 
-static inline s32 GetY(struct Unit * unit)
+static inline s32 GetY(Unit * unit)
 {
     return unit->yPos;
 }
@@ -90,12 +90,12 @@ static inline s32 GetYMax(void)
     return gMapStateManager->unk_27;
 }
 
-static inline struct Unit * GetCurUnit(void)
+static inline Unit * GetCurUnit(void)
 {
     return sUnit;
 }
 
-static inline struct MapStateManager_04 * GetMapState04(MapStateManager * manager)
+static inline MapStateManager_04 * GetMapState04(MapStateManager * manager)
 {
     return manager->unk_04;
 }
@@ -208,12 +208,12 @@ public:
 
     /* 028 */ virtual s32 vfunc_28(s32 arg0)
     {
-        struct Unit * unit;
-        struct ItemData * item;
+        Unit * unit;
+        ItemData * item;
         s32 minRange;
         s32 y;
         s32 x;
-        struct MapStateManager_08 * map;
+        MapStateManager_08 * map;
         s32 maxRange;
 
         if (IsActionNone(arg0))
@@ -449,7 +449,7 @@ public:
     /* 18 */ virtual s32 vfunc_18(s32 slot)
     {
         s32 dist;
-        struct ItemData * item;
+        ItemData * item;
         s16 xMin;
         s16 yMin;
         s16 xMax;
@@ -668,7 +668,7 @@ public:
 
     /* 24 */ virtual s32 vfunc_24(Menu * menu, MenuItemState * menuItemState)
     {
-        struct Unit * unit;
+        Unit * unit;
         s32 slot = menuItemState->unk_08;
 
         switch (sMode)
@@ -778,8 +778,8 @@ public:
 
     /* 74 */ virtual void vfunc_74(MenuItemState * menuItemState)
     {
-        struct Unit * unit;
-        struct ItemData * item;
+        Unit * unit;
+        ItemData * item;
         s32 range;
         s32 slot;
         s32 kind;
@@ -1037,11 +1037,11 @@ public:
         s16 yMax;
         s16 ix;
         s16 iy;
-        struct Unit * pUnit;
+        Unit * pUnit;
         s32 xDiff;
         s32 yDiff;
-        struct Unit * unit;
-        struct MapStateManager_04 * cur;
+        Unit * unit;
+        MapStateManager_04 * cur;
 
         if (data_ov000_021e3340->unk_06 & 1)
         {
@@ -1223,14 +1223,14 @@ public:
 class ProcItemGet : public ProcEx
 {
 public:
-    /* 38 */ struct Unit * pUnit;
+    /* 38 */ Unit * pUnit;
     /* 3C */ Item item;
     /* 40 */ s32 amount;
     /* 44 */ s32 songId;
     /* 48 */ u8 unk_48;
     /* 49 */ u8 unk_49;
 
-    ProcItemGet(struct Unit * unit, Item * item)
+    ProcItemGet(Unit * unit, Item * item)
     {
         char * text;
 
@@ -1386,7 +1386,7 @@ char * map::MII_UnitItem::vfunc_04(MenuItemState * menuItemState)
     return func_0203802c(GetItem(menuItemState->unk_08)->GetData());
 }
 
-EC void func_ov000_021c2174(struct ItemData * item)
+EC void func_ov000_021c2174(ItemData * item)
 {
     static s32 sToggle;
 
@@ -1408,7 +1408,7 @@ EC void func_ov000_021c2174(struct ItemData * item)
 }
 
 /* NONMATCHING */
-EC void func_ov000_021c21e0(struct ItemData * item)
+EC void func_ov000_021c21e0(ItemData * item)
 {
     s32 tile;
     u8 bg;
@@ -1485,7 +1485,7 @@ EC void func_ov000_021c21e0(struct ItemData * item)
     return;
 }
 
-EC void func_ov000_021c25e0(struct ItemData * item)
+EC void func_ov000_021c25e0(ItemData * item)
 {
     func_ov000_021c2174(item);
     func_ov000_021c21e0(item);
@@ -1504,7 +1504,7 @@ EC void func_ov000_021c25f8(void)
     return;
 }
 
-EC void func_ov000_021c266c(ProcPtr parent, s32 mode, struct Unit * unit)
+EC void func_ov000_021c266c(ProcPtr parent, s32 mode, Unit * unit)
 {
     static map::MII_UnitItem sUnitItem;
 
@@ -1633,13 +1633,13 @@ struct ProcCmd ProcScr_ItemGet[] = {
     PROC_END,
 };
 
-EC void func_ov000_021c2ab0(struct Unit * unit, Item * item, ProcPtr parent)
+EC void func_ov000_021c2ab0(Unit * unit, Item * item, ProcPtr parent)
 {
     new (Proc_StartBlocking(ProcScr_ItemGet, parent)) ProcItemGet(unit, item);
     return;
 }
 
-EC void func_ov000_021c2c38(struct Unit * unit, s32 iid, ProcPtr parent)
+EC void func_ov000_021c2c38(Unit * unit, s32 iid, ProcPtr parent)
 {
     Item item;
 
@@ -1648,7 +1648,7 @@ EC void func_ov000_021c2c38(struct Unit * unit, s32 iid, ProcPtr parent)
     return;
 }
 
-EC void func_ov000_021c2c60(struct Unit * unit, Item * item)
+EC void func_ov000_021c2c60(Unit * unit, Item * item)
 {
     Item tmp;
 
@@ -1663,7 +1663,7 @@ EC void func_ov000_021c2c60(struct Unit * unit, Item * item)
     return;
 }
 
-EC void func_ov000_021c2ca0(struct Unit * unit, s32 iid)
+EC void func_ov000_021c2ca0(Unit * unit, s32 iid)
 {
     Item item;
 
@@ -1678,7 +1678,7 @@ EC void func_ov000_021c2cc8(s32 amount, ProcPtr parent)
     return;
 }
 
-EC void StartWeaponBrokePopupMaybe(struct Unit * unit, struct ItemData * item, ProcPtr parent)
+EC void StartWeaponBrokePopupMaybe(Unit * unit, ItemData * item, ProcPtr parent)
 {
     s32 uses;
 
@@ -1711,7 +1711,7 @@ EC void StartWeaponBrokePopupMaybe(struct Unit * unit, struct ItemData * item, P
     return;
 }
 
-EC void func_ov000_021c2e6c(struct Unit * unit, s32 slot, ProcPtr parent, BOOL clear)
+EC void func_ov000_021c2e6c(Unit * unit, s32 slot, ProcPtr parent, BOOL clear)
 {
     StartWeaponBrokePopupMaybe(unit, unit->items[slot].GetData(), parent);
 
