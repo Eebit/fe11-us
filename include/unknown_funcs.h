@@ -31,10 +31,10 @@ struct HardwareProc;
 struct UnkStruct_Func_0209dba4_Ret;
 struct UnkStruct_Func_ov000_021d51c8;
 struct BGCtrl;
+struct AbstCtrl;
 struct MapStateManager_14;
 struct PersonData;
 struct UnkStruct_02006604;
-struct AbstCtrl;
 struct Menu;
 struct ProcMenu;
 
