@@ -8679,7 +8679,7 @@ data_0219762c kind:bss addr:0x0219762c
 data_02197634 kind:bss addr:0x02197634
 data_02197638 kind:bss addr:0x02197638
 data_02197640 kind:bss addr:0x02197640
-sConfigMenuItem kind:bss addr:0x02197648
+_ZN6config15sConfigMenuItemE kind:bss addr:0x02197648
 data_02197688 kind:bss addr:0x02197688
 data_0219769c kind:bss addr:0x0219769c
 data_021976a4 kind:bss addr:0x021976a4
