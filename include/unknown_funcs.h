@@ -1217,8 +1217,8 @@ EC void func_02024f34(void);
 EC s32 func_02025060(void);
 EC void func_0202511c(void);
 EC void func_0202518c(void *);
-// EC ??? func_020251cc
-// EC ??? func_02025254
+EC void func_020251cc(BOOL);
+EC void func_02025254(BOOL);
 // EC ??? func_02025268
 // EC ??? func_02025290
 EC BOOL func_020252fc(void);
