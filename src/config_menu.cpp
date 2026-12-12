@@ -942,7 +942,7 @@ static config::ConfigMenuItem sConfigMenuItem;
 
 EC void UIConfig_02065ed0(config::UIConfig * proc);
 EC void UIConfig_02065f7c(config::UIConfig * proc);
-EC void ProcConfig_02066e10(config::ProcConfig * proc);
+EC void ProcConfig_StartUIConfig(config::ProcConfig * proc);
 
 // clang-format off
 
@@ -950,7 +950,7 @@ struct ProcCmd ProcScr_ProcConfig[] =
 {
     PROC_NAME,
     PROC_SLEEP(0),
-    PROC_CALL(ProcConfig_02066e10),
+    PROC_CALL(ProcConfig_StartUIConfig),
     PROC_END
 };
 
@@ -1182,12 +1182,12 @@ EC void StartUIConfig(ProcPtr parent)
     new (Proc_StartBlocking(ProcScr_UIConfig, parent)) config::UIConfig();
 }
 
-EC void ProcConfig_02066e10(config::ProcConfig * proc)
+EC void ProcConfig_StartUIConfig(config::ProcConfig * proc)
 {
     new (Proc_StartBlocking(ProcScr_UIConfig, proc)) config::UIConfig();
 }
 
-EC void func_02067510(ProcPtr parent)
+EC void StartProcConfig(ProcPtr parent)
 {
     new (Proc_StartBlocking(ProcScr_ProcConfig, parent)) config::ProcConfig();
 }
