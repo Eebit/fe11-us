@@ -94,8 +94,6 @@ public:
 
 extern vu32 gElapsedFrames;
 
-extern const u8 gMapSpriteFrameLut[6];
-
 extern u16 Sprite_32x32[];
 
 EC void SetSpriteDirectoryForJob(s32 jid, BOOL isMovingMapSprite)
