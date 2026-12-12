@@ -8,6 +8,8 @@
 #include "state_manager.hpp"
 #include "unit.hpp"
 
+#include "constants/difficulties.h"
+
 enum
 {
     GAME_STATE_UNK_0 = (1 << 0),
@@ -218,7 +220,28 @@ public:
         return this->difficulty;
     }
 
-    inline s32 GetDifficultyWeaponLevel(void);
+    inline s32 GetDifficultyWeaponLevel(void)
+    {
+        s32 difficulty;
+        s32 wlvl;
+
+        difficulty = this->difficulty;
+
+        if (difficulty >= DIFFICULTY_MERCILESS)
+        {
+            wlvl = gFE11Database->pWeaponLevel[0];
+        }
+        else if (difficulty >= DIFFICULTY_SAVAGE)
+        {
+            wlvl = gFE11Database->pWeaponLevel[1];
+        }
+        else
+        {
+            wlvl = difficulty >= DIFFICULTY_HARD ? gFE11Database->pWeaponLevel[2] : 0;
+        }
+
+        return wlvl;
+    }
 };
 
 struct UnkStruct_02196f1c

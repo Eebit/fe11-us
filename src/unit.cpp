@@ -32,29 +32,6 @@ char ** gWeaponUpgradeLut[] = {
     gSwordUpgradeLut, gLanceUpgradeLut, gAxeUpgradeLut, gBowUpgradeLut, gMagicUpgradeLut, NULL, NULL, NULL, NULL,
 };
 
-inline s32 UnkStruct_02196f20::GetDifficultyWeaponLevel(void)
-{
-    s32 difficulty;
-    s32 wlvl;
-
-    difficulty = this->difficulty;
-
-    if (difficulty >= DIFFICULTY_MERCILESS)
-    {
-        wlvl = gFE11Database->pWeaponLevel[0];
-    }
-    else if (difficulty >= DIFFICULTY_SAVAGE)
-    {
-        wlvl = gFE11Database->pWeaponLevel[1];
-    }
-    else
-    {
-        wlvl = difficulty >= DIFFICULTY_HARD ? gFE11Database->pWeaponLevel[2] : 0;
-    }
-
-    return wlvl;
-}
-
 void Unit::Init(s32 id)
 {
     this->id = id;
