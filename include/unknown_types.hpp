@@ -8,6 +8,8 @@
 #include "state_manager.hpp"
 #include "unit.hpp"
 
+class AbstCtrl;
+
 enum
 {
     GAME_STATE_UNK_0 = (1 << 0),
@@ -42,6 +44,15 @@ struct CpuSeqData
 {
     /* 00 */ STRUCT_PAD(0x00, 0x04);
     /* 04 */ u8 unk_04;
+};
+
+class UnkStruct_02006604
+{
+public:
+    STRUCT_PAD(0x00, 0x08);
+
+    UnkStruct_02006604(const char * name, AbstCtrl * ctrl);
+    ~UnkStruct_02006604();
 };
 
 struct UnkStruct_02196f0c

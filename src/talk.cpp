@@ -165,15 +165,6 @@ public:
     }
 };
 
-class UnkStruct_02006604
-{
-public:
-    STRUCT_PAD(0x00, 0x08);
-
-    UnkStruct_02006604(const char * name, AbstCtrl * ctrl);
-    ~UnkStruct_02006604();
-};
-
 struct UnkStruct_020e3cf8
 {
     STRUCT_PAD(0x00, 0x02);
