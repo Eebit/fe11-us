@@ -338,7 +338,7 @@ public:
 
     MapStateManager_14()
     {
-        this->pMapSpriteMgr = 0;
+        this->pMapSpriteMgr = NULL;
         this->unk_04 = 0;
         this->unk_08 = 0;
         this->unk_0c = 0;
