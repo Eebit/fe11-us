@@ -257,14 +257,14 @@ public:
     /* 1A1 */ u8 unk_1a1;
     STRUCT_PAD(0x1A2, 0x1A4);
 
-    inline s32 GetDifficulty(void)
-    {
-        return this->difficulty;
-    }
-
     inline struct ChapterLogEntry * GetChapterLogEntry(s32 i)
     {
         return &this->chapterLog[i];
+    }
+
+    inline s32 GetDifficulty(void)
+    {
+        return this->difficulty;
     }
 
     inline s32 GetDifficultyWeaponLevel(void);

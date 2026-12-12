@@ -29,12 +29,12 @@ struct BgAffineSrcData;
 struct BgAffineDstData;
 struct HardwareProc;
 struct UnkStruct_Func_0209dba4_Ret;
+struct UnkStruct_Func_0201f6dc_Ret;
 struct UnkStruct_Func_ov000_021d51c8;
 struct BGCtrl;
 struct MapStateManager_14;
 struct PersonData;
 struct UnkStruct_02006604;
-struct UnkStruct_Func_0201f6dc_Ret;
 
 EXTERN_C
 
@@ -729,7 +729,7 @@ EC void func_02016200(u32);
 EC BOOL func_02016250(s16);
 EC BOOL func_020162ec(s16, s32);
 EC BOOL func_02016304(s16);
-EC void func_0201631c(u32);
+// EC ??? func_0201631c
 EC BOOL func_020163c0(void);
 // EC ??? SoundWaitTo_Loop
 // EC ??? _ZN11SoundWaitTo4LoopEv
