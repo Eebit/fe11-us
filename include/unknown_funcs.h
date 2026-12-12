@@ -4,6 +4,7 @@
 #include "global.h"
 #include "types.h"
 #include "unknown_types.h"
+#include "util.h"
 
 #ifdef __cplusplus
 #include "map.hpp"
@@ -48,13 +49,13 @@ EXTERN_C
 // EC ??? GetCRC16
 // EC ??? IntrWait
 // EC ??? WaitByLoop
-EC s32 IntSys_Div(s32, s32);
+// EC ??? Div
 // EC ??? LZ77UnCompReadByCallbackWrite16bit
 // EC ??? RLUnCompReadNormalWrite8bit
 // EC ??? Mod
 // EC ??? VBlankIntrWait
 // EC ??? Halt
-EC u16 IntSys_Sqrt(u32);
+// EC ??? Sqrt
 // EC ??? CpuFastSet
 // EC ??? IsDebugger
 // EC ??? Entry
@@ -1076,16 +1077,14 @@ EC void func_0202079c(s32, s32, s32, s32, u8);
 // EC ??? func_02020804
 // EC ??? func_02020820
 // EC ??? func_02020824
-EC s32 IntSys_Div(s32, s32);
-EC s32 IntSys_Mod(s32, s32); // IntSys_Mod
+/* util.h */
 // EC ??? func_020208b0
 // EC ??? func_02020914
 // EC ??? func_02020954
 // EC ??? func_02020994
-EC u16 IntSys_Sqrt(u32);
-EC s32 Interpolate(s32, s32, s32, s32, s32);
+/* util.h */
 // EC ??? func_02020b50
-EC void Decompress(void const *, void *);
+/* util.h */
 // EC ??? func_02020c0c
 EC void * func_02020c18(void *);
 // EC ??? func_02020c4c

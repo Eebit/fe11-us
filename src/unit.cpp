@@ -31,15 +31,6 @@ char ** gWeaponUpgradeLut[] = {
     gSwordUpgradeLut, gLanceUpgradeLut, gAxeUpgradeLut, gBowUpgradeLut, gMagicUpgradeLut, NULL, NULL, NULL, NULL,
 };
 
-inline void Unit::AddGrowthPoints(u32 stat, s16 points)
-{
-    s8 gain;
-
-    this->unk_58[stat] += points;
-    gain = IntSys_Div(this->unk_58[stat], 100);
-    this->unk_50[stat] += gain;
-}
-
 inline s32 UnkStruct_02196f20::GetDifficultyWeaponLevel(void)
 {
     s32 difficulty;

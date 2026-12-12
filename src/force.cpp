@@ -17,7 +17,6 @@ EC s32 GetItemDBIndex(struct ItemData *);
 extern struct WirelessSettings_00_348 data_021974e4[];
 
 EC u16 func_02041294(u16, struct WirelessSettings_00_348 *, s8, s8, s32, s32, s32, s32); /* extern */
-EC s32 IntSys_Div(s32, s32);
 EC s32 GetJobMaxLevel(struct JobData *);
 
 EC void func_02041590(WirelessSettings_00_348 *, SaveBuffer *);

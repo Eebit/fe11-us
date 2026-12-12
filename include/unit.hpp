@@ -7,6 +7,7 @@
 #include "disposition.hpp"
 #include "item.hpp"
 #include "save.hpp"
+#include "util.h"
 
 EXTERN_C
 
@@ -459,7 +460,14 @@ public:
         }
     }
 
-    inline void AddGrowthPoints(u32 stat, s16 points);
+    inline void AddGrowthPoints(u32 stat, s16 points)
+    {
+        s8 gain;
+
+        this->unk_58[stat] += points;
+        gain = IntSys_Div(this->unk_58[stat], 100);
+        this->unk_50[stat] += gain;
+    }
 
     inline void InitItemFromSpawn(Item * it, Spawn * spawn, s32 idx)
     {
