@@ -631,8 +631,8 @@ EC void func_0203ede8(s32 jid, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5,
 
 EC void func_0203ee78(s32 jid, s32 arg1, s32 x, s32 y, s32 arg4, s32 palId, s32 arg6)
 {
-    s32 uVar1;
-    s32 iVar2;
+    s32 step;
+    s32 frameIndex;
     s32 isFlipped;
     s32 yOam0;
 
@@ -649,12 +649,12 @@ EC void func_0203ee78(s32 jid, s32 arg1, s32 x, s32 y, s32 arg4, s32 palId, s32 
         isFlipped = 0x1000;
     }
 
-    uVar1 = IntSys_Div(gElapsedFrames, 10);
-    iVar2 = IntSys_Mod(uVar1, sizeof(gMapSpriteFrameLut));
+    step = IntSys_Div(gElapsedFrames, 10);
+    frameIndex = IntSys_Mod(step, sizeof(gMapSpriteFrameLut));
 
     func_01ffc404(
         (x & 0x1ff) | isFlipped, (yOam0 & 0xff) | 0x2000,
-        (arg4 + gMapSpriteFrameLut[iVar2] * 0x20) >> (gpActiveScreenSt->dispIo->dispcnt.unk_02_bit_0 & 0x3ff) |
+        (arg4 + gMapSpriteFrameLut[frameIndex] * 0x20) >> (gpActiveScreenSt->dispIo->dispcnt.unk_02_bit_0 & 0x3ff) |
             (palId << 0xc),
         Sprite_32x32, arg6);
 
@@ -918,25 +918,25 @@ EC s32 func_0203f6d0(s32 jid, s32 animId, s32 time, s32 arg3, u8 arg4)
 {
     s32 temp_r0;
     s32 temp_r0_2;
-    s32 var_r3;
+    s32 frameIndex;
 
     switch (animId)
     {
         case MAP_SPRITE_ANIM_IDLE:
             if (arg4 != 0)
             {
-                var_r3 = IntSys_Mod(IntSys_Div(time, 10), sizeof(gMapSpriteFrameLut));
-                return gMapSpriteFrameLut[var_r3];
+                frameIndex = IntSys_Mod(IntSys_Div(time, 10), sizeof(gMapSpriteFrameLut));
+                return gMapSpriteFrameLut[frameIndex];
             }
             else
             {
-                var_r3 = IntSys_Mod(IntSys_Div(gElapsedFrames, 10), sizeof(gMapSpriteFrameLut));
-                return gMapSpriteFrameLut[var_r3];
+                frameIndex = IntSys_Mod(IntSys_Div(gElapsedFrames, 10), sizeof(gMapSpriteFrameLut));
+                return gMapSpriteFrameLut[frameIndex];
             }
 
         case MAP_SPRITE_ANIM_ACTIVE:
-            var_r3 = IntSys_Mod(IntSys_Div(time, 10), sizeof(gMapSpriteFrameLut));
-            return gMapSpriteFrameLut[var_r3];
+            frameIndex = IntSys_Mod(IntSys_Div(time, 10), sizeof(gMapSpriteFrameLut));
+            return gMapSpriteFrameLut[frameIndex];
 
         case MAP_SPRITE_ANIM_STAFF:
             if (arg3 == 0)
