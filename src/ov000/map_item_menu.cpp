@@ -131,7 +131,7 @@ public:
 class ItemMenu : public BMapMenu
 {
 public:
-    /* 50 */ UnkStruct_Func_021d33f4_Ret * unk_50;
+    /* 50 */ UnkStruct_Func_021d33f4_Ret * pDeadLockIcon;
 
     ItemMenu(u32 mode)
     {
@@ -168,15 +168,15 @@ public:
 
         if (sMode == ITEM_MENU_MODE_0)
         {
-            this->unk_50 = func_ov000_021d33f4("DeadLockIcon", 0, 0, 0, 0, 0, 11, 0, 0, 1);
-            this->unk_50->SetPosition(0xAC, 0x4E);
-            func_ov000_021d2c58(this->unk_50, 1);
+            this->pDeadLockIcon = func_ov000_021d33f4("DeadLockIcon", 0, 0, 0, 0, 0, 11, 0, 0, 1);
+            this->pDeadLockIcon->SetPosition(0xAC, 0x4E);
+            func_ov000_021d2c58(this->pDeadLockIcon, 1);
 
-            this->unk_50->anime->SetLoopingEnabled(TRUE);
+            this->pDeadLockIcon->anime->SetLoopingEnabled(TRUE);
         }
         else
         {
-            this->unk_50 = NULL;
+            this->pDeadLockIcon = NULL;
         }
 
         return;
@@ -362,9 +362,9 @@ public:
                 pal, 0, 0);
         }
 
-        if (this->unk_50 != NULL)
+        if (this->pDeadLockIcon != NULL)
         {
-            this->unk_50->anime->SetVisible(FALSE);
+            this->pDeadLockIcon->anime->SetVisible(FALSE);
         }
 
         return;
@@ -397,9 +397,9 @@ public:
 
         gMapStateManager->unk_14->unk_26 = 0;
 
-        if (this->unk_50 != NULL)
+        if (this->pDeadLockIcon != NULL)
         {
-            Proc_End(this->unk_50);
+            Proc_End(this->pDeadLockIcon);
         }
     }
 };
