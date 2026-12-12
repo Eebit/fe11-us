@@ -32,6 +32,7 @@ struct BGCtrl;
 struct MapStateManager_14;
 struct PersonData;
 struct UnkStruct_02006604;
+struct Menu;
 
 EXTERN_C
 
@@ -413,7 +414,7 @@ EC void LoadFileWithOffset(char *, u16 *, s32, s32);
 EC void func_0201177c(char *, u32);
 EC void * LoadUncompressedFile(char *, s32);
 EC void * LoadCompressedFile(char *, BOOL);
-// EC ??? func_02011a30
+EC void func_02011a30(char *, u16 *, u32, u32);
 EC void func_02011a70(char *, u32, u32, u32);
 // EC ??? func_02011ab4
 // EC ??? func_02011bac
@@ -1377,7 +1378,7 @@ EC void func_02025344(void);
 // EC ??? func_02028c1c
 // EC ??? func_02028c38
 /* font.hpp */
-// EC ??? func_0202a5e0
+EC void func_0202a5e0(void *, s32, s32);
 // EC ??? func_0202a5f8
 // EC ??? func_0202a614
 // EC ??? func_0202a66c
@@ -1509,8 +1510,8 @@ EC void func_0202b688(void *, u32, u32, u32);
 // EC ??? _ZN4Menu9vfunc_128Ev
 // EC ??? StartMenu
 // EC ??? StartChildMenu
-// EC ??? func_0202fc30
-// EC ??? func_0202fd1c
+EC void func_0202fc30(struct Menu * menu, s32 param_2, s32 param_3);
+EC void func_0202fd1c(struct Menu * menu, s32 param_2, s32 param_3);
 // EC ??? func_0202fe14
 // EC ??? func_0202fe4c
 // EC ??? func_0202fe88
@@ -1702,10 +1703,10 @@ EC void func_02034c44(s32, s32, s32);
 // EC ??? _ZN6ButtonD0Ev
 // EC ??? _ZN6ButtonD1Ev
 EC void func_020355e4(void);
-// EC ??? func_0203565c
+EC void func_0203565c(void *, u32, s32);
 // EC ??? func_02035694
-// EC ??? func_020356c8
-// EC ??? func_020356dc
+EC void func_020356c8(s32);
+EC void func_020356dc(s32);
 // EC ??? func_02035700
 // EC ??? func_02035724
 // EC ??? func_02035754
@@ -1775,7 +1776,7 @@ EC s32 GetJobDBIndex(struct JobData *);
 // EC ??? func_02037fc8
 EC s32 GetJobMaxLevel(struct JobData *);
 EC s32 GetItemDBIndex(struct ItemData *);
-// EC ??? func_0203802c
+EC char * func_0203802c(struct ItemData *);
 // EC ??? func_02038060
 // EC ??? func_0203807c
 // EC ??? GetMapDBIndex
@@ -1811,7 +1812,7 @@ EC s32 func_02039088(struct Unit * unit, int b, int c, int d, int e, u8 f, int g
 // EC ??? func_02039400
 // EC ??? func_0203944c
 // EC ??? func_0203983c
-// EC ??? func_02039854
+EC void func_02039854(struct ItemData *, s32, s32, s32, s32, s32);
 // EC ??? func_02039d4c
 EC char * GetText(char *);
 // EC ??? func_02039e4c
@@ -2495,7 +2496,7 @@ EC void func_02050aa8(ProcPtr, s32, s32);
 // EC ??? func_020511fc
 // EC ??? func_02051250
 // EC ??? func_02051264
-// EC ??? func_020512cc
+EC void func_020512cc(void *, s32, s32, s32);
 // EC ??? func_020512f8
 // EC ??? func_02051324
 EC void func_02051410(ProcPtr, u32, u32, u32);
@@ -2505,7 +2506,7 @@ EC void func_02051410(ProcPtr, u32, u32, u32);
 // EC ??? func_020514dc
 // EC ??? func_02051514
 // EC ??? func_02051528
-// EC ??? func_020515c0
+EC void func_020515c0(ProcPtr parent, s32 chr, s32 pal, s32 coeff);
 // EC ??? func_02051858
 // EC ??? func_020518d0
 // EC ??? func_020518e4
@@ -5519,7 +5520,7 @@ EC void func_01ffa794(void);
 // EC ??? func_01ffc3f4
 EC void func_01ffc404(u16, u16, u16, u16 *, s32);
 // EC ??? func_01ffc4e4
-// EC ??? func_01ffc5d4
+EC void func_01ffc5d4(s32, s32, u16, u16 *, s32);
 // EC ??? func_01ffc614
 // EC ??? func_01ffc668
 // EC ??? func_01ffc6bc
@@ -10072,35 +10073,35 @@ EC void StartSally_IList(ProcPtr); // Starts "sally::IList" proc
 // EC ??? func_ov005_0220d190
 // EC ??? func_ov005_0220d1ac
 // EC ??? func_ov005_0220d1e8
-// EC ??? func_ov005_0220d22c
-// EC ??? func_ov005_0220d2ac
-// EC ??? func_ov005_0220d2d4
+// EC ??? _ZN5sally5Trade9_0220d22cEv
+// EC ??? _ZN5sally5Trade9_0220d2acEv
+// EC ??? _ZN5sally5Trade9_0220d2d4Ev
 // EC ??? func_ov005_0220d2f0
 // EC ??? func_ov005_0220d2fc
 // EC ??? func_ov005_0220d308
-// EC ??? func_ov005_0220d314
+// EC ??? GetTradeProc
 EC void StartSally_Trade(ProcPtr); // Starts "sally::Trade" proc
-// EC ??? func_ov005_0220d554
-// EC ??? func_ov005_0220d978
-// EC ??? func_ov005_0220d9e4
-// EC ??? func_ov005_0220da44
-// EC ??? func_ov005_0220db08
-// EC ??? func_ov005_0220db44
-// EC ??? func_ov005_0220dbd4
-// EC ??? func_ov005_0220df54
-// EC ??? func_ov005_0220df5c
-// EC ??? func_ov005_0220dfa4
-// EC ??? func_ov005_0220dfac
-// EC ??? func_ov005_0220e040
-// EC ??? func_ov005_0220e054
-// EC ??? func_ov005_0220e0f4
-// EC ??? func_ov005_0220e1a8
-// EC ??? func_ov005_0220e28c
-// EC ??? func_ov005_0220e2d0
-// EC ??? func_ov005_0220e2f4
-// EC ??? func_ov005_0220e354
-// EC ??? func_ov005_0220e3ac
-// EC ??? func_ov005_0220e3c0
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_24EP4MenuP13MenuItemState
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_b4EP4MenuP13MenuItemState
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_b0EP4MenuP13MenuItemState
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_a4EP13MenuItemState
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_80EP13MenuItemState
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_74EP13MenuItemState
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_acEP13MenuItemStatellll
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_c4Ev
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_18El
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_d4Ev
+// EC ??? _ZN5sally9TradeMenu8vfunc_28El
+// EC ??? _ZN5sally9TradeMenu8vfunc_a0Ev
+// EC ??? _ZN5sally9TradeMenu9vfunc_114Ev
+// EC ??? _ZN5sally9TradeMenu9vfunc_110Ev
+// EC ??? _ZN5sally9TradeMenu8vfunc_d8Ev
+// EC ??? _ZN5sally9TradeMenu8vfunc_00Ev
+// EC ??? _ZN5sally9TradeMenu9vfunc_120Ev
+// EC ??? _ZN5sally5TradeD0Ev
+// EC ??? _ZN5sally5TradeD1Ev
+// EC ??? _ZN5sally9TradeMenuD1Ev
+// EC ??? _ZN5sally9TradeMenuD0Ev
 // EC ??? func_ov005_0220e3dc
 // EC ??? func_ov005_0220e45c
 // EC ??? func_ov005_0220e484

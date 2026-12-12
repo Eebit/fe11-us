@@ -219,6 +219,11 @@ public:
     Item * operator=(Item *);
     BOOL operator==(Item *);
 
+    inline u8 IsValid(void)
+    {
+        return this->id != 0 ? TRUE : FALSE;
+    }
+
     BOOL CanReduceUses(Unit *);
 
     // Returns TRUE if the item broke; FALSE otherwise
