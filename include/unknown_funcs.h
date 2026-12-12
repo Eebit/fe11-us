@@ -723,9 +723,9 @@ EC void func_02015fb4(void);
 EC u32 func_0201619c(char *);
 EC u32 func_020161b4(void);
 EC void func_02016200(u32);
-EC BOOL func_02016250(s16);
-EC BOOL func_020162ec(s16, s32);
-EC BOOL func_02016304(s16);
+EC BOOL func_02016250(s32);
+EC BOOL func_020162ec(s32, u16);
+EC BOOL func_02016304(u16);
 // EC ??? func_0201631c
 EC BOOL func_020163c0(void);
 // EC ??? SoundWaitTo_Loop
