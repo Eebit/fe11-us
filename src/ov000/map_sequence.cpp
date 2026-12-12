@@ -2880,7 +2880,7 @@ EC BOOL func_ov000_021ac0c0(void)
         int r8;
         struct MapStateManager_08 * r9;
         int sp_00;
-        u32 uVar7;
+        u32 kind;
 
         r5 = gMapStateManager->unk_04->pUnit;
         r4 = gMapStateManager->unk_04->pUnit->items[gActionSt->unk_37].GetData();
@@ -2895,14 +2895,14 @@ EC BOOL func_ov000_021ac0c0(void)
 
         if (gMapStateManager->unk_14->unk_04->unk_10 != 0)
         {
-            uVar7 = 2;
+            kind = 2;
         }
         else
         {
-            uVar7 = 1;
+            kind = 1;
         }
 
-        func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 0, uVar7, 2);
+        func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 0, kind, 2);
     }
 
     gMapStateManager->unk_04->unk_08 = 1;
