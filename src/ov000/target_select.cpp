@@ -1713,14 +1713,12 @@ void TargetSelectState::Confirm(void)
                 if ((this->unk_000[this->selected][0] & 0x80) != 0)
                 {
                     unitId = gMapStateManager->unk_028[x | (y << 5)];
-                    func_ov000_021b0e34(
-                        this->xOrigin, this->yOrigin, ACTION_STAFF, GetUnit(unitId)->id, this->unk_12a);
+                    func_ov000_021b0e34(this->xOrigin, this->yOrigin, ACTION_STAFF, GetUnit(unitId)->id, this->unk_12a);
                 }
                 else
                 {
                     unitId = gMapStateManager->unk_028[x | (y << 5)];
-                    func_ov000_021b0e34(
-                        this->xOrigin, this->yOrigin, ACTION_FIGHT, GetUnit(unitId)->id, this->unk_12a);
+                    func_ov000_021b0e34(this->xOrigin, this->yOrigin, ACTION_FIGHT, GetUnit(unitId)->id, this->unk_12a);
                 }
 
                 if (func_02002038(gMapStateManager->unk_08, gMapStateManager->unk_04->pUnit))
