@@ -2276,7 +2276,7 @@ data_ov000_021e34bc kind:bss addr:0x021e34bc
 data_ov000_021e34cc kind:bss addr:0x021e34cc
 data_ov000_021e34d0 kind:bss addr:0x021e34d0
 data_ov000_021e34d8 kind:bss addr:0x021e34d8
-sGuideMenuItems kind:bss addr:0x021e34e0
+sTutListMenuItem kind:bss addr:0x021e34e0
 data_ov000_021e34e4 kind:bss addr:0x021e34e4
 gMapObjects kind:bss addr:0x021e34e8
 data_ov000_021e34ec kind:bss addr:0x021e34ec
