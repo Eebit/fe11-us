@@ -66,10 +66,24 @@ struct UnkStruct_021974fc
     STRUCT_PAD(0x13, 0x1C);
 };
 
+struct UnkStruct_02196f18_004
+{
+    /* 00 */ char unk_00[0x24];
+    /* 24 */ char unk_24[0x24];
+    /* 48 */ u8 unk_48;
+    /* 49 */ u8 unk_49;
+    /* 4A */ u8 unk_4a;
+    /* 4B */ u8 unk_4b;
+};
+
 struct UnkStruct_02196f18
 {
-    FlagManager * unk_000;
-    STRUCT_PAD(0x004, 0x600);
+    /* 000 */ FlagManager * unk_000;
+    /* 004 */ struct UnkStruct_02196f18_004 unk_004[20];
+    /* 5F4 */ s32 unk_5f4;
+    /* 5F8 */ s32 unk_5f8;
+    /* 5FC */ u8 unk_5fc;
+    /* 5FD */ STRUCT_PAD(0x5FD, 0x600);
 };
 
 struct UnkStruct_020e3ca0
@@ -173,6 +187,13 @@ enum
     CONTROL_SETTINGS_STYLUS = 2,
 };
 
+enum
+{
+    SOUND_OUTPUT_STEREO = 0,
+    SOUND_OUTPUT_MONO = 1,
+    SOUND_OUTPUT_SURROUND = 2, // en_system has an unused "MCサラウンド" (Surround) label; no menu sets it
+};
+
 struct UnkStruct_02196f24
 {
     /* 00 */ u8 gameSpeed;
@@ -190,13 +211,21 @@ struct UnkStruct_02196f24
     /* 0C */ u8 enableTutorials;
     /* 0D */ u8 unk_0d;
     /* 0E */ u8 unk_0e;
-    STRUCT_PAD(0x0F, 0x10);
+    /* 0F */ u8 unk_0f;
+};
+
+struct UnkStruct_02196f20_000
+{
+    /* 00 */ s32 unk_00;
+    /* 04 */ u8 unk_04;
+    /* 05 */ STRUCT_PAD(0x05, 0x06);
+    /* 06 */ u16 unk_06;
 };
 
 class UnkStruct_02196f20
 {
 public:
-    STRUCT_PAD(0x000, 0x180);
+    /* 000 */ struct UnkStruct_02196f20_000 unk_000[48];
     /* 180 */ FlagManager * flagMgr;
     /* 184 */ s32 unk_184;
     /* 188 */ u32 unk_188;
@@ -208,8 +237,10 @@ public:
     /* 19A */ u8 unk_19a;
     /* 19B */ u8 unk_19b;
     /* 19C */ s8 unk_19c;
-    /* 19D */ s8 unk_19d;
-    STRUCT_PAD(0x19E, 0x1A1);
+    /* 19D */ u8 unk_19d;
+    /* 19E */ u8 unk_19e;
+    /* 19F */ s8 unk_19f;
+    /* 1A0 */ u8 unk_1a0;
     /* 1A1 */ u8 unk_1a1;
     STRUCT_PAD(0x1A2, 0x1A4);
 
@@ -223,12 +254,15 @@ public:
 
 struct UnkStruct_02196f1c
 {
-    FlagManager * flagMgr;
-    STRUCT_PAD(0x04, 0x09);
-    u8 unk_09;
-    u8 unk_0a;
-    u8 unk_0b;
-    STRUCT_PAD(0x0C, 0x10);
+    /* 00 */ FlagManager * flagMgr;
+    /* 04 */ u32 unk_04;
+    /* 08 */ u8 unk_08;
+    /* 09 */ u8 unk_09;
+    /* 0A */ u8 unk_0a;
+    /* 0B */ u8 unk_0b;
+    /* 0C */ u8 unk_0c;
+    /* 0D */ u8 unk_0d;
+    /* 0E */ STRUCT_PAD(0x0E, 0x10);
 };
 
 class UnkStruct_021e3340
