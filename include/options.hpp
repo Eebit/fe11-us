@@ -11,9 +11,9 @@ struct SaveSlotHeader
     /* 01 */ STRUCT_PAD(0x01, 0x04);
     /* 04 */ s32 unk_04;
     /* 08 */ u8 unk_08;
-    /* 09 */ u8 unk_09;
-    /* 0A */ u16 unk_0a;
-    /* 0C */ u8 unk_0c;
+    /* 09 */ u8 mapIndex;
+    /* 0A */ u16 turn;
+    /* 0C */ u8 difficulty;
     /* 0D */ u8 unk_0d;
     /* 0E */ u8 unk_0e;
 };
@@ -36,15 +36,15 @@ EC void ApplySoundOutput(void);
 EC BOOL func_020252fc(void);
 EC void AddWirelessRecord(void);
 EC void GetSaveSlotHeader(struct SaveSlotHeader *, BOOL);
-EC void SaveOptions(struct SaveBuffer *);
-EC void LoadOptions(struct SaveBuffer *, s32);
-EC void SavePlayData(struct SaveBuffer *);
-EC void LoadPlayData(struct SaveBuffer *, s32);
-EC void func_02026074(struct SaveBuffer *);
-EC void func_0202609c(struct SaveBuffer *);
-EC void SaveGlobalData(struct SaveBuffer *);
-EC void LoadGlobalData(struct SaveBuffer *, s32);
-EC void SaveWirelessRecords(struct SaveBuffer *);
-EC void LoadWirelessRecords(struct SaveBuffer *, s32);
+EC void SaveOptions(SaveBuffer *);
+EC void LoadOptions(SaveBuffer *, s32);
+EC void SavePlayData(SaveBuffer *);
+EC void LoadPlayData(SaveBuffer *, s32);
+EC void func_02026074(SaveBuffer *);
+EC void func_0202609c(SaveBuffer *);
+EC void SaveGlobalData(SaveBuffer *);
+EC void LoadGlobalData(SaveBuffer *, s32);
+EC void SaveWirelessRecords(SaveBuffer *);
+EC void LoadWirelessRecords(SaveBuffer *, s32);
 
 #endif // OPTIONS_HPP

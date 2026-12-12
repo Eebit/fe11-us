@@ -70,13 +70,13 @@ EC void ResetPlayData(void)
     data_02196f20->unk_19e = 0;
     data_02196f20->unk_19f = -1;
     data_02196f20->unk_194 = Random_GetState();
-    data_02196f20->unk_1a0 = 0;
+    data_02196f20->chapterLogCount = 0;
 
-    for (i = 0; i < 48; i++)
+    for (i = 0; i < CHAPTER_LOG_COUNT; i++)
     {
-        data_02196f20->GetLogEntry(i)->unk_04 = 0;
-        data_02196f20->GetLogEntry(i)->unk_06 = 0;
-        data_02196f20->GetLogEntry(i)->unk_00 = 0;
+        data_02196f20->GetChapterLogEntry(i)->mapIndex = 0;
+        data_02196f20->GetChapterLogEntry(i)->unk_06 = 0;
+        data_02196f20->GetChapterLogEntry(i)->unk_00 = 0;
     }
 
     return;
@@ -97,7 +97,7 @@ EC void ResetGlobalData(void)
     data_02196f1c->unk_09 = 0;
     data_02196f1c->unk_0a = 0;
     data_02196f1c->unk_0b = 1;
-    data_02196f1c->unk_0c = 0;
+    data_02196f1c->roundCount = 0;
     data_02196f1c->unk_0d = 0;
     return;
 }
@@ -116,9 +116,9 @@ EC void ResetWirelessRecords(void)
     data_02196f18->unk_000->func_020492a0();
     data_02196f18->unk_5f4 = 0;
     data_02196f18->unk_5f8 = 0;
-    data_02196f18->unk_5fc = 0;
+    data_02196f18->recordCount = 0;
 
-    for (i = 0; i < 20; i++)
+    for (i = 0; i < WIRELESS_RECORD_COUNT; i++)
     {
         func_020a5824(data_02196f18->GetRecord(i)->unk_00, 0, sizeof(data_02196f18->GetRecord(i)->unk_00));
         func_020a5824(data_02196f18->GetRecord(i)->unk_24, 0, sizeof(data_02196f18->GetRecord(i)->unk_24));
@@ -171,17 +171,17 @@ EC void AddChapterLogEntry(void)
 {
     s32 count;
 
-    count = data_02196f20->unk_1a0;
+    count = data_02196f20->chapterLogCount;
 
-    if (count >= 48)
+    if (count >= CHAPTER_LOG_COUNT)
     {
         return;
     }
 
-    data_02196f20->unk_000[count].unk_00 = data_02196f20->unk_184 - data_02196f20->unk_188;
-    data_02196f20->unk_000[count].unk_04 = GetMapDBIndex(data_02196f0c->pCurrentMap);
-    data_02196f20->unk_000[count].unk_06 = data_02196f20->unk_1a1;
-    data_02196f20->unk_1a0 = count + 1;
+    data_02196f20->chapterLog[count].unk_00 = data_02196f20->unk_184 - data_02196f20->unk_188;
+    data_02196f20->chapterLog[count].mapIndex = GetMapDBIndex(data_02196f0c->pCurrentMap);
+    data_02196f20->chapterLog[count].unk_06 = data_02196f20->unk_1a1;
+    data_02196f20->chapterLogCount = count + 1;
     return;
 }
 
@@ -194,9 +194,9 @@ EC void IncRoundCount(void)
 
     data_02196f1c->unk_04 |= data_02196f20->unk_198;
 
-    if (static_cast<s32>(data_02196f1c->unk_0c) < 99)
+    if (static_cast<s32>(data_02196f1c->roundCount) < 99)
     {
-        data_02196f1c->unk_0c++;
+        data_02196f1c->roundCount++;
     }
 
     return;
@@ -289,7 +289,7 @@ EC void AddWirelessRecord(void)
         return;
     }
 
-    count = data_02196f18->unk_5fc;
+    count = data_02196f18->recordCount;
 
     if (data_02196f18->unk_5f4 < 9999)
     {
@@ -304,9 +304,9 @@ EC void AddWirelessRecord(void)
         }
     }
 
-    if (count >= 20)
+    if (count >= WIRELESS_RECORD_COUNT)
     {
-        for (i = 0; i < 19; i++)
+        for (i = 0; i < WIRELESS_RECORD_COUNT - 1; i++)
         {
             next = i + 1;
             func_020b6d18(
@@ -332,7 +332,7 @@ EC void AddWirelessRecord(void)
     data_02196f18->GetRecord(count)->unk_49 = gWirelessSettings->unk_14;
     data_02196f18->GetRecord(count)->unk_4a = gWirelessSettings->unk_15;
     data_02196f18->GetRecord(count)->unk_4b = gWirelessSettings->_02022b50() ? 1 : 2;
-    data_02196f18->unk_5fc = count + 1;
+    data_02196f18->recordCount = count + 1;
     return;
 }
 
@@ -341,14 +341,14 @@ EC void GetSaveSlotHeader(struct SaveSlotHeader * header, BOOL withTurn)
     header->unk_00 = 0;
     header->unk_04 = data_02196f20->unk_184;
     header->unk_08 = data_02196f20->unk_198;
-    header->unk_09 = GetMapDBIndex(data_02196f0c->pCurrentMap);
+    header->mapIndex = GetMapDBIndex(data_02196f0c->pCurrentMap);
 
     if (withTurn)
     {
-        header->unk_0a = data_ov000_021e3324->turn;
+        header->turn = data_ov000_021e3324->turn;
     }
 
-    header->unk_0c = data_02196f20->difficulty;
+    header->difficulty = data_02196f20->difficulty;
     header->unk_0d = (data_02196f0c->state & GAME_STATE_UNK_4) != 0;
     header->unk_0e = (data_02196f0c->state & GAME_STATE_UNK_21) != 0;
     return;
@@ -426,13 +426,13 @@ EC void SavePlayData(SaveBuffer * buf)
     buf->WriteByte(data_02196f20->unk_19e);
     buf->WriteByte(data_02196f20->unk_19f);
     buf->WriteWord(data_02196f20->unk_194);
-    buf->WriteByte(data_02196f20->unk_1a0);
+    buf->WriteByte(data_02196f20->chapterLogCount);
 
-    for (i = 0; i < data_02196f20->unk_1a0; i++)
+    for (i = 0; i < data_02196f20->chapterLogCount; i++)
     {
-        buf->WriteWord(data_02196f20->GetLogEntry(i)->unk_00);
-        buf->WriteByte(data_02196f20->GetLogEntry(i)->unk_04);
-        buf->WriteShort(data_02196f20->GetLogEntry(i)->unk_06);
+        buf->WriteWord(data_02196f20->GetChapterLogEntry(i)->unk_00);
+        buf->WriteByte(data_02196f20->GetChapterLogEntry(i)->mapIndex);
+        buf->WriteShort(data_02196f20->GetChapterLogEntry(i)->unk_06);
     }
 
     return;
@@ -484,13 +484,13 @@ EC void LoadPlayData(SaveBuffer * buf, s32 version)
         data_02196f20->unk_194 = buf->ReadWord();
     }
 
-    data_02196f20->unk_1a0 = buf->ReadByte();
+    data_02196f20->chapterLogCount = buf->ReadByte();
 
-    for (i = 0; i < data_02196f20->unk_1a0; i++)
+    for (i = 0; i < data_02196f20->chapterLogCount; i++)
     {
-        data_02196f20->GetLogEntry(i)->unk_00 = buf->ReadWord();
-        data_02196f20->GetLogEntry(i)->unk_04 = buf->ReadByte();
-        data_02196f20->GetLogEntry(i)->unk_06 = buf->ReadShort();
+        data_02196f20->GetChapterLogEntry(i)->unk_00 = buf->ReadWord();
+        data_02196f20->GetChapterLogEntry(i)->mapIndex = buf->ReadByte();
+        data_02196f20->GetChapterLogEntry(i)->unk_06 = buf->ReadShort();
     }
 
     return;
@@ -515,7 +515,7 @@ EC void SaveGlobalData(SaveBuffer * buf)
     buf->WriteByte(data_02196f1c->unk_09);
     buf->WriteByte(data_02196f1c->unk_0a);
     buf->WriteByte(data_02196f1c->unk_0b);
-    buf->WriteByte(data_02196f1c->unk_0c);
+    buf->WriteByte(data_02196f1c->roundCount);
     buf->WriteByte(data_02196f1c->unk_0d);
     data_02196f1c->unk_08 = 0;
     return;
@@ -545,7 +545,7 @@ EC void LoadGlobalData(SaveBuffer * buf, s32 version)
         data_02196f1c->unk_0b = buf->ReadByte();
     }
 
-    data_02196f1c->unk_0c = buf->ReadByte();
+    data_02196f1c->roundCount = buf->ReadByte();
     data_02196f1c->unk_0d = buf->ReadByte();
     SetSoundOutput(data_02196f1c->unk_0d);
     data_02196f1c->unk_08 = 0;
@@ -559,9 +559,9 @@ EC void SaveWirelessRecords(SaveBuffer * buf)
     data_02196f18->unk_000->SaveFlags(buf);
     buf->WriteWord(data_02196f18->unk_5f4);
     buf->WriteWord(data_02196f18->unk_5f8);
-    buf->WriteByte(data_02196f18->unk_5fc);
+    buf->WriteByte(data_02196f18->recordCount);
 
-    for (i = 0; i < 20; i++)
+    for (i = 0; i < WIRELESS_RECORD_COUNT; i++)
     {
         func_020a58b8(data_02196f18->GetRecord(i)->unk_00, buf->unk_04, sizeof(data_02196f18->GetRecord(i)->unk_00));
         buf->unk_04 += sizeof(data_02196f18->GetRecord(i)->unk_00);
@@ -592,9 +592,9 @@ EC void LoadWirelessRecords(SaveBuffer * buf, s32 version)
 
     data_02196f18->unk_5f4 = buf->ReadWord();
     data_02196f18->unk_5f8 = buf->ReadWord();
-    data_02196f18->unk_5fc = buf->ReadByte();
+    data_02196f18->recordCount = buf->ReadByte();
 
-    for (i = 0; i < 20; i++)
+    for (i = 0; i < WIRELESS_RECORD_COUNT; i++)
     {
         if (version >= 2)
         {

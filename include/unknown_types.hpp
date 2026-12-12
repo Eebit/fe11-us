@@ -66,7 +66,9 @@ struct UnkStruct_021974fc
     STRUCT_PAD(0x13, 0x1C);
 };
 
-struct UnkStruct_02196f18_004
+#define WIRELESS_RECORD_COUNT 20
+
+struct WirelessRecord
 {
     /* 00 */ char unk_00[0x24];
     /* 24 */ char unk_24[0x24];
@@ -79,15 +81,15 @@ struct UnkStruct_02196f18_004
 struct UnkStruct_02196f18
 {
     /* 000 */ FlagManager * unk_000;
-    /* 004 */ struct UnkStruct_02196f18_004 unk_004[20];
+    /* 004 */ struct WirelessRecord records[WIRELESS_RECORD_COUNT];
     /* 5F4 */ s32 unk_5f4;
     /* 5F8 */ s32 unk_5f8;
-    /* 5FC */ u8 unk_5fc;
+    /* 5FC */ u8 recordCount;
     /* 5FD */ STRUCT_PAD(0x5FD, 0x600);
 
-    inline struct UnkStruct_02196f18_004 * GetRecord(s32 i)
+    inline struct WirelessRecord * GetRecord(s32 i)
     {
-        return &this->unk_004[i];
+        return &this->records[i];
     }
 };
 
@@ -219,13 +221,15 @@ struct UnkStruct_02196f24
     /* 0C */ u8 enableTutorials;
     /* 0D */ u8 unk_0d;
     /* 0E */ u8 unk_0e;
-    /* 0F */ u8 unk_0f;
+    /* 0F */ u8 unk_0f; // loaded from save version 6 on, always saved as 0
 };
 
-struct UnkStruct_02196f20_000
+#define CHAPTER_LOG_COUNT 48
+
+struct ChapterLogEntry
 {
     /* 00 */ s32 unk_00;
-    /* 04 */ u8 unk_04;
+    /* 04 */ u8 mapIndex;
     /* 05 */ STRUCT_PAD(0x05, 0x06);
     /* 06 */ u16 unk_06;
 };
@@ -233,7 +237,7 @@ struct UnkStruct_02196f20_000
 class UnkStruct_02196f20
 {
 public:
-    /* 000 */ struct UnkStruct_02196f20_000 unk_000[48];
+    /* 000 */ struct ChapterLogEntry chapterLog[CHAPTER_LOG_COUNT];
     /* 180 */ FlagManager * flagMgr;
     /* 184 */ s32 unk_184;
     /* 188 */ u32 unk_188;
@@ -248,7 +252,7 @@ public:
     /* 19D */ u8 unk_19d;
     /* 19E */ u8 unk_19e;
     /* 19F */ s8 unk_19f;
-    /* 1A0 */ u8 unk_1a0;
+    /* 1A0 */ u8 chapterLogCount;
     /* 1A1 */ u8 unk_1a1;
     STRUCT_PAD(0x1A2, 0x1A4);
 
@@ -257,9 +261,9 @@ public:
         return this->difficulty;
     }
 
-    inline struct UnkStruct_02196f20_000 * GetLogEntry(s32 i)
+    inline struct ChapterLogEntry * GetChapterLogEntry(s32 i)
     {
-        return &this->unk_000[i];
+        return &this->chapterLog[i];
     }
 
     inline s32 GetDifficultyWeaponLevel(void);
@@ -269,12 +273,12 @@ struct UnkStruct_02196f1c
 {
     /* 00 */ FlagManager * flagMgr;
     /* 04 */ u32 unk_04;
-    /* 08 */ u8 unk_08;
+    /* 08 */ u8 unk_08; // 1 after a reset, 0 after a save or load
     /* 09 */ u8 unk_09;
     /* 0A */ u8 unk_0a;
     /* 0B */ u8 unk_0b;
-    /* 0C */ u8 unk_0c;
-    /* 0D */ u8 unk_0d;
+    /* 0C */ u8 roundCount;
+    /* 0D */ u8 unk_0d; // copy of UnkStruct_02196f24::soundChannels
     /* 0E */ STRUCT_PAD(0x0E, 0x10);
 };
 
