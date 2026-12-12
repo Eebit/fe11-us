@@ -1624,7 +1624,7 @@ EC BOOL func_02002038(void *, void *);
 
 void TargetSelectState::Confirm(void)
 {
-    s32 bVar1;
+    s32 targetId;
     s32 unitId;
     s32 x;
     s32 y;
@@ -1645,39 +1645,39 @@ void TargetSelectState::Confirm(void)
 
             if (this->xOrigin == this->GetX() && this->yOrigin == this->GetY())
             {
-                bVar1 = gMapStateManager->unk_04->pUnit->id;
+                targetId = gMapStateManager->unk_04->pUnit->id;
             }
             else
             {
                 unitId = gMapStateManager->unk_028[(this->GetX()) | ((this->GetY()) << 5)];
-                bVar1 = GetUnit(unitId)->id;
+                targetId = GetUnit(unitId)->id;
             }
 
             if (this->kind == TARGET_SELECT_KIND_0)
             {
-                func_ov000_021b0e34(this->xOrigin, this->yOrigin, ACTION_FIGHT, bVar1, this->unk_12a);
+                func_ov000_021b0e34(this->xOrigin, this->yOrigin, ACTION_FIGHT, targetId, this->unk_12a);
             }
             else if (this->kind == TARGET_SELECT_KIND_1)
             {
-                func_ov000_021b0e34(this->xOrigin, this->yOrigin, ACTION_STAFF, bVar1, this->unk_12a);
+                func_ov000_021b0e34(this->xOrigin, this->yOrigin, ACTION_STAFF, targetId, this->unk_12a);
             }
             else
             {
                 if ((this->unk_000[this->selected][0] & 0x80) != 0)
                 {
                     this->_021b4358();
-                    PlayerPhase_GotoLabel(20, bVar1, 0);
+                    PlayerPhase_GotoLabel(20, targetId, 0);
                     func_ov000_021d6dfc(0);
                     break;
                 }
 
                 if (this->unk_000[this->selected][1] & 0x80)
                 {
-                    func_ov000_021b0e34(this->xOrigin, this->yOrigin, ACTION_STAFF, bVar1, this->unk_12a);
+                    func_ov000_021b0e34(this->xOrigin, this->yOrigin, ACTION_STAFF, targetId, this->unk_12a);
                 }
                 else
                 {
-                    func_ov000_021b0e34(this->xOrigin, this->yOrigin, ACTION_FIGHT, bVar1, this->unk_12a);
+                    func_ov000_021b0e34(this->xOrigin, this->yOrigin, ACTION_FIGHT, targetId, this->unk_12a);
                 }
             }
 

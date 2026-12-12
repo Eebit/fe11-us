@@ -277,10 +277,10 @@ EC void func_02040094(SaveBuffer * save, u32 faction)
     struct Unit * unit;
     int count;
     s32 i;
-    s32 bVar7;
+    s32 nextId;
 
     i = 0;
-    bVar7 = 1;
+    nextId = 1;
 
     for (i = 0; i < 6; i++)
     {
@@ -303,8 +303,8 @@ EC void func_02040094(SaveBuffer * save, u32 faction)
 
         for (unit = force->head; unit != NULL; unit = unit->next)
         {
-            unit->id = bVar7;
-            bVar7++;
+            unit->id = nextId;
+            nextId++;
         }
     }
 

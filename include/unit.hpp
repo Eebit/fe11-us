@@ -307,7 +307,7 @@ public:
     /* 4C */ Force * force;
     s8 unk_50[8];
     s16 unk_58[8];
-    u8 id;
+    /* 68 */ u8 id;
     u8 unk_69;
     /* 6A */ u8 level;
     /* 6B */ u8 exp;
