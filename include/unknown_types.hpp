@@ -84,6 +84,11 @@ struct UnkStruct_02196f18
     /* 5F8 */ s32 unk_5f8;
     /* 5FC */ u8 unk_5fc;
     /* 5FD */ STRUCT_PAD(0x5FD, 0x600);
+
+    inline struct UnkStruct_02196f18_004 * GetRecord(s32 i)
+    {
+        return &this->unk_004[i];
+    }
 };
 
 struct UnkStruct_020e3ca0
@@ -137,7 +142,10 @@ public:
     /* 10 */ u8 cardsAllowed;
     /* 11 */ u8 unk_11;
     /* 12 */ u8 unk_12;
-    /* 13 */ STRUCT_PAD(0x13, 0x17);
+    /* 13 */ u8 unk_13;
+    /* 14 */ u8 unk_14;
+    /* 15 */ u8 unk_15;
+    /* 16 */ STRUCT_PAD(0x16, 0x17);
     /* 17 */ u8 unk_17;
 
     WirelessSettings()
@@ -247,6 +255,11 @@ public:
     inline s32 GetDifficulty(void)
     {
         return this->difficulty;
+    }
+
+    inline struct UnkStruct_02196f20_000 * GetLogEntry(s32 i)
+    {
+        return &this->unk_000[i];
     }
 
     inline s32 GetDifficultyWeaponLevel(void);

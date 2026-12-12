@@ -31,7 +31,7 @@ EC void func_0202511c(void);
 EC void func_0202518c(void);
 EC void func_020251cc(BOOL);
 EC void func_02025254(BOOL);
-EC void func_02025268(u8);
+EC void func_02025268(s32);
 EC void func_02025290(void);
 EC BOOL func_020252fc(void);
 EC void func_02025344(void);

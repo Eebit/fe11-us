@@ -5,7 +5,12 @@
 
 #include "unknown_types.hpp"
 
+#include "database.hpp"
+#include "hardware.hpp"
+#include "map.hpp"
 #include "options.hpp"
+#include "save.hpp"
+#include "sound_manager.hpp"
 #include "state_manager.hpp"
 
 UnkStruct_02196f20 * data_02196f20;
@@ -13,3 +18,613 @@ UnkStruct_02196f1c * data_02196f1c;
 UnkStruct_02196f18 * data_02196f18;
 UnkStruct_02196f24 * data_02196f24;
 
+EC void func_02024c74(void)
+{
+    func_02024c80();
+    return;
+}
+
+EC void func_02024c80(void)
+{
+    data_02196f24->gameSpeed = 1;
+    data_02196f24->messageSpeed = MESSAGE_SPEED_NORMAL;
+    data_02196f24->autoCursorEnabled = TRUE;
+    data_02196f24->unk_03 = 1;
+    data_02196f24->controlSettings = CONTROL_SETTINGS_AUTO;
+    data_02196f24->unk_05 = 0;
+    data_02196f24->animations = 1;
+    data_02196f24->enableBgm = TRUE;
+    data_02196f24->enableSoundEffects = TRUE;
+    data_02196f24->gridThickness = 0;
+    data_02196f24->mapBrightness = 0;
+    data_02196f24->soundChannels = SOUND_OUTPUT_STEREO;
+    func_02025290();
+    data_02196f24->enableTutorials = TRUE;
+    data_02196f24->unk_0d = 1;
+    data_02196f24->unk_0e = 1;
+    data_02196f24->unk_0f = 0;
+    return;
+}
+
+EC void func_02024d28(void)
+{
+    data_02196f20->flagMgr = new FlagManager(64);
+    func_02024d8c();
+    return;
+}
+
+EC void func_02024d8c(void)
+{
+    s32 i;
+
+    data_02196f20->flagMgr->func_020492a0();
+    data_02196f20->unk_184 = 0;
+    data_02196f20->unk_188 = 0;
+    data_02196f20->unk_18c = gElapsedFrames;
+    data_02196f20->unk_190 = 0;
+    data_02196f20->difficulty = 0;
+    data_02196f20->unk_19a = 0;
+    data_02196f20->unk_19b = 1;
+    data_02196f20->unk_19c = -1;
+    data_02196f20->unk_19d = 0;
+    data_02196f20->unk_19e = 0;
+    data_02196f20->unk_19f = -1;
+    data_02196f20->unk_194 = Random_GetState();
+    data_02196f20->unk_1a0 = 0;
+
+    for (i = 0; i < 48; i++)
+    {
+        data_02196f20->GetLogEntry(i)->unk_04 = 0;
+        data_02196f20->GetLogEntry(i)->unk_06 = 0;
+        data_02196f20->GetLogEntry(i)->unk_00 = 0;
+    }
+
+    return;
+}
+
+EC void func_02024e70(void)
+{
+    data_02196f1c->flagMgr = new FlagManager(256);
+    func_02024ed4();
+    return;
+}
+
+EC void func_02024ed4(void)
+{
+    data_02196f1c->flagMgr->func_020492a0();
+    data_02196f1c->unk_08 = 1;
+    data_02196f1c->unk_04 = 0;
+    data_02196f1c->unk_09 = 0;
+    data_02196f1c->unk_0a = 0;
+    data_02196f1c->unk_0b = 1;
+    data_02196f1c->unk_0c = 0;
+    data_02196f1c->unk_0d = 0;
+    return;
+}
+
+EC void func_02024f34(void)
+{
+    data_02196f18->unk_000 = new FlagManager(32);
+    func_02024f98();
+    return;
+}
+
+EC void func_02024f98(void)
+{
+    s32 i;
+
+    data_02196f18->unk_000->func_020492a0();
+    data_02196f18->unk_5f4 = 0;
+    data_02196f18->unk_5f8 = 0;
+    data_02196f18->unk_5fc = 0;
+
+    for (i = 0; i < 20; i++)
+    {
+        func_020a5824(data_02196f18->GetRecord(i)->unk_00, 0, sizeof(data_02196f18->GetRecord(i)->unk_00));
+        func_020a5824(data_02196f18->GetRecord(i)->unk_24, 0, sizeof(data_02196f18->GetRecord(i)->unk_24));
+        data_02196f18->GetRecord(i)->unk_48 = 0;
+        data_02196f18->GetRecord(i)->unk_49 = 0;
+        data_02196f18->GetRecord(i)->unk_4a = 0;
+        data_02196f18->GetRecord(i)->unk_4b = 0;
+    }
+
+    return;
+}
+
+EC s32 func_02025060(void)
+{
+    s32 i;
+    u32 mask;
+
+    mask = 0;
+
+    while (func_0201f690())
+    {
+        OS_WaitIrq(1, 1);
+    }
+
+    if (!func_0201f680())
+    {
+        return 0;
+    }
+
+    for (i = 0; i < 25; i++)
+    {
+        if (func_0201f760(i) && func_0201f794(i))
+        {
+            mask |= 1 << func_0201f6dc(i)->unk_10;
+        }
+    }
+
+    for (i = 0; i < 32; i++)
+    {
+        if (!(mask & (1 << i)) && !(data_02196f1c->unk_04 & (1 << i)))
+        {
+            return i;
+        }
+    }
+
+    return i;
+}
+
+EC void func_0202511c(void)
+{
+    s32 count;
+
+    count = data_02196f20->unk_1a0;
+
+    if (count >= 48)
+    {
+        return;
+    }
+
+    data_02196f20->unk_000[count].unk_00 = data_02196f20->unk_184 - data_02196f20->unk_188;
+    data_02196f20->unk_000[count].unk_04 = GetMapDBIndex(data_02196f0c->pCurrentMap);
+    data_02196f20->unk_000[count].unk_06 = data_02196f20->unk_1a1;
+    data_02196f20->unk_1a0 = count + 1;
+    return;
+}
+
+EC void func_0202518c(void)
+{
+    if (data_02196f1c->unk_04 & data_02196f20->unk_198)
+    {
+        return;
+    }
+
+    data_02196f1c->unk_04 |= data_02196f20->unk_198;
+
+    if (static_cast<s32>(data_02196f1c->unk_0c) < 99)
+    {
+        data_02196f1c->unk_0c++;
+    }
+
+    return;
+}
+
+EC void func_020251cc(BOOL on)
+{
+    s32 bgmId;
+
+    data_02196f24->enableBgm = on;
+
+    if (on)
+    {
+        bgmId = GetMapBgmId(data_ov000_021e3324->phase);
+
+        if (bgmId != -1)
+        {
+            gSoundManager->unk_a4->vfunc_30(bgmId, 0, 0);
+        }
+    }
+    else
+    {
+        gSoundManager->unk_a4->vfunc_38(0x20);
+    }
+
+    return;
+}
+
+EC void func_02025254(BOOL on)
+{
+    data_02196f24->enableSoundEffects = on;
+    return;
+}
+
+EC void func_02025268(s32 output)
+{
+    data_02196f24->soundChannels = output;
+    data_02196f1c->unk_0d = output;
+    func_02025290();
+    return;
+}
+
+EC void func_02025290(void)
+{
+    switch (data_02196f24->soundChannels)
+    {
+        case SOUND_OUTPUT_STEREO:
+            func_0201631c(0);
+            func_020980b0(0);
+            break;
+
+        case SOUND_OUTPUT_MONO:
+            func_0201631c(0);
+            func_020980b0(1);
+            break;
+
+        case SOUND_OUTPUT_SURROUND:
+            func_0201631c(1);
+            func_020980b0(0);
+            break;
+    }
+
+    return;
+}
+
+EC BOOL func_020252fc(void)
+{
+    if (data_02196f24->gameSpeed == 2)
+    {
+        return TRUE;
+    }
+
+    if ((gKeySt->held & KEY_BUTTON_A) && data_02196f24->gameSpeed == 1)
+    {
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
+EC void func_02025344(void)
+{
+    s32 i;
+    s32 count;
+    s32 next;
+    char * name;
+
+    if (!gWirelessSettings->CheckUnk00())
+    {
+        return;
+    }
+
+    count = data_02196f18->unk_5fc;
+
+    if (data_02196f18->unk_5f4 < 9999)
+    {
+        data_02196f18->unk_5f4++;
+    }
+
+    if (gWirelessSettings->_02022b50())
+    {
+        if (data_02196f18->unk_5f8 < 9999)
+        {
+            data_02196f18->unk_5f8++;
+        }
+    }
+
+    if (count >= 20)
+    {
+        for (i = 0; i < 19; i++)
+        {
+            next = i + 1;
+            func_020b6d18(
+                data_02196f18->GetRecord(i)->unk_00, data_02196f18->GetRecord(next)->unk_00,
+                sizeof(data_02196f18->GetRecord(i)->unk_00));
+            func_020b6d18(
+                data_02196f18->GetRecord(i)->unk_24, data_02196f18->GetRecord(next)->unk_24,
+                sizeof(data_02196f18->GetRecord(i)->unk_24));
+            data_02196f18->GetRecord(i)->unk_48 = data_02196f18->GetRecord(next)->unk_48;
+            data_02196f18->GetRecord(i)->unk_49 = data_02196f18->GetRecord(next)->unk_49;
+            data_02196f18->GetRecord(i)->unk_4a = data_02196f18->GetRecord(next)->unk_4a;
+            data_02196f18->GetRecord(i)->unk_4b = data_02196f18->GetRecord(next)->unk_4b;
+        }
+
+        count--;
+    }
+
+    name = func_02021410(gWirelessSettings->unk_06)->unk_730;
+    func_020b6d18(data_02196f18->GetRecord(count)->unk_00, name, sizeof(data_02196f18->GetRecord(count)->unk_00));
+    name = func_02021410((gWirelessSettings->unk_06 + 1) & 1)->unk_730;
+    func_020b6d18(data_02196f18->GetRecord(count)->unk_24, name, sizeof(data_02196f18->GetRecord(count)->unk_24));
+    data_02196f18->GetRecord(count)->unk_48 = gWirelessSettings->unk_13;
+    data_02196f18->GetRecord(count)->unk_49 = gWirelessSettings->unk_14;
+    data_02196f18->GetRecord(count)->unk_4a = gWirelessSettings->unk_15;
+    data_02196f18->GetRecord(count)->unk_4b = gWirelessSettings->_02022b50() ? 1 : 2;
+    data_02196f18->unk_5fc = count + 1;
+    return;
+}
+
+EC void func_02025588(struct UnkStruct_Func_02025588 * header, BOOL withTurn)
+{
+    header->unk_00 = 0;
+    header->unk_04 = data_02196f20->unk_184;
+    header->unk_08 = data_02196f20->unk_198;
+    header->unk_09 = GetMapDBIndex(data_02196f0c->pCurrentMap);
+
+    if (withTurn)
+    {
+        header->unk_0a = data_ov000_021e3324->turn;
+    }
+
+    header->unk_0c = data_02196f20->difficulty;
+    header->unk_0d = (data_02196f0c->state & GAME_STATE_UNK_4) != 0;
+    header->unk_0e = (data_02196f0c->state & GAME_STATE_UNK_21) != 0;
+    return;
+}
+
+/* NONMATCHING */
+EC void func_0202563c(SaveBuffer * buf)
+{
+    buf->WriteByte(data_02196f24->gameSpeed);
+    buf->WriteByte(data_02196f24->messageSpeed);
+    buf->WriteByte(data_02196f24->autoCursorEnabled);
+    buf->WriteByte(data_02196f24->unk_03);
+    buf->WriteByte(data_02196f24->controlSettings);
+    buf->WriteByte(data_02196f24->unk_05);
+    buf->WriteByte(data_02196f24->animations);
+    buf->WriteByte(data_02196f24->enableBgm);
+    buf->WriteByte(data_02196f24->enableSoundEffects);
+    buf->WriteByte(data_02196f24->gridThickness);
+    buf->WriteByte(data_02196f24->mapBrightness);
+    buf->WriteByte(data_02196f24->soundChannels);
+    buf->WriteByte(data_02196f24->enableTutorials);
+    buf->WriteByte(data_02196f24->unk_0d);
+    buf->WriteByte(data_02196f24->unk_0e);
+    buf->WriteByte(0);
+    return;
+}
+
+/* NONMATCHING */
+EC void func_020257c8(SaveBuffer * buf, s32 version)
+{
+    data_02196f24->gameSpeed = buf->ReadByte();
+    data_02196f24->messageSpeed = buf->ReadByte();
+    data_02196f24->autoCursorEnabled = buf->ReadByte();
+    data_02196f24->unk_03 = buf->ReadByte();
+    data_02196f24->controlSettings = buf->ReadByte();
+    data_02196f24->unk_05 = buf->ReadByte();
+    data_02196f24->animations = buf->ReadByte();
+    data_02196f24->enableBgm = buf->ReadByte();
+    data_02196f24->enableSoundEffects = buf->ReadByte();
+    data_02196f24->gridThickness = buf->ReadByte();
+    data_02196f24->mapBrightness = buf->ReadByte();
+    data_02196f24->soundChannels = buf->ReadByte();
+    func_02025268(data_02196f24->soundChannels);
+    data_02196f24->enableTutorials = buf->ReadByte();
+
+    if (version >= 3)
+    {
+        data_02196f24->unk_0d = buf->ReadByte();
+        data_02196f24->unk_0e = buf->ReadByte();
+    }
+
+    if (version >= 6)
+    {
+        data_02196f24->unk_0f = buf->ReadByte();
+    }
+
+    return;
+}
+
+/* NONMATCHING */
+EC void func_02025968(SaveBuffer * buf)
+{
+    s32 i;
+
+    data_02196f20->flagMgr->SaveFlags(buf);
+    buf->WriteWord(data_02196f20->unk_184);
+    buf->WriteWord(data_02196f20->unk_188);
+    buf->WriteWord(data_02196f20->unk_190);
+    buf->WriteByte(data_02196f20->unk_198);
+    buf->WriteByte(data_02196f20->difficulty);
+    buf->WriteByte(data_02196f20->unk_19a);
+    buf->WriteByte(data_02196f20->unk_19b);
+    buf->WriteByte(data_02196f20->unk_19c);
+    buf->WriteByte(data_02196f20->unk_19d);
+    buf->WriteByte(data_02196f20->unk_19e);
+    buf->WriteByte(data_02196f20->unk_19f);
+    buf->WriteWord(data_02196f20->unk_194);
+    buf->WriteByte(data_02196f20->unk_1a0);
+
+    for (i = 0; i < data_02196f20->unk_1a0; i++)
+    {
+        buf->WriteWord(data_02196f20->GetLogEntry(i)->unk_00);
+        buf->WriteByte(data_02196f20->GetLogEntry(i)->unk_04);
+        buf->WriteShort(data_02196f20->GetLogEntry(i)->unk_06);
+    }
+
+    return;
+}
+
+/* NONMATCHING */
+EC void func_02025ce8(SaveBuffer * buf, s32 version)
+{
+    s32 i;
+
+    if (version >= 5)
+    {
+        data_02196f20->flagMgr->LoadFlags(buf);
+    }
+    else if (version >= 4)
+    {
+        data_02196f20->flagMgr->LoadFlags(buf, 64);
+    }
+    else
+    {
+        buf->unk_04 += 24;
+    }
+
+    data_02196f20->unk_184 = buf->ReadWord();
+    data_02196f20->unk_188 = buf->ReadWord();
+    data_02196f20->unk_18c = gElapsedFrames;
+    data_02196f20->unk_190 = buf->ReadWord();
+    data_02196f20->unk_198 = buf->ReadByte();
+
+    if (version >= 7)
+    {
+        data_02196f20->difficulty = buf->ReadByte();
+    }
+
+    data_02196f20->unk_19a = buf->ReadByte();
+    data_02196f20->unk_19b = buf->ReadByte();
+
+    if (version >= 1)
+    {
+        data_02196f20->unk_19c = buf->ReadByte();
+    }
+
+    data_02196f20->unk_19d = buf->ReadByte();
+    data_02196f20->unk_19e = buf->ReadByte();
+
+    if (version >= 2)
+    {
+        data_02196f20->unk_19f = buf->ReadByte();
+        data_02196f20->unk_194 = buf->ReadWord();
+    }
+
+    data_02196f20->unk_1a0 = buf->ReadByte();
+
+    for (i = 0; i < data_02196f20->unk_1a0; i++)
+    {
+        data_02196f20->GetLogEntry(i)->unk_00 = buf->ReadWord();
+        data_02196f20->GetLogEntry(i)->unk_04 = buf->ReadByte();
+        data_02196f20->GetLogEntry(i)->unk_06 = buf->ReadShort();
+    }
+
+    return;
+}
+
+EC void func_02026074(SaveBuffer * buf)
+{
+    buf->WriteByte(data_02196f1c->unk_09);
+    return;
+}
+
+EC void func_0202609c(SaveBuffer * buf)
+{
+    data_02196f1c->unk_09 = buf->ReadByte();
+    return;
+}
+
+EC void func_020260bc(SaveBuffer * buf)
+{
+    data_02196f1c->flagMgr->SaveFlags(buf);
+    buf->WriteWord(data_02196f1c->unk_04);
+    buf->WriteByte(data_02196f1c->unk_09);
+    buf->WriteByte(data_02196f1c->unk_0a);
+    buf->WriteByte(data_02196f1c->unk_0b);
+    buf->WriteByte(data_02196f1c->unk_0c);
+    buf->WriteByte(data_02196f1c->unk_0d);
+    data_02196f1c->unk_08 = 0;
+    return;
+}
+
+EC void func_020261d0(SaveBuffer * buf, s32 version)
+{
+    if (version >= 2)
+    {
+        data_02196f1c->flagMgr->LoadFlags(buf);
+    }
+    else if (version >= 1)
+    {
+        data_02196f1c->flagMgr->LoadFlags(buf, 192);
+    }
+    else
+    {
+        buf->unk_04 += 4;
+    }
+
+    data_02196f1c->unk_04 = buf->ReadWord();
+    data_02196f1c->unk_09 = buf->ReadByte();
+
+    if (version >= 3)
+    {
+        data_02196f1c->unk_0a = buf->ReadByte();
+        data_02196f1c->unk_0b = buf->ReadByte();
+    }
+
+    data_02196f1c->unk_0c = buf->ReadByte();
+    data_02196f1c->unk_0d = buf->ReadByte();
+    func_02025268(data_02196f1c->unk_0d);
+    data_02196f1c->unk_08 = 0;
+    return;
+}
+
+EC void func_0202631c(SaveBuffer * buf)
+{
+    s32 i;
+
+    data_02196f18->unk_000->SaveFlags(buf);
+    buf->WriteWord(data_02196f18->unk_5f4);
+    buf->WriteWord(data_02196f18->unk_5f8);
+    buf->WriteByte(data_02196f18->unk_5fc);
+
+    for (i = 0; i < 20; i++)
+    {
+        func_020a58b8(data_02196f18->GetRecord(i)->unk_00, buf->unk_04, sizeof(data_02196f18->GetRecord(i)->unk_00));
+        buf->unk_04 += sizeof(data_02196f18->GetRecord(i)->unk_00);
+        func_020a58b8(data_02196f18->GetRecord(i)->unk_24, buf->unk_04, sizeof(data_02196f18->GetRecord(i)->unk_24));
+        buf->unk_04 += sizeof(data_02196f18->GetRecord(i)->unk_24);
+        buf->WriteByte(data_02196f18->GetRecord(i)->unk_48);
+        buf->WriteByte(data_02196f18->GetRecord(i)->unk_49);
+        buf->WriteByte(data_02196f18->GetRecord(i)->unk_4a);
+        buf->WriteByte(data_02196f18->GetRecord(i)->unk_4b);
+    }
+
+    return;
+}
+
+/* NONMATCHING */
+EC void func_02026500(SaveBuffer * buf, s32 version)
+{
+    s32 i;
+
+    if (version >= 1)
+    {
+        data_02196f18->unk_000->LoadFlags(buf);
+    }
+    else
+    {
+        data_02196f18->unk_000->LoadFlags(buf, 32);
+    }
+
+    data_02196f18->unk_5f4 = buf->ReadWord();
+    data_02196f18->unk_5f8 = buf->ReadWord();
+    data_02196f18->unk_5fc = buf->ReadByte();
+
+    for (i = 0; i < 20; i++)
+    {
+        if (version >= 2)
+        {
+            func_020a58b8(
+                buf->unk_04, data_02196f18->GetRecord(i)->unk_00, sizeof(data_02196f18->GetRecord(i)->unk_00));
+            buf->unk_04 += sizeof(data_02196f18->GetRecord(i)->unk_00);
+        }
+        else
+        {
+            func_020a58b8(buf->unk_04, data_02196f18->GetRecord(i)->unk_00, 20);
+            buf->unk_04 += 20;
+        }
+
+        if (version >= 2)
+        {
+            func_020a58b8(
+                buf->unk_04, data_02196f18->GetRecord(i)->unk_24, sizeof(data_02196f18->GetRecord(i)->unk_24));
+            buf->unk_04 += sizeof(data_02196f18->GetRecord(i)->unk_24);
+        }
+        else
+        {
+            func_020a58b8(buf->unk_04, data_02196f18->GetRecord(i)->unk_24, 20);
+            buf->unk_04 += 20;
+        }
+
+        data_02196f18->GetRecord(i)->unk_48 = buf->ReadByte();
+        data_02196f18->GetRecord(i)->unk_49 = buf->ReadByte();
+        data_02196f18->GetRecord(i)->unk_4a = buf->ReadByte();
+        data_02196f18->GetRecord(i)->unk_4b = buf->ReadByte();
+    }
+
+    return;
+}
