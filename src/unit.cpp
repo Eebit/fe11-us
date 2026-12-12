@@ -1,15 +1,376 @@
 #include "global.h"
 
+#include "unknown_data.h"
 #include "unknown_funcs.h"
+#include "unknown_types.hpp"
 
 #include "database.hpp"
+#include "disposition.hpp"
 #include "item.hpp"
 #include "map.hpp"
 #include "save.hpp"
 
 #include "unit.hpp"
 
+#include "constants/difficulties.h"
+
 EC void func_0203df78(struct Unit_unk_30 *);
+
+char * gSwordUpgradeLut[] = { "IID_IRONSWORD", "IID_STEELSWORD", "IID_SILVERSWORD", "IID_BRAVESWORD" };
+char * gLanceUpgradeLut[] = { "IID_IRONLANCE", "IID_STEELLANCE", "IID_SILVERLANCE", "IID_BRAVELANCE" };
+char * gAxeUpgradeLut[] = { "IID_IRONAXE", "IID_STEELAXE", "IID_SILVERAXE", "IID_BRAVEAXE" };
+char * gBowUpgradeLut[] = { "IID_IRONBOW", "IID_STEELBOW", "IID_SILVERBOW", "IID_BRAVEBOW" };
+char * gMagicUpgradeLut[] = { "IID_FIRE", "IID_ELFIRE", "IID_BOLGANONE", "IID_THORON" };
+
+// The scrapped "Order" commands' names, then helps: https://tcrf.net/Fire_Emblem:_Shadow_Dragon#Order_Function
+char * gOrderCommandMsgKeys[] = {
+    "MCM_待機",  "MCM_攻撃",  "MCM_護衛",  "MCM_追従",  "MCM_回避",
+    "MCMH_待機", "MCMH_攻撃", "MCMH_護衛", "MCMH_追従", "MCMH_回避",
+};
+
+char ** gWeaponUpgradeLut[] = {
+    gSwordUpgradeLut, gLanceUpgradeLut, gAxeUpgradeLut, gBowUpgradeLut, gMagicUpgradeLut, NULL, NULL, NULL, NULL,
+};
+
+inline s32 UnkStruct_02196f20::GetDifficultyWeaponLevel(void)
+{
+    s32 difficulty;
+    s32 wlvl;
+
+    difficulty = this->difficulty;
+
+    if (difficulty >= DIFFICULTY_MERCILESS)
+    {
+        wlvl = gFE11Database->pWeaponLevel[0];
+    }
+    else if (difficulty >= DIFFICULTY_SAVAGE)
+    {
+        wlvl = gFE11Database->pWeaponLevel[1];
+    }
+    else
+    {
+        wlvl = difficulty >= DIFFICULTY_HARD ? gFE11Database->pWeaponLevel[2] : 0;
+    }
+
+    return wlvl;
+}
+
+void Unit::Init(s32 id)
+{
+    this->unk_68 = id;
+    this->prev = NULL;
+    this->next = NULL;
+
+    this->Init();
+
+    return;
+}
+
+void Unit::InitFromSpawn(Spawn * spawn)
+{
+    s32 slot;
+    s32 i;
+    s32 j;
+    s32 levels;
+    s32 growth;
+    s32 tier;
+    s32 val;
+    s32 wlvl;
+    s32 seq;
+    ItemData * item;
+    s8 * bonuses;
+    Item * it;
+    struct SupportData support;
+    s32 idx;
+
+    this->SetPos(spawn->xLoad, spawn->yLoad);
+    this->belong = spawn->belong;
+    this->pPersonData = gFE11Database->pPerson + spawn->pid;
+    this->pJobData = gFE11Database->pJob + spawn->jid;
+
+    bonuses = spawn->unk_1c;
+
+    for (i = 0; i < UNIT_STAT_COUNT; i++)
+    {
+        this->unk_50[i] = bonuses[i];
+    }
+
+    for (i = 0; i < UNIT_STAT_COUNT; i++)
+    {
+        this->unk_58[i] = 0;
+    }
+
+    for (slot = 0; slot < UNIT_ITEM_COUNT; slot++)
+    {
+        idx = slot * 2;
+        it = &this->items[slot];
+        this->InitItemFromSpawn(it, spawn, idx);
+    }
+
+    this->state1 |= spawn->attributes;
+    this->unk_00 |= spawn->unk_26;
+    this->unk_04 = spawn->unk_4c;
+    this->unk_08 = spawn->unk_49;
+    this->unk_0a = spawn->unk_4a;
+    this->unk_07 = spawn->unk_48;
+    this->unk_06 = spawn->unk_4d;
+
+    for (i = 0; i < 4; i++)
+    {
+        this->unk_0c[i] = func_02002180(spawn->unk_28[i])->unk_04;
+        seq = spawn->unk_38[i];
+
+        for (j = 0; j < 4; j++)
+        {
+            seq = func_0200218c(&this->unk_10[i * 4 + j], seq);
+        }
+    }
+
+    for (i = 0; i < UNIT_SUPPORT_COUNT; i++)
+    {
+        support = this->pPersonData->supports[i];
+        this->unk_8a[i] = support.startingPoints;
+    }
+
+    if (spawn->flags & (SPAWN_FLAG_UNK_4 | SPAWN_FLAG_UNK_8))
+    {
+        for (i = 0; i < UNIT_STAT_COUNT; i++)
+        {
+            levels = 0;
+
+            if (spawn->flags & SPAWN_FLAG_UNK_4)
+            {
+                levels += spawn->startingLevel - this->level;
+            }
+
+            if ((spawn->flags & (SPAWN_FLAG_UNK_4 | SPAWN_FLAG_UNK_8)) && i != UNIT_STAT_DEF && i != UNIT_STAT_RES)
+            {
+                if (data_02196f0c->pCurrentMap != NULL)
+                {
+                    levels += data_02196f20->difficulty * data_02196f0c->pCurrentMap->unk_1c;
+                }
+                else
+                {
+                    levels += data_02196f20->difficulty * 3;
+                }
+            }
+
+            growth = 0;
+            growth += this->pPersonData->growths[i];
+            growth += this->pJobData->unk_18[i];
+
+            if (growth <= 0)
+            {
+                growth = 0;
+            }
+
+            this->AddGrowthPoints(i, growth * levels);
+
+            if (this->_0203dbc0() < IntSys_Mod(this->unk_58[i], 100))
+            {
+                this->unk_50[i]++;
+            }
+        }
+
+        wlvl = data_02196f20->GetDifficultyWeaponLevel();
+
+        if (wlvl != 0)
+        {
+            for (i = 0; i < UNIT_WEAPON_LEVEL_COUNT; i++)
+            {
+                this->RaiseWeaponLevel(i, wlvl);
+            }
+        }
+
+        tier = data_02196f0c->pCurrentMap->unk_1d;
+
+        if (data_02196f20->GetDifficulty() < DIFFICULTY_SAVAGE)
+        {
+            tier = 0;
+        }
+        else if (data_02196f20->GetDifficulty() < DIFFICULTY_MERCILESS)
+        {
+            tier--;
+        }
+
+        if (tier < 0)
+        {
+            tier = 0;
+        }
+
+        if (tier > 4)
+        {
+            tier = 4;
+        }
+
+        for (i = 0; i < UNIT_ITEM_COUNT; i++)
+        {
+            it = &this->items[i];
+
+            if (it->IsEmpty())
+            {
+                continue;
+            }
+
+            item = it->GetData();
+
+            if (item->unk_3a == 0x7f)
+            {
+                continue;
+            }
+
+            if (it->flags & ITEM_FLAG_DROPPABLE)
+            {
+                if (i != 0)
+                {
+                    continue;
+                }
+
+                if (!this->CanEquip(item, TRUE))
+                {
+                    continue;
+                }
+            }
+
+            if (item->unk_3a == 0x7e)
+            {
+                if (item->attributes & IA_UNK_62)
+                {
+                    continue;
+                }
+
+                if (tier < 2)
+                {
+                    continue;
+                }
+
+                if (data_02196f20->GetDifficulty() < DIFFICULTY_FIENDISH && tier < 3)
+                {
+                    continue;
+                }
+
+                if (it->flags & ITEM_FLAG_DROPPABLE)
+                {
+                    this->AddItem(item, ITEM_FLAG_DROPPABLE);
+                    it->flags &= ~ITEM_FLAG_DROPPABLE;
+                }
+
+                val = 1;
+
+                if (tier >= 4)
+                {
+                    val = 2;
+                }
+
+                it->id = func_02041294(GetItemDBIndex(item), func_0203802c(item), val * 4, 20, 0, 0, 1, 1);
+            }
+            else if (tier > item->unk_3a)
+            {
+                val = item->type;
+
+                if (gWeaponUpgradeLut[val] == NULL)
+                {
+                    continue;
+                }
+
+                if (it->flags & ITEM_FLAG_DROPPABLE)
+                {
+                    this->AddItem(item, ITEM_FLAG_DROPPABLE);
+                    it->flags &= ~ITEM_FLAG_DROPPABLE;
+                }
+
+                item = it->Upgrade(val, tier);
+
+                if (val < ITYPE_DRAGONSTONE)
+                {
+                    this->RaiseWeaponLevelTo(val, item);
+                }
+
+                if (tier >= 4)
+                {
+                    it->id = func_02041294(GetItemDBIndex(item), func_0203802c(item), 4, 20, 0, 0, 1, 1);
+                }
+            }
+        }
+    }
+
+    this->level = spawn->unk_09;
+    this->EquipItem(-1);
+
+    this->hp = this->GetMaxHp();
+    this->state2 |= US_UNK_8;
+    this->unk_95 = 0xff;
+
+    return;
+}
+
+void Unit::InitFromPersonJob(struct PersonData * person, JobData * job, s32 level)
+{
+    s32 j;
+    s32 i;
+    s32 levels;
+    s32 growth;
+    s32 wlvl;
+
+    this->pPersonData = person;
+    this->pJobData = job;
+
+    for (i = 0; i < UNIT_STAT_COUNT; i++)
+    {
+        levels = level - 1;
+
+        if (i != UNIT_STAT_DEF && i != UNIT_STAT_RES)
+        {
+            levels += data_02196f20->difficulty * 3;
+        }
+
+        growth = 0;
+        growth += this->pPersonData->growths[i];
+        growth += this->pJobData->unk_18[i];
+
+        if (growth <= 0)
+        {
+            growth = 0;
+        }
+
+        this->AddGrowthPoints(i, growth * levels);
+
+        if (this->_0203dbc0() < IntSys_Mod(this->unk_58[i], 100))
+        {
+            this->unk_50[i]++;
+        }
+    }
+
+    wlvl = data_02196f20->GetDifficultyWeaponLevel();
+
+    if (wlvl != 0)
+    {
+        for (j = 0; j < UNIT_WEAPON_LEVEL_COUNT; j++)
+        {
+            this->RaiseWeaponLevel(j, wlvl);
+        }
+    }
+
+    this->level = level;
+
+    this->hp = this->GetMaxHp();
+    this->state2 |= US_UNK_8;
+    this->unk_95 = 0xff;
+
+    return;
+}
+
+void Unit::InitFromPersonJob(struct PersonData * person, JobData * job)
+{
+    this->pPersonData = person;
+    this->pJobData = job;
+
+    this->hp = this->GetMaxHp();
+    this->state2 |= US_UNK_8;
+    this->unk_95 = 0xff;
+
+    return;
+}
 
 void Unit::Init(void)
 {
@@ -43,12 +404,12 @@ void Unit::Init(void)
         this->items[j].Clear();
     }
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < UNIT_WEAPON_LEVEL_COUNT; i++)
     {
         this->unk_84[i] = 0;
     }
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < UNIT_SUPPORT_COUNT; i++)
     {
         this->unk_8a[i] = 0;
     }
@@ -110,12 +471,12 @@ Unit * Unit::Copy(Unit * src)
         this->items[j] = &src->items[j];
     }
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < UNIT_WEAPON_LEVEL_COUNT; i++)
     {
         this->unk_84[i] = src->unk_84[i];
     }
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < UNIT_SUPPORT_COUNT; i++)
     {
         this->unk_8a[i] = src->unk_8a[i];
     }
@@ -197,12 +558,12 @@ void Unit::Save(struct SaveBuffer * buf)
         this->items[i].Save(buf);
     }
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < UNIT_WEAPON_LEVEL_COUNT; i++)
     {
         buf->WriteByte(this->unk_84[i]);
     }
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < UNIT_SUPPORT_COUNT; i++)
     {
         buf->WriteByte(this->unk_8a[i]);
     }
@@ -301,12 +662,12 @@ void Unit::Load(struct SaveBuffer * buf, s32 param_3)
         this->items[i].Load(buf, param_3);
     }
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < UNIT_WEAPON_LEVEL_COUNT; i++)
     {
         this->unk_84[i] = buf->ReadByte();
     }
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < UNIT_SUPPORT_COUNT; i++)
     {
         this->unk_8a[i] = buf->ReadByte();
     }
@@ -435,7 +796,7 @@ void Unit::_0203b720(struct SaveBuffer * buf)
     buf->WriteByte(this->mov);
     buf->WriteByte(this->force->id);
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < UNIT_WEAPON_LEVEL_COUNT; i++)
     {
         buf->WriteByte(this->unk_84[i]);
     }
@@ -505,7 +866,7 @@ BOOL Unit::_0203ba20(struct SaveBuffer * buf)
 
     this->force = Force::Get(buf->ReadByte());
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < UNIT_WEAPON_LEVEL_COUNT; i++)
     {
         this->unk_84[i] = buf->ReadByte();
     }
@@ -2073,7 +2434,7 @@ void Unit::_0203d874(void)
     s32 points;
     s32 i;
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < UNIT_SUPPORT_COUNT; i++)
     {
         support = &this->pPersonData->supports[i];
 

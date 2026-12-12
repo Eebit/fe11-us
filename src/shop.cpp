@@ -60,7 +60,6 @@ class ShopWhoMenu;
 } // namespace shop
 
 EC shop::Shop * func_020518d0(void);
-EC s32 func_02041294(s32, struct WirelessSettings_00_348 *, s32, s32, s32, s32, s32, s32);
 EC void StartChildMenu(Menu * menu, MenuItem ** menuItems, ProcPtr parent, u32 param_4, u8 param_5);
 EC void func_02053bfc(shop::Shop * proc);
 EC void func_02053c38(shop::Shop * proc);

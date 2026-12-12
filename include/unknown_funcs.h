@@ -4,6 +4,7 @@
 #include "global.h"
 #include "types.h"
 #include "unknown_types.h"
+#include "util.h"
 
 #ifdef __cplusplus
 #include "map.hpp"
@@ -24,6 +25,10 @@ struct Event;
 struct JobData;
 struct MoveUnit;
 struct BgConfig;
+struct BgAffineSrcData;
+struct BgAffineDstData;
+struct HardwareProc;
+struct UnkStruct_Func_0209dba4_Ret;
 struct UnkStruct_Func_ov000_021d51c8;
 struct BGCtrl;
 struct MapStateManager_14;
@@ -31,7 +36,6 @@ struct PersonData;
 struct UnkStruct_02006604;
 struct Menu;
 struct ProcMenu;
-struct WirelessSettings_00_348;
 
 EXTERN_C
 
@@ -47,13 +51,13 @@ EXTERN_C
 // EC ??? GetCRC16
 // EC ??? IntrWait
 // EC ??? WaitByLoop
-EC s32 IntSys_Div(s32, s32);
+// EC ??? Div
 // EC ??? LZ77UnCompReadByCallbackWrite16bit
 // EC ??? RLUnCompReadNormalWrite8bit
 // EC ??? Mod
 // EC ??? VBlankIntrWait
 // EC ??? Halt
-EC u16 IntSys_Sqrt(u32);
+// EC ??? Sqrt
 // EC ??? CpuFastSet
 // EC ??? IsDebugger
 // EC ??? Entry
@@ -178,7 +182,7 @@ EC void func_0200456c(void *, void *, u32);
 // EC ??? func_020045b8
 EC void func_020045fc(void *);
 // EC ??? func_02004734
-// EC ??? func_02004830
+// EC ??? _ZN7ObjCtrl11GetVramAddrEv
 // EC ??? func_0200483c
 // EC ??? func_0200493c
 // EC ??? func_02004990
@@ -258,8 +262,8 @@ EC void func_020066ec(struct UnkStruct_02006604 *, s32);
 // EC ??? func_0200674c
 // EC ??? func_0200677c
 EC void func_02006808(struct UnkStruct_02006604 *, s32, s32, s32);
-// EC ??? func_020069ec
-// EC ??? func_020069f4
+// EC ??? _ZN7ObjCtrl14GetTilemapAddrEv
+// EC ??? _ZN6BGCtrl14GetTilemapAddrEv
 // EC ??? func_02006a08
 // EC ??? func_02006ad0
 // EC ??? func_02006b00
@@ -331,15 +335,15 @@ EC u16 * GetSmallFaceSprite(void);
 // EC ??? FaceHandle_02008998
 EC void StartFaceHandle(ProcPtr);
 EC void EndFaceHandle(void);
-// EC ??? func_02008a28
-// EC ??? func_02008a3c
+// EC ??? _ZN6BGCtrl11GetVramAddrEv
+// EC ??? _ZN6BGCtrl8vfunc_04Ev
 /* talk.hpp */
 EC void func_0200edf0(void);
 EC void func_0200eecc(void);
 EC void System_Init(void);
 EC void func_0200f028(void);
 EC void func_0200f04c(void);
-// EC ??? func_0200f0f0
+EC void func_0200f0f0(void);
 EC void Overlay_Init(void);
 EC void LoadOverlay(u32 overlayId);
 EC void UnloadOverlay(u32 overlayId);
@@ -352,13 +356,13 @@ EC void func_0200f350(s32);
 EC void InitScreenStates(void);
 // EC ??? func_0200f4f0
 // EC ??? func_0200f570
-EC BOOL IsAddressInVramRange(u32);
+/* hardware.hpp */
 // EC ??? func_0200f630
-// EC ??? func_0200f700
-// EC ??? func_0200f864
+EC void func_0200f700(void);
+EC void func_0200f864(void);
 // EC ??? InitBlendConfig
 // EC ??? InitWindowConfig
-// EC ??? func_0200fbf0
+EC void BgAffineRotScaling(struct BgAffineSrcData *, struct BgAffineDstData *);
 EC void func_0200fcdc(void);
 // EC ??? func_0200fdd8
 // EC ??? func_0200ff50
@@ -369,18 +373,18 @@ EC BOOL func_020102d8(s32);
 EC BOOL func_02010310(void);
 EC void func_0201032c(void);
 EC void func_02010398(void);
-// EC ??? func_02010600
+EC void func_02010600(ProcPtr proc);
 // EC ??? func_02010624
 // EC ??? func_0201064c
 // EC ??? func_02010668
 // EC ??? func_020106a0
 // EC ??? func_020106bc
-// EC ??? func_020106d8
-// EC ??? func_02010704
-// EC ??? func_0201076c
+EC void func_020106d8(struct HardwareProc * proc);
+EC void func_02010704(ProcPtr proc);
+EC void func_0201076c(struct HardwareProc * proc);
 EC void func_0201079c(void);
 // EC ??? func_020107d8
-// EC ??? func_02010810
+EC BOOL func_02010810(void);
 EC void SetBackgroundTileDataOffset(u8, u8);
 EC void SetBackgroundMapDataOffset(u8, u8);
 EC void SetBackgroundScreenSize(u8, u8);
@@ -443,7 +447,7 @@ EC BOOL func_02012298(void);
 // EC ??? func_020122f8
 // EC ??? func_02012334
 EC BOOL func_0201236c(void);
-// EC ??? func_0201239c
+EC s32 func_0201239c(void);
 // EC ??? func_020123a8
 // EC ??? func_020123dc
 // EC ??? func_02012410
@@ -943,12 +947,12 @@ EC void func_02019c30(void);
 // EC ??? _ZN5anime13EffectAlpha3D8SetAlphaEl
 // EC ??? _ZN5anime13EffectAlpha3D4TickEv
 EC void func_0201bc28(void);
-// EC ??? func_0201bc40
+EC void func_0201bc40(s32);
 // EC ??? func_0201bc80
 // EC ??? func_0201bca4
 EC s32 func_0201bce4(void);
 EC s32 func_0201bcf4(void);
-// EC ??? func_0201bd04
+EC void func_0201bd04(s32);
 // EC ??? func_0201bd44
 EC BOOL func_0201bd6c(void);
 // EC ??? func_0201bdac
@@ -1069,22 +1073,19 @@ EC void func_02020488(void *, s32, s32, s32);
 // EC ??? func_02020530
 EC void func_020205a4(u16 *, s32, s32, BOOL);
 // EC ??? func_02020624
-// EC ??? func_020206ac
+EC void func_020206ac(s32, s32, s32, s32, u8);
 // EC ??? func_02020714
 EC void func_0202079c(s32, s32, s32, s32, u8);
 // EC ??? func_02020804
 // EC ??? func_02020820
 // EC ??? func_02020824
-EC s32 IntSys_Div(s32, s32);
-EC s32 IntSys_Mod(s32, s32); // IntSys_Mod
-EC void func_020208b0(s32, s32, s32 *, s32 *);
+/* util.h */
 // EC ??? func_02020914
 // EC ??? func_02020954
 // EC ??? func_02020994
-EC u16 IntSys_Sqrt(u32);
-EC s32 Interpolate(s32, s32, s32, s32, s32);
+/* util.h */
 // EC ??? func_02020b50
-// EC ??? Decompress
+/* util.h */
 // EC ??? func_02020c0c
 EC void * func_02020c18(void *);
 // EC ??? func_02020c4c
@@ -1188,7 +1189,7 @@ EC void func_0202454c(s32, s32, s32);
 // EC ??? func_020245f0
 // EC ??? func_02024704
 EC void func_020247a8(ProcPtr);
-// EC ??? func_020247d4
+EC s32 func_020247d4(void);
 // EC ??? func_02024854
 // EC ??? func_020248a8
 // EC ??? func_020248f4
@@ -1759,7 +1760,7 @@ EC void * LoadFileAndCache(char *, u32);
 // EC ??? _ZN12FE11Database4InitEv
 EC struct PersonData * GetPersonByPidStr(char *);
 EC struct JobData * GetJobByJidStr(char *);
-EC struct ItemData * GetItemByIidStr(char *);
+/* database.hpp */
 // EC ??? GetMapByMidStr
 // EC ??? func_02037c80
 EC void * func_02037c9c(char * str);
@@ -1822,10 +1823,10 @@ EC void func_02039f00(char *, s32);
 EC void func_02039f40(char *, s32);
 // EC ??? func_02039f88
 // EC ??? func_02039fb8
-// EC ??? func_02039fdc
-// EC ??? func_02039ff8
-EC void func_0203a728(struct Unit *, struct PersonData *, struct JobData *, s32);
-// EC ??? func_0203a91c
+// EC ??? _ZN4Unit4InitEl
+// EC ??? _ZN4Unit13InitFromSpawnEP5Spawn
+// EC ??? _ZN4Unit17InitFromPersonJobEP10PersonDataP7JobDatal
+// EC ??? _ZN4Unit17InitFromPersonJobEP10PersonDataP7JobData
 EC void _ZN4Unit4InitEv(struct Unit *);
 // EC ??? _ZN4Unit4CopyEPS_
 // EC ??? _ZN4Unit4SaveEP10SaveBuffer
@@ -2014,7 +2015,7 @@ EC s32 CountConvoyItems(void);
 // EC ??? LoadConvoy
 EC void func_020411e8(void);
 EC void func_02041234(void);
-// EC ??? func_02041294
+EC u16 func_02041294(s32, char *, s32, s32, s32, s32, s32, s32);
 EC void func_02041458(void);
 // EC ??? func_020414e0
 EC BOOL func_0204151c(void);
@@ -3008,7 +3009,7 @@ EC void func_02067510(ProcPtr);
 // EC ??? func_02068978
 // EC ??? func_02068994
 // EC ??? func_02068adc
-EC struct WirelessSettings_00_348 * func_02068ae4(void);
+EC char * func_02068ae4(void);
 // EC ??? func_02068af4
 // EC ??? func_02068b14
 // EC ??? func_02068b68
@@ -3185,42 +3186,7 @@ EC void AdjustPaletteBrightness(u8 *, void *, u32, u32);
 // EC ??? func_0206ebd4
 EC BOOL func_0206ec5c(s32);
 EC BOOL func_0206ec80(u32);
-EC struct UnkStruct_02197798 * func_0206eca4(void);
-EC struct UnkStruct_02197798 * func_0206ecb0(void);
-EC void func_0206ecbc(void);
-EC void func_0206ee78(struct AbstCtrl *, void *, s32, s32);
-EC void func_0206eeb0(struct AbstCtrl *, u32, u32);
-EC void func_0206eee0(struct AbstCtrl *, s32, s32, s32);
-EC void func_0206ef14(struct AbstCtrl *, u32, u32, u32, u32);
-// EC ??? func_0206ef60
-EC void func_0206ef9c(struct AbstCtrl *, s32, s32, s32, s32, s32);
-EC void func_0206f0fc(struct AbstCtrl *, s32, s32, s32, s32);
-// EC ??? func_0206f218
-// EC ??? func_0206f33c
-// EC ??? func_0206f470
-// EC ??? func_0206f4a0
-EC void func_0206f4e0(void *, u32);
-EC void func_0206f580(struct AbstCtrl *, s32);
-// EC ??? func_0206f5d0
-// EC ??? func_0206f718
-EC void func_0206f7cc(struct BGCtrl *, s32, s32, s32, s32, s32);
-EC void func_0206f8a0(struct AbstCtrl *, s32, s32, s32, s32, s32);
-// EC ??? func_0206f97c
-// EC ??? func_0206f9ec
-// EC ??? func_0206fa74
-EC void func_0206fafc(void *, u32, u32, u32, u32, u32, u32, u32);
-EC void func_0206fc44(struct AbstCtrl *, s32);
-// EC ??? func_0206fd38
-// EC ??? func_0206fda8
-EC void func_0206fe18(struct AbstCtrl *, s32);
-EC void func_0206fe20(struct AbstCtrl *, s32, s32);
-EC void func_0206fe48(struct AbstCtrl *, s32);
-EC void SetDispEnable_Maybe(struct UnkStruct_02197798 *, s32, s32, s32, s32, s32); // SetDispEnable
-EC void SetBgPriority_Maybe(struct UnkStruct_02197798 *, s32, s32, s32, s32); // SetBgPriority
-EC void SetBldTargetA_Maybe(void *, u32, u32, u32, u32, u32, u32); // SetBldTargetA
-EC void SetBldTargetB_Maybe(void *, u32, u32, u32, u32, u32, u32); // SetBldTargetB
-EC void func_02070148(struct UnkStruct_02197798 *, s32);
-// EC ??? func_0207020c
+/* gfx_ctrl.hpp */
 // EC ??? func_0207021c
 // EC ??? func_0207025c
 // EC ??? func_020702c0
@@ -4364,9 +4330,10 @@ EC void func_0209ca9c(u32);
 // EC ??? func_0209dad8
 // EC ??? func_0209db04
 // EC ??? func_0209db54
-// EC ??? func_0209dba4
-// EC ??? func_0209dbb0
-// EC ??? func_0209dbbc
+EC void func_0209dba4(struct UnkStruct_Func_0209dba4_Ret *, s32, s32);
+EC void func_0209dbb0(struct UnkStruct_Func_0209dba4_Ret *, s32, s32);
+EC void func_0209dbbc(
+    struct UnkStruct_Func_0209dba4_Ret *, struct UnkStruct_Func_0209dba4_Ret *, struct UnkStruct_Func_0209dba4_Ret *);
 // EC ??? func_0209dc6c
 // EC ??? func_0209dc90
 // EC ??? func_0209dd50
@@ -5436,7 +5403,7 @@ EC void * __cxa_vec_new(s32, s32, s32, s32, s32);
 // EC ??? __sinit_020c5064
 // EC ??? __sinit_020c50c0
 // EC ??? __sinit_020c50d8
-// EC ??? __sinit_020c50f0
+/* gfx_ctrl.hpp */
 
 // ==============================
 // itcm

@@ -595,7 +595,7 @@ void arena::Arena::_021d7e1c(void)
     // TODO: Clamp macro
     level = (level > iVar7) ? iVar7 : (level >= 1) ? level : 1;
 
-    func_0203a728(this->unk_3c, pPersonData, pJobData, level);
+    this->unk_3c->InitFromPersonJob(pPersonData, pJobData, level);
     this->unk_3c->state2 |= US_NOT_PRESENT;
 
     if (RollRN(0, 9) != 0)

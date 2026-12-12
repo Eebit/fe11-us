@@ -10,6 +10,7 @@
 #include "event.hpp"
 #include "font.hpp"
 #include "gamectrl.hpp"
+#include "gfx_ctrl.hpp"
 #include "hardware.hpp"
 #include "hashtable.hpp"
 #include "heap.hpp"
@@ -533,7 +534,7 @@ EC void func_020217b4(void)
     }
 
     func_02024f34();
-    func_0206ecbc();
+    InitGfxEngines();
     func_ov002_021e69ac();
     InitFaceInfo();
     func_02015f64();
@@ -1047,7 +1048,7 @@ EC void func_02022588(void)
 
             for (j = 0, pUnitItem = pUnit->items; j < UNIT_ITEM_COUNT; j++, pUnitItem++)
             {
-                if (((pUnitItem->id == 0) ? TRUE : FALSE) & 0xFF)
+                if (pUnitItem->IsEmpty())
                 {
                     continue;
                 }

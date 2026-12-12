@@ -148,8 +148,6 @@ EC struct TMP * func_ov000_021bb210(void *, struct Unit *);
 
 EC s32 GetPersonDBIndex(struct PersonData *);
 
-EC void func_02039ff8(struct Unit *, Spawn *);
-
 EC void func_01ff8204(void *, s8, s8, s32, s32, u16);
 
 extern struct UnkStruct_02196f0c * data_02196f0c;
@@ -276,7 +274,7 @@ void Spawn::func_ov000_021d9ca8(struct Unit * unit, s8 x, s8 y)
 {
     if (unit->force->id == 4)
     {
-        func_02039ff8(unit, this);
+        unit->InitFromSpawn(this);
     }
 
     if ((GetPersonDBIndex(unit->pPersonData) == this->pid) && ((this->flags & 8) != 0))
@@ -586,7 +584,7 @@ EC void DisposGroupProcessor::func_ov000_021da0fc(s32 index)
     }
 
     unit->MoveToForce(spawn->faction + 2, TRUE);
-    func_02039ff8(unit, spawn);
+    unit->InitFromSpawn(spawn);
 
     return;
 }

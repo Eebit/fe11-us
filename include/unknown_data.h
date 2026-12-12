@@ -132,10 +132,10 @@ EXTERN_C
 // extern ??? __vt__5Fader
 // extern ??? __vt__7MBFader
 // extern ??? __vt__6YFader
-// extern ??? __typestr__6BGCtrl
-// extern ??? __typeinfo__8AbstCtrl
-// extern ??? __typestr__8AbstCtrl
-// extern ??? __typeinfo__6BGCtrl
+// extern ??? _ZTS6BGCtrl
+// extern ??? _ZTI8AbstCtrl
+// extern ??? _ZTS8AbstCtrl
+// extern ??? _ZTI6BGCtrl
 // extern ??? __typestr__4HDMA
 // extern ??? __typeinfo__16StageFocusCtrler
 // extern ??? __typeinfo__4HDMA
@@ -1329,12 +1329,13 @@ extern struct ProcCmd ProcScr_020cec14[];
 // extern ??? data_020d4b18
 // extern ??? data_020d4b28
 // extern ??? data_020d4b38
-// extern ??? data_020d4b48
-// extern ??? data_020d4b58
-// extern ??? data_020d4b68
-// extern ??? data_020d4b78
-// extern ??? data_020d4b88
-// extern ??? data_020d4bc0
+// extern ??? gLanceUpgradeLut
+// extern ??? gMagicUpgradeLut
+// extern ??? gAxeUpgradeLut
+// extern ??? gBowUpgradeLut
+// extern ??? gSwordUpgradeLut
+// extern ??? gOrderCommandMsgKeys
+/* unit.hpp */
 // extern ??? data_020d4be4
 // extern ??? data_020d4bf4
 // extern ??? data_020d4c04
@@ -2361,10 +2362,7 @@ extern s32 data_020d6254;
 // extern ??? data_020dba44
 // extern ??? __vt__16VramAllocaterStr
 // extern ??? __vt__17VramAllocaterFast
-// extern ??? __typestr__7ObjCtrl
-// extern ??? __typeinfo__7ObjCtrl
-// extern ??? data_020dbabc
-// extern ??? __vt__7ObjCtrl
+/* gfx_ctrl.hpp */
 // extern ??? data_020dbaec
 // extern ??? data_020dbaf8
 // extern ??? data_020dbb04
@@ -2836,7 +2834,7 @@ extern u8 data_020eaa00[];
 // extern ??? data_02196b2c
 // extern ??? gRandomSt
 // extern ??? data_02196e0c
-// extern ??? data_02196f0c
+extern struct UnkStruct_02196f0c * data_02196f0c;
 // extern ??? gWirelessSettings
 // extern ??? data_02196f14
 // extern ??? data_02196f18
@@ -2964,22 +2962,7 @@ extern struct UnkStruct_021974fc * data_021974fc;
 // extern ??? data_021976e4
 // extern ??? data_021976e8
 // extern ??? data_021976ec
-extern struct BGCtrl * data_021976f8;
-// extern ??? data_021976fc
-extern struct BGCtrl * data_02197700;
-// extern ??? data_02197704
-// extern ??? data_02197708
-extern struct BGCtrl * data_0219770c;
-// extern ??? data_02197710
-// extern ??? data_02197714
-// extern ??? data_02197718
-extern struct BGCtrl * data_0219771c;
-// extern ??? data_02197720
-// extern ??? data_02197728
-// extern ??? data_02197788
-// extern ??? data_02197798
-// extern ??? data_021977a0
-// extern ??? data_02197800
+/* gfx_ctrl.hpp */
 // extern ??? data_02197810
 // extern ??? data_02197814
 // extern ??? data_02197858
@@ -3258,12 +3241,12 @@ extern int data_027e00e0;
 // extern ??? gMainLoopBlocked
 // extern ??? data_027e125c
 // extern ??? gAnimClock
-// extern ??? gElapsedFrames
+extern vu32 gElapsedFrames;
 // extern ??? gpActiveScreenSt
 // extern ??? gMainScreenSt
 // extern ??? gSubScreenSt
-// extern ??? data_027e12f4
-// extern ??? data_027e16f4
+extern void * data_027e12f4;
+extern void * data_027e16f4;
 // extern ??? data_027e1af4
 // extern ??? data_027e1b48
 

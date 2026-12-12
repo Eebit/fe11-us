@@ -17,7 +17,6 @@ EC s32 GetItemDBIndex(struct ItemData *);
 extern struct WirelessSettings_00_348 data_021974e4[];
 
 EC u16 func_02041294(u16, struct WirelessSettings_00_348 *, s8, s8, s32, s32, s32, s32); /* extern */
-EC s32 IntSys_Div(s32, s32);
 EC s32 GetJobMaxLevel(struct JobData *);
 
 EC void func_02041590(WirelessSettings_00_348 *, SaveBuffer *);
@@ -28,8 +27,6 @@ EC s32 func_02022f54(void);
 // fwd decl
 
 EC void func_02041644(WirelessSettings_00_348 *, SaveBuffer *, s32);
-
-EC void func_02039fdc(struct Unit *, s32);
 
 struct Unit * gUnitList = NULL;
 struct Force * gForces = NULL;
@@ -60,7 +57,7 @@ EC void ResetAllForces(void)
 
     for (i = 0; i < 0x8c; i++)
     {
-        func_02039fdc(&gUnitList[i], i + 1);
+        gUnitList[i].Init(i + 1);
         gForces[4].InsertTail(&gUnitList[i]);
     }
 
@@ -389,7 +386,7 @@ EC void func_0204026c(struct WirelessSettings_00 * arg0, u32 arg1)
 
     for (i = 0; i < 5; i++)
     {
-        func_02039fdc(&arg0->unk_000[i], i);
+        arg0->unk_000[i].Init(i);
         arg0->unk_000[i].force = Force::Get(4);
     }
 
