@@ -5,7 +5,7 @@
 
 #include "save.hpp"
 
-struct UnkStruct_Func_02025588
+struct SaveSlotHeader
 {
     /* 00 */ u8 unk_00;
     /* 01 */ STRUCT_PAD(0x01, 0x04);
@@ -18,33 +18,33 @@ struct UnkStruct_Func_02025588
     /* 0E */ u8 unk_0e;
 };
 
-EC void func_02024c74(void);
-EC void func_02024c80(void);
-EC void func_02024d28(void);
-EC void func_02024d8c(void);
-EC void func_02024e70(void);
-EC void func_02024ed4(void);
-EC void func_02024f34(void);
-EC void func_02024f98(void);
+EC void InitOptions(void);
+EC void ResetOptions(void);
+EC void InitPlayData(void);
+EC void ResetPlayData(void);
+EC void InitGlobalData(void);
+EC void ResetGlobalData(void);
+EC void InitWirelessRecords(void);
+EC void ResetWirelessRecords(void);
 EC s32 func_02025060(void);
-EC void func_0202511c(void);
-EC void func_0202518c(void);
-EC void func_020251cc(BOOL);
-EC void func_02025254(BOOL);
-EC void func_02025268(s32);
-EC void func_02025290(void);
+EC void AddChapterLogEntry(void);
+EC void IncRoundCount(void);
+EC void SetBgmEnabled(BOOL);
+EC void SetSoundEffectsEnabled(BOOL);
+EC void SetSoundOutput(s32);
+EC void ApplySoundOutput(void);
 EC BOOL func_020252fc(void);
-EC void func_02025344(void);
-EC void func_02025588(struct UnkStruct_Func_02025588 *, BOOL);
-EC void func_0202563c(struct SaveBuffer *);
-EC void func_020257c8(struct SaveBuffer *, s32);
-EC void func_02025968(struct SaveBuffer *);
-EC void func_02025ce8(struct SaveBuffer *, s32);
+EC void AddWirelessRecord(void);
+EC void GetSaveSlotHeader(struct SaveSlotHeader *, BOOL);
+EC void SaveOptions(struct SaveBuffer *);
+EC void LoadOptions(struct SaveBuffer *, s32);
+EC void SavePlayData(struct SaveBuffer *);
+EC void LoadPlayData(struct SaveBuffer *, s32);
 EC void func_02026074(struct SaveBuffer *);
 EC void func_0202609c(struct SaveBuffer *);
-EC void func_020260bc(struct SaveBuffer *);
-EC void func_020261d0(struct SaveBuffer *, s32);
-EC void func_0202631c(struct SaveBuffer *);
-EC void func_02026500(struct SaveBuffer *, s32);
+EC void SaveGlobalData(struct SaveBuffer *);
+EC void LoadGlobalData(struct SaveBuffer *, s32);
+EC void SaveWirelessRecords(struct SaveBuffer *);
+EC void LoadWirelessRecords(struct SaveBuffer *, s32);
 
 #endif // OPTIONS_HPP

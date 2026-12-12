@@ -511,28 +511,28 @@ EC void func_020217b4(void)
         data_02196f24 = new UnkStruct_02196f24;
     }
 
-    func_02024c74();
+    InitOptions();
 
     if (data_02196f20 == NULL)
     {
         data_02196f20 = new UnkStruct_02196f20;
     }
 
-    func_02024d28();
+    InitPlayData();
 
     if (data_02196f1c == NULL)
     {
         data_02196f1c = new UnkStruct_02196f1c;
     }
 
-    func_02024e70();
+    InitGlobalData();
 
     if (data_02196f18 == NULL)
     {
         data_02196f18 = new UnkStruct_02196f18;
     }
 
-    func_02024f34();
+    InitWirelessRecords();
     InitGfxEngines();
     func_ov002_021e69ac();
     InitFaceInfo();
@@ -554,8 +554,8 @@ EC void func_020217b4(void)
 EC void func_020219a4(int param_1, int param_2)
 {
     func_020210d0(data_02196f0c->pCurrentMap, param_1);
-    func_02024c80();
-    func_02024d8c();
+    ResetOptions();
+    ResetPlayData();
     ResetAllForces();
     ClearConvoyItems();
     func_02041234();
@@ -1098,7 +1098,7 @@ EC void func_02022588(void)
         return;
     }
 
-    func_0202511c();
+    AddChapterLogEntry();
 
     return;
 }
@@ -1271,7 +1271,7 @@ EC void func_020229f0(void)
         }
     }
 
-    func_02025344();
+    AddWirelessRecord();
     func_0202454c(0x18, 0, 0);
 
     return;

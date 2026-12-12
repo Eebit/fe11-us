@@ -18,13 +18,13 @@ UnkStruct_02196f1c * data_02196f1c;
 UnkStruct_02196f18 * data_02196f18;
 UnkStruct_02196f24 * data_02196f24;
 
-EC void func_02024c74(void)
+EC void InitOptions(void)
 {
-    func_02024c80();
+    ResetOptions();
     return;
 }
 
-EC void func_02024c80(void)
+EC void ResetOptions(void)
 {
     data_02196f24->gameSpeed = 1;
     data_02196f24->messageSpeed = MESSAGE_SPEED_NORMAL;
@@ -38,7 +38,7 @@ EC void func_02024c80(void)
     data_02196f24->gridThickness = 0;
     data_02196f24->mapBrightness = 0;
     data_02196f24->soundChannels = SOUND_OUTPUT_STEREO;
-    func_02025290();
+    ApplySoundOutput();
     data_02196f24->enableTutorials = TRUE;
     data_02196f24->unk_0d = 1;
     data_02196f24->unk_0e = 1;
@@ -46,14 +46,14 @@ EC void func_02024c80(void)
     return;
 }
 
-EC void func_02024d28(void)
+EC void InitPlayData(void)
 {
     data_02196f20->flagMgr = new FlagManager(64);
-    func_02024d8c();
+    ResetPlayData();
     return;
 }
 
-EC void func_02024d8c(void)
+EC void ResetPlayData(void)
 {
     s32 i;
 
@@ -82,14 +82,14 @@ EC void func_02024d8c(void)
     return;
 }
 
-EC void func_02024e70(void)
+EC void InitGlobalData(void)
 {
     data_02196f1c->flagMgr = new FlagManager(256);
-    func_02024ed4();
+    ResetGlobalData();
     return;
 }
 
-EC void func_02024ed4(void)
+EC void ResetGlobalData(void)
 {
     data_02196f1c->flagMgr->func_020492a0();
     data_02196f1c->unk_08 = 1;
@@ -102,14 +102,14 @@ EC void func_02024ed4(void)
     return;
 }
 
-EC void func_02024f34(void)
+EC void InitWirelessRecords(void)
 {
     data_02196f18->unk_000 = new FlagManager(32);
-    func_02024f98();
+    ResetWirelessRecords();
     return;
 }
 
-EC void func_02024f98(void)
+EC void ResetWirelessRecords(void)
 {
     s32 i;
 
@@ -167,7 +167,7 @@ EC s32 func_02025060(void)
     return i;
 }
 
-EC void func_0202511c(void)
+EC void AddChapterLogEntry(void)
 {
     s32 count;
 
@@ -185,7 +185,7 @@ EC void func_0202511c(void)
     return;
 }
 
-EC void func_0202518c(void)
+EC void IncRoundCount(void)
 {
     if (data_02196f1c->unk_04 & data_02196f20->unk_198)
     {
@@ -202,7 +202,7 @@ EC void func_0202518c(void)
     return;
 }
 
-EC void func_020251cc(BOOL on)
+EC void SetBgmEnabled(BOOL on)
 {
     s32 bgmId;
 
@@ -225,21 +225,21 @@ EC void func_020251cc(BOOL on)
     return;
 }
 
-EC void func_02025254(BOOL on)
+EC void SetSoundEffectsEnabled(BOOL on)
 {
     data_02196f24->enableSoundEffects = on;
     return;
 }
 
-EC void func_02025268(s32 output)
+EC void SetSoundOutput(s32 output)
 {
     data_02196f24->soundChannels = output;
     data_02196f1c->unk_0d = output;
-    func_02025290();
+    ApplySoundOutput();
     return;
 }
 
-EC void func_02025290(void)
+EC void ApplySoundOutput(void)
 {
     switch (data_02196f24->soundChannels)
     {
@@ -277,7 +277,7 @@ EC BOOL func_020252fc(void)
     return FALSE;
 }
 
-EC void func_02025344(void)
+EC void AddWirelessRecord(void)
 {
     s32 i;
     s32 count;
@@ -336,7 +336,7 @@ EC void func_02025344(void)
     return;
 }
 
-EC void func_02025588(struct UnkStruct_Func_02025588 * header, BOOL withTurn)
+EC void GetSaveSlotHeader(struct SaveSlotHeader * header, BOOL withTurn)
 {
     header->unk_00 = 0;
     header->unk_04 = data_02196f20->unk_184;
@@ -355,7 +355,7 @@ EC void func_02025588(struct UnkStruct_Func_02025588 * header, BOOL withTurn)
 }
 
 /* NONMATCHING */
-EC void func_0202563c(SaveBuffer * buf)
+EC void SaveOptions(SaveBuffer * buf)
 {
     buf->WriteByte(data_02196f24->gameSpeed);
     buf->WriteByte(data_02196f24->messageSpeed);
@@ -377,7 +377,7 @@ EC void func_0202563c(SaveBuffer * buf)
 }
 
 /* NONMATCHING */
-EC void func_020257c8(SaveBuffer * buf, s32 version)
+EC void LoadOptions(SaveBuffer * buf, s32 version)
 {
     data_02196f24->gameSpeed = buf->ReadByte();
     data_02196f24->messageSpeed = buf->ReadByte();
@@ -391,7 +391,7 @@ EC void func_020257c8(SaveBuffer * buf, s32 version)
     data_02196f24->gridThickness = buf->ReadByte();
     data_02196f24->mapBrightness = buf->ReadByte();
     data_02196f24->soundChannels = buf->ReadByte();
-    func_02025268(data_02196f24->soundChannels);
+    SetSoundOutput(data_02196f24->soundChannels);
     data_02196f24->enableTutorials = buf->ReadByte();
 
     if (version >= 3)
@@ -409,7 +409,7 @@ EC void func_020257c8(SaveBuffer * buf, s32 version)
 }
 
 /* NONMATCHING */
-EC void func_02025968(SaveBuffer * buf)
+EC void SavePlayData(SaveBuffer * buf)
 {
     s32 i;
 
@@ -439,7 +439,7 @@ EC void func_02025968(SaveBuffer * buf)
 }
 
 /* NONMATCHING */
-EC void func_02025ce8(SaveBuffer * buf, s32 version)
+EC void LoadPlayData(SaveBuffer * buf, s32 version)
 {
     s32 i;
 
@@ -508,7 +508,7 @@ EC void func_0202609c(SaveBuffer * buf)
     return;
 }
 
-EC void func_020260bc(SaveBuffer * buf)
+EC void SaveGlobalData(SaveBuffer * buf)
 {
     data_02196f1c->flagMgr->SaveFlags(buf);
     buf->WriteWord(data_02196f1c->unk_04);
@@ -521,7 +521,7 @@ EC void func_020260bc(SaveBuffer * buf)
     return;
 }
 
-EC void func_020261d0(SaveBuffer * buf, s32 version)
+EC void LoadGlobalData(SaveBuffer * buf, s32 version)
 {
     if (version >= 2)
     {
@@ -547,12 +547,12 @@ EC void func_020261d0(SaveBuffer * buf, s32 version)
 
     data_02196f1c->unk_0c = buf->ReadByte();
     data_02196f1c->unk_0d = buf->ReadByte();
-    func_02025268(data_02196f1c->unk_0d);
+    SetSoundOutput(data_02196f1c->unk_0d);
     data_02196f1c->unk_08 = 0;
     return;
 }
 
-EC void func_0202631c(SaveBuffer * buf)
+EC void SaveWirelessRecords(SaveBuffer * buf)
 {
     s32 i;
 
@@ -577,7 +577,7 @@ EC void func_0202631c(SaveBuffer * buf)
 }
 
 /* NONMATCHING */
-EC void func_02026500(SaveBuffer * buf, s32 version)
+EC void LoadWirelessRecords(SaveBuffer * buf, s32 version)
 {
     s32 i;
 

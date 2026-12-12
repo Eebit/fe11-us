@@ -2844,7 +2844,7 @@ EC BOOL _Dialog_02046168(EventEngine * self, char * arg)
 
 EC BOOL IncRound(EventEngine * unused)
 {
-    func_0202518c();
+    IncRoundCount();
     return FALSE;
 }
 
