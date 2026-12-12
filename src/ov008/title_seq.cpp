@@ -5,22 +5,12 @@
 #include "unknown_funcs.h"
 
 #include "gamectrl.hpp"
+#include "gfx_ctrl.hpp"
 #include "hardware.hpp"
 #include "proc_ex.hpp"
 #include "sound_manager.hpp"
 
 #include "constants/sounds.h"
-
-struct UnkStruct_02197798
-{
-    ScreenState * unk_00;
-    DispIo * unk_04;
-    BGCtrl unk_08[4];
-    ObjCtrl unk_68;
-};
-
-extern AbstCtrl * data_02197718;
-extern AbstCtrl * data_021976fc;
 
 extern u32 gAnimClock;
 
@@ -39,14 +29,14 @@ struct PressStart : ProcEx
 {
     /* 00 - 35 */ // ProcEx
 
-    void * unk_38;
-    STRUCT_PAD(0x3C, 0x44);
-    u32 unk_44;
-    struct PressStart_unk_48 * unk_48;
-    struct UnkStruct_02197798 * unk_4c;
-    AbstCtrl * unk_50;
-    u8 unk_54;
-    u8 unk_55;
+    /* 38 */ void * unk_38;
+    /* 3C */ STRUCT_PAD(0x3C, 0x44);
+    /* 44 */ u32 unk_44;
+    /* 48 */ PressStart_unk_48 * unk_48;
+    /* 4C */ GfxEngine * pGfxEngine;
+    /* 50 */ AbstCtrl * unk_50;
+    /* 54 */ u8 unk_54;
+    /* 55 */ u8 unk_55;
 
     PressStart()
     {
@@ -63,19 +53,19 @@ struct PressStart : ProcEx
 
         if (this->unk_54)
         {
-            this->unk_4c = func_0206eca4();
-            this->unk_50 = data_021976fc;
+            this->pGfxEngine = GetGfxEngineA();
+            this->unk_50 = gObjCtrl_EngineA;
         }
         else
         {
-            this->unk_4c = func_0206ecb0();
-            this->unk_50 = data_02197718;
+            this->pGfxEngine = GetGfxEngineB();
+            this->unk_50 = gObjCtrl_EngineB;
         }
 
-        func_0206fc44(this->unk_50, 0x10);
+        this->unk_50->SetObjVramMode(OBJ_VRAM_MODE_1D_32K);
 
-        func_0206eeb0(this->unk_50, this->unk_48->unk_04, 0x7800);
-        func_0206ef14(this->unk_50, this->unk_48->unk_0c, 0, 0, 0x20);
+        this->unk_50->_0206eeb0(this->unk_48->unk_04, 0x7800);
+        this->unk_50->_0206ef14(this->unk_48->unk_0c, 0, 0, 0x20);
     }
 
     virtual ~PressStart()
@@ -134,30 +124,29 @@ void PressStart::Init(void)
 // NONMATCHING: https://decomp.me/scratch/c3y91
 void PressStart::Loop(void)
 {
-    s32 cVar1;
-    s32 uVar2;
+    s32 blend;
+    s32 phase;
 
     if (this->unk_55 == 0)
     {
-        uVar2 = gAnimClock % 0x80;
+        phase = gAnimClock % 0x80;
 
-        if ((uVar2) > 0x40)
+        if (phase > 0x40)
         {
-            cVar1 = Interpolate(4, 0, 0x10, uVar2, 0x40);
+            blend = Interpolate(4, 0, 0x10, phase, 0x40);
         }
         else
         {
-            cVar1 = Interpolate(1, 0x10, 0, uVar2 - 0x40, 0x40);
+            blend = Interpolate(1, 0x10, 0, phase - 0x40, 0x40);
         }
 
         this->unk_48->unk_12 &= ~0xc0;
         this->unk_48->unk_12 |= 0x40;
 
-        SetBldTargetA_Maybe(this->unk_4c, 0, 0, 0, 0, 0, 0);
-        SetBldTargetB_Maybe(this->unk_4c, 0, 1, 0, 0, 0, 1);
+        this->pGfxEngine->SetBldTargetA(0, 0, 0, 0, 0, 0);
+        this->pGfxEngine->SetBldTargetB(0, 1, 0, 0, 0, 1);
 
-        this->unk_4c->unk_00->dispIo->blend_coeff_a = cVar1;
-        this->unk_4c->unk_00->dispIo->blend_coeff_b = 16 - cVar1;
+        this->pGfxEngine->SetBlendCoeffs(blend, 16 - blend);
 
         func_02004348(this->unk_48->unk_14, this->unk_50, 1, 0x80, 0x60, 0x3c0);
 
@@ -167,8 +156,7 @@ void PressStart::Loop(void)
     func_020045fc(this->unk_38);
     func_020049b4(this->unk_38, 0, 0x80, 0x60, 0, 4);
 
-    this->unk_4c->unk_00->dispIo->blend_coeff_a = 0x10;
-    this->unk_4c->unk_00->dispIo->blend_coeff_b = 0;
+    this->pGfxEngine->SetBlendCoeffs(0x10, 0);
 
     if ((gAnimClock & 4) != 0)
     {
@@ -207,19 +195,19 @@ EC void func_ov008_02204f2c(u32 param_1)
 
         if ((param_1 & 0xff) != 0)
         {
-            proc->unk_4c = func_0206eca4();
-            proc->unk_50 = data_021976fc;
+            proc->pGfxEngine = GetGfxEngineA();
+            proc->unk_50 = gObjCtrl_EngineA;
         }
         else
         {
-            proc->unk_4c = func_0206ecb0();
-            proc->unk_50 = data_02197718;
+            proc->pGfxEngine = GetGfxEngineB();
+            proc->unk_50 = gObjCtrl_EngineB;
         }
 
-        func_0206fc44(proc->unk_50, 0x10);
+        proc->unk_50->SetObjVramMode(OBJ_VRAM_MODE_1D_32K);
 
-        func_0206eeb0(proc->unk_50, proc->unk_48->unk_04, 0x7800);
-        func_0206ef14(proc->unk_50, proc->unk_48->unk_0c, 0, 0, 0x20);
+        proc->unk_50->_0206eeb0(proc->unk_48->unk_04, 0x7800);
+        proc->unk_50->_0206ef14(proc->unk_48->unk_0c, 0, 0, 0x20);
     }
 
     return;

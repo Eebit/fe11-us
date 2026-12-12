@@ -3,6 +3,11 @@
 
 #include "global.h"
 
+#define VRAM_MAIN ((u8 *)0x06000000)
+#define VRAM_SUB ((u8 *)0x06200000)
+
+#define BG_COUNT 4
+
 enum
 {
     OVERLAY_ID_0, // Battle Map
@@ -43,6 +48,15 @@ enum
 #define KEY_SOFT_RESET (KEY_BUTTON_L | KEY_BUTTON_R | KEY_BUTTON_START | KEY_BUTTON_SELECT)
 #define KEY_ALL_BUTTONS 0x2FFF
 
+enum
+{
+    OBJ_VRAM_MODE_2D = 0,
+    OBJ_VRAM_MODE_1D_32K = 0x10,
+    OBJ_VRAM_MODE_1D_64K = 0x100010,
+    OBJ_VRAM_MODE_1D_128K = 0x200010,
+    OBJ_VRAM_MODE_1D_256K = 0x300010,
+};
+
 struct DispCnt
 {
     /* bit  0 */ u16 mode : 3;
@@ -72,6 +86,28 @@ struct DispStat
     /* bit  5 */ u16 vcountIrqEnable : 1;
     /* bit  6 */ u16 dummy : 2;
     /* bit  8 */ u16 vcountCompare : 8;
+};
+
+enum
+{
+    BG_COLOR_MODE_16x16 = 0,
+    BG_COLOR_MODE_256x1 = 1,
+};
+
+enum
+{
+    BG_TEXT_SIZE_256x256 = 0,
+    BG_TEXT_SIZE_512x256 = 1,
+    BG_TEXT_SIZE_256x512 = 2,
+    BG_TEXT_SIZE_512x512 = 3,
+};
+
+enum
+{
+    BG_AFFINE_SIZE_128x128 = 0,
+    BG_AFFINE_SIZE_256x256 = 1,
+    BG_AFFINE_SIZE_512x512 = 2,
+    BG_AFFINE_SIZE_1024x1024 = 3,
 };
 
 struct BgCnt
@@ -248,61 +284,6 @@ struct TouchState
     u8 unk_15;
 };
 
-class AbstCtrl
-{
-public:
-    // vtable
-    /* 04 */ ScreenState * unk_04;
-    u8 unk_08;
-    STRUCT_PAD(0x09, 0x0C);
-
-    virtual s32 vfunc_00(void);
-    virtual s32 vfunc_04(void);
-    virtual u16 * vfunc_08(void);
-    virtual void vfunc_0c(s32, s32, s32, s32);
-    virtual void vfunc_10(s32, s32, s32, s32, u8);
-};
-
-class BGCtrl : public AbstCtrl
-{
-public:
-    struct BgCnt * unk_0c;
-    s16 unk_10;
-    u8 unk_12;
-    s16 unk_14;
-    s16 unk_16;
-
-    inline void SetScroll(s32 x, s32 y)
-    {
-        s32 value = x;
-
-        if (this->unk_12 != 0)
-        {
-            value = this->unk_16 - x;
-        }
-        this->unk_04->dispIo->unk_38[this->unk_10] = value;
-        this->unk_04->dispIo->unk_40[this->unk_10] = y;
-    }
-
-    virtual s32 vfunc_00(void); // func_02008a28
-    virtual s32 vfunc_04(void); // func_02008a3c
-    virtual u16 * vfunc_08(void); // func_020069f4
-    virtual void vfunc_0c(s32, s32, s32, s32);
-    virtual void vfunc_10(s32, s32, s32, s32, u8);
-};
-
-class ObjCtrl : public AbstCtrl
-{
-public:
-    STRUCT_PAD(0x0C, 0x10);
-
-    virtual s32 vfunc_00(void); // func_02004830
-    virtual s32 vfunc_04(void); // func_0207020c
-    virtual u16 * vfunc_08(void); // func_020069ec
-    virtual void vfunc_0c(s32, s32, s32, s32);
-    virtual void vfunc_10(s32, s32, s32, s32, u8);
-};
-
 extern ScreenState * gpMainScreenSt; // DTCM ptr to gMainScreenSt
 extern ScreenState * gpSubScreenSt; // DTCM ptr to gSubScreenSt
 
@@ -310,5 +291,7 @@ extern ScreenState * gpActiveScreenSt;
 
 extern DispIo * gpMainDispIo;
 extern DispIo * gpSubDispIo;
+
+EC BOOL IsAddressInVramRange(u32);
 
 #endif // HARDWARE_HPP
