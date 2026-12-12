@@ -388,7 +388,7 @@ public:
             return 2;
         }
 
-        if (!((gMapStateManager->unk_04->pUnit->items[0].id != 0 ? TRUE : FALSE) & 0xFF))
+        if (!gMapStateManager->unk_04->pUnit->items[0].IsValid())
         {
             return 2;
         }
@@ -451,7 +451,7 @@ public:
             return MENU_NOTSHOWN;
         }
 
-        itemId = (((gMapStateManager->unk_04->pUnit->items[0].id != 0) ? TRUE : FALSE) & 0xFF);
+        itemId = gMapStateManager->unk_04->pUnit->items[0].IsValid();
 
         xMin = MAX(gMapStateManager->unk_04->pUnit->xPos - 1, gMapStateManager->unk_24);
         yMin = MAX(gMapStateManager->unk_04->pUnit->yPos - 1, gMapStateManager->unk_25);

@@ -2512,7 +2512,7 @@ EC BOOL func_ov000_021ab4f0(s32 x, s32 y, s32 arg2, s32 arg3)
 
         if (pUnit != NULL)
         {
-            if ((pUnit->items[0].id != 0 ? TRUE : FALSE) & 0xff)
+            if (pUnit->items[0].IsValid())
             {
                 func_ov000_021aa1d0();
 

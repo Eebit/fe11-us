@@ -1173,7 +1173,7 @@ public:
         sUnit->ClearItemAtSlot(sSlot, TRUE);
         func_0204e1a4(sUnit, 0, 1);
 
-        if (!((sUnit->items[0].id != 0 ? TRUE : FALSE) & 0xFF))
+        if (!sUnit->items[0].IsValid())
         {
             PlayerPhase_GotoLabel(11, -1, 0);
             return MENU_ACTION_x40 | MENU_ACTION_x4;
