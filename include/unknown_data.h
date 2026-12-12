@@ -132,10 +132,10 @@ EXTERN_C
 // extern ??? __vt__5Fader
 // extern ??? __vt__7MBFader
 // extern ??? __vt__6YFader
-// extern ??? __typestr__6BGCtrl
-// extern ??? __typeinfo__8AbstCtrl
-// extern ??? __typestr__8AbstCtrl
-// extern ??? __typeinfo__6BGCtrl
+// extern ??? _ZTS6BGCtrl
+// extern ??? _ZTI8AbstCtrl
+// extern ??? _ZTS8AbstCtrl
+// extern ??? _ZTI6BGCtrl
 // extern ??? __typestr__4HDMA
 // extern ??? __typeinfo__16StageFocusCtrler
 // extern ??? __typeinfo__4HDMA
@@ -2361,10 +2361,7 @@ extern s32 data_020d6254;
 // extern ??? data_020dba44
 // extern ??? __vt__16VramAllocaterStr
 // extern ??? __vt__17VramAllocaterFast
-// extern ??? __typestr__7ObjCtrl
-// extern ??? __typeinfo__7ObjCtrl
-// extern ??? data_020dbabc
-// extern ??? __vt__7ObjCtrl
+/* gfx_ctrl.hpp */
 // extern ??? data_020dbaec
 // extern ??? data_020dbaf8
 // extern ??? data_020dbb04
@@ -2964,22 +2961,7 @@ extern struct UnkStruct_021974fc * data_021974fc;
 // extern ??? data_021976e4
 // extern ??? data_021976e8
 // extern ??? data_021976ec
-extern struct BGCtrl * data_021976f8;
-// extern ??? data_021976fc
-extern struct BGCtrl * data_02197700;
-// extern ??? data_02197704
-// extern ??? data_02197708
-extern struct BGCtrl * data_0219770c;
-// extern ??? data_02197710
-// extern ??? data_02197714
-// extern ??? data_02197718
-extern struct BGCtrl * data_0219771c;
-// extern ??? data_02197720
-// extern ??? data_02197728
-// extern ??? data_02197788
-// extern ??? data_02197798
-// extern ??? data_021977a0
-// extern ??? data_02197800
+/* gfx_ctrl.hpp */
 // extern ??? data_02197810
 // extern ??? data_02197814
 // extern ??? data_02197858

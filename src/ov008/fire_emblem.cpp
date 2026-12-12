@@ -5,27 +5,14 @@
 #include "unknown_data.h"
 #include "unknown_funcs.h"
 
+#include "gfx_ctrl.hpp"
 #include "hardware.hpp"
 #include "proc_ex.hpp"
 #include "sound_manager.hpp"
 
 #include "constants/sounds.h"
 
-struct UnkStruct_02197798
-{
-    ScreenState * unk_00;
-    DispIo * unk_04;
-    BGCtrl unk_08[4];
-    ObjCtrl unk_68;
-};
-
 #define REG_POWER_CNT *(vu16 *)(0x04000304)
-
-extern BGCtrl * data_021976f8;
-
-extern ObjCtrl * data_02197718;
-extern BGCtrl * data_02197700;
-extern BGCtrl * data_02197704;
 
 class FireEmblem : public ProcEx
 {
@@ -43,8 +30,6 @@ public:
 
     FireEmblem()
     {
-        struct UnkStruct_02197798 * iVar1;
-
         this->unk_48 = 0;
         this->unk_4c = 0x1000;
         this->unk_52 = 0x7fff;
@@ -55,23 +40,19 @@ public:
 
         func_ov008_02204f2c(1);
 
-        iVar1 = func_0206ecb0();
-        iVar1->unk_04->dispcnt.mode = 3;
+        GetGfxEngineB()->pDispIo->dispcnt.mode = 3;
 
-        iVar1 = func_0206ecb0();
-        iVar1->unk_04->dispcnt.win0_on = 0;
-        iVar1->unk_04->dispcnt.win1_on = 0;
-        iVar1->unk_04->dispcnt.objWin_on = 0;
+        GetGfxEngineB()->SetWinEnable(0, 0, 0);
 
-        SetDispEnable_Maybe(func_0206ecb0(), 1, 1, 1, 1, 1);
-        SetBgPriority_Maybe(func_0206ecb0(), 2, 3, 1, 0);
+        GetGfxEngineB()->SetDispEnable(1, 1, 1, 1, 1);
+        GetGfxEngineB()->SetBgPriority(2, 3, 1, 0);
 
-        func_0206fc44(data_02197718, 0x100010);
-        func_0206ef9c(data_02197700, 0, 0, 0x18, 0, 0);
-        func_0206eee0(data_02197700, 0, 0, 0x400);
-        func_0206f580(data_02197700, 0);
-        func_0206ef9c(data_02197704, 0, 1, 0x1a, 0, 0);
-        func_0206f0fc(data_021976f8, 0, 0, 0x1c, 0);
+        gObjCtrl_EngineB->SetObjVramMode(OBJ_VRAM_MODE_1D_64K);
+        gBg0Ctrl_EngineB->_0206ef9c(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_16x16, 0x18, 0, 0);
+        gBg0Ctrl_EngineB->_0206eee0(0, 0, 0x400);
+        gBg0Ctrl_EngineB->_0206f580(0);
+        gBg1Ctrl_EngineB->_0206ef9c(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_256x1, 0x1a, 0, 0);
+        gBg2Ctrl_EngineB->_0206f0fc(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_16x16, 0x1c, 0);
 
         // TODO: Complete as part of `StartTitleFireEmblem`
     }
@@ -93,36 +74,28 @@ EC void FireEmblem_Loop(FireEmblem * proc)
     return;
 }
 
-extern BGCtrl * data_0219771c;
-
 extern struct TouchState * gTouchSt;
 
 // NONMATCHING: https://decomp.me/scratch/tvPca
 void FireEmblem::Loop()
 {
-    struct UnkStruct_02197798 * puVar4;
     s32 r4;
 
     this->unk_54++;
 
-    SetBldTargetA_Maybe(func_0206ecb0(), 0, 0, 0, 1, 0, 0);
-    SetBldTargetB_Maybe(func_0206ecb0(), 1, 1, 1, 0, 1, 1);
+    GetGfxEngineB()->SetBldTargetA(0, 0, 0, 1, 0, 0);
+    GetGfxEngineB()->SetBldTargetB(1, 1, 1, 0, 1, 1);
 
-    // Maybe setting blend effect
-    puVar4 = func_0206ecb0();
-    puVar4->unk_00->dispIo->bldcnt.effect = 1;
+    GetGfxEngineB()->SetBlendEffect(1);
 
-    // Maybe setting blend amount
-    puVar4 = func_0206ecb0();
-    puVar4->unk_00->dispIo->blend_coeff_a = this->unk_56;
-    puVar4->unk_00->dispIo->blend_coeff_b = 0x10;
+    GetGfxEngineB()->SetBlendCoeffs(this->unk_56, 0x10);
 
     if ((this->unk_50 < 0x64c) && (this->unk_50 >= 0))
     {
-        func_02070148(func_0206eca4(), this->unk_56 / 2);
+        GetGfxEngineA()->SetBrightness(this->unk_56 / 2);
     }
 
-    func_0206fafc(data_0219771c, 0x6a, 0x16, -0x14, -0x34, this->unk_4c, this->unk_4c, 0);
+    gBg3Ctrl_EngineB->_0206fafc(0x6a, 0x16, -0x14, -0x34, this->unk_4c, this->unk_4c, 0);
 
     func_020045fc(this->unk_3c);
     func_020049b4(this->unk_3c, 0x20, 0x80, 0x60, 0, 0);
@@ -133,8 +106,8 @@ void FireEmblem::Loop()
 
         if (this->unk_50 < 0)
         {
-            func_02006398(func_0206ecb0(), -0x10, 0x10, this);
-            func_02006398(func_0206eca4(), -0x10, 0x10, this);
+            func_02006398(GetGfxEngineB(), -0x10, 0x10, this);
+            func_02006398(GetGfxEngineA(), -0x10, 0x10, this);
 
             func_ov008_02204c30(1);
 
@@ -142,8 +115,8 @@ void FireEmblem::Loop()
         }
         else if ((gTouchSt->unk_14 != 0) || (gKeySt->pressed & KEY_FACE_BUTTON_ANY))
         {
-            func_02006398(func_0206ecb0(), -0x10, 0x3c, this);
-            func_02006398(func_0206eca4(), -0x10, 0x3c, this);
+            func_02006398(GetGfxEngineB(), -0x10, 0x3c, this);
+            func_02006398(GetGfxEngineA(), -0x10, 0x3c, this);
 
             func_ov008_02204c30(0);
 
@@ -173,31 +146,31 @@ void FireEmblem::Loop()
 
     if (r4 < 15)
     {
-        s32 iVar7;
-        s32 iVar11;
+        s32 i;
+        s32 j;
 
-        u16 * puVar5 = data_021976f8->vfunc_08();
+        u16 * tile = gBg2Ctrl_EngineB->GetTilemapAddr();
 
-        for (iVar7 = 0; iVar7 < 0xc0; iVar7++)
+        for (i = 0; i < 0xc0; i++)
         {
-            *puVar5 &= 0xFFF;
-            puVar5++;
+            *tile &= 0xFFF;
+            tile++;
         }
 
         if (r4 != 15)
         {
-            u16 * iVar8 = data_021976f8->unk_04->tilemap[data_021976f8->unk_10];
+            u16 * tilemap = gBg2Ctrl_EngineB->pScreenSt->tilemap[gBg2Ctrl_EngineB->unk_10];
 
-            for (iVar7 = 0; iVar7 < 6; iVar7++)
+            for (i = 0; i < 6; i++)
             {
-                for (iVar11 = 0; iVar11 < 4; iVar11++)
+                for (j = 0; j < 4; j++)
                 {
-                    iVar8[iVar7 * 0x20 + iVar11] |= 0xC000;
+                    tilemap[i * 0x20 + j] |= 0xC000;
                 }
             }
         }
 
-        data_021976f8->unk_04->unk_3e |= 1 << data_021976f8->unk_10;
+        gBg2Ctrl_EngineB->pScreenSt->unk_3e |= 1 << gBg2Ctrl_EngineB->unk_10;
     }
 
     return;
@@ -224,7 +197,7 @@ EC void FireEmblem_ov008_02205f10(FireEmblem * proc)
     proc->unk_54 = 0xe8;
     proc->unk_56 = 0x10;
 
-    func_0206f4e0(data_021976f8, 1);
+    gBg2Ctrl_EngineB->SetBgEnable(1);
 
     return;
 }
