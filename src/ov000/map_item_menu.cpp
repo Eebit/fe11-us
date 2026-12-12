@@ -945,13 +945,9 @@ public:
             sSlot = 0;
         }
 
-        Menu * parent;
-
         func_0204e1a4(sUnit, 0, 1);
 
-        parent = menu->unk_04;
-        parent->unk_45 = 1;
-        parent->unk_38 = 0;
+        menu->unk_04->ResetCursorAndRefresh();
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
 };
