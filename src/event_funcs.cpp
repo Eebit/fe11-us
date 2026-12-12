@@ -1253,7 +1253,7 @@ EC BOOL UnitIsMoveID(EventEngine * unused, s32 id)
         return 0;
     }
 
-    switch (mu->CheckFlag1())
+    switch (mu->IsStopped())
     {
         case FALSE:
             break;
@@ -1890,12 +1890,12 @@ EC BOOL MotionSetStasis(EventEngine * unused, s32 id, s32 on)
 
     if (on != 0)
     {
-        mu->flags |= MOVE_UNIT_FLAG_UNK_1;
+        mu->flags |= MOVE_UNIT_FLAG_STASIS;
         mu->pMovingMapSprite->timer = 0;
     }
     else
     {
-        mu->flags &= ~MOVE_UNIT_FLAG_UNK_1;
+        mu->flags &= ~MOVE_UNIT_FLAG_STASIS;
     }
 
     return 1;

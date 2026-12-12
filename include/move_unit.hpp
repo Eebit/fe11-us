@@ -25,7 +25,7 @@ enum
 enum
 {
     MOVE_UNIT_FLAG_MOVING = (1 << 0),
-    MOVE_UNIT_FLAG_UNK_1 = (1 << 1),
+    MOVE_UNIT_FLAG_STASIS = (1 << 1),
     MOVE_UNIT_FLAG_UNK_2 = (1 << 2),
     MOVE_UNIT_FLAG_END_ON_FINISH = (1 << 3),
     MOVE_UNIT_FLAG_CAMERA_FOLLOW = (1 << 4),
@@ -102,7 +102,7 @@ public:
         return;
     }
 
-    inline u8 CheckFlag1(void)
+    inline u8 IsStopped(void)
     {
         return (!(this->flags & MOVE_UNIT_FLAG_MOVING)) & 0xFF;
     }

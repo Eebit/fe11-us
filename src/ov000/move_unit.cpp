@@ -367,7 +367,7 @@ BOOL MapSpriteMgr::IsAnyMoving(void)
 
     for (i = 0; i < MOVE_UNIT_COUNT; i++)
     {
-        if (this->moveUnits[i].HasUnit() && !this->moveUnits[i].CheckFlag1())
+        if (this->moveUnits[i].HasUnit() && !this->moveUnits[i].IsStopped())
         {
             return TRUE;
         }
@@ -469,7 +469,7 @@ BOOL MapSpriteMgr::IsMoveUnitAt(s32 x, s32 y)
             continue;
         }
 
-        if (!this->moveUnits[i].CheckFlag1())
+        if (!this->moveUnits[i].IsStopped())
         {
             continue;
         }
@@ -844,7 +844,7 @@ void MoveUnit::Update(void)
         return;
     }
 
-    if (this->flags & MOVE_UNIT_FLAG_UNK_1)
+    if (this->flags & MOVE_UNIT_FLAG_STASIS)
     {
         return;
     }

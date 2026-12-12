@@ -3303,7 +3303,7 @@ EC void func_ov000_021acbd4(void)
 
 EC void func_ov000_021acc08(ProcPtr proc)
 {
-    if (gMapStateManager->unk_04->pMu->CheckFlag1())
+    if (gMapStateManager->unk_04->pMu->IsStopped())
     {
         Proc_Break(proc, 1);
     }
@@ -5120,7 +5120,7 @@ EC void ProcMind_ov000_021af79c(ProcEx * proc)
 
 EC void ProcMind_ov000_021af944(ProcEx * param_1)
 {
-    if (!gMapStateManager->unk_04->pMu->CheckFlag1())
+    if (!gMapStateManager->unk_04->pMu->IsStopped())
     {
         return;
     }

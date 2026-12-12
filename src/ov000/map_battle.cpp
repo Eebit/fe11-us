@@ -252,7 +252,7 @@ public:
     {
         if (!this->unk_51)
         {
-            this->pMu->flags &= ~MOVE_UNIT_FLAG_UNK_1;
+            this->pMu->flags &= ~MOVE_UNIT_FLAG_STASIS;
             this->pMu->pMovingMapSprite->UpdateJid(GetJobDBIndex(this->pJobData));
             this->pMu->SetFacingDirection(this->savedFacing);
         }
@@ -446,7 +446,7 @@ EC void UnitTransform_Loop(onbat::UnitTransform * self)
 
     if (self->timer == self->unk_4c - 1 && !self->unk_51)
     {
-        self->pMu->flags |= MOVE_UNIT_FLAG_UNK_1;
+        self->pMu->flags |= MOVE_UNIT_FLAG_STASIS;
         self->pMu->pMovingMapSprite->timer = 0;
         self->pMu->pMovingMapSprite->timer = self->unk_4c - 1;
     }
@@ -455,7 +455,7 @@ EC void UnitTransform_Loop(onbat::UnitTransform * self)
     {
         if (!self->unk_51)
         {
-            self->pMu->flags &= ~MOVE_UNIT_FLAG_UNK_1;
+            self->pMu->flags &= ~MOVE_UNIT_FLAG_STASIS;
             self->pMu->pMovingMapSprite->UpdateJid(GetJobDBIndex(self->pJobData));
             self->pMu->SetFacingDirection(self->savedFacing);
 

@@ -1136,7 +1136,7 @@ void DisposGroupProcessor::func_ov000_021dad04(void)
         {
             MoveUnit * mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
 
-            if ((mu == NULL) || mu->CheckFlag1())
+            if ((mu == NULL) || mu->IsStopped())
             {
                 unit->state2 &= ~US_NOT_PRESENT;
 
