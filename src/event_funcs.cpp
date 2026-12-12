@@ -1735,7 +1735,7 @@ EC BOOL MotionBegin(EventEngine * unused, s32 id)
     mu->flags |= MOVE_UNIT_FLAG_UNK_13;
     unit->state2 |= US_NOT_PRESENT;
     mu->unk_68 = 0x1000;
-    mu->SetFacingDirection(0);
+    mu->SetFacingDirection(MAP_SPRITE_ANIM_IDLE);
 
     func_ov000_021a354c(unit, -1, -1);
 
@@ -1852,7 +1852,7 @@ EC BOOL MotionSetLoopOut(EventEngine * unused, s32 id, s32 dir)
 
     if (EventSkip::IsSkipState4())
     {
-        mu->facing = 0;
+        mu->facing = MAP_SPRITE_ANIM_IDLE;
 
         if (mu->unk_61 != 0)
         {

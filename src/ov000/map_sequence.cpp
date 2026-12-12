@@ -3483,7 +3483,7 @@ EC void func_ov000_021ad388(void)
 
 EC void func_ov000_021ad3c0(ProcPtr proc)
 {
-    gMapStateManager->unk_04->pMu->SetFacingDirection(0);
+    gMapStateManager->unk_04->pMu->SetFacingDirection(MAP_SPRITE_ANIM_IDLE);
 
     func_0205633c();
 
@@ -3536,7 +3536,7 @@ EC void func_ov000_021ad49c(void)
 
 EC void func_ov000_021ad580(ProcPtr proc)
 {
-    gMapStateManager->unk_04->pMu->SetFacingDirection(0);
+    gMapStateManager->unk_04->pMu->SetFacingDirection(MAP_SPRITE_ANIM_IDLE);
     StartArena(proc);
     return;
 }
@@ -5224,7 +5224,7 @@ EC void ProcMind_ov000_021af9bc(ProcEx * proc)
 
             if (EventCaller::func_020479b0() != 0)
             {
-                gMapStateManager->unk_04->pMu->SetFacingDirection(0);
+                gMapStateManager->unk_04->pMu->SetFacingDirection(MAP_SPRITE_ANIM_IDLE);
             }
 
             Proc_Goto(proc, 0, 0);
@@ -5305,7 +5305,7 @@ EC void ProcMind_ov000_021af9bc(ProcEx * proc)
 
             if (EventCaller::func_020479b0() != 0)
             {
-                gMapStateManager->unk_04->pMu->SetFacingDirection(0);
+                gMapStateManager->unk_04->pMu->SetFacingDirection(MAP_SPRITE_ANIM_IDLE);
             }
 
             Proc_Goto(proc, 1, 0);
@@ -5350,7 +5350,7 @@ EC void ProcMind_ov000_021af9bc(ProcEx * proc)
 
             if (EventCaller::func_020479b0() != 0)
             {
-                gMapStateManager->unk_04->pMu->SetFacingDirection(0);
+                gMapStateManager->unk_04->pMu->SetFacingDirection(MAP_SPRITE_ANIM_IDLE);
             }
 
             Proc_Goto(proc, 1, 0);
@@ -5379,7 +5379,7 @@ EC void ProcMind_ov000_021af9bc(ProcEx * proc)
 
             if (EventCaller::func_020479b0() != 0)
             {
-                gMapStateManager->unk_04->pMu->SetFacingDirection(0);
+                gMapStateManager->unk_04->pMu->SetFacingDirection(MAP_SPRITE_ANIM_IDLE);
             }
 
             Proc_Goto(proc, 1, 0);
@@ -5467,7 +5467,7 @@ EC void ProcMind_ov000_021b0538(ProcPtr proc)
 
     if (EventCaller::func_020479b0() != 0)
     {
-        gMapStateManager->unk_04->pMu->SetFacingDirection(0);
+        gMapStateManager->unk_04->pMu->SetFacingDirection(MAP_SPRITE_ANIM_IDLE);
     }
 
     if (sound == data_ov000_021e24c0)

@@ -855,7 +855,7 @@ void MoveUnit::Update(void)
     {
         if (--this->unk_61 == 0)
         {
-            this->facing = 0;
+            this->facing = MAP_SPRITE_ANIM_IDLE;
             this->unk_60 = -1;
         }
     }

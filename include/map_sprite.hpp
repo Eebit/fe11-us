@@ -3,6 +3,18 @@
 
 #include "global.h"
 
+enum
+{
+    MAP_SPRITE_ANIM_IDLE = 0,
+    MAP_SPRITE_ANIM_ACTIVE = 1,
+    MAP_SPRITE_ANIM_LEFT = 2,
+    MAP_SPRITE_ANIM_RIGHT = 3,
+    MAP_SPRITE_ANIM_DOWN = 4,
+    MAP_SPRITE_ANIM_UP = 5,
+    MAP_SPRITE_ANIM_STAFF = 6,
+    MAP_SPRITE_ANIM_CHANGE = 7,
+};
+
 class IdleMapSprite
 {
 public:

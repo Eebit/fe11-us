@@ -702,17 +702,17 @@ EC u32 func_0203f030(s32 param_1)
 {
     switch (param_1)
     {
-        case 1:
-            return 2;
+        case MOVE_DIR_LEFT:
+            return MAP_SPRITE_ANIM_LEFT;
 
-        case 2:
-            return 3;
+        case MOVE_DIR_RIGHT:
+            return MAP_SPRITE_ANIM_RIGHT;
 
-        case 4:
-            return 4;
+        case MOVE_DIR_DOWN:
+            return MAP_SPRITE_ANIM_DOWN;
 
-        case 8:
-            return 5;
+        case MOVE_DIR_UP:
+            return MAP_SPRITE_ANIM_UP;
     }
 
     return -1;
@@ -890,11 +890,11 @@ EC s32 func_0203f650(s32 jid, s32 animId)
 {
     switch (animId)
     {
-        case 0:
-        case 1:
+        case MAP_SPRITE_ANIM_IDLE:
+        case MAP_SPRITE_ANIM_ACTIVE:
             return 60;
 
-        case 6:
+        case MAP_SPRITE_ANIM_STAFF:
             return 0;
 
         default:
@@ -922,7 +922,7 @@ EC s32 func_0203f6d0(s32 jid, s32 animId, s32 time, s32 arg3, u8 arg4)
 
     switch (animId)
     {
-        case 0:
+        case MAP_SPRITE_ANIM_IDLE:
             if (arg4 != 0)
             {
                 var_r3 = IntSys_Mod(IntSys_Div(time, 10), sizeof(gMapSpriteFrameLut));
@@ -934,11 +934,11 @@ EC s32 func_0203f6d0(s32 jid, s32 animId, s32 time, s32 arg3, u8 arg4)
                 return gMapSpriteFrameLut[var_r3];
             }
 
-        case 1:
+        case MAP_SPRITE_ANIM_ACTIVE:
             var_r3 = IntSys_Mod(IntSys_Div(time, 10), sizeof(gMapSpriteFrameLut));
             return gMapSpriteFrameLut[var_r3];
 
-        case 6:
+        case MAP_SPRITE_ANIM_STAFF:
             if (arg3 == 0)
             {
                 arg3 = gFE11Database->pJob[jid].unk_4c;
@@ -1001,11 +1001,11 @@ EC s32 func_0203f864(s32 animId)
 {
     switch (animId)
     {
-        case 2:
-            return 3;
+        case MAP_SPRITE_ANIM_LEFT:
+            return MAP_SPRITE_ANIM_RIGHT;
 
-        case 3:
-            return 2;
+        case MAP_SPRITE_ANIM_RIGHT:
+            return MAP_SPRITE_ANIM_LEFT;
     }
 }
 
