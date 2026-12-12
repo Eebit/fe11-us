@@ -7,6 +7,7 @@
 
 #include "action.hpp"
 #include "anime.hpp"
+#include "config_menu.hpp"
 #include "database.hpp"
 #include "event.hpp"
 #include "gamectrl.hpp"
