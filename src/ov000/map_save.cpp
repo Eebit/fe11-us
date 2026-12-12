@@ -153,15 +153,8 @@ public:
             pal | (this->unk_41 << 0xc) | (chr >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14 & 0x3ff), this->unk_42,
             NULL);
 
-        if (this->unk_50->interpreter != NULL)
-        {
-            this->unk_50->interpreter->SetVisible(1);
-        }
-
-        if (this->unk_50->interpreter != NULL)
-        {
-            this->unk_50->interpreter->SetLoopingEnabled(1);
-        }
+        this->unk_50->SetVisible(TRUE);
+        this->unk_50->SetLoopingEnabled(TRUE);
 
         this->unk_35 = 8;
 

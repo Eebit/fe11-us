@@ -172,10 +172,7 @@ public:
             this->unk_50->SetPosition(0xAC, 0x4E);
             func_ov000_021d2c58(this->unk_50, 1);
 
-            if (this->unk_50->anime->interpreter != NULL)
-            {
-                this->unk_50->anime->interpreter->SetLoopingEnabled(TRUE);
-            }
+            this->unk_50->anime->SetLoopingEnabled(TRUE);
         }
         else
         {
@@ -365,9 +362,9 @@ public:
                 pal, 0, 0);
         }
 
-        if (this->unk_50 != NULL && this->unk_50->anime->interpreter != NULL)
+        if (this->unk_50 != NULL)
         {
-            this->unk_50->anime->interpreter->SetVisible(FALSE);
+            this->unk_50->anime->SetVisible(FALSE);
         }
 
         return;

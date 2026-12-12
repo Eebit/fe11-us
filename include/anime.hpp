@@ -141,6 +141,22 @@ public:
             this->interpreter->SetFlag32(arg);
         }
     }
+
+    inline void SetVisible(BOOL isVisible)
+    {
+        if (this->interpreter != NULL)
+        {
+            this->interpreter->SetVisible(isVisible);
+        }
+    }
+
+    inline void SetLoopingEnabled(BOOL isEnabled)
+    {
+        if (this->interpreter != NULL)
+        {
+            this->interpreter->SetLoopingEnabled(isEnabled);
+        }
+    }
 };
 
 namespace anime
