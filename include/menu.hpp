@@ -315,41 +315,41 @@ class Menu : public MenuResult
 {
 public:
     // vtable
-    Menu * unk_04; // parent?
-    MenuItem ** unk_08; // menu items?
-    MenuItemState * unk_0c;
-    ProcMenu * unk_10;
-    u32 unk_14;
-    u32 unk_18;
-    u32 unk_1c;
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-    u32 unk_2c;
-    u32 unk_30;
-    s8 unk_34;
-    s8 unk_35;
-    s8 unk_36;
-    s8 unk_37;
-    s8 unk_38;
-    s8 unk_39;
-    u8 unk_3a;
-    u8 unk_3b;
-    u8 unk_3c;
-    s8 unk_3d;
-    u8 unk_3e;
-    u8 unk_3f;
-    u8 unk_40;
-    u8 unk_41;
-    u8 unk_42;
-    u8 unk_43;
-    u8 unk_44;
-    u8 unk_45;
-    u8 unk_46;
-    u8 unk_47;
-    u8 unk_48;
-    u8 unk_49;
-    s8 unk_4a[4];
+    /* 04 */ Menu * unk_04; // parent?
+    /* 08 */ MenuItem ** unk_08; // menu items?
+    /* 0C */ MenuItemState * unk_0c;
+    /* 10 */ ProcMenu * unk_10;
+    /* 14 */ u32 unk_14;
+    /* 18 */ u32 unk_18;
+    /* 1C */ u32 unk_1c;
+    /* 20 */ u32 unk_20;
+    /* 24 */ u32 unk_24;
+    /* 28 */ u32 unk_28;
+    /* 2C */ u32 unk_2c;
+    /* 30 */ u32 unk_30;
+    /* 34 */ s8 unk_34;
+    /* 35 */ s8 unk_35;
+    /* 36 */ s8 unk_36;
+    /* 37 */ s8 unk_37;
+    /* 38 */ s8 unk_38;
+    /* 39 */ s8 unk_39;
+    /* 3A */ u8 unk_3a;
+    /* 3B */ u8 unk_3b;
+    /* 3C */ u8 unk_3c;
+    /* 3D */ s8 unk_3d;
+    /* 3E */ u8 unk_3e;
+    /* 3F */ u8 unk_3f;
+    /* 40 */ u8 unk_40;
+    /* 41 */ u8 unk_41;
+    /* 42 */ u8 unk_42;
+    /* 43 */ u8 unk_43;
+    /* 44 */ u8 unk_44;
+    /* 45 */ u8 unk_45;
+    /* 46 */ u8 unk_46;
+    /* 47 */ u8 unk_47;
+    /* 48 */ u8 unk_48;
+    /* 49 */ u8 unk_49;
+    /* 4A */ s8 unk_4a[4];
     STRUCT_PAD(0x4E, 0x50);
 
     Menu();
@@ -563,13 +563,13 @@ public:
 class MenuItemState
 {
 public:
-    MenuItem * unk_00;
-    s8 unk_04;
-    s8 unk_05;
-    s8 unk_06;
-    s8 unk_07;
-    u8 unk_08;
-    u8 unk_09;
+    /* 00 */ MenuItem * unk_00;
+    /* 04 */ s8 unk_04;
+    /* 05 */ s8 unk_05;
+    /* 06 */ s8 unk_06;
+    /* 07 */ s8 unk_07;
+    /* 08 */ u8 unk_08;
+    /* 09 */ u8 unk_09;
     STRUCT_PAD(0x0A, 0x0C);
 };
 
@@ -691,7 +691,7 @@ public:
 class DialogYesNo : public Dialog
 {
 public:
-    u32 unk_58;
+    /* 58 */ u32 unk_58;
 
     DialogYesNo() {};
     virtual ~DialogYesNo()
