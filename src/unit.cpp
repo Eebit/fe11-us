@@ -32,32 +32,9 @@ char ** gWeaponUpgradeLut[] = {
     gSwordUpgradeLut, gLanceUpgradeLut, gAxeUpgradeLut, gBowUpgradeLut, gMagicUpgradeLut, NULL, NULL, NULL, NULL,
 };
 
-inline s32 UnkStruct_02196f20::GetDifficultyWeaponLevel(void)
-{
-    s32 difficulty;
-    s32 wlvl;
-
-    difficulty = this->difficulty;
-
-    if (difficulty >= DIFFICULTY_MERCILESS)
-    {
-        wlvl = gFE11Database->pWeaponLevel[0];
-    }
-    else if (difficulty >= DIFFICULTY_SAVAGE)
-    {
-        wlvl = gFE11Database->pWeaponLevel[1];
-    }
-    else
-    {
-        wlvl = difficulty >= DIFFICULTY_HARD ? gFE11Database->pWeaponLevel[2] : 0;
-    }
-
-    return wlvl;
-}
-
 void Unit::Init(s32 id)
 {
-    this->unk_68 = id;
+    this->id = id;
     this->prev = NULL;
     this->next = NULL;
 
@@ -107,7 +84,7 @@ void Unit::InitFromSpawn(Spawn * spawn)
         this->InitItemFromSpawn(it, spawn, idx);
     }
 
-    this->state1 |= spawn->attributes;
+    this->attributes |= spawn->attributes;
     this->unk_00 |= spawn->unk_26;
     this->unk_04 = spawn->unk_4c;
     this->unk_08 = spawn->unk_49;
@@ -424,7 +401,7 @@ void Unit::Init(void)
     this->unk_95 = 0;
     this->unk_96 = 0;
 
-    this->state1 = 0;
+    this->attributes = 0;
     this->state2 = US_NONE;
 
     this->unk_a0 = NULL;
@@ -491,7 +468,7 @@ Unit * Unit::Copy(Unit * src)
     this->unk_95 = src->unk_95;
     this->unk_96 = src->unk_96;
 
-    this->state1 = src->state1;
+    this->attributes = src->attributes;
     this->state2 = src->state2;
 
     this->unk_a0 = src->unk_a0;
@@ -575,12 +552,12 @@ void Unit::Save(struct SaveBuffer * buf)
     buf->WriteByte(this->unk_93);
     buf->WriteByte(this->belong);
     buf->WriteByte(this->unk_96);
-    buf->WriteWord(this->state1);
+    buf->WriteWord(this->attributes);
     buf->WriteWord(this->state2);
 
     if (this->unk_a0 != NULL)
     {
-        buf->WriteByte(this->unk_a0->unk_68);
+        buf->WriteByte(this->unk_a0->id);
     }
     else
     {
@@ -684,13 +661,13 @@ void Unit::Load(struct SaveBuffer * buf, s32 param_3)
         this->unk_96 = buf->ReadByte();
     }
 
-    this->state1 = buf->ReadWord();
+    this->attributes = buf->ReadWord();
     this->state2 = buf->ReadWord();
 
     if ((param_3 < 5) && func_0203b714(this, US_UNK_16))
     {
         this->state2 &= ~US_UNK_16;
-        this->state1 |= CA_UNK_29;
+        this->attributes |= CA_UNK_29;
     }
 
     unk = buf->ReadByte();
@@ -801,7 +778,7 @@ void Unit::_0203b720(struct SaveBuffer * buf)
         buf->WriteByte(this->unk_84[i]);
     }
 
-    buf->WriteWord(this->state1);
+    buf->WriteWord(this->attributes);
     buf->WriteWord(this->state2);
 
     endPos = (u32)buf->unk_04 - buf->unk_00;
@@ -871,13 +848,13 @@ BOOL Unit::_0203ba20(struct SaveBuffer * buf)
         this->unk_84[i] = buf->ReadByte();
     }
 
-    this->state1 = buf->ReadWord();
+    this->attributes = buf->ReadWord();
     this->state2 = buf->ReadWord();
 
     if ((type < 5) && (this->state2 & US_UNK_16))
     {
         this->state2 &= ~US_UNK_16;
-        this->state1 |= CA_UNK_29;
+        this->attributes |= CA_UNK_29;
     }
 
     if (type >= 1)
@@ -1024,7 +1001,7 @@ EC void Unit::_0203be30(struct Unit * arg_1)
         dst->flags &= ~(ITEM_FLAG_EQUIPPED);
     }
 
-    this->state1 &= ~(CA_BOSS | CA_LORD);
+    this->attributes &= ~(CA_BOSS | CA_LORD);
     this->unk_a0 = pUVar5;
     this->state2 |= US_UNK_15;
     this->unk_93 = 5;
@@ -1131,8 +1108,8 @@ void Unit::_0203c068(struct Unit * arg_1)
         pUVar9->flags &= ~ITEM_FLAG_EQUIPPED;
     }
 
-    this->state1 &= ~(CA_UNK_1 | CA_BOSS);
-    this->state1 |= pUVar7->CheckAttribute(CA_UNK_1 | CA_BOSS);
+    this->attributes &= ~(CA_UNK_1 | CA_BOSS);
+    this->attributes |= pUVar7->CheckAttribute(CA_UNK_1 | CA_BOSS);
 
     this->unk_a0 = pUVar7;
     this->state2 |= US_UNK_18;
@@ -1520,7 +1497,7 @@ s32 Unit::GetBaseWeaponLevel(u32 arg_1)
 
 s32 Unit::CheckAttribute(u32 attribute)
 {
-    return (this->state1 & attribute) | (this->GetPersonAttr() & attribute) | (this->GetJobAttr() & attribute);
+    return (this->attributes & attribute) | (this->GetPersonAttr() & attribute) | (this->GetJobAttr() & attribute);
 }
 
 BOOL Unit::CanEquip(ItemData * item, s32 arg_2)
@@ -2420,7 +2397,7 @@ void Unit::ChangeJob(struct JobData * job, BOOL arg_2)
 
     if (arg_2 != 0)
     {
-        this->state1 |= CA_UNK_29;
+        this->attributes |= CA_UNK_29;
     }
 
     return;

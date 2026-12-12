@@ -307,7 +307,7 @@ public:
     /* 4C */ Force * force;
     s8 unk_50[8];
     s16 unk_58[8];
-    u8 unk_68;
+    /* 68 */ u8 id;
     u8 unk_69;
     /* 6A */ u8 level;
     /* 6B */ u8 exp;
@@ -327,7 +327,7 @@ public:
     u8 unk_95;
     u8 unk_96;
     u8 unk_97;
-    /* 98 */ s32 state1;
+    /* 98 */ s32 attributes;
     /* 9C */ s32 state2;
     /* A0 */ struct Unit * unk_a0;
     struct Unit_unk_a4 * unk_a4;

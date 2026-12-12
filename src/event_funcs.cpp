@@ -796,7 +796,7 @@ EC u8 UnitGetByPID(EventEngine * unused, char * pid)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return 0;
@@ -808,7 +808,7 @@ EC u8 UnitSafetyGetByPID(EventEngine * unused, char * pid)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return 0;
@@ -826,7 +826,7 @@ EC s32 UnitGetByPos(EventEngine * unused, s32 x, s32 y)
         return 0;
     }
 
-    return unit->unk_68;
+    return unit->id;
 }
 
 EC s32 UnitSafetyGetByPos(EventEngine * unused, s32 x, s32 y)
@@ -841,7 +841,7 @@ EC s32 UnitSafetyGetByPos(EventEngine * unused, s32 x, s32 y)
         return 0;
     }
 
-    return unit->unk_68;
+    return unit->id;
 }
 
 EC s32 UnitGetHero(void)
@@ -858,7 +858,7 @@ EC s32 UnitGetHero(void)
         return 0;
     }
 
-    return unit->unk_68;
+    return unit->id;
 }
 
 EC s32 UnitGetNext(EventEngine * unused, s32 id)
@@ -876,7 +876,7 @@ EC s32 UnitGetNext(EventEngine * unused, s32 id)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return 0;
@@ -1480,11 +1480,11 @@ EC BOOL UnitSetDontMove(EventEngine * unused, s32 id, s32 flag)
 
     if (flag)
     {
-        unit->state1 |= CA_UNK_27;
+        unit->attributes |= CA_UNK_27;
     }
     else
     {
-        unit->state1 &= ~CA_UNK_27;
+        unit->attributes &= ~CA_UNK_27;
     }
 
     return TRUE;
@@ -1518,11 +1518,11 @@ EC BOOL UnitSetFaceChange(EventEngine * unused, s32 id, s32 flag)
 
     if (flag)
     {
-        unit->state1 |= CA_UNK_26;
+        unit->attributes |= CA_UNK_26;
     }
     else
     {
-        unit->state1 &= ~CA_UNK_26;
+        unit->attributes &= ~CA_UNK_26;
     }
 
     return TRUE;
@@ -2022,7 +2022,7 @@ EC BOOL ForceUnitGetByPID(EventEngine * unused, s32 force, char * pid)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return FALSE;
@@ -2034,7 +2034,7 @@ EC BOOL ForceUnitSafetyGetByPID(EventEngine * unused, s32 force, char * pid)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return FALSE;
@@ -2046,7 +2046,7 @@ EC u8 ForceUnitGetFirst(EventEngine * unused, s32 force)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return 0;
