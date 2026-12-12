@@ -213,7 +213,7 @@ EC void func_02010d18(const struct BgConfig * config)
     return;
 }
 
-EC void func_02010d98(u16 * dst, s32 count, u32 tile, u32 pal)
+EC void func_02010d98(u16 * dst, s32 count, u16 tile, u16 pal)
 {
     s32 i;
 
