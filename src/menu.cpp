@@ -155,14 +155,14 @@ s32 MenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tileNum, u32 p
         if (width != 0)
         {
             uVar6 = func_0202972c(
-                data_021970c4, this->vfunc_04(menuItemState), screenSt->bgTiles[bg], screenSt->tilemap[bg], x,
-                y, tileNum, pal, width, 0, 0);
+                data_021970c4, this->vfunc_04(menuItemState), screenSt->bgTiles[bg], screenSt->tilemap[bg], x, y,
+                tileNum, pal, width, 0, 0);
         }
         else
         {
             uVar6 = func_020295ec(
-                data_021970c4, this->vfunc_04(menuItemState), screenSt->bgTiles[bg], screenSt->tilemap[bg], x,
-                y, tileNum, pal, 0, 0);
+                data_021970c4, this->vfunc_04(menuItemState), screenSt->bgTiles[bg], screenSt->tilemap[bg], x, y,
+                tileNum, pal, 0, 0);
         }
     }
 
