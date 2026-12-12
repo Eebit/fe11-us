@@ -1965,7 +1965,7 @@ EC void func_ov000_021aa278(s32 param)
                     func_01ff8db8(gMapStateManager->unk_08, pUnit, -1, 6, 1, 1);
                     func_ov000_021a3ee4(pUnit, 1);
 
-                    func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag & 0xff, 0);
+                    func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag, 0);
 
                     gMapStateManager->unk_14->unk_04->SetUnk14Unk16(4, 0);
 
@@ -1983,7 +1983,7 @@ EC void func_ov000_021aa278(s32 param)
 
                 func_020a5734(0, gMapStateManager->unk_e30, 0x80);
 
-                func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag & 0xff, 0);
+                func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag, 0);
 
                 gMapStateManager->unk_14->unk_04->SetUnk14Unk16(4, 0);
             }
@@ -2150,7 +2150,7 @@ EC void func_ov000_021aa278(s32 param)
         func_020a5734(0, gMapStateManager->unk_e30, 0x80);
     }
 
-    func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag & 0xff, 0);
+    func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag, 0);
 
     gMapStateManager->unk_14->unk_04->SetUnk14Unk16(4, 0);
 
@@ -2902,7 +2902,7 @@ EC BOOL func_ov000_021ac0c0(void)
             uVar7 = 1;
         }
 
-        func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 0, uVar7 & 0xff, 2);
+        func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 0, uVar7, 2);
     }
 
     gMapStateManager->unk_04->unk_08 = 1;
