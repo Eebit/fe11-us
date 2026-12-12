@@ -1116,7 +1116,7 @@ EC BOOL UnitMovePosEx(EventEngine * unused, s32 id, s32 x, s32 y, s32 flags)
         return 0;
     }
 
-    if (gMapStateManager->unk_428[x | y << 5] != 0 || gMapStateManager->unk_14->pMapSpriteMgr->IsMoveUnitAt(x, y) != 0)
+    if (gMapStateManager->unk_428[x | y << 5] != 0 || gMapStateManager->unk_14->pMapSpriteMgr->IsMoveUnitAt(x, y))
     {
         s32 dist = 100;
         s32 best;
@@ -1138,7 +1138,7 @@ EC BOOL UnitMovePosEx(EventEngine * unused, s32 id, s32 x, s32 y, s32 flags)
 
                 if (v >= 0 && (v = gMapStateManager->unk_08->unk_0c78[ix | iy << 5]) >= 0 && v < best &&
                     gMapStateManager->unk_428[ix | iy << 5] == 0 &&
-                    gMapStateManager->unk_14->pMapSpriteMgr->IsMoveUnitAt(ix, iy) == 0)
+                    !gMapStateManager->unk_14->pMapSpriteMgr->IsMoveUnitAt(ix, iy))
                 {
                     x = ix;
                     by = iy;
