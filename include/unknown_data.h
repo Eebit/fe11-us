@@ -2837,7 +2837,7 @@ extern u8 data_020eaa00[];
 extern struct UnkStruct_02196f0c * data_02196f0c;
 // extern ??? gWirelessSettings
 // extern ??? data_02196f14
-// extern ??? data_02196f18
+extern struct UnkStruct_02196f18 * data_02196f18;
 extern struct UnkStruct_02196f1c * data_02196f1c;
 extern struct UnkStruct_02196f20 * data_02196f20;
 extern struct UnkStruct_02196f24 * data_02196f24;

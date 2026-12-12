@@ -450,8 +450,6 @@ extern struct Unit * gUnitList;
 
 extern vu32 gElapsedFrames;
 
-extern struct UnkStruct_02196f18 * data_02196f18;
-
 extern struct UnkStruct_020e3ca0 * data_020e3ca0;
 
 extern struct UnkStruct_02196f1c * data_02196f1c;
