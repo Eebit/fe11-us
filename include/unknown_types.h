@@ -123,10 +123,10 @@ struct UnkStruct_Func_02021410_Ret
 struct VmMap_Common
 {
     STRUCT_PAD(0x00, 0x04);
-    u16 unk_04;
-    u8 unk_06;
-    u8 unk_07;
-    u16 * unk_08;
+    /* 04 */ u16 unk_04;
+    /* 06 */ u8 unk_06;
+    /* 07 */ u8 unk_07;
+    /* 08 */ u16 * sprite;
 };
 
 struct MapLayer_10

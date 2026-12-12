@@ -440,7 +440,7 @@ public:
 
         func_01ffc404(
             (menuItemState->unk_04 * 8 + 4) & 0x1FF, (menuItemState->unk_05 * 8 + 4) & 0xFF,
-            OAM2_PAL(vm->unk_06) | OAM2_CHR(vm->unk_04 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14), vm->unk_08,
+            OAM2_PAL(vm->unk_06) | OAM2_CHR(vm->unk_04 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14), vm->sprite,
             vm->unk_07);
 
         return;
