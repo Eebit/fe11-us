@@ -2897,6 +2897,7 @@ EC void func_02062a54(u32);
 // EC ??? func_020666fc
 // EC ??? func_02066704
 /* config_menu.hpp */
+// EC ??? func_02066e10
 // EC ??? func_02067538
 // EC ??? func_020675f4
 // EC ??? func_020676a8
