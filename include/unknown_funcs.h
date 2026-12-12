@@ -1510,7 +1510,7 @@ EC void func_0202b688(void *, u32, u32, u32);
 // EC ??? _ZN4Menu9vfunc_128Ev
 // EC ??? StartMenu
 // EC ??? StartChildMenu
-EC void func_0202fc30(struct Menu * menu, s32 param_2, s32 param_3);
+EC void func_0202fc30(struct Menu * menu, s32, s32);
 EC void func_0202fd1c(struct Menu * menu, s32 param_2, s32 param_3);
 // EC ??? func_0202fe14
 // EC ??? func_0202fe4c
