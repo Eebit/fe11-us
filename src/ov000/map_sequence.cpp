@@ -1000,8 +1000,10 @@ EC void func_ov000_021a9044(ProcSeq * proc)
 
     weight = Interpolate(0, 0x10, 0, proc->unk_38, 4);
 
-    gMapStateManager->unk_14->pMapSpriteMgr->unk_08 = func_0202025c(RGB(8, 8, 8), RGB(31, 31, 31), weight, 0x10 - weight);
-    gMapStateManager->unk_14->pMapSpriteMgr->unk_0a = func_0202025c(RGB(12, 2, 2), RGB(31, 8, 8), weight, 0x10 - weight);
+    gMapStateManager->unk_14->pMapSpriteMgr->unk_08 =
+        func_0202025c(RGB(8, 8, 8), RGB(31, 31, 31), weight, 0x10 - weight);
+    gMapStateManager->unk_14->pMapSpriteMgr->unk_0a =
+        func_0202025c(RGB(12, 2, 2), RGB(31, 8, 8), weight, 0x10 - weight);
 
     if (proc->unk_38 == 4)
     {
@@ -1066,8 +1068,10 @@ EC void func_ov000_021a9230(ProcSeq * proc)
     {
         weight = Interpolate(0, 0x10, 0, proc->unk_38, 8);
 
-        gMapStateManager->unk_14->pMapSpriteMgr->unk_08 = func_0202025c(RGB(8, 8, 8), RGB(31, 31, 31), weight, 0x10 - weight);
-        gMapStateManager->unk_14->pMapSpriteMgr->unk_0a = func_0202025c(RGB(12, 2, 2), RGB(31, 31, 31), weight, 0x10 - weight);
+        gMapStateManager->unk_14->pMapSpriteMgr->unk_08 =
+            func_0202025c(RGB(8, 8, 8), RGB(31, 31, 31), weight, 0x10 - weight);
+        gMapStateManager->unk_14->pMapSpriteMgr->unk_0a =
+            func_0202025c(RGB(12, 2, 2), RGB(31, 31, 31), weight, 0x10 - weight);
         gMapStateManager->unk_14->unk_04->unk_1a = Interpolate(0, 0x1f, 0, proc->unk_38, 8);
     }
     if (proc->unk_38 == 0x10)
