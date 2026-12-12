@@ -3240,7 +3240,7 @@ extern int data_027e00e0;
 // extern ??? data_027e0fce
 // extern ??? gMainLoopBlocked
 // extern ??? data_027e125c
-// extern ??? gAnimClock
+extern vu32 gAnimClock;
 extern vu32 gElapsedFrames;
 // extern ??? gpActiveScreenSt
 // extern ??? gMainScreenSt

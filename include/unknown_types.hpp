@@ -173,6 +173,33 @@ enum
     CONTROL_SETTINGS_STYLUS = 2,
 };
 
+enum
+{
+    GAME_SPEED_NORMAL = 0,
+    GAME_SPEED_MANUAL = 1,
+    GAME_SPEED_FAST = 2,
+};
+
+enum
+{
+    ANIMATIONS_OFF = 0,
+    ANIMATIONS_ON = 1,
+    ANIMATIONS_BY_UNIT = 2,
+};
+
+enum
+{
+    SKIP_ENEMY_ACTIONS_NONE = 0,
+    SKIP_ENEMY_ACTIONS_MOVEMENT = 1,
+    SKIP_ENEMY_ACTIONS_ALL = 2,
+};
+
+enum
+{
+    SOUND_OUTPUT_STEREO = 0,
+    SOUND_OUTPUT_MONO = 1,
+};
+
 struct UnkStruct_02196f24
 {
     /* 00 */ u8 gameSpeed;
