@@ -78,8 +78,9 @@ struct WirelessRecord
     /* 4B */ u8 unk_4b;
 };
 
-struct UnkStruct_02196f18
+class UnkStruct_02196f18
 {
+public:
     /* 000 */ FlagManager * unk_000;
     /* 004 */ struct WirelessRecord records[WIRELESS_RECORD_COUNT];
     /* 5F4 */ s32 unk_5f4;
