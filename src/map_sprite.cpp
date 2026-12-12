@@ -650,7 +650,7 @@ EC void func_0203ee78(s32 jid, s32 arg1, s32 x, s32 y, s32 arg4, s32 palId, s32 
     }
 
     uVar1 = IntSys_Div(gElapsedFrames, 10);
-    iVar2 = IntSys_Mod(uVar1, 6);
+    iVar2 = IntSys_Mod(uVar1, sizeof(gMapSpriteFrameLut));
 
     func_01ffc404(
         (x & 0x1ff) | isFlipped, (yOam0 & 0xff) | 0x2000,
@@ -925,17 +925,17 @@ EC s32 func_0203f6d0(s32 jid, s32 animId, s32 time, s32 arg3, u8 arg4)
         case 0:
             if (arg4 != 0)
             {
-                var_r3 = IntSys_Mod(IntSys_Div(time, 10), 6);
+                var_r3 = IntSys_Mod(IntSys_Div(time, 10), sizeof(gMapSpriteFrameLut));
                 return gMapSpriteFrameLut[var_r3];
             }
             else
             {
-                var_r3 = IntSys_Mod(IntSys_Div(gElapsedFrames, 10), 6);
+                var_r3 = IntSys_Mod(IntSys_Div(gElapsedFrames, 10), sizeof(gMapSpriteFrameLut));
                 return gMapSpriteFrameLut[var_r3];
             }
 
         case 1:
-            var_r3 = IntSys_Mod(IntSys_Div(time, 10), 6);
+            var_r3 = IntSys_Mod(IntSys_Div(time, 10), sizeof(gMapSpriteFrameLut));
             return gMapSpriteFrameLut[var_r3];
 
         case 6:
