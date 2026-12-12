@@ -675,7 +675,7 @@ void DisposGroupProcessor::func_ov000_021da230(s32 index, s32 param_3)
     }
 
     spawn->func_ov000_021d9c94(unit);
-    state->unitId = unit->unk_68;
+    state->unitId = unit->id;
     this->unk_1e++;
 
     return;
@@ -840,7 +840,7 @@ void DisposGroupProcessor::func_ov000_021da3c0(s32 index, s32 param_3)
     }
 
     func_ov000_021d9ca8(spawn, unit, uStack_38, iStack_3c);
-    state->unitId = unit->unk_68;
+    state->unitId = unit->id;
     this->unk_1e++;
 
     return;

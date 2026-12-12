@@ -589,7 +589,7 @@ void TargetSelectState::EnlistAttackTargets(void)
             this->unk_000[slot][0] = xPos;
             this->unk_000[slot][1] = yPos;
 
-            if ((unit != NULL) && (this->defaultSelection == unit->unk_68))
+            if ((unit != NULL) && (this->defaultSelection == unit->id))
             {
                 this->selected = this->targetCount;
             }
@@ -676,7 +676,7 @@ void TargetSelectState::EnlistStaffTargets(void)
 
                 unit = GetUnit(gMapStateManager->unk_028[ix | (iy << 5)]);
 
-                if ((unit != NULL) && (this->defaultSelection == unit->unk_68))
+                if ((unit != NULL) && (this->defaultSelection == unit->id))
                 {
                     this->selected = this->targetCount;
                 }
@@ -753,7 +753,7 @@ void TargetSelectState::EnlistTargets_021b53bc(void)
 
                     this->unk_000[slot][1] |= 0x80;
 
-                    if ((unit != NULL) && (this->defaultSelection == unit->unk_68))
+                    if ((unit != NULL) && (this->defaultSelection == unit->id))
                     {
                         this->selected = this->targetCount;
                     }
@@ -773,7 +773,7 @@ void TargetSelectState::EnlistTargets_021b53bc(void)
                 this->unk_000[slot][0] = xPos;
                 this->unk_000[slot][1] = yPos;
 
-                if ((unit != NULL) && (this->defaultSelection == unit->unk_68))
+                if ((unit != NULL) && (this->defaultSelection == unit->id))
                 {
                     this->selected = this->targetCount;
                 }
@@ -791,7 +791,7 @@ void TargetSelectState::EnlistTargets_021b53bc(void)
 
                     this->unk_000[slot][0] |= 0x80;
 
-                    if ((unit != NULL) && (this->defaultSelection == unit->unk_68))
+                    if ((unit != NULL) && (this->defaultSelection == unit->id))
                     {
                         this->selected = this->targetCount;
                     }
@@ -1586,11 +1586,11 @@ BOOL TargetSelectState::_021b6cb0(void)
 
     if ((this->xOrigin == this->GetX()) && (this->yOrigin == this->GetY()))
     {
-        unitId = gMapStateManager->unk_04->pUnit->unk_68;
+        unitId = gMapStateManager->unk_04->pUnit->id;
     }
     else
     {
-        unitId = GetUnit(gMapStateManager->unk_028[this->GetX() | (this->GetY() << 5)])->unk_68;
+        unitId = GetUnit(gMapStateManager->unk_028[this->GetX() | (this->GetY() << 5)])->id;
     }
 
     switch (gMapStateManager->unk_04->pUnit->items[this->unk_12a].GetData()->effect)
@@ -1645,12 +1645,12 @@ void TargetSelectState::Confirm(void)
 
             if (this->xOrigin == this->GetX() && this->yOrigin == this->GetY())
             {
-                bVar1 = gMapStateManager->unk_04->pUnit->unk_68;
+                bVar1 = gMapStateManager->unk_04->pUnit->id;
             }
             else
             {
                 unitId = gMapStateManager->unk_028[(this->GetX()) | ((this->GetY()) << 5)];
-                bVar1 = GetUnit(unitId)->unk_68;
+                bVar1 = GetUnit(unitId)->id;
             }
 
             if (this->kind == TARGET_SELECT_KIND_0)
@@ -1703,7 +1703,7 @@ void TargetSelectState::Confirm(void)
                 this->_021b4358();
                 unitId = gMapStateManager->unk_028[this->GetX() | (this->GetY() << 5)];
 
-                PlayerPhase_GotoLabel(20, GetUnit(unitId)->unk_68, 0);
+                PlayerPhase_GotoLabel(20, GetUnit(unitId)->id, 0);
             }
             else
             {
@@ -1714,13 +1714,13 @@ void TargetSelectState::Confirm(void)
                 {
                     unitId = gMapStateManager->unk_028[x | (y << 5)];
                     func_ov000_021b0e34(
-                        this->xOrigin, this->yOrigin, ACTION_STAFF, GetUnit(unitId)->unk_68, this->unk_12a);
+                        this->xOrigin, this->yOrigin, ACTION_STAFF, GetUnit(unitId)->id, this->unk_12a);
                 }
                 else
                 {
                     unitId = gMapStateManager->unk_028[x | (y << 5)];
                     func_ov000_021b0e34(
-                        this->xOrigin, this->yOrigin, ACTION_FIGHT, GetUnit(unitId)->unk_68, this->unk_12a);
+                        this->xOrigin, this->yOrigin, ACTION_FIGHT, GetUnit(unitId)->id, this->unk_12a);
                 }
 
                 if (func_02002038(gMapStateManager->unk_08, gMapStateManager->unk_04->pUnit))
@@ -1749,7 +1749,7 @@ void TargetSelectState::Confirm(void)
 
             unitId = gMapStateManager->unk_028[this->GetX() | (this->GetY() << 5)];
 
-            PlayerPhase_GotoLabel(13, GetUnit(unitId)->unk_68, 0);
+            PlayerPhase_GotoLabel(13, GetUnit(unitId)->id, 0);
             func_ov000_021d6dfc(0);
 
             break;
@@ -1760,7 +1760,7 @@ void TargetSelectState::Confirm(void)
 
             unitId = gMapStateManager->unk_028[this->GetX() | (this->GetY() << 5)];
 
-            PlayerPhase_GotoLabel(20, GetUnit(unitId)->unk_68, 0);
+            PlayerPhase_GotoLabel(20, GetUnit(unitId)->id, 0);
             func_ov000_021d6dfc(0);
 
             break;
@@ -1771,7 +1771,7 @@ void TargetSelectState::Confirm(void)
 
             unitId = gMapStateManager->unk_028[this->GetX() | (this->GetY() << 5)];
 
-            func_ov000_021b0e34(this->xOrigin, this->yOrigin, ACTION_IMITATION, GetUnit(unitId)->unk_68, 0);
+            func_ov000_021b0e34(this->xOrigin, this->yOrigin, ACTION_IMITATION, GetUnit(unitId)->id, 0);
 
             PlayerPhase_GotoLabel(40, 0, 0);
             func_ov000_021d6dfc(0);

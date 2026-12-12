@@ -57,7 +57,7 @@ inline s32 UnkStruct_02196f20::GetDifficultyWeaponLevel(void)
 
 void Unit::Init(s32 id)
 {
-    this->unk_68 = id;
+    this->id = id;
     this->prev = NULL;
     this->next = NULL;
 
@@ -580,7 +580,7 @@ void Unit::Save(struct SaveBuffer * buf)
 
     if (this->unk_a0 != NULL)
     {
-        buf->WriteByte(this->unk_a0->unk_68);
+        buf->WriteByte(this->unk_a0->id);
     }
     else
     {
