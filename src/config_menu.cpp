@@ -19,6 +19,7 @@
 #include "constants/sounds.h"
 
 EC s32 func_02028e7c(Font * self, char * str, s32 tabbed);
+EC void func_0202b31c(s32, s32, u16, s32, u8, u8);
 
 #define CONFIG_ITEM_COUNT 15
 
@@ -828,10 +829,18 @@ public:
     STRUCT_PAD(0x86, 0x88);
     /* 88 */ Button * pButton;
 
+    ConfigMenu()
+    {
+        this->pButton = StartButton(NULL, BUTTON_KIND_B_END, 128, 4, 2);
+        this->pButton->SetPosition(112, 0);
+        this->pButton->func_020354a0();
+        func_02034c44(0, 4, 1);
+    }
+
     /* 010 */ virtual void vfunc_10(void);
-    /* 044 */ virtual void vfunc_44(/* ? */);
-    /* 07C */ virtual s32 vfunc_7c(s32);
-    /* 0A0 */ virtual void vfunc_a0(/* ? */);
+    /* 044 */ virtual void vfunc_44(void);
+    /* 07C */ virtual s32 vfunc_7c(s32 action);
+    /* 0A0 */ virtual s32 vfunc_a0(s32 action);
     /* 0BC */ virtual s32 vfunc_bc(void);
     /* 0EC */ virtual ~ConfigMenu();
 };
@@ -841,13 +850,61 @@ class ConfigMenuItem : public menu::ScrollMenuItem
 public:
     /* 04 */ CnfItem * items[CONFIG_ITEM_COUNT];
 
-    /* 08 */ virtual s32 vfunc_08(void);
-    /* 10 */ virtual void vfunc_10(s32, s32, s32, s32, s32, s32, s32);
-    /* 1C */ virtual s32 vfunc_1c(menu::ScrollMenu *, s32);
-    /* 20 */ virtual s32 vfunc_20(s32);
-    /* 30 */ virtual void vfunc_30(/* ? */);
-    /* 34 */ virtual void vfunc_34(s32);
-    /* 44 */ virtual void vfunc_44(/* ? */);
+    /* 08 */ virtual s32 vfunc_08(void)
+    {
+        return 26;
+    }
+
+    /* NONMATCHING */
+    /* 10 */ virtual void vfunc_10(s32 index, s32 bg, u16 * tilemap, s32 x, s32 y, s32 tile, s32 pal)
+    {
+        CnfItem * item;
+        char * str;
+
+        item = this->items[index];
+        gBg0Ctrl_EngineA->_0206eee0(0, tile * 32, this->vfunc_08() * this->vfunc_0c() * 32);
+
+        str = GetText(item->GetNameKey());
+        func_020295ec(data_021970c4, str, gpActiveScreenSt->bgTiles[bg], tilemap, x, y, tile, pal, 0, 0);
+        func_0202957c(tilemap, x, y, tile, pal, this->vfunc_08());
+        gBg0Ctrl_EngineA->pScreenSt->unk_3e |= 1 << gBg0Ctrl_EngineA->unk_10;
+
+        item->DrawLabels(bg, tilemap, x, y, tile, pal);
+    }
+
+    /* 30 */ virtual s32 vfunc_30(menu::ScrollMenu * menu, s32 index)
+    {
+        return this->items[index]->HandleKeys(menu);
+    }
+
+    /* 1C */ virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
+    {
+        return this->items[index]->vfunc_28(menu);
+    }
+
+    /* 20 */ virtual s32 vfunc_20(s32 unused)
+    {
+        return 0;
+    }
+
+    /* 34 */ virtual void vfunc_34(s32 index)
+    {
+        CnfItem * item;
+        char * str;
+
+        item = this->items[index];
+        gBg0Ctrl_EngineA->_0206f7cc(3, 4, 27, 2, 0);
+        str = GetText(item->GetHelpKey());
+        func_020295ec(
+            data_021970c4, str, (void *)gBg0Ctrl_EngineA->GetVramAddr(), gBg0Ctrl_EngineA->GetTilemapAddr(), 3, 4, 960,
+            0, 0, 0);
+        gBg0Ctrl_EngineA->pScreenSt->unk_3e |= 1 << gBg0Ctrl_EngineA->unk_10;
+    }
+
+    /* 44 */ virtual void vfunc_44(menu::ScrollMenu * menu, s32 index)
+    {
+        this->items[index]->HandleTouch(menu);
+    }
 };
 
 class ProcConfig : public ProcEx
@@ -860,9 +917,26 @@ public:
     STRUCT_PAD(0x38, 0x40);
     /* 40 */ ConfigMenu * pMenu;
 
+    UIConfig()
+    {
+        this->Setup();
+    }
+
+    inline void Setup(void);
+    inline void Teardown(void);
+
     /* 00 */ virtual ~UIConfig();
 };
 } // namespace config
+
+class UnkStruct_02006604
+{
+public:
+    STRUCT_PAD(0x00, 0x08);
+
+    UnkStruct_02006604(const char * name, AbstCtrl * ctrl);
+    ~UnkStruct_02006604();
+};
 
 static config::ConfigMenuItem sConfigMenuItem;
 
@@ -899,6 +973,148 @@ PROC_LABEL(L_UICONFIG_END),
 
 // clang-format on
 
+/* NONMATCHING */
+inline void config::UIConfig::Setup(void)
+{
+    s32 i;
+    ScreenState * saved;
+    s32 j;
+
+    func_0204ac18();
+    func_0200f318();
+
+    func_0209ffe0(1);
+    func_0209fa54(2);
+    func_0209fce4(16);
+    func_020a01b8(32);
+    func_0209fe34(64);
+
+    saved = gpActiveScreenSt;
+    for (j = 0; j < 2; j++)
+    {
+        gpActiveScreenSt = (j == 0) ? gpMainScreenSt : gpSubScreenSt;
+        func_02010d04();
+    }
+    gpActiveScreenSt = saved;
+
+    gBg2Ctrl_EngineA->_0206f0fc(BG_TEXT_SIZE_256x256, BG_COLOR_MODE_16x16, 28, 6);
+    func_01ffa720();
+
+    saved = gpActiveScreenSt;
+    for (j = 0; j < 2; j++)
+    {
+        gpActiveScreenSt = (j == 0) ? gpMainScreenSt : gpSubScreenSt;
+        func_02050aa8(NULL, 3, 12);
+    }
+
+    gpActiveScreenSt = gpMainScreenSt;
+    func_0202a4dc(0, 0);
+    gpActiveScreenSt = gpSubScreenSt;
+    func_0202a4dc(2, 0);
+
+    if (IsWirelessBattle())
+    {
+        func_02013530(this, 10, 14, 0);
+    }
+
+    gpActiveScreenSt = saved;
+
+    {
+        UnkStruct_02006604 loader("/bw/env", gBg2Ctrl_EngineA);
+        func_02006a08(&loader, 0, 0, TILEREF(0, 3));
+        func_02006670(&loader);
+    }
+
+    gBg0Ctrl_EngineB->_0206eee0(0, 0, 32);
+    gBg0Ctrl_EngineB->_0206f580(0);
+    gBg1Ctrl_EngineB->_0206f580(0);
+    gBg2Ctrl_EngineB->SetScroll(0, 0);
+
+    {
+        UnkStruct_02006604 loader("/bw/envu", gBg2Ctrl_EngineB);
+        func_02006a08(&loader, 0, 0, 0);
+        func_02006670(&loader);
+    }
+
+    UnkStruct_02006604 loader("/bw/slider", gBg0Ctrl_EngineA);
+    func_02006694(&loader, 0x77A0);
+    func_020066ec(&loader, 32);
+    func_02006638(&loader, gObjCtrl_EngineA);
+    func_02006694(&loader, 0x2000);
+    func_02006714(&loader, 32, 192, 0);
+    func_02006670(&loader);
+
+    func_0202b294((void *)gObjCtrl_EngineA->GetVramAddr(), 0, 0);
+
+    this->pMenu = new ConfigMenu();
+    func_02031594(this->pMenu, &sConfigMenuItem, CONFIG_ITEM_COUNT, 1, 7, this, 1);
+
+    sConfigMenuItem.items[0] = new CI_BattleAnim();
+    sConfigMenuItem.items[1] = new CI_GameSpeed();
+    sConfigMenuItem.items[2] = new CI_MessSpeed();
+    sConfigMenuItem.items[3] = new CI_CPTurn();
+    sConfigMenuItem.items[4] = new CI_Control();
+    sConfigMenuItem.items[5] = new CI_AutoCursor();
+    sConfigMenuItem.items[6] = new CI_AutoTurnend();
+    sConfigMenuItem.items[7] = new CI_Tut();
+    sConfigMenuItem.items[8] = new CI_Linehelp();
+    sConfigMenuItem.items[9] = new CI_HP();
+    sConfigMenuItem.items[10] = new CI_Sound();
+    sConfigMenuItem.items[11] = new CI_BGM();
+    sConfigMenuItem.items[12] = new CI_SE();
+    sConfigMenuItem.items[13] = new CI_Bright();
+    sConfigMenuItem.items[14] = new CI_Grid();
+
+    for (i = 0; i < CONFIG_ITEM_COUNT; i++)
+    {
+        sConfigMenuItem.items[i]->LayoutLabels();
+        sConfigMenuItem.items[i]->Load();
+    }
+
+    saved = gpActiveScreenSt;
+    gpActiveScreenSt = gpSubScreenSt;
+    func_020512cc(this, 7, 272, 15);
+    gpActiveScreenSt = saved;
+
+    data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
+    func_020295ec(
+        data_021970c4, GetText("MC_SC"), (void *)gBg0Ctrl_EngineB->GetVramAddr(), gBg0Ctrl_EngineB->GetTilemapAddr(), 3,
+        21, 1, 2, 0, 0);
+    gBg0Ctrl_EngineB->pScreenSt->unk_3e |= 1 << gBg0Ctrl_EngineB->unk_10;
+
+    GetGfxEngineA()->SetDispEnable(1, 0, 1, 1, 1);
+    func_02006398(GetGfxEngineA(), 0, 8, this);
+    func_02006398(GetGfxEngineB(), 0, 8, this);
+}
+
+inline void config::UIConfig::Teardown(void)
+{
+    s32 i;
+    ScreenState * saved;
+    s32 j;
+
+    func_02051250();
+    func_020135b8();
+
+    for (i = CONFIG_ITEM_COUNT - 1; i >= 0; i--)
+    {
+        sConfigMenuItem.items[i]->Save();
+        delete sConfigMenuItem.items[i];
+    }
+
+    func_02033fb4(this->pMenu);
+
+    saved = gpActiveScreenSt;
+    for (j = 0; j < 2; j++)
+    {
+        gpActiveScreenSt = (j == 0) ? gpMainScreenSt : gpSubScreenSt;
+        func_02050b6c(1);
+    }
+    gpActiveScreenSt = saved;
+
+    func_0204aca8();
+}
+
 EC s32 func_02065e84(char * str)
 {
     s32 count;
@@ -914,28 +1130,15 @@ EC s32 func_02065e84(char * str)
     return count;
 }
 
-/* NONMATCHING */
+EC void UIConfig_02065ed0(config::UIConfig * proc)
+{
+    proc->Teardown();
+    func_020615a4(proc);
+}
+
 EC void UIConfig_02065f7c(config::UIConfig * proc)
 {
-    proc->pMenu = new config::ConfigMenu();
-
-    sConfigMenuItem.items[0] = new config::CI_BattleAnim();
-    sConfigMenuItem.items[1] = new config::CI_GameSpeed();
-    sConfigMenuItem.items[2] = new config::CI_MessSpeed();
-    sConfigMenuItem.items[3] = new config::CI_CPTurn();
-    sConfigMenuItem.items[4] = new config::CI_Control();
-    sConfigMenuItem.items[5] = new config::CI_AutoCursor();
-    sConfigMenuItem.items[6] = new config::CI_AutoTurnend();
-    sConfigMenuItem.items[7] = new config::CI_Tut();
-    sConfigMenuItem.items[8] = new config::CI_Linehelp();
-    sConfigMenuItem.items[9] = new config::CI_HP();
-    sConfigMenuItem.items[10] = new config::CI_Sound();
-    sConfigMenuItem.items[11] = new config::CI_BGM();
-    sConfigMenuItem.items[12] = new config::CI_SE();
-    sConfigMenuItem.items[13] = new config::CI_Bright();
-    sConfigMenuItem.items[14] = new config::CI_Grid();
-
-    return;
+    proc->Setup();
 }
 
 void config::CnfItem::LayoutLabels(void)
@@ -974,9 +1177,96 @@ char * config::CnfSliderItem::GetLabel(s32 unused)
     return "";
 }
 
+EC void StartUIConfig(ProcPtr parent)
+{
+    new (Proc_StartBlocking(ProcScr_UIConfig, parent)) config::UIConfig();
+}
+
+EC void ProcConfig_02066e10(config::ProcConfig * proc)
+{
+    new (Proc_StartBlocking(ProcScr_UIConfig, proc)) config::UIConfig();
+}
+
+EC void func_02067510(ProcPtr parent)
+{
+    new (Proc_StartBlocking(ProcScr_ProcConfig, parent)) config::ProcConfig();
+}
+
+config::UIConfig::~UIConfig()
+{
+    this->Teardown();
+}
+
+config::ConfigMenu::~ConfigMenu()
+{
+    Proc_End(this->pButton);
+}
+
+s32 config::ConfigMenu::vfunc_bc(void)
+{
+    return func_ov000_021a471c();
+}
+
+s32 config::ConfigMenu::vfunc_7c(s32 action)
+{
+    func_02006398(GetGfxEngineA(), -16, 8, this->unk_18);
+    func_02006398(GetGfxEngineB(), -16, 8, this->unk_18);
+
+    return action | MENU_ACTION_x40 | MENU_ACTION_x1;
+}
+
+s32 config::ConfigMenu::vfunc_a0(s32 action)
+{
+    if (this->pButton->func_02035450())
+    {
+        action |= MENU_ACTION_x40 | MENU_ACTION_x1;
+        func_02006398(GetGfxEngineA(), -16, 8, this->unk_18);
+        func_02006398(GetGfxEngineB(), -16, 8, this->unk_18);
+    }
+
+    return action;
+}
+
+void config::ConfigMenu::vfunc_44(void)
+{
+    s32 i;
+    u8 locked;
+    CnfItem * item;
+
+    locked = this->unk_18->proc_lockCnt;
+    item = sConfigMenuItem.items[this->unk_1c[this->unk_52 * this->unk_5d + this->unk_54]];
+
+    this->unk_82 = item->IsSlider() ? (item->value + 12) * 8 : (item->GetLabelX(item->value) + 12) * 8 + 2;
+    this->unk_84 = this->unk_84 < 0 ? this->unk_82 : (this->unk_84 + this->unk_82) / 2;
+
+    func_0202b31c(
+        this->unk_84, this->unk_70,
+        (this->unk_56 & 3) << 10 | (this->unk_38 & 0xF) << 12 |
+            (this->unk_34 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14) & 0x3FF,
+
+        locked ? this->unk_57 + 1 : this->unk_57, locked, 0);
+
+    for (i = 0; i < CONFIG_ITEM_COUNT; i++)
+    {
+        if (sConfigMenuItem.items[i] != NULL)
+        {
+            sConfigMenuItem.items[i]->vfunc_3c(this);
+        }
+    }
+}
+
 void config::CnfItem::vfunc_3c(menu::ScrollMenu * unused)
 {
     return;
+}
+
+void config::ConfigMenu::vfunc_10(void)
+{
+    this->unk_4c = 2;
+    this->unk_4d = 7;
+    this->unk_44 = 0;
+    this->unk_48 = 1;
+    this->unk_84 = -1;
 }
 
 void config::CnfItem::Apply(void)

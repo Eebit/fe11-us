@@ -34,6 +34,7 @@ struct BGCtrl;
 struct MapStateManager_14;
 struct PersonData;
 struct UnkStruct_02006604;
+struct AbstCtrl;
 struct Menu;
 struct ProcMenu;
 
@@ -252,19 +253,19 @@ EC void func_02006398(void *, u32, u32, struct ProcEx *);
 // EC ??? func_020065f4
 // EC ??? _ZN18UnkStruct_02006604C1EPKcP8AbstCtrl
 // EC ??? _ZN18UnkStruct_02006604D1Ev
-// EC ??? func_02006638
+EC void func_02006638(struct UnkStruct_02006604 *, struct AbstCtrl *);
 // EC ??? func_02006640
 EC void func_02006670(struct UnkStruct_02006604 *);
 EC void func_02006694(struct UnkStruct_02006604 *, s32);
 // EC ??? func_020066c8
 EC void func_020066ec(struct UnkStruct_02006604 *, s32);
-// EC ??? func_02006714
+EC void func_02006714(struct UnkStruct_02006604 *, s32, s32, s32);
 // EC ??? func_0200674c
 // EC ??? func_0200677c
 EC void func_02006808(struct UnkStruct_02006604 *, s32, s32, s32);
 // EC ??? _ZN7ObjCtrl14GetTilemapAddrEv
 // EC ??? _ZN6BGCtrl14GetTilemapAddrEv
-// EC ??? func_02006a08
+EC void func_02006a08(struct UnkStruct_02006604 *, s32, s32, s32);
 // EC ??? func_02006ad0
 // EC ??? func_02006b00
 EC s32 func_02006b0c(struct UnkStruct_02006604 *);
@@ -390,7 +391,7 @@ EC void SetBackgroundMapDataOffset(u8, u8);
 EC void SetBackgroundScreenSize(u8, u8);
 EC void SetupBackgrounds(const struct BgConfig *, BOOL);
 EC void func_02010c84(const struct BgConfig *);
-// EC ??? func_02010d04
+EC void func_02010d04(void);
 // EC ??? func_02010d18
 EC void func_02010d98(u16 *, s32, u32, u32);
 // EC ??? func_02010dcc
@@ -1582,7 +1583,7 @@ EC void _ZN6DialogC2Ev(void *);
 // EC ??? func_020312d8
 // EC ??? func_02031398
 // EC ??? func_0203158c
-// EC ??? func_02031594
+/* menu.hpp */
 // EC ??? func_0203169c
 // EC ??? func_020316a4
 EC void func_020316a8(s32, s32, s32, s32, s32);
@@ -1658,7 +1659,7 @@ EC void func_020316a8(s32, s32, s32, s32, s32);
 // EC ??? func_02033f74
 EC void func_02033f88(s32);
 // EC ??? func_02033f98
-// EC ??? func_02033fb4
+/* menu.hpp */
 // EC ??? func_02033fc4
 EC void func_02033fd8(void *);
 EC void func_02033fe8(void);
@@ -2478,7 +2479,7 @@ EC void func_02050494(ProcPtr, u32, u32);
 EC void func_02050aa8(ProcPtr, s32, s32);
 // EC ??? func_02050ad0
 // EC ??? func_02050b3c
-// EC ??? func_02050b6c
+EC void func_02050b6c(BOOL);
 // EC ??? func_02050b94
 // EC ??? func_02050bec
 // EC ??? func_02050c68
@@ -2494,9 +2495,9 @@ EC void func_02050aa8(ProcPtr, s32, s32);
 // EC ??? func_02051170
 // EC ??? func_020511e0
 // EC ??? func_020511fc
-// EC ??? func_02051250
+EC void func_02051250(void);
 // EC ??? func_02051264
-// EC ??? func_020512cc
+EC void func_020512cc(void *, s32, s32, s32);
 // EC ??? func_020512f8
 // EC ??? func_02051324
 EC void func_02051410(ProcPtr, u32, u32, u32);
@@ -2837,7 +2838,7 @@ EC void func_0205e138(struct Unit *, ProcPtr);
 // EC ??? func_020606a0
 // EC ??? func_020606b4
 // EC ??? func_02061590
-// EC ??? func_020615a4
+EC void func_020615a4(ProcPtr);
 EC void StartUnitList(ProcPtr); // Starts "ulist::UnitList" proc
 // EC ??? func_02062030
 // EC ??? func_02062548

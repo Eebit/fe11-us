@@ -745,7 +745,7 @@ public:
     /* 28 */ u32 unk_28;
     /* 2C */ u32 unk_2c;
     /* 30 */ u32 unk_30;
-    /* 34 */ u32 unk_34;
+    /* 34 */ s32 unk_34;
     /* 38 */ u32 unk_38;
     /* 3C */ u32 unk_3c;
     /* 40 */ u32 unk_40;
@@ -774,7 +774,9 @@ public:
     /* 66 */ s16 unk_66;
     /* 68 */ s16 unk_68;
     /* 6A */ s16 unk_6a;
-    STRUCT_PAD(0x6C, 0x7B);
+    STRUCT_PAD(0x6C, 0x70);
+    /* 70 */ s16 unk_70;
+    STRUCT_PAD(0x72, 0x7B);
     /* 7B */ u8 unk_7b;
     /* 7C */ u8 unk_7c;
     /* 7D */ s8 unk_7d;
@@ -821,7 +823,7 @@ public:
     virtual void vfunc_94(s32, s32); // func_02003f00
     virtual void vfunc_98(/* ? */); // func_02003ed8
     virtual void vfunc_9c(/* ? */); // func_02003ee0
-    virtual void vfunc_a0(/* ? */); // func_02003ed0
+    virtual s32 vfunc_a0(s32); // func_02003ed0
     virtual void vfunc_a4(/* ? */); // func_02003ea0
     virtual void vfunc_a8(/* ? */); // func_02003e98
     virtual BOOL vfunc_ac(void); // func_02003e90
@@ -853,7 +855,7 @@ public:
     virtual s32 vfunc_04(void); // func_02032e68
     virtual s32 vfunc_08(void); // overridden everywhere
     virtual s32 vfunc_0c(void); // func_0203169c
-    virtual void vfunc_10(s32, s32, s32, s32, s32, s32, s32); // func_02034054
+    virtual void vfunc_10(s32, s32, u16 *, s32, s32, s32, s32); // func_02034054
     virtual void vfunc_14(ScrollMenu *, s32, s32, u16 *, s32, u32, s32, u32); // func_02032e20
     virtual void vfunc_18(/* ? */); // func_02031cc4
     virtual s32 vfunc_1c(ScrollMenu *, s32); // func_02031cac
@@ -861,16 +863,19 @@ public:
     virtual s32 vfunc_24(s32, s32); // func_02031d0c
     virtual s32 vfunc_28(s32); // func_02031dcc
     virtual s32 vfunc_2c(s32, s32); // func_02031db4
-    virtual void vfunc_30(/* ? */); // func_02031d6c
+    virtual s32 vfunc_30(ScrollMenu *, s32); // func_02031d6c
     virtual void vfunc_34(s32); // func_02031294
     virtual void vfunc_38(/* ? */); // func_0203127c
     virtual void vfunc_3c(/* ? */); // func_02031204
     virtual void vfunc_40(/* ? */); // func_020311ec
-    virtual void vfunc_44(/* ? */); // func_020327fc
+    virtual void vfunc_44(ScrollMenu *, s32); // func_020327fc
     virtual s32 vfunc_48(s32); // func_0203158c
     virtual s32 vfunc_4c(s32, s32); // func_020340e0
 };
 } // namespace menu
+
+EC void func_02031594(menu::ScrollMenu *, menu::ScrollMenuItem *, s32, s32, s32, ProcPtr, s32);
+EC void func_02033fb4(menu::ScrollMenu *);
 
 class UnitScrollMenu : public menu::ScrollMenu
 {
