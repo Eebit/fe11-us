@@ -1334,7 +1334,7 @@ extern struct ProcCmd ProcScr_020cec14[];
 // extern ??? gAxeUpgradeLut
 // extern ??? gBowUpgradeLut
 // extern ??? gSwordUpgradeLut
-// extern ??? data_020d4b98
+// extern ??? gOrderCommandMsgKeys
 /* unit.hpp */
 // extern ??? data_020d4be4
 // extern ??? data_020d4bf4

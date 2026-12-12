@@ -7054,7 +7054,7 @@ gMagicUpgradeLut kind:data(any) addr:0x020d4b58
 gAxeUpgradeLut kind:data(any) addr:0x020d4b68
 gBowUpgradeLut kind:data(any) addr:0x020d4b78
 gSwordUpgradeLut kind:data(any) addr:0x020d4b88
-data_020d4b98 kind:data(any) addr:0x020d4b98
+gOrderCommandMsgKeys kind:data(any) addr:0x020d4b98
 gWeaponUpgradeLut kind:data(any) addr:0x020d4bc0
 data_020d4be4 kind:data(any) addr:0x020d4be4
 data_020d4bf4 kind:data(any) addr:0x020d4bf4
