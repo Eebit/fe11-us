@@ -26,13 +26,13 @@ EC void InitOptions(void)
 
 EC void ResetOptions(void)
 {
-    data_02196f24->gameSpeed = 1;
+    data_02196f24->gameSpeed = GAME_SPEED_MANUAL;
     data_02196f24->messageSpeed = MESSAGE_SPEED_NORMAL;
     data_02196f24->autoCursorEnabled = TRUE;
     data_02196f24->unk_03 = 1;
     data_02196f24->controlSettings = CONTROL_SETTINGS_AUTO;
-    data_02196f24->unk_05 = 0;
-    data_02196f24->animations = 1;
+    data_02196f24->unk_05 = SKIP_ENEMY_ACTIONS_NONE;
+    data_02196f24->animations = ANIMATIONS_ON;
     data_02196f24->enableBgm = TRUE;
     data_02196f24->enableSoundEffects = TRUE;
     data_02196f24->gridThickness = 0;
@@ -62,7 +62,7 @@ EC void ResetPlayData(void)
     data_02196f20->unk_188 = 0;
     data_02196f20->unk_18c = gElapsedFrames;
     data_02196f20->unk_190 = 0;
-    data_02196f20->difficulty = 0;
+    data_02196f20->difficulty = DIFFICULTY_NORMAL;
     data_02196f20->unk_19a = 0;
     data_02196f20->unk_19b = 1;
     data_02196f20->unk_19c = -1;
@@ -187,6 +187,8 @@ EC void AddChapterLogEntry(void)
 
 EC void IncRoundCount(void)
 {
+    s32 count;
+
     if (data_02196f1c->unk_04 & data_02196f20->unk_198)
     {
         return;
@@ -194,9 +196,11 @@ EC void IncRoundCount(void)
 
     data_02196f1c->unk_04 |= data_02196f20->unk_198;
 
-    if (static_cast<s32>(data_02196f1c->roundCount) < 99)
+    count = data_02196f1c->roundCount;
+
+    if (count < 99)
     {
-        data_02196f1c->roundCount++;
+        data_02196f1c->roundCount = count + 1;
     }
 
     return;
@@ -264,12 +268,12 @@ EC void ApplySoundOutput(void)
 
 EC BOOL func_020252fc(void)
 {
-    if (data_02196f24->gameSpeed == 2)
+    if (data_02196f24->gameSpeed == GAME_SPEED_FAST)
     {
         return TRUE;
     }
 
-    if ((gKeySt->held & KEY_BUTTON_A) && data_02196f24->gameSpeed == 1)
+    if ((gKeySt->held & KEY_BUTTON_A) && data_02196f24->gameSpeed == GAME_SPEED_MANUAL)
     {
         return TRUE;
     }
