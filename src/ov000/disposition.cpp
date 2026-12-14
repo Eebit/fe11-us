@@ -210,7 +210,7 @@ EC void func_02001ca0(void *, s8, s8, s8, s8);
 EC void func_ov000_021bb734(void *, struct Unit *, BOOL);
 EC void func_ov000_021bc2b8(void *, void *, s32);
 
-EC BOOL func_020252fc(void);
+EC BOOL IsAccelerated(void);
 
 EC BOOL func_ov000_021baafc(void *, struct Unit *, BOOL);
 
@@ -1118,7 +1118,7 @@ void DisposGroupProcessor::func_ov000_021dad04(void)
             {
                 alpha = alpha + 2;
 
-                if (func_020252fc() != 0)
+                if (IsAccelerated())
                 {
                     alpha = alpha + 2;
                 }

@@ -2,6 +2,7 @@
 
 #include "action.hpp"
 #include "event.hpp"
+#include "game_init.hpp"
 #include "hardware.hpp"
 #include "map.hpp"
 #include "map_object.hpp"
@@ -774,10 +775,9 @@ EC BOOL IsScroll(void)
     return gMapStateManager->camera->IsMoving();
 }
 
-EC void IsAccel(void)
+EC BOOL IsAccel(EventEngine * unused)
 {
-    func_020252fc();
-    return;
+    return IsAccelerated();
 }
 
 EC u16 MapGetW(void)
@@ -2841,9 +2841,9 @@ EC BOOL _Dialog_02046168(EventEngine * self, char * arg)
     return FALSE;
 }
 
-EC BOOL IncRound(EventEngine * self)
+EC BOOL IncRound(EventEngine * unused)
 {
-    func_0202518c(self);
+    IncRoundCount();
     return FALSE;
 }
 
