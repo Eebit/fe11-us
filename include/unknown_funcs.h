@@ -1206,7 +1206,7 @@ EC s32 func_020247d4(void);
 // EC ??? func_02024b60
 // EC ??? func_02024bac
 // EC ??? func_02024c14
-/* options.hpp */
+/* game_init.hpp */
 // EC ??? func_02026748
 // EC ??? func_0202676c
 // EC ??? func_02026780

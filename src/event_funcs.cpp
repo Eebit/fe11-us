@@ -2,10 +2,10 @@
 
 #include "action.hpp"
 #include "event.hpp"
+#include "game_init.hpp"
 #include "hardware.hpp"
 #include "map.hpp"
 #include "map_object.hpp"
-#include "options.hpp"
 #include "sound_manager.hpp"
 #include "unit.hpp"
 #include "unknown_data.h"

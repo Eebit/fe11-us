@@ -1,5 +1,5 @@
-#ifndef OPTIONS_HPP
-#define OPTIONS_HPP
+#ifndef GAME_INIT_HPP
+#define GAME_INIT_HPP
 
 #include "global.h"
 
@@ -47,4 +47,4 @@ EC void LoadGlobalData(SaveBuffer *, s32);
 EC void SaveWirelessRecords(SaveBuffer *);
 EC void LoadWirelessRecords(SaveBuffer *, s32);
 
-#endif // OPTIONS_HPP
+#endif // GAME_INIT_HPP

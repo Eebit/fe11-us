@@ -6,9 +6,9 @@
 #include "unknown_types.hpp"
 
 #include "database.hpp"
+#include "game_init.hpp"
 #include "hardware.hpp"
 #include "map.hpp"
-#include "options.hpp"
 #include "save.hpp"
 #include "sound_manager.hpp"
 #include "state_manager.hpp"
