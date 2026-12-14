@@ -265,9 +265,9 @@ public:
     /* 180 */ FlagManager * flagMgr;
     /* 184 */ s32 unk_184;
     /* 188 */ u32 unk_188;
-    /* 18C */ u32 unk_18c;
+    /* 18C */ u32 elapsedFrames;
     /* 190 */ s32 unk_190; // gold
-    /* 194 */ u32 unk_194;
+    /* 194 */ u32 randomSt;
     /* 198 */ u8 unk_198;
     /* 199 */ u8 difficulty;
     /* 19A */ u8 unk_19a;

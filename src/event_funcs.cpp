@@ -777,7 +777,7 @@ EC BOOL IsScroll(void)
 
 EC void IsAccel(void)
 {
-    func_020252fc();
+    IsAccelerated();
     return;
 }
 

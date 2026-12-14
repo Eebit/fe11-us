@@ -29,9 +29,9 @@ struct UnkStruct_02196f20
     /* 180 */ void * flagMgr;
     s32 unk_184;
     u32 unk_188;
-    u32 unk_18c;
+    u32 elapsedFrames;
     s32 unk_190;
-    u32 unk_194;
+    u32 randomSt;
     u8 unk_198;
     /* 199 */ u8 difficulty;
     u8 unk_19a;

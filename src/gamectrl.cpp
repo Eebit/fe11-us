@@ -644,7 +644,7 @@ EC void func_02021d70(void)
     }
 
     lr = gElapsedFrames;
-    r3 = lr - data_02196f20->unk_18c;
+    r3 = lr - data_02196f20->elapsedFrames;
 
     r1 = 0x7fffffff;
 
@@ -657,7 +657,7 @@ EC void func_02021d70(void)
         data_02196f20->unk_184 = r1;
     }
 
-    data_02196f20->unk_18c = lr;
+    data_02196f20->elapsedFrames = lr;
 
     return;
 }
@@ -1126,7 +1126,7 @@ EC void func_0202272c(ProcPtr proc)
     data_02196f0c->state &= ~GAME_STATE_UNK_17;
     data_02196f0c->state &= ~GAME_STATE_UNK_20;
 
-    data_02196f20->unk_194 = Random_GetState();
+    data_02196f20->randomSt = Random_GetState();
 
     return;
 }

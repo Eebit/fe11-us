@@ -33,7 +33,7 @@ EC void SetBgmEnabled(BOOL);
 EC void SetSoundEffectsEnabled(BOOL);
 EC void SetSoundOutput(s32);
 EC void ApplySoundOutput(void);
-EC BOOL func_020252fc(void);
+EC BOOL IsAccelerated(void);
 EC void AddWirelessRecord(void);
 EC void GetSaveSlotHeader(struct SaveSlotHeader *, BOOL);
 EC void SaveOptions(SaveBuffer *);

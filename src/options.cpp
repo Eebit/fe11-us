@@ -60,7 +60,7 @@ EC void ResetPlayData(void)
     data_02196f20->flagMgr->func_020492a0();
     data_02196f20->unk_184 = 0;
     data_02196f20->unk_188 = 0;
-    data_02196f20->unk_18c = gElapsedFrames;
+    data_02196f20->elapsedFrames = gElapsedFrames;
     data_02196f20->unk_190 = 0;
     data_02196f20->difficulty = DIFFICULTY_NORMAL;
     data_02196f20->unk_19a = 0;
@@ -69,7 +69,7 @@ EC void ResetPlayData(void)
     data_02196f20->unk_19d = 0;
     data_02196f20->unk_19e = 0;
     data_02196f20->unk_19f = -1;
-    data_02196f20->unk_194 = Random_GetState();
+    data_02196f20->randomSt = Random_GetState();
     data_02196f20->chapterLogCount = 0;
 
     for (i = 0; i < CHAPTER_LOG_COUNT; i++)
@@ -266,7 +266,7 @@ EC void ApplySoundOutput(void)
     return;
 }
 
-EC BOOL func_020252fc(void)
+EC BOOL IsAccelerated(void)
 {
     if (data_02196f24->gameSpeed == GAME_SPEED_FAST)
     {
@@ -429,7 +429,7 @@ EC void SavePlayData(SaveBuffer * buf)
     buf->WriteByte(data_02196f20->unk_19d);
     buf->WriteByte(data_02196f20->unk_19e);
     buf->WriteByte(data_02196f20->unk_19f);
-    buf->WriteWord(data_02196f20->unk_194);
+    buf->WriteWord(data_02196f20->randomSt);
     buf->WriteByte(data_02196f20->chapterLogCount);
 
     for (i = 0; i < data_02196f20->chapterLogCount; i++)
@@ -462,7 +462,7 @@ EC void LoadPlayData(SaveBuffer * buf, s32 version)
 
     data_02196f20->unk_184 = buf->ReadWord();
     data_02196f20->unk_188 = buf->ReadWord();
-    data_02196f20->unk_18c = gElapsedFrames;
+    data_02196f20->elapsedFrames = gElapsedFrames;
     data_02196f20->unk_190 = buf->ReadWord();
     data_02196f20->unk_198 = buf->ReadByte();
 
@@ -485,7 +485,7 @@ EC void LoadPlayData(SaveBuffer * buf, s32 version)
     if (version >= 2)
     {
         data_02196f20->unk_19f = buf->ReadByte();
-        data_02196f20->unk_194 = buf->ReadWord();
+        data_02196f20->randomSt = buf->ReadWord();
     }
 
     data_02196f20->chapterLogCount = buf->ReadByte();

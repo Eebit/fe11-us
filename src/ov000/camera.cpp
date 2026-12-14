@@ -396,7 +396,7 @@ void Camera::_021a5030(BOOL boostSpeed)
 
     this->timer++;
 
-    if (boostSpeed && this->timer < this->duration && func_020252fc())
+    if (boostSpeed && this->timer < this->duration && IsAccelerated())
     {
         this->timer++;
     }
