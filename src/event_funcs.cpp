@@ -775,10 +775,9 @@ EC BOOL IsScroll(void)
     return gMapStateManager->camera->IsMoving();
 }
 
-EC void IsAccel(void)
+EC BOOL IsAccel(EventEngine * unused)
 {
-    IsAccelerated();
-    return;
+    return IsAccelerated();
 }
 
 EC u16 MapGetW(void)

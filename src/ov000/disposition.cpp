@@ -1118,7 +1118,7 @@ void DisposGroupProcessor::func_ov000_021dad04(void)
             {
                 alpha = alpha + 2;
 
-                if (IsAccelerated() != 0)
+                if (IsAccelerated())
                 {
                     alpha = alpha + 2;
                 }
