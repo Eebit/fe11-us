@@ -580,7 +580,6 @@ EC void SaveWirelessRecords(SaveBuffer * buf)
     return;
 }
 
-/* NONMATCHING */
 EC void LoadWirelessRecords(SaveBuffer * buf, s32 version)
 {
     s32 i;
