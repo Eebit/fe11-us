@@ -8,6 +8,8 @@
 #include "state_manager.hpp"
 #include "unit.hpp"
 
+#include "constants/difficulties.h"
+
 enum
 {
     GAME_STATE_UNK_0 = (1 << 0),
@@ -66,10 +68,32 @@ struct UnkStruct_021974fc
     STRUCT_PAD(0x13, 0x1C);
 };
 
-struct UnkStruct_02196f18
+#define WIRELESS_RECORD_COUNT 20
+
+struct WirelessRecord
 {
-    FlagManager * unk_000;
-    STRUCT_PAD(0x004, 0x600);
+    /* 00 */ char unk_00[0x24];
+    /* 24 */ char unk_24[0x24];
+    /* 48 */ u8 unk_48;
+    /* 49 */ u8 unk_49;
+    /* 4A */ u8 unk_4a;
+    /* 4B */ u8 unk_4b;
+};
+
+class UnkStruct_02196f18
+{
+public:
+    /* 000 */ FlagManager * unk_000;
+    /* 004 */ struct WirelessRecord records[WIRELESS_RECORD_COUNT];
+    /* 5F4 */ s32 unk_5f4;
+    /* 5F8 */ s32 unk_5f8;
+    /* 5FC */ u8 recordCount;
+    /* 5FD */ STRUCT_PAD(0x5FD, 0x600);
+
+    inline struct WirelessRecord * GetRecord(s32 i)
+    {
+        return &this->records[i];
+    }
 };
 
 struct UnkStruct_020e3ca0
@@ -123,7 +147,10 @@ public:
     /* 10 */ u8 cardsAllowed;
     /* 11 */ u8 unk_11;
     /* 12 */ u8 unk_12;
-    /* 13 */ STRUCT_PAD(0x13, 0x17);
+    /* 13 */ u8 unk_13;
+    /* 14 */ u8 unk_14;
+    /* 15 */ u8 unk_15;
+    /* 16 */ STRUCT_PAD(0x16, 0x17);
     /* 17 */ u8 unk_17;
 
     WirelessSettings()
@@ -173,6 +200,34 @@ enum
     CONTROL_SETTINGS_STYLUS = 2,
 };
 
+enum
+{
+    GAME_SPEED_NORMAL = 0,
+    GAME_SPEED_MANUAL = 1,
+    GAME_SPEED_FAST = 2,
+};
+
+enum
+{
+    ANIMATIONS_OFF = 0,
+    ANIMATIONS_ON = 1,
+    ANIMATIONS_BY_UNIT = 2,
+};
+
+enum
+{
+    SKIP_ENEMY_ACTIONS_NONE = 0,
+    SKIP_ENEMY_ACTIONS_MOVEMENT = 1,
+    SKIP_ENEMY_ACTIONS_ALL = 2,
+};
+
+enum
+{
+    SOUND_OUTPUT_STEREO = 0,
+    SOUND_OUTPUT_MONO = 1,
+    SOUND_OUTPUT_SURROUND = 2, // en_system has an unused "MCサラウンド" (Surround) label; no menu sets it
+};
+
 struct UnkStruct_02196f24
 {
     /* 00 */ u8 gameSpeed;
@@ -190,45 +245,86 @@ struct UnkStruct_02196f24
     /* 0C */ u8 enableTutorials;
     /* 0D */ u8 unk_0d;
     /* 0E */ u8 unk_0e;
-    STRUCT_PAD(0x0F, 0x10);
+    /* 0F */ u8 unk_0f; // loaded from save version 6 on, always saved as 0
+};
+
+#define CHAPTER_LOG_COUNT 48
+
+struct ChapterLogEntry
+{
+    /* 00 */ s32 unk_00;
+    /* 04 */ u8 mapIndex;
+    /* 05 */ STRUCT_PAD(0x05, 0x06);
+    /* 06 */ u16 unk_06;
 };
 
 class UnkStruct_02196f20
 {
 public:
-    STRUCT_PAD(0x000, 0x180);
+    /* 000 */ struct ChapterLogEntry chapterLog[CHAPTER_LOG_COUNT];
     /* 180 */ FlagManager * flagMgr;
-    /* 184 */ s32 unk_184;
+    /* 184 */ u32 playTime;
     /* 188 */ u32 unk_188;
-    /* 18C */ u32 unk_18c;
+    /* 18C */ u32 elapsedFrames;
     /* 190 */ s32 unk_190; // gold
-    /* 194 */ u32 unk_194;
+    /* 194 */ u32 randomSt;
     /* 198 */ u8 unk_198;
     /* 199 */ u8 difficulty;
     /* 19A */ u8 unk_19a;
     /* 19B */ u8 unk_19b;
     /* 19C */ s8 unk_19c;
-    /* 19D */ s8 unk_19d;
-    STRUCT_PAD(0x19E, 0x1A1);
+    /* 19D */ u8 unk_19d;
+    /* 19E */ u8 unk_19e;
+    /* 19F */ s8 unk_19f;
+    /* 1A0 */ u8 chapterLogCount;
     /* 1A1 */ u8 unk_1a1;
     STRUCT_PAD(0x1A2, 0x1A4);
+
+    inline struct ChapterLogEntry * GetChapterLogEntry(s32 i)
+    {
+        return &this->chapterLog[i];
+    }
 
     inline s32 GetDifficulty(void)
     {
         return this->difficulty;
     }
 
-    inline s32 GetDifficultyWeaponLevel(void);
+    inline s32 GetDifficultyWeaponLevel(void)
+    {
+        s32 difficulty;
+        s32 wlvl;
+
+        difficulty = this->difficulty;
+
+        if (difficulty >= DIFFICULTY_MERCILESS)
+        {
+            wlvl = gFE11Database->pWeaponLevel[0];
+        }
+        else if (difficulty >= DIFFICULTY_SAVAGE)
+        {
+            wlvl = gFE11Database->pWeaponLevel[1];
+        }
+        else
+        {
+            wlvl = difficulty >= DIFFICULTY_HARD ? gFE11Database->pWeaponLevel[2] : 0;
+        }
+
+        return wlvl;
+    }
 };
 
 struct UnkStruct_02196f1c
 {
-    FlagManager * flagMgr;
-    STRUCT_PAD(0x04, 0x09);
-    u8 unk_09;
-    u8 unk_0a;
-    u8 unk_0b;
-    STRUCT_PAD(0x0C, 0x10);
+    /* 00 */ FlagManager * flagMgr;
+    /* 04 */ u32 unk_04;
+    /* 08 */ u8 unk_08; // 1 after a reset, 0 after a save or load
+    /* 09 */ u8 unk_09;
+    /* 0A */ u8 unk_0a;
+    /* 0B */ u8 unk_0b;
+    /* 0C */ u8 roundCount;
+    /* 0D */ u8 unk_0d; // copy of UnkStruct_02196f24::soundChannels
+    /* 0E */ STRUCT_PAD(0x0E, 0x10);
 };
 
 class UnkStruct_021e3340

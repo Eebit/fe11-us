@@ -9,6 +9,7 @@
 #include "database.hpp"
 #include "event.hpp"
 #include "font.hpp"
+#include "game_init.hpp"
 #include "gamectrl.hpp"
 #include "gfx_ctrl.hpp"
 #include "hardware.hpp"
@@ -77,7 +78,7 @@ struct ProcCmd ProcScr_GameCtrl[] =
     PROC_NAME,
     PROC_SLEEP(0),
 
-    PROC_06(0, func_02021d70),
+    PROC_06(0, UpdatePlayTime),
     PROC_CALL(func_020136bc),
     PROC_START_CHILD(ProcScr_020cec14),
 
@@ -450,8 +451,6 @@ extern struct Unit * gUnitList;
 
 extern vu32 gElapsedFrames;
 
-extern struct UnkStruct_02196f18 * data_02196f18;
-
 extern struct UnkStruct_020e3ca0 * data_020e3ca0;
 
 extern struct UnkStruct_02196f1c * data_02196f1c;
@@ -512,28 +511,28 @@ EC void func_020217b4(void)
         data_02196f24 = new UnkStruct_02196f24;
     }
 
-    func_02024c74();
+    InitOptions();
 
     if (data_02196f20 == NULL)
     {
         data_02196f20 = new UnkStruct_02196f20;
     }
 
-    func_02024d28();
+    InitPlayData();
 
     if (data_02196f1c == NULL)
     {
         data_02196f1c = new UnkStruct_02196f1c;
     }
 
-    func_02024e70();
+    InitGlobalData();
 
     if (data_02196f18 == NULL)
     {
         data_02196f18 = new UnkStruct_02196f18;
     }
 
-    func_02024f34();
+    InitWirelessRecords();
     InitGfxEngines();
     func_ov002_021e69ac();
     InitFaceInfo();
@@ -555,8 +554,8 @@ EC void func_020217b4(void)
 EC void func_020219a4(int param_1, int param_2)
 {
     func_020210d0(data_02196f0c->pCurrentMap, param_1);
-    func_02024c80();
-    func_02024d8c();
+    ResetOptions();
+    ResetPlayData();
     ResetAllForces();
     ClearConvoyItems();
     func_02041234();
@@ -633,34 +632,29 @@ EC void InitOnlineShopItemAmounts(void)
     return;
 }
 
-EC void func_02021d70(void)
+EC void UpdatePlayTime(void)
 {
-    int r3;
-    int lr;
-    int r1;
+    u32 frames;
+    u32 now;
 
     if (data_02196f0c->state & GAME_STATE_UNK_25)
     {
         return;
     }
 
-    lr = gElapsedFrames;
-    r3 = lr - data_02196f20->unk_18c;
+    now = gElapsedFrames;
+    frames = now - data_02196f20->elapsedFrames;
 
-    r1 = 0x7fffffff;
-
-    if ((u32)data_02196f20->unk_184 <= (0x7fffffff - r3))
+    if (data_02196f20->playTime <= (0x7fffffff - frames))
     {
-        data_02196f20->unk_184 = data_02196f20->unk_184 + r3;
+        data_02196f20->playTime += frames;
     }
     else
     {
-        data_02196f20->unk_184 = r1;
+        data_02196f20->playTime = 0x7fffffff;
     }
 
-    data_02196f20->unk_18c = lr;
-
-    return;
+    data_02196f20->elapsedFrames = now;
 }
 
 EC void func_02021dd4(void)
@@ -816,7 +810,7 @@ EC void GameCtrl_BeginMap(ProcPtr proc)
 EC void func_020221bc(void)
 {
     data_ov000_021e3528.unk_2f = 1;
-    data_02196f20->unk_188 = data_02196f20->unk_184;
+    data_02196f20->unk_188 = data_02196f20->playTime;
     return;
 }
 
@@ -1099,7 +1093,7 @@ EC void func_02022588(void)
         return;
     }
 
-    func_0202511c();
+    AddChapterLogEntry();
 
     return;
 }
@@ -1127,7 +1121,7 @@ EC void func_0202272c(ProcPtr proc)
     data_02196f0c->state &= ~GAME_STATE_UNK_17;
     data_02196f0c->state &= ~GAME_STATE_UNK_20;
 
-    data_02196f20->unk_194 = Random_GetState();
+    data_02196f20->randomSt = Random_GetState();
 
     return;
 }
@@ -1272,7 +1266,7 @@ EC void func_020229f0(void)
         }
     }
 
-    func_02025344();
+    AddWirelessRecord();
     func_0202454c(0x18, 0, 0);
 
     return;

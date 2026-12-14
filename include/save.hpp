@@ -10,7 +10,7 @@ struct SaveBuffer
 
     inline u8 ReadByte()
     {
-        u8 tmp = *unk_04;
+        s32 tmp = *unk_04;
         unk_04++;
         return tmp;
     }

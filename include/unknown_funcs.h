@@ -29,6 +29,7 @@ struct BgAffineSrcData;
 struct BgAffineDstData;
 struct HardwareProc;
 struct UnkStruct_Func_0209dba4_Ret;
+struct UnkStruct_Func_0201f6dc_Ret;
 struct UnkStruct_Func_ov000_021d51c8;
 struct BGCtrl;
 struct MapStateManager_14;
@@ -1024,16 +1025,16 @@ EC void func_0201f3dc(void);
 // EC ??? func_0201f620
 // EC ??? func_0201f648
 // EC ??? func_0201f668
-// EC ??? func_0201f680
+EC BOOL func_0201f680(void);
 EC BOOL func_0201f690(void);
 EC BOOL func_0201f6a0(void);
 // EC ??? func_0201f6b0
 // EC ??? func_0201f6c0
 // EC ??? func_0201f6cc
-// EC ??? func_0201f6dc
+EC struct UnkStruct_Func_0201f6dc_Ret * func_0201f6dc(s32);
 // EC ??? func_0201f748
 EC BOOL func_0201f760(s32);
-// EC ??? func_0201f794
+EC BOOL func_0201f794(s32);
 // EC ??? func_0201f7dc
 // EC ??? func_0201f80c
 // EC ??? func_0201f840
@@ -1109,7 +1110,7 @@ EC void func_02021b00(void);
 EC void func_02021b14(void);
 EC void InitOnlineShopItemFlags(void);
 EC void InitOnlineShopItemAmounts(void);
-EC void func_02021d70(void);
+EC void UpdatePlayTime(void);
 EC void func_02021dd4(void);
 EC void func_02021e6c(void);
 EC void func_02021f08(ProcPtr);
@@ -1206,34 +1207,7 @@ EC s32 func_020247d4(void);
 // EC ??? func_02024b60
 // EC ??? func_02024bac
 // EC ??? func_02024c14
-EC void func_02024c74(void);
-EC void func_02024c80(void);
-EC void func_02024d28(void);
-EC void func_02024d8c(void);
-EC void func_02024e70(void);
-// EC ??? func_02024ed4
-EC void func_02024f34(void);
-// EC ??? func_02024f98
-EC s32 func_02025060(void);
-EC void func_0202511c(void);
-EC void func_0202518c(void *);
-// EC ??? func_020251cc
-// EC ??? func_02025254
-// EC ??? func_02025268
-// EC ??? func_02025290
-EC BOOL func_020252fc(void);
-EC void func_02025344(void);
-// EC ??? func_02025588
-// EC ??? func_0202563c
-// EC ??? func_020257c8
-// EC ??? func_02025968
-// EC ??? func_02025ce8
-// EC ??? func_02026074
-// EC ??? func_0202609c
-// EC ??? func_020260bc
-// EC ??? func_020261d0
-// EC ??? func_0202631c
-// EC ??? func_02026500
+/* game_init.hpp */
 // EC ??? func_02026748
 // EC ??? func_0202676c
 // EC ??? func_02026780
@@ -4113,7 +4087,7 @@ EC void func_020707f0(void);
 // EC ??? func_02097fec
 EC void func_02097ff8(void);
 EC void func_02098080(void);
-// EC ??? func_020980b0
+EC void func_020980b0(s32);
 // EC ??? func_020980d0
 // EC ??? func_02098108
 // EC ??? func_02098114
@@ -5170,7 +5144,7 @@ EC void func_020ad244(s32);
 // EC ??? func_020b6c00
 EC void func_020b6c98(char *, char *); // strcpy?
 // EC ??? func_020b6ccc
-// EC ??? func_020b6d18
+EC char * func_020b6d18(char *, char *, s32);
 // EC ??? func_020b6d78
 EC s32 func_020b6de0(char *); // strlen?
 // EC ??? func_020b6e08

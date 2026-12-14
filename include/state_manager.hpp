@@ -13,6 +13,14 @@ public:
     /* 08 */ u8 * unk_08;
     /* 0C */ u32 unk_0c;
 
+    FlagManager(u32 count)
+    {
+        this->unk_0c = count;
+        this->unk_04 = NULL;
+        this->unk_08 = static_cast<u8 *>(gHeap.Alloc(count / 8));
+        this->func_020492a0();
+    }
+
     /* 00 */ virtual void ClearById(u32);
     /* 04 */ virtual void ClearByName(char *);
     /* 08 */ virtual ~FlagManager()
