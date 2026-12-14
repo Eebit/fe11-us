@@ -10,6 +10,7 @@
 #include "map.hpp"
 #include "menu.hpp"
 #include "proc_ex.hpp"
+#include "unknown_types.hpp"
 
 EC s32 func_020290f4(struct Font *, s32);
 EC s32 func_02028e7c(struct Font *, s32, s32);
@@ -21,24 +22,6 @@ struct VmMap_Common
     u8 unk_06;
     u8 unk_07;
     void * unk_08;
-};
-
-struct UnkStruct_02196f20
-{
-    STRUCT_PAD(0x000, 0x180);
-    /* 180 */ void * flagMgr;
-    s32 unk_184;
-    u32 unk_188;
-    /* 18C */ u32 elapsedFrames;
-    s32 unk_190;
-    /* 194 */ u32 randomSt;
-    u8 unk_198;
-    /* 199 */ u8 difficulty;
-    u8 unk_19a;
-    u8 unk_19b;
-    s8 unk_19c;
-    s8 unk_19d;
-    STRUCT_PAD(0x19E, 0x1A4);
 };
 
 extern struct UnkStruct_02196f20 * data_02196f20;
