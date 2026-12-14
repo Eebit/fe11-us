@@ -7711,7 +7711,7 @@ _ZTVN4shop19ShopRefineParamMenuE kind:data(any) addr:0x020d81d4
 _ZTVN4shop13ShopYesNoMenuE kind:data(any) addr:0x020d8314
 _ZTVN4shop11ShopHowMenuE kind:data(any) addr:0x020d8454
 _ZTVN4shop11ShopWhoMenuE kind:data(any) addr:0x020d8594
-_ZZ17GetShopProcScriptvE13data_020d86e0 kind:data(any) addr:0x020d86e0
+ProcScr_Shop kind:data(any) addr:0x020d86e0
 data_020d8b40 kind:data(any) addr:0x020d8b40
 data_020d8b4c kind:data(any) addr:0x020d8b4c
 data_020d8b58 kind:data(any) addr:0x020d8b58

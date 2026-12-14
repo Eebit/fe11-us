@@ -3425,8 +3425,44 @@ EC void func_02054448(shop::Shop * proc);
 EC void func_02053d20(shop::Shop * unused);
 EC void func_02054498(shop::Shop * proc);
 
+enum
+{
+    L_SHOP_HOW = 0,
+    L_SHOP_HOW_MENU = 1,
+    L_SHOP_WHO = 2,
+    L_SHOP_BUY = 3,
+    L_SHOP_BUY_PRICE = 4,
+    L_SHOP_BUY_NO_MONEY = 5,
+    L_SHOP_6 = 6,
+    L_SHOP_BUY_YES = 7,
+    L_SHOP_BUY_NO = 8,
+    L_SHOP_FULL = 9,
+    L_SHOP_GO_CONVOY = 10,
+    L_SHOP_BUY_NO_GOODS = 11,
+    L_SHOP_SELL = 12,
+    L_SHOP_SELL_VALUABLE = 13,
+    L_SHOP_SELL_PRICE = 14,
+    L_SHOP_15 = 15,
+    L_SHOP_SELL_YES = 16,
+    L_SHOP_SELL_NO = 17,
+    L_SHOP_SELL_NO_GOODS = 18,
+    L_SHOP_REFINE_MATERIAL = 19,
+    L_SHOP_REFINE_DISABLE = 20,
+    L_SHOP_21 = 21,
+    L_SHOP_REFINE_NO_GOODS = 22,
+    L_SHOP_REFINE_PARAMETER = 23,
+    L_SHOP_24 = 24,
+    L_SHOP_REFINE_NO_MONEY = 25,
+    L_SHOP_REFINE_NAMING = 26,
+    L_SHOP_REFINE_COMPLETE = 27,
+    L_SHOP_REFINE_PRICE = 28,
+    L_SHOP_29 = 29,
+    L_SHOP_REFINE_NO_MORE = 30,
+    L_SHOP_END = 31,
+};
+
 extern struct ProcCmd data_020d6a88[];
-inline struct ProcCmd * GetShopProcScript(void);
+extern struct ProcCmd ProcScr_Shop[];
 
 EC void func_020515c0(ProcPtr parent, s32 chr, s32 pal, s32 coeff)
 {
@@ -3449,7 +3485,7 @@ EC void func_02051858(s32 coeff)
 
 EC shop::Shop * func_020518d0(void)
 {
-    return static_cast<shop::Shop *>(Proc_Find(GetShopProcScript()));
+    return static_cast<shop::Shop *>(Proc_Find(ProcScr_Shop));
 }
 
 EC void func_020518e4(shop::Shop * proc, char * label, s32 unk)
@@ -3476,156 +3512,185 @@ EC void func_020518e4(shop::Shop * proc, char * label, s32 unk)
 
 s16 * data_0219758c;
 
-inline struct ProcCmd * GetShopProcScript(void)
-{
-    // clang-format off
-    static struct ProcCmd data_020d86e0[] =
-    {
-        PROC_NAME,
-        PROC_NAME,
-        PROC_SLEEP(0),
-        PROC_CALL(func_0204b39c),
-        PROC_WHILE(_IsProcTutCardActive),
-        PROC_CALL(func_02053c58),
-        PROC_CALL(func_02054478),
-        PROC_CALL(func_0204ac18),
-        PROC_CALL(func_02053dc0),
-        PROC_LABEL(0),
-        PROC_REPEAT(func_02053d88),
-        PROC_CALL(func_02053df8),
-        PROC_LABEL(1),
-        PROC_CALL(func_02053e10),
-        PROC_CALL(func_02053e1c),
-        PROC_LABEL(2),
-        PROC_REPEAT(func_02053d88),
-        PROC_CALL(func_02053e28),
-        PROC_CALL(func_02053e80),
-        PROC_CALL(func_02053e8c),
-        PROC_LABEL(3),
-        PROC_CALL(func_02053e98),
-        PROC_CALL(func_02053eb0),
-        PROC_LABEL(6),
-        PROC_REPEAT(func_02053d88),
-        PROC_CALL(func_02053ebc),
-        PROC_02,
-        PROC_LABEL(4),
-        PROC_CALL(func_02053ec8),
-        PROC_CALL(func_02053ee0),
-        PROC_CALL(func_02053eec),
-        PROC_02,
-        PROC_LABEL(5),
-        PROC_CALL(func_02053ef8),
-        PROC_CALL(func_02054044),
-        PROC_GOTO(6),
-        PROC_LABEL(7),
-        PROC_CALL(func_02053f10),
-        PROC_CALL(func_02053f1c),
-        PROC_CALL(func_02054044),
-        PROC_GOTO(6),
-        PROC_LABEL(8),
-        PROC_CALL(func_02053fe8),
-        PROC_CALL(func_02054044),
-        PROC_GOTO(6),
-        PROC_LABEL(9),
-        PROC_CALL(func_02054000),
-        PROC_CALL(func_02054044),
-        PROC_GOTO(6),
-        PROC_LABEL(10),
-        PROC_CALL(func_02054018),
-        PROC_CALL(func_02054044),
-        PROC_GOTO(6),
-        PROC_LABEL(11),
-        PROC_CALL(func_02054050),
-        PROC_GOTO(0),
-        PROC_LABEL(12),
-        PROC_CALL(func_02054068),
-        PROC_CALL(func_02054080),
-        PROC_LABEL(15),
-        PROC_REPEAT(func_02053d88),
-        PROC_CALL(func_0205408c),
-        PROC_LABEL(14),
-        PROC_CALL(func_02054098),
-        PROC_CALL(func_020540b0),
-        PROC_CALL(func_020540bc),
-        PROC_02,
-        PROC_LABEL(13),
-        PROC_CALL(func_020540c8),
-        PROC_CALL(func_02054170),
-        PROC_GOTO(15),
-        PROC_LABEL(16),
-        PROC_CALL(func_020540e0),
-        PROC_CALL(func_02054170),
-        PROC_GOTO(15),
-        PROC_LABEL(17),
-        PROC_CALL(func_02054158),
-        PROC_CALL(func_02054170),
-        PROC_GOTO(15),
-        PROC_LABEL(18),
-        PROC_CALL(func_0205417c),
-        PROC_CALL(func_02054194),
-        PROC_02,
-        PROC_LABEL(19),
-        PROC_CALL(func_020541a0),
-        PROC_CALL(func_020541b8),
-        PROC_LABEL(21),
-        PROC_REPEAT(func_02053d88),
-        PROC_CALL(func_020541c4),
-        PROC_02,
-        PROC_LABEL(20),
-        PROC_CALL(func_02054284),
-        PROC_CALL(func_020541d0),
-        PROC_GOTO(21),
-        PROC_LABEL(23),
-        PROC_REPEAT(func_02053d88),
-        PROC_CALL(func_020544b8),
-        PROC_CALL(func_020541dc),
-        PROC_CALL(func_020541f4),
-        PROC_LABEL(24),
-        PROC_REPEAT(func_02053d88),
-        PROC_CALL(func_02054200),
-        PROC_02,
-        PROC_LABEL(25),
-        PROC_CALL(func_02053ef8),
-        PROC_CALL(func_0205423c),
-        PROC_GOTO(6),
-        PROC_LABEL(28),
-        PROC_CALL(func_0205420c),
-        PROC_CALL(func_02054224),
-        PROC_CALL(func_02054230),
-        PROC_02,
-        PROC_LABEL(29),
-        PROC_CALL(func_020541dc),
-        PROC_CALL(func_0205423c),
-        PROC_GOTO(24),
-        PROC_LABEL(26),
-        PROC_CALL(func_02054248),
-        PROC_REPEAT(func_02053d88),
-        PROC_CALL(func_020542cc),
-        PROC_CALL(func_0205435c),
-        PROC_GOTO(27),
-        PROC_LABEL(27),
-        PROC_CALL(func_02054260),
-        PROC_CALL(func_02054278),
-        PROC_GOTO(1),
-        PROC_LABEL(22),
-        PROC_CALL(func_0205429c),
-        PROC_GOTO(2),
-        PROC_LABEL(30),
-        PROC_CALL(func_020542b4),
-        PROC_GOTO(0),
-        PROC_LABEL(31),
-        PROC_REPEAT(func_02053d88),
-        PROC_CALL(func_02054448),
-        PROC_CALL(func_02053d20),
-        PROC_CALL(func_0204aca8),
-        PROC_CALL(func_02054498),
-        PROC_CALL(func_0204b3b8),
-        PROC_END,
-    };
-    // clang-format on
+// clang-format off
 
-    return data_020d86e0;
-}
+struct ProcCmd ProcScr_Shop[] =
+{
+    PROC_NAME,
+    PROC_NAME,
+    PROC_SLEEP(0),
+    PROC_CALL(func_0204b39c),
+    PROC_WHILE(_IsProcTutCardActive),
+    PROC_CALL(func_02053c58),
+    PROC_CALL(func_02054478),
+    PROC_CALL(func_0204ac18),
+    PROC_CALL(func_02053dc0),
+
+PROC_LABEL(L_SHOP_HOW),
+    PROC_REPEAT(func_02053d88),
+    PROC_CALL(func_02053df8),
+
+PROC_LABEL(L_SHOP_HOW_MENU),
+    PROC_CALL(func_02053e10),
+    PROC_CALL(func_02053e1c),
+
+PROC_LABEL(L_SHOP_WHO),
+    PROC_REPEAT(func_02053d88),
+    PROC_CALL(func_02053e28),
+    PROC_CALL(func_02053e80),
+    PROC_CALL(func_02053e8c),
+
+PROC_LABEL(L_SHOP_BUY),
+    PROC_CALL(func_02053e98),
+    PROC_CALL(func_02053eb0),
+
+PROC_LABEL(L_SHOP_6),
+    PROC_REPEAT(func_02053d88),
+    PROC_CALL(func_02053ebc),
+    PROC_02,
+
+PROC_LABEL(L_SHOP_BUY_PRICE),
+    PROC_CALL(func_02053ec8),
+    PROC_CALL(func_02053ee0),
+    PROC_CALL(func_02053eec),
+    PROC_02,
+
+PROC_LABEL(L_SHOP_BUY_NO_MONEY),
+    PROC_CALL(func_02053ef8),
+    PROC_CALL(func_02054044),
+    PROC_GOTO(L_SHOP_6),
+
+PROC_LABEL(L_SHOP_BUY_YES),
+    PROC_CALL(func_02053f10),
+    PROC_CALL(func_02053f1c),
+    PROC_CALL(func_02054044),
+    PROC_GOTO(L_SHOP_6),
+
+PROC_LABEL(L_SHOP_BUY_NO),
+    PROC_CALL(func_02053fe8),
+    PROC_CALL(func_02054044),
+    PROC_GOTO(L_SHOP_6),
+
+PROC_LABEL(L_SHOP_FULL),
+    PROC_CALL(func_02054000),
+    PROC_CALL(func_02054044),
+    PROC_GOTO(L_SHOP_6),
+
+PROC_LABEL(L_SHOP_GO_CONVOY),
+    PROC_CALL(func_02054018),
+    PROC_CALL(func_02054044),
+    PROC_GOTO(L_SHOP_6),
+
+PROC_LABEL(L_SHOP_BUY_NO_GOODS),
+    PROC_CALL(func_02054050),
+    PROC_GOTO(L_SHOP_HOW),
+
+PROC_LABEL(L_SHOP_SELL),
+    PROC_CALL(func_02054068),
+    PROC_CALL(func_02054080),
+
+PROC_LABEL(L_SHOP_15),
+    PROC_REPEAT(func_02053d88),
+    PROC_CALL(func_0205408c),
+
+PROC_LABEL(L_SHOP_SELL_PRICE),
+    PROC_CALL(func_02054098),
+    PROC_CALL(func_020540b0),
+    PROC_CALL(func_020540bc),
+    PROC_02,
+
+PROC_LABEL(L_SHOP_SELL_VALUABLE),
+    PROC_CALL(func_020540c8),
+    PROC_CALL(func_02054170),
+    PROC_GOTO(L_SHOP_15),
+
+PROC_LABEL(L_SHOP_SELL_YES),
+    PROC_CALL(func_020540e0),
+    PROC_CALL(func_02054170),
+    PROC_GOTO(L_SHOP_15),
+
+PROC_LABEL(L_SHOP_SELL_NO),
+    PROC_CALL(func_02054158),
+    PROC_CALL(func_02054170),
+    PROC_GOTO(L_SHOP_15),
+
+PROC_LABEL(L_SHOP_SELL_NO_GOODS),
+    PROC_CALL(func_0205417c),
+    PROC_CALL(func_02054194),
+    PROC_02,
+
+PROC_LABEL(L_SHOP_REFINE_MATERIAL),
+    PROC_CALL(func_020541a0),
+    PROC_CALL(func_020541b8),
+
+PROC_LABEL(L_SHOP_21),
+    PROC_REPEAT(func_02053d88),
+    PROC_CALL(func_020541c4),
+    PROC_02,
+
+PROC_LABEL(L_SHOP_REFINE_DISABLE),
+    PROC_CALL(func_02054284),
+    PROC_CALL(func_020541d0),
+    PROC_GOTO(L_SHOP_21),
+
+PROC_LABEL(L_SHOP_REFINE_PARAMETER),
+    PROC_REPEAT(func_02053d88),
+    PROC_CALL(func_020544b8),
+    PROC_CALL(func_020541dc),
+    PROC_CALL(func_020541f4),
+
+PROC_LABEL(L_SHOP_24),
+    PROC_REPEAT(func_02053d88),
+    PROC_CALL(func_02054200),
+    PROC_02,
+
+PROC_LABEL(L_SHOP_REFINE_NO_MONEY),
+    PROC_CALL(func_02053ef8),
+    PROC_CALL(func_0205423c),
+    PROC_GOTO(L_SHOP_6),
+
+PROC_LABEL(L_SHOP_REFINE_PRICE),
+    PROC_CALL(func_0205420c),
+    PROC_CALL(func_02054224),
+    PROC_CALL(func_02054230),
+    PROC_02,
+
+PROC_LABEL(L_SHOP_29),
+    PROC_CALL(func_020541dc),
+    PROC_CALL(func_0205423c),
+    PROC_GOTO(L_SHOP_24),
+
+PROC_LABEL(L_SHOP_REFINE_NAMING),
+    PROC_CALL(func_02054248),
+    PROC_REPEAT(func_02053d88),
+    PROC_CALL(func_020542cc),
+    PROC_CALL(func_0205435c),
+    PROC_GOTO(L_SHOP_REFINE_COMPLETE),
+
+PROC_LABEL(L_SHOP_REFINE_COMPLETE),
+    PROC_CALL(func_02054260),
+    PROC_CALL(func_02054278),
+    PROC_GOTO(L_SHOP_HOW_MENU),
+
+PROC_LABEL(L_SHOP_REFINE_NO_GOODS),
+    PROC_CALL(func_0205429c),
+    PROC_GOTO(L_SHOP_WHO),
+
+PROC_LABEL(L_SHOP_REFINE_NO_MORE),
+    PROC_CALL(func_020542b4),
+    PROC_GOTO(L_SHOP_HOW),
+
+PROC_LABEL(L_SHOP_END),
+    PROC_REPEAT(func_02053d88),
+    PROC_CALL(func_02054448),
+    PROC_CALL(func_02053d20),
+    PROC_CALL(func_0204aca8),
+    PROC_CALL(func_02054498),
+    PROC_CALL(func_0204b3b8),
+    PROC_END,
+};
+
+// clang-format on
 
 EC void func_02051964(shop::Shop * proc)
 {
@@ -3645,55 +3710,55 @@ EC void func_02051a60(shop::Shop * proc)
     switch (proc->unk_3c)
     {
         case 0:
-            Proc_Goto(proc, 31, 0);
+            Proc_Goto(proc, L_SHOP_END, 0);
             return;
 
         case 3:
             if (IsBuyListSoldOut())
             {
-                Proc_Goto(proc, 11, 0);
+                Proc_Goto(proc, L_SHOP_BUY_NO_GOODS, 0);
                 return;
             }
 
             if (!func_020514a4())
             {
-                Proc_Goto(proc, 2, 0);
+                Proc_Goto(proc, L_SHOP_WHO, 0);
                 return;
             }
 
-            Proc_Goto(proc, 3, 0);
+            Proc_Goto(proc, L_SHOP_BUY, 0);
             return;
 
         case 4:
             if (!func_020514a4())
             {
-                Proc_Goto(proc, 2, 0);
+                Proc_Goto(proc, L_SHOP_WHO, 0);
                 return;
             }
 
             if (static_cast<u8>(proc->unk_38->items[0].id ? TRUE : FALSE))
             {
-                Proc_Goto(proc, 12, 0);
+                Proc_Goto(proc, L_SHOP_SELL, 0);
                 return;
             }
 
-            Proc_Goto(proc, 18, 0);
+            Proc_Goto(proc, L_SHOP_SELL_NO_GOODS, 0);
             return;
 
         case 5:
             if (!func_0204151c())
             {
-                Proc_Goto(proc, 30, 0);
+                Proc_Goto(proc, L_SHOP_REFINE_NO_MORE, 0);
                 return;
             }
 
             if (data_02196f0c->state & GAME_STATE_UNK_12)
             {
-                Proc_Goto(proc, 30, 0);
+                Proc_Goto(proc, L_SHOP_REFINE_NO_MORE, 0);
                 return;
             }
 
-            Proc_Goto(proc, 2, 0);
+            Proc_Goto(proc, L_SHOP_WHO, 0);
             return;
     }
 }
@@ -3717,14 +3782,14 @@ EC void func_02051cd8(shop::Shop * proc)
 {
     if (proc->unk_3c == 0)
     {
-        Proc_Goto(proc, 0, 0);
+        Proc_Goto(proc, L_SHOP_HOW, 0);
         return;
     }
 
     switch (proc->unk_48)
     {
         case 3:
-            Proc_Goto(proc, 3, 0);
+            Proc_Goto(proc, L_SHOP_BUY, 0);
             break;
 
         case 4:
@@ -3732,22 +3797,22 @@ EC void func_02051cd8(shop::Shop * proc)
             {
                 if (CountConvoyItems() != 0)
                 {
-                    Proc_Goto(proc, 12, 0);
+                    Proc_Goto(proc, L_SHOP_SELL, 0);
                 }
                 else
                 {
-                    Proc_Goto(proc, 18, 0);
+                    Proc_Goto(proc, L_SHOP_SELL_NO_GOODS, 0);
                 }
             }
             else
             {
                 if ((proc->unk_38->items[0].id != 0 ? TRUE : FALSE) & 0xFF)
                 {
-                    Proc_Goto(proc, 12, 0);
+                    Proc_Goto(proc, L_SHOP_SELL, 0);
                 }
                 else
                 {
-                    Proc_Goto(proc, 18, 0);
+                    Proc_Goto(proc, L_SHOP_SELL_NO_GOODS, 0);
                 }
             }
             break;
@@ -3757,22 +3822,22 @@ EC void func_02051cd8(shop::Shop * proc)
             {
                 if (CountConvoyItems() != 0)
                 {
-                    Proc_Goto(proc, 19, 0);
+                    Proc_Goto(proc, L_SHOP_REFINE_MATERIAL, 0);
                 }
                 else
                 {
-                    Proc_Goto(proc, 22, 0);
+                    Proc_Goto(proc, L_SHOP_REFINE_NO_GOODS, 0);
                 }
             }
             else
             {
                 if ((proc->unk_38->items[0].id != 0 ? TRUE : FALSE) & 0xFF)
                 {
-                    Proc_Goto(proc, 19, 0);
+                    Proc_Goto(proc, L_SHOP_REFINE_MATERIAL, 0);
                 }
                 else
                 {
-                    Proc_Goto(proc, 22, 0);
+                    Proc_Goto(proc, L_SHOP_REFINE_NO_GOODS, 0);
                 }
             }
             break;
@@ -3799,11 +3864,11 @@ EC void func_02051ec4(shop::Shop * proc)
     {
         if (func_020514a4())
         {
-            Proc_Goto(proc, 0, 0);
+            Proc_Goto(proc, L_SHOP_HOW, 0);
         }
         else
         {
-            Proc_Goto(proc, 2, 0);
+            Proc_Goto(proc, L_SHOP_WHO, 0);
         }
 
         return;
@@ -3822,11 +3887,11 @@ EC void func_02051ec4(shop::Shop * proc)
 
     if (price > data_02196f20->unk_190)
     {
-        Proc_Goto(proc, 5, 0);
+        Proc_Goto(proc, L_SHOP_BUY_NO_MONEY, 0);
     }
     else
     {
-        Proc_Goto(proc, 4, 0);
+        Proc_Goto(proc, L_SHOP_BUY_PRICE, 0);
     }
 
     return;
@@ -3836,11 +3901,11 @@ EC void func_02051fc0(shop::Shop * proc)
 {
     if (proc->unk_3c == 1)
     {
-        Proc_Goto(proc, 7, 0);
+        Proc_Goto(proc, L_SHOP_BUY_YES, 0);
     }
     else
     {
-        Proc_Goto(proc, 8, 0);
+        Proc_Goto(proc, L_SHOP_BUY_NO, 0);
     }
 
     return;
@@ -3855,7 +3920,7 @@ EC void func_020523b0(shop::Shop * proc)
     }
 
     func_02053c38(proc);
-    Proc_Goto(proc, 0, 0);
+    Proc_Goto(proc, L_SHOP_HOW, 0);
     return;
 }
 
@@ -3890,11 +3955,11 @@ EC void func_02052558(shop::Shop * proc)
     {
         if (func_020514a4())
         {
-            Proc_Goto(proc, 0, 0);
+            Proc_Goto(proc, L_SHOP_HOW, 0);
         }
         else
         {
-            Proc_Goto(proc, 2, 0);
+            Proc_Goto(proc, L_SHOP_WHO, 0);
         }
 
         return;
@@ -3908,11 +3973,11 @@ EC void func_02052558(shop::Shop * proc)
 
     if (data->attributes & (IA_UNSELLABLE | IA_FIRE_EMBLEM))
     {
-        Proc_Goto(proc, 13, 0);
+        Proc_Goto(proc, L_SHOP_SELL_VALUABLE, 0);
     }
     else
     {
-        Proc_Goto(proc, 14, 0);
+        Proc_Goto(proc, L_SHOP_SELL_PRICE, 0);
     }
 
     return;
@@ -3922,11 +3987,11 @@ EC void func_02052640(shop::Shop * proc)
 {
     if (proc->unk_3c == 1)
     {
-        Proc_Goto(proc, 16, 0);
+        Proc_Goto(proc, L_SHOP_SELL_YES, 0);
     }
     else
     {
-        Proc_Goto(proc, 17, 0);
+        Proc_Goto(proc, L_SHOP_SELL_NO, 0);
     }
 
     return;
@@ -4030,11 +4095,11 @@ EC void func_02052ae8(shop::Shop * proc)
 
     if (func_020514a4())
     {
-        Proc_Goto(proc, 0, 0);
+        Proc_Goto(proc, L_SHOP_HOW, 0);
     }
     else
     {
-        Proc_Goto(proc, 2, 0);
+        Proc_Goto(proc, L_SHOP_WHO, 0);
     }
 
     return;
@@ -4044,11 +4109,11 @@ EC void func_02052b70(shop::Shop * proc)
 {
     if (func_020514a4())
     {
-        Proc_Goto(proc, 0, 0);
+        Proc_Goto(proc, L_SHOP_HOW, 0);
     }
     else
     {
-        Proc_Goto(proc, 2, 0);
+        Proc_Goto(proc, L_SHOP_WHO, 0);
     }
 
     return;
@@ -4106,7 +4171,7 @@ EC void func_02052d38(shop::Shop * proc)
 
     if (proc->unk_3c == 0)
     {
-        Proc_Goto(proc, 2, 0);
+        Proc_Goto(proc, L_SHOP_WHO, 0);
         return;
     }
 
@@ -4118,7 +4183,7 @@ EC void func_02052d38(shop::Shop * proc)
 
     if (!IsRefinableItem(data))
     {
-        Proc_Goto(proc, 20, 0);
+        Proc_Goto(proc, L_SHOP_REFINE_DISABLE, 0);
         return;
     }
 
@@ -4134,14 +4199,14 @@ EC void func_02052d38(shop::Shop * proc)
         shopProc->unk_5c[i] = GetRefineBaseParam(data, i);
     }
 
-    Proc_Goto(proc, 23, 0);
+    Proc_Goto(proc, L_SHOP_REFINE_PARAMETER, 0);
     return;
 }
 
 EC void func_02052ef4(shop::Shop * proc)
 {
     func_02053bfc(proc);
-    Proc_Goto(proc, 21, 0);
+    Proc_Goto(proc, L_SHOP_21, 0);
     return;
 }
 
@@ -4165,18 +4230,18 @@ EC void func_02053054(shop::Shop * proc)
     if (proc->unk_3c == 0)
     {
         ResetMoneyWindow();
-        Proc_Goto(proc, 19, 0);
+        Proc_Goto(proc, L_SHOP_REFINE_MATERIAL, 0);
         return;
     }
 
     if (data_02196f20->unk_190 < GetRefinePrice())
     {
-        Proc_Goto(proc, 25, 0);
+        Proc_Goto(proc, L_SHOP_REFINE_NO_MONEY, 0);
     }
     else
     {
         func_02039f40(0, GetRefinePrice());
-        Proc_Goto(proc, 28, 0);
+        Proc_Goto(proc, L_SHOP_REFINE_PRICE, 0);
     }
 
     return;
@@ -4208,7 +4273,7 @@ EC void func_02053a58(shop::Shop * proc)
         menu->unk_60[i]->func_020354a0();
     }
 
-    Proc_Goto(proc, 24, 0);
+    Proc_Goto(proc, L_SHOP_24, 0);
     return;
 }
 
@@ -4726,7 +4791,7 @@ EC void func_020544b8(shop::Shop * unused)
 
 EC void func_02054870(struct Unit * unit, ProcPtr parent)
 {
-    new (Proc_StartBlocking(GetShopProcScript(), parent)) shop::Shop(unit, 0);
+    new (Proc_StartBlocking(ProcScr_Shop, parent)) shop::Shop(unit, 0);
 }
 
 EC s32 func_020550f8(UnkStruct_02197564 * entry)
