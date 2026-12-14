@@ -143,7 +143,6 @@ extern BOOL data_02197560;
 extern UnkStruct_02197564 * data_02197564;
 extern s16 * data_0219758c;
 
-static inline u8 IsBattlePrep(void);
 inline s32 GetFontBg(void);
 inline s32 GetWindowBg(void);
 inline s32 GetDialogBg(void);
@@ -151,8 +150,6 @@ inline void SetMapMenuGraphics(Menu * menu);
 inline void LoadUnitSelectGraphics(void);
 inline void LoadShopWindow(void);
 static inline BOOL IsBuyListSoldOut(void);
-static inline BOOL IsRefinableItem(struct ItemData * data);
-static inline s32 GetRefineBaseParam(struct ItemData * data, s32 param);
 static inline s32 GetRefineStat(u8 value);
 static inline u8 GetRefineNewParam(s32 param);
 static inline u8 IsSameParam(s32 base, s32 value);
@@ -189,7 +186,7 @@ public:
     /* 59 */ u8 unk_59;
     /* 5A */ u8 unk_5a;
     /* 5B */ u8 unk_5b;
-    /* 5C */ u8 unk_5c[4];
+    /* 5C */ u8 unk_5c[REFINE_PARAM_COUNT];
     /* 60 */ u8 unk_60;
     /* 61 */ u8 unk_61;
 
@@ -372,11 +369,6 @@ public:
 };
 } // namespace shop
 
-static inline u8 IsBattlePrep(void)
-{
-    return data_02196f0c->state & GAME_STATE_BATTLE_PREP ? TRUE : FALSE;
-}
-
 inline s32 GetFontBg(void)
 {
     if (!func_020514a4())
@@ -510,48 +502,6 @@ static inline BOOL IsBuyListSoldOut(void)
     return TRUE;
 }
 
-static inline BOOL IsRefinableItem(struct ItemData * data)
-{
-    if (data->type == ITYPE_ITEM)
-    {
-        return FALSE;
-    }
-
-    if (data->type == ITYPE_STAFF)
-    {
-        return FALSE;
-    }
-
-    if (data->attributes & IA_UNK_62)
-    {
-        return FALSE;
-    }
-
-    if (data->attributes & IA_UNK_63)
-    {
-        return FALSE;
-    }
-
-    return TRUE;
-}
-
-static inline s32 GetRefineBaseParam(struct ItemData * data, s32 param)
-{
-    switch (param)
-    {
-        case 0:
-            return data->might;
-        case 1:
-            return data->hit;
-        case 2:
-            return data->critical;
-        case 3:
-            return data->weight;
-    }
-
-    return 0;
-}
-
 static inline s32 GetRefineStat(u8 value)
 {
     return value;
@@ -613,26 +563,26 @@ static inline s32 GetRefinePrice(void)
         basePrice = data->price;
     }
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < REFINE_PARAM_COUNT; i++)
     {
-        diff = proc->unk_5c[i] - GetRefineBaseParam(data, i);
+        diff = proc->unk_5c[i] - data->GetRefineBaseParam(i);
         diff = ABS(diff);
 
         switch (i)
         {
-            case 0:
+            case REFINE_PARAM_MIGHT:
                 step = 1;
                 break;
 
-            case 1:
+            case REFINE_PARAM_HIT:
                 step = 5;
                 break;
 
-            case 2:
+            case REFINE_PARAM_CRITICAL:
                 step = 3;
                 break;
 
-            case 3:
+            case REFINE_PARAM_WEIGHT:
                 step = 1;
                 break;
 
@@ -867,26 +817,26 @@ inline void DrawRefinePrice(void)
         basePrice = data->price;
     }
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < REFINE_PARAM_COUNT; i++)
     {
-        diff = proc->unk_5c[i] - GetRefineBaseParam(data, i);
+        diff = proc->unk_5c[i] - data->GetRefineBaseParam(i);
         diff = ABS(diff);
 
         switch (i)
         {
-            case 0:
+            case REFINE_PARAM_MIGHT:
                 step = 1;
                 break;
 
-            case 1:
+            case REFINE_PARAM_HIT:
                 step = 5;
                 break;
 
-            case 2:
+            case REFINE_PARAM_CRITICAL:
                 step = 3;
                 break;
 
-            case 3:
+            case REFINE_PARAM_WEIGHT:
                 step = 1;
                 break;
 
@@ -1177,8 +1127,8 @@ public:
 class ShopRefineParamMenu : public ShopMenu
 {
 public:
-    /* 50 */ Button * unk_50[4];
-    /* 60 */ Button * unk_60[4];
+    /* 50 */ Button * unk_50[REFINE_PARAM_COUNT];
+    /* 60 */ Button * unk_60[REFINE_PARAM_COUNT];
 
     virtual void vfunc_00(void)
     {
@@ -1237,7 +1187,7 @@ public:
 
         if (gTouchSt->unk_14)
         {
-            for (i = 0; i < 4; i++)
+            for (i = 0; i < REFINE_PARAM_COUNT; i++)
             {
                 if (this->unk_50[i]->func_020353e0(gTouchSt->unk_00, gTouchSt->unk_02))
                 {
@@ -1264,7 +1214,7 @@ public:
         struct Unit * unit;
         s32 index;
 
-        for (i = 0; i < 4; i++)
+        for (i = 0; i < REFINE_PARAM_COUNT; i++)
         {
             this->unk_50[i] = StartButton(this->unk_10, 14, 0x8c, 9, 0x12);
             this->unk_50[i]->SetPosition(0x40, (this->unk_35 + 1 + i * 3) * 8);
@@ -1333,7 +1283,7 @@ public:
         s32 i;
         s32 bg;
 
-        for (i = 0; i < 4; i++)
+        for (i = 0; i < REFINE_PARAM_COUNT; i++)
         {
             Proc_End(this->unk_50[i]);
             Proc_End(this->unk_60[i]);
@@ -1665,7 +1615,7 @@ public:
         func_020518d0()->unk_3c = 1;
         LockMenu(menu);
 
-        for (i = 0; i < 4; i++)
+        for (i = 0; i < REFINE_PARAM_COUNT; i++)
         {
             static_cast<shop::ShopRefineParamMenu *>(menu)->unk_50[i]->func_020354bc(0);
             static_cast<shop::ShopRefineParamMenu *>(menu)->unk_60[i]->func_020354bc(0);
@@ -1704,7 +1654,7 @@ public:
         func_020518d0()->unk_3c = 1;
         LockMenu(menu);
 
-        for (i = 0; i < 4; i++)
+        for (i = 0; i < REFINE_PARAM_COUNT; i++)
         {
             static_cast<shop::ShopRefineParamMenu *>(menu)->unk_50[i]->func_020354bc(0);
             static_cast<shop::ShopRefineParamMenu *>(menu)->unk_60[i]->func_020354bc(0);
@@ -1806,7 +1756,7 @@ public:
         }
 
         data = item != NULL ? item->GetData() : NULL;
-        base = GetRefineBaseParam(data, menuItemState->unk_08);
+        base = data->GetRefineBaseParam(menuItemState->unk_08);
         diff = this->vfunc_d8() - base;
 
         if (diff == 0)
@@ -1925,12 +1875,12 @@ public:
 
     virtual u8 vfunc_d8(void)
     {
-        return func_020518d0()->unk_5c[0];
+        return func_020518d0()->unk_5c[REFINE_PARAM_MIGHT];
     }
 
     virtual void vfunc_dc(s32 value)
     {
-        func_020518d0()->unk_5c[0] = value;
+        func_020518d0()->unk_5c[REFINE_PARAM_MIGHT] = value;
         return;
     }
 
@@ -2042,12 +1992,12 @@ public:
 
     virtual u8 vfunc_d8(void)
     {
-        return func_020518d0()->unk_5c[1];
+        return func_020518d0()->unk_5c[REFINE_PARAM_HIT];
     }
 
     virtual void vfunc_dc(s32 value)
     {
-        func_020518d0()->unk_5c[1] = value;
+        func_020518d0()->unk_5c[REFINE_PARAM_HIT] = value;
         return;
     }
 
@@ -2159,12 +2109,12 @@ public:
 
     virtual u8 vfunc_d8(void)
     {
-        return func_020518d0()->unk_5c[2];
+        return func_020518d0()->unk_5c[REFINE_PARAM_CRITICAL];
     }
 
     virtual void vfunc_dc(s32 value)
     {
-        func_020518d0()->unk_5c[2] = value;
+        func_020518d0()->unk_5c[REFINE_PARAM_CRITICAL] = value;
         return;
     }
 
@@ -2276,12 +2226,12 @@ public:
 
     virtual u8 vfunc_d8(void)
     {
-        return func_020518d0()->unk_5c[3];
+        return func_020518d0()->unk_5c[REFINE_PARAM_WEIGHT];
     }
 
     virtual void vfunc_dc(s32 value)
     {
-        func_020518d0()->unk_5c[3] = value;
+        func_020518d0()->unk_5c[REFINE_PARAM_WEIGHT] = value;
         return;
     }
 
@@ -3062,7 +3012,7 @@ public:
             return 2;
         }
 
-        return !IsRefinableItem(data) ? 1 : 0;
+        return !data->IsRefinableItem() ? 1 : 0;
     }
 };
 
@@ -3792,7 +3742,7 @@ public:
 
 EC BOOL func_020514a4(void)
 {
-    if (IsBattlePrep())
+    if (data_02196f0c->IsBattlePrep())
     {
         return FALSE;
     }
@@ -3807,7 +3757,7 @@ EC BOOL func_020514dc(void)
         return FALSE;
     }
 
-    return IsBattlePrep() ? TRUE : FALSE;
+    return data_02196f0c->IsBattlePrep() ? TRUE : FALSE;
 }
 
 EC void func_02051514(shop::ProcItemHelpBrightOBJ * proc)
@@ -4677,7 +4627,7 @@ EC void func_02052d38(shop::Shop * proc)
 
     data = item != NULL ? item->GetData() : NULL;
 
-    if (!IsRefinableItem(data))
+    if (!data->IsRefinableItem())
     {
         Proc_Goto(proc, L_SHOP_REFINE_DISABLE, 0);
         return;
@@ -4704,9 +4654,9 @@ EC void func_02052d38(shop::Shop * proc)
     data = item != NULL ? item->GetData() : NULL;
     shopProc = func_020518d0();
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < REFINE_PARAM_COUNT; i++)
     {
-        shopProc->unk_5c[i] = GetRefineBaseParam(data, i);
+        shopProc->unk_5c[i] = data->GetRefineBaseParam(i);
     }
 
     Proc_Goto(proc, L_SHOP_REFINE_PARAMETER, 0);
@@ -4777,7 +4727,7 @@ EC void func_02053a58(shop::Shop * proc)
     menu = static_cast<shop::ShopRefineParamMenu *>(func_0202ff8c(NULL));
     UnlockMenu(menu);
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < REFINE_PARAM_COUNT; i++)
     {
         menu->unk_50[i]->func_020354a0();
         menu->unk_60[i]->func_020354a0();
@@ -4814,9 +4764,10 @@ EC void func_02053aac(shop::Shop * unused)
     data = item != NULL ? item->GetData() : NULL;
 
     id = func_02041294(
-        GetItemDBIndex(data), func_02068ae4(), GetRefineNewParam(0) - GetRefineStat(data->might),
-        GetRefineNewParam(1) - GetRefineStat(data->hit), GetRefineNewParam(2) - GetRefineStat(data->critical),
-        GetRefineNewParam(3) - GetRefineStat(data->weight), 0, 1);
+        GetItemDBIndex(data), func_02068ae4(), GetRefineNewParam(REFINE_PARAM_MIGHT) - GetRefineStat(data->might),
+        GetRefineNewParam(REFINE_PARAM_HIT) - GetRefineStat(data->hit),
+        GetRefineNewParam(REFINE_PARAM_CRITICAL) - GetRefineStat(data->critical),
+        GetRefineNewParam(REFINE_PARAM_WEIGHT) - GetRefineStat(data->weight), 0, 1);
 
     index = func_020518d0()->unk_5b;
     unit = func_020518d0()->unk_38;
