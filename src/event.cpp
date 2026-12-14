@@ -12,6 +12,8 @@
 
 #include "event.hpp"
 
+#include "constants/difficulties.h"
+
 inline BOOL Skip::CheckSkipStateVarious(void)
 {
     if (this->unk_06 == 5)
@@ -430,7 +432,7 @@ BOOL EventCaller::CheckReinforcementEventTrigger(struct EventInfo * arg_0, struc
 {
     if (arg_0->args[2] >= 0)
     {
-        if (data_02196f20->unk_199 != 0)
+        if (data_02196f20->difficulty != DIFFICULTY_NORMAL)
         {
             if (arg_0->args[2] != data_ov000_021e3324->phase)
             {

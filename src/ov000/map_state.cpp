@@ -735,11 +735,11 @@ EC void func_ov000_021a3498(struct Unit * unit, BOOL arg_1, u32 x, u32 y)
         if (((gMapStateManager->unk_d30[pos >> 3] & (1 << (pos & 7))) & 0xFF) || (unit->state2 & US_UNK_14) ||
             (((unit->force->id == data_ov000_021e3324->unk_01) & 0xFF) != 0))
         {
-            gMapStateManager->unk_028[x | y << 5] = unit->unk_68;
+            gMapStateManager->unk_028[x | y << 5] = unit->id;
         }
     }
 
-    gMapStateManager->unk_428[x | y << 5] = unit->unk_68;
+    gMapStateManager->unk_428[x | y << 5] = unit->id;
 
     return;
 }
@@ -757,7 +757,7 @@ EC void func_ov000_021a354c(struct Unit * unit, s32 x, s32 y)
         y = unit->yPos;
     }
 
-    if (gMapStateManager->unk_428[x | y << 5] == unit->unk_68)
+    if (gMapStateManager->unk_428[x | y << 5] == unit->id)
     {
         gMapStateManager->unk_028[x | y << 5] = 0;
         gMapStateManager->unk_428[x | y << 5] = 0;

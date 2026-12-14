@@ -3,6 +3,7 @@
 #include <new>
 
 #include "database.hpp"
+#include "game_init.hpp"
 #include "map.hpp"
 #include "map_sprite.hpp"
 #include "move_unit.hpp"
@@ -726,7 +727,7 @@ BOOL MoveUnit::UpdateMove(void)
 
     if (!(this->flags & MOVE_UNIT_FLAG_UNK_12))
     {
-        if (func_020252fc())
+        if (IsAccelerated())
         {
             steps = 1;
         }

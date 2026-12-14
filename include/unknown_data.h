@@ -1329,12 +1329,13 @@ extern struct ProcCmd ProcScr_020cec14[];
 // extern ??? data_020d4b18
 // extern ??? data_020d4b28
 // extern ??? data_020d4b38
-// extern ??? data_020d4b48
-// extern ??? data_020d4b58
-// extern ??? data_020d4b68
-// extern ??? data_020d4b78
-// extern ??? data_020d4b88
-// extern ??? data_020d4bc0
+// extern ??? gLanceUpgradeLut
+// extern ??? gMagicUpgradeLut
+// extern ??? gAxeUpgradeLut
+// extern ??? gBowUpgradeLut
+// extern ??? gSwordUpgradeLut
+// extern ??? gOrderCommandMsgKeys
+/* unit.hpp */
 // extern ??? data_020d4be4
 // extern ??? data_020d4bf4
 // extern ??? data_020d4c04
@@ -2833,10 +2834,10 @@ extern u8 data_020eaa00[];
 // extern ??? data_02196b2c
 // extern ??? gRandomSt
 // extern ??? data_02196e0c
-// extern ??? data_02196f0c
-// extern ??? gWirelessSettings
+extern struct UnkStruct_02196f0c * data_02196f0c;
+extern struct WirelessSettings * gWirelessSettings;
 // extern ??? data_02196f14
-// extern ??? data_02196f18
+extern struct UnkStruct_02196f18 * data_02196f18;
 extern struct UnkStruct_02196f1c * data_02196f1c;
 extern struct UnkStruct_02196f20 * data_02196f20;
 extern struct UnkStruct_02196f24 * data_02196f24;

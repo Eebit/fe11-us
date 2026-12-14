@@ -116,10 +116,18 @@ struct Unknown_020efcc8
     struct Unknown_020efcc8_unk_a8 * unk_b0;
 };
 
+struct UnkStruct_Func_0201f6dc_Ret
+{
+    /* 00 */ STRUCT_PAD(0x00, 0x10);
+    /* 10 */ u8 unk_10;
+};
+
 struct UnkStruct_Func_02021410_Ret
 {
-    STRUCT_PAD(0x000, 0x756);
-    u8 unk_756;
+    /* 000 */ STRUCT_PAD(0x000, 0x730);
+    /* 730 */ char unk_730[0x24];
+    /* 754 */ STRUCT_PAD(0x754, 0x756);
+    /* 756 */ u8 unk_756;
 };
 
 struct VmMap_Common
