@@ -151,15 +151,10 @@ inline void SetMapMenuGraphics(Menu * menu);
 inline void LoadUnitSelectGraphics(void);
 inline void LoadShopWindow(void);
 static inline BOOL IsBuyListSoldOut(void);
-static inline struct Item * GetShopItem(s32 index);
 static inline BOOL IsRefinableItem(struct ItemData * data);
 static inline s32 GetRefineBaseParam(struct ItemData * data, s32 param);
-static inline s32 CreateRefinedItem(struct ItemData * data, s32 might, s32 newMight, s32 hit, s32 newHit, s32 critical, s32 newCritical, s32 weight, s32 newWeight);
 static inline s32 GetRefineStat(u8 value);
 static inline u8 GetRefineNewParam(s32 param);
-static inline s32 GetRefineParamStep(s32 param);
-static inline s32 GetItemPrice(struct ItemData * data);
-static inline struct ItemData * GetShopItemData(s32 index);
 static inline u8 IsSameParam(s32 base, s32 value);
 static inline s32 GetRefinePrice(void);
 static inline void LoadShopWindowOutsideMap(void);
@@ -515,25 +510,6 @@ static inline BOOL IsBuyListSoldOut(void)
     return TRUE;
 }
 
-static inline struct Item * GetShopItem(s32 index)
-{
-    struct Unit * unit;
-
-    unit = func_020518d0()->unk_38;
-
-    if (unit != NULL)
-    {
-        return &unit->items[index];
-    }
-
-    if (data_0219758c[index] == -1)
-    {
-        return NULL;
-    }
-
-    return &gConvoy[data_0219758c[index]];
-}
-
 static inline BOOL IsRefinableItem(struct ItemData * data)
 {
     if (data->type == ITYPE_ITEM)
@@ -576,13 +552,6 @@ static inline s32 GetRefineBaseParam(struct ItemData * data, s32 param)
     return 0;
 }
 
-static inline s32 CreateRefinedItem(struct ItemData * data, s32 might, s32 newMight, s32 hit, s32 newHit, s32 critical,
-                                    s32 newCritical, s32 weight, s32 newWeight)
-{
-    return func_02041294(GetItemDBIndex(data), func_02068ae4(), newMight - might, newHit - hit,
-                         newCritical - critical, newWeight - weight, 0, 1);
-}
-
 static inline s32 GetRefineStat(u8 value)
 {
     return value;
@@ -591,37 +560,6 @@ static inline s32 GetRefineStat(u8 value)
 static inline u8 GetRefineNewParam(s32 param)
 {
     return func_020518d0()->unk_5c[param];
-}
-
-static inline s32 GetRefineParamStep(s32 param)
-{
-    switch (param)
-    {
-        case 0:
-            return 1;
-        case 1:
-            return 5;
-        case 2:
-            return 3;
-        case 3:
-            return 1;
-    }
-
-    return 0;
-}
-
-static inline s32 GetItemPrice(struct ItemData * data)
-{
-    return data->uses != 0 ? data->price * data->uses : data->price;
-}
-
-static inline struct ItemData * GetShopItemData(s32 index)
-{
-    struct Item * item;
-
-    item = GetShopItem(index);
-
-    return item != NULL ? item->GetData() : NULL;
 }
 
 static inline u8 IsSameParam(s32 base, s32 value)
@@ -641,9 +579,28 @@ static inline s32 GetRefinePrice(void)
     s32 count;
     s32 rest;
     s32 diff;
+    struct Item * item;
+    struct Unit * unit;
+    s32 index;
 
     proc = func_020518d0();
-    data = GetShopItemData(func_020518d0()->unk_5b);
+    index = func_020518d0()->unk_5b;
+    unit = func_020518d0()->unk_38;
+
+    if (unit != NULL)
+    {
+        item = &unit->items[index];
+    }
+    else if (data_0219758c[index] == -1)
+    {
+        item = NULL;
+    }
+    else
+    {
+        item = &gConvoy[data_0219758c[index]];
+    }
+
+    data = item != NULL ? item->GetData() : NULL;
     total = 0;
 
     if (data->uses != 0)
@@ -660,7 +617,29 @@ static inline s32 GetRefinePrice(void)
     {
         diff = proc->unk_5c[i] - GetRefineBaseParam(data, i);
         diff = ABS(diff);
-        step = GetRefineParamStep(i);
+
+        switch (i)
+        {
+            case 0:
+                step = 1;
+                break;
+
+            case 1:
+                step = 5;
+                break;
+
+            case 2:
+                step = 3;
+                break;
+
+            case 3:
+                step = 1;
+                break;
+
+            default:
+                step = 0;
+                break;
+        }
 
         func_020208b0(diff, step, &count, &rest);
 
@@ -845,6 +824,9 @@ inline void DrawRefinePrice(void)
     shop::Shop * proc;
     s32 total;
     s32 cost;
+    struct Item * item;
+    struct Unit * unit;
+    s32 index;
 
     func_020518d0();
 
@@ -856,7 +838,23 @@ inline void DrawRefinePrice(void)
                          gpActiveScreenSt->tilemap[bg], 20, 4, chr, 0, 0, 0);
 
     proc = func_020518d0();
-    data = GetShopItemData(func_020518d0()->unk_5b);
+    index = func_020518d0()->unk_5b;
+    unit = func_020518d0()->unk_38;
+
+    if (unit != NULL)
+    {
+        item = &unit->items[index];
+    }
+    else if (data_0219758c[index] == -1)
+    {
+        item = NULL;
+    }
+    else
+    {
+        item = &gConvoy[data_0219758c[index]];
+    }
+
+    data = item != NULL ? item->GetData() : NULL;
     total = 0;
 
     if (data->uses != 0)
@@ -1263,6 +1261,8 @@ public:
         struct Item * item;
         s32 bg;
         s32 i;
+        struct Unit * unit;
+        s32 index;
 
         for (i = 0; i < 4; i++)
         {
@@ -1273,7 +1273,23 @@ public:
             this->unk_60[i]->SetPosition(0x90, (this->unk_35 + 1 + i * 3) * 8);
         }
 
-        data = GetShopItemData(func_020518d0()->unk_5b);
+        index = func_020518d0()->unk_5b;
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
         bg = this->unk_2c;
 
         if (data->weaponIcon != 0)
@@ -1290,7 +1306,22 @@ public:
             return;
         }
 
-        item = GetShopItem(func_020518d0()->unk_5b);
+        index = func_020518d0()->unk_5b;
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
         func_02029850(data_021970c4, item->uses, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 13, 4, 0x162,
                       0, 0);
 
@@ -1726,6 +1757,9 @@ public:
         s32 pal;
         s32 diff;
         s32 y;
+        struct Item * item;
+        struct Unit * unit;
+        s32 index;
 
         if (static_cast<shop::ShopRefineParamMenu *>(menu)->unk_50[menuItemState->unk_08]->func_02035450())
         {
@@ -1755,7 +1789,23 @@ public:
 
         pal = 13;
 
-        data = GetShopItemData(func_020518d0()->unk_5b);
+        index = func_020518d0()->unk_5b;
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
         base = GetRefineBaseParam(data, menuItemState->unk_08);
         diff = this->vfunc_d8() - base;
 
@@ -1887,16 +1937,58 @@ public:
     virtual BOOL vfunc_e0(void)
     {
         u8 value;
+        struct Item * item;
+        struct ItemData * data;
+        struct Unit * unit;
+        s32 index;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->might;
+        index = func_020518d0()->unk_5b;
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
+        value = data->might;
         return IsSameParam(value, this->vfunc_d8());
     }
 
     virtual s32 vfunc_e4(void)
     {
         s32 value;
+        struct Item * item;
+        struct ItemData * data;
+        struct Unit * unit;
+        s32 index;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->might - 10;
+        index = func_020518d0()->unk_5b;
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
+        value = data->might - 10;
         if (value < 0)
         {
             value = 0;
@@ -1908,8 +2000,29 @@ public:
     virtual s32 vfunc_e8(void)
     {
         s32 value;
+        struct Item * item;
+        struct ItemData * data;
+        struct Unit * unit;
+        s32 index;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->might + 10;
+        index = func_020518d0()->unk_5b;
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
+        value = data->might + 10;
         if (value > 30)
         {
             value = 30;
@@ -1941,16 +2054,58 @@ public:
     virtual BOOL vfunc_e0(void)
     {
         u8 value;
+        struct Item * item;
+        struct ItemData * data;
+        struct Unit * unit;
+        s32 index;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->hit;
+        index = func_020518d0()->unk_5b;
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
+        value = data->hit;
         return IsSameParam(value, this->vfunc_d8());
     }
 
     virtual s32 vfunc_e4(void)
     {
         s32 value;
+        struct Item * item;
+        struct ItemData * data;
+        struct Unit * unit;
+        s32 index;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->hit - 50;
+        index = func_020518d0()->unk_5b;
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
+        value = data->hit - 50;
         if (value < 0)
         {
             value = 0;
@@ -1962,8 +2117,29 @@ public:
     virtual s32 vfunc_e8(void)
     {
         s32 value;
+        struct Item * item;
+        struct ItemData * data;
+        struct Unit * unit;
+        s32 index;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->hit + 50;
+        index = func_020518d0()->unk_5b;
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
+        value = data->hit + 50;
         if (value > 200)
         {
             value = 200;
@@ -1995,16 +2171,58 @@ public:
     virtual BOOL vfunc_e0(void)
     {
         u8 value;
+        struct Item * item;
+        struct ItemData * data;
+        struct Unit * unit;
+        s32 index;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->critical;
+        index = func_020518d0()->unk_5b;
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
+        value = data->critical;
         return IsSameParam(value, this->vfunc_d8());
     }
 
     virtual s32 vfunc_e4(void)
     {
         s32 value;
+        struct Item * item;
+        struct ItemData * data;
+        struct Unit * unit;
+        s32 index;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->critical - 30;
+        index = func_020518d0()->unk_5b;
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
+        value = data->critical - 30;
         if (value < 0)
         {
             value = 0;
@@ -2016,8 +2234,29 @@ public:
     virtual s32 vfunc_e8(void)
     {
         s32 value;
+        struct Item * item;
+        struct ItemData * data;
+        struct Unit * unit;
+        s32 index;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->critical + 30;
+        index = func_020518d0()->unk_5b;
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
+        value = data->critical + 30;
         if (value > 50)
         {
             value = 50;
@@ -2049,16 +2288,58 @@ public:
     virtual BOOL vfunc_e0(void)
     {
         u8 value;
+        struct Item * item;
+        struct ItemData * data;
+        struct Unit * unit;
+        s32 index;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->weight;
+        index = func_020518d0()->unk_5b;
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
+        value = data->weight;
         return IsSameParam(value, this->vfunc_d8());
     }
 
     virtual s32 vfunc_e4(void)
     {
         s32 value;
+        struct Item * item;
+        struct ItemData * data;
+        struct Unit * unit;
+        s32 index;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->weight - 10;
+        index = func_020518d0()->unk_5b;
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
+        value = data->weight - 10;
         if (value < 1)
         {
             value = 1;
@@ -2070,8 +2351,29 @@ public:
     virtual s32 vfunc_e8(void)
     {
         s32 value;
+        struct Item * item;
+        struct ItemData * data;
+        struct Unit * unit;
+        s32 index;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->weight + 10;
+        index = func_020518d0()->unk_5b;
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
+        value = data->weight + 10;
         if (value > 30)
         {
             value = 30;
@@ -2271,7 +2573,7 @@ public:
         s32 price;
 
         data = data_02197564[index].unk_00;
-        price = GetItemPrice(data);
+        price = data->uses != 0 ? data->price * data->uses : data->price;
 
         if (func_020518d0()->HasSilverCard())
         {
@@ -2348,7 +2650,22 @@ public:
         u8 uses;
         s32 price;
 
-        data = GetShopItemData(index);
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
 
         if (data->weaponIcon != 0)
         {
@@ -2401,7 +2718,21 @@ public:
 
         if (data->uses != 0)
         {
-            item = GetShopItem(index);
+            unit = func_020518d0()->unk_38;
+
+            if (unit != NULL)
+            {
+                item = &unit->items[index];
+            }
+            else if (data_0219758c[index] == -1)
+            {
+                item = NULL;
+            }
+            else
+            {
+                item = &gConvoy[data_0219758c[index]];
+            }
+
             func_02029850(data_021970c4, item->uses, gpActiveScreenSt->bgTiles[bg], tilemap, x + 14, y, chr + 18, pal, 0);
             func_020295ec(data_021970c4, "／", gpActiveScreenSt->bgTiles[bg], tilemap, x + 15, y, chr + 22, pal, 0, 0);
             func_02029850(data_021970c4, data->uses, gpActiveScreenSt->bgTiles[bg], tilemap, x + 17, y, chr + 24, pal, 0);
@@ -2414,7 +2745,21 @@ public:
 
         data_021970c4->colorTable = data_021970cc[this->vfunc_4c(index, menu->unk_20[index])];
 
-        item = GetShopItem(index);
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
         uses = item->uses;
         data = item->GetData();
         price = data->uses != 0 ? data->price * uses : data->price;
@@ -2432,8 +2777,23 @@ public:
         struct ItemData * data;
         u8 uses;
         s32 price;
+        struct Unit * unit;
 
-        item = GetShopItem(index);
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
         uses = item->uses;
         data = item->GetData();
         price = data->uses != 0 ? data->price * uses : data->price;
@@ -2447,8 +2807,23 @@ public:
     {
         struct Item * item;
         struct ItemData * data;
+        struct Unit * unit;
 
-        item = GetShopItem(index);
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
         data = (item != NULL) ? item->GetData() : NULL;
         DrawShopItemHelp(data);
         return;
@@ -2470,8 +2845,23 @@ public:
     {
         struct Item * item;
         struct ItemData * data;
+        struct Unit * unit;
 
-        item = GetShopItem(index);
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
         data = item != NULL ? item->GetData() : NULL;
 
         if (data == NULL || GetItemDBIndex(data) == 0)
@@ -2495,7 +2885,22 @@ public:
         struct Unit * unit;
         struct VmMap_Common * vmMap;
 
-        data = GetShopItemData(index);
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
+        data = item != NULL ? item->GetData() : NULL;
 
         if (data->weaponIcon != 0)
         {
@@ -2548,7 +2953,21 @@ public:
 
         if (data->uses != 0)
         {
-            item = GetShopItem(index);
+            unit = func_020518d0()->unk_38;
+
+            if (unit != NULL)
+            {
+                item = &unit->items[index];
+            }
+            else if (data_0219758c[index] == -1)
+            {
+                item = NULL;
+            }
+            else
+            {
+                item = &gConvoy[data_0219758c[index]];
+            }
+
             func_02029850(data_021970c4, item->uses, gpActiveScreenSt->bgTiles[bg], tilemap, x + 14, y, chr + 18, pal, 0);
             func_020295ec(data_021970c4, "／", gpActiveScreenSt->bgTiles[bg], tilemap, x + 15, y, chr + 22, pal, 0, 0);
             func_02029850(data_021970c4, data->uses, gpActiveScreenSt->bgTiles[bg], tilemap, x + 17, y, chr + 24, pal, 0);
@@ -2581,8 +3000,23 @@ public:
     {
         struct Item * item;
         struct ItemData * data;
+        struct Unit * unit;
 
-        item = GetShopItem(index);
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
         data = (item != NULL) ? item->GetData() : NULL;
         DrawShopItemHelp(data);
         return;
@@ -2604,8 +3038,23 @@ public:
     {
         struct Item * item;
         struct ItemData * data;
+        struct Unit * unit;
 
-        item = GetShopItem(index);
+        unit = func_020518d0()->unk_38;
+
+        if (unit != NULL)
+        {
+            item = &unit->items[index];
+        }
+        else if (data_0219758c[index] == -1)
+        {
+            item = NULL;
+        }
+        else
+        {
+            item = &gConvoy[data_0219758c[index]];
+        }
+
         data = item != NULL ? item->GetData() : NULL;
 
         if (data == NULL || GetItemDBIndex(data) == 0)
@@ -3136,6 +3585,8 @@ public:
     {
         s32 i;
         u16 index;
+        struct Unit * unit;
+        struct Item * item;
 
         this->menu::ScrollMenu::vfunc_d8();
 
@@ -3145,7 +3596,22 @@ public:
         {
             index = this->unk_1c[i];
 
-            if (GetShopItem(index)->flags & ITEM_FLAG_EQUIPPED)
+            unit = func_020518d0()->unk_38;
+
+            if (unit != NULL)
+            {
+                item = &unit->items[index];
+            }
+            else if (data_0219758c[index] == -1)
+            {
+                item = NULL;
+            }
+            else
+            {
+                item = &gConvoy[data_0219758c[index]];
+            }
+
+            if (item->flags & ITEM_FLAG_EQUIPPED)
             {
                 this->unk_84 = index;
                 return;
@@ -3950,6 +4416,7 @@ EC void func_02052558(shop::Shop * proc)
     s32 index;
     struct Item * item;
     struct ItemData * data;
+    struct Unit * unit;
 
     if (proc->unk_3c == 0)
     {
@@ -3968,7 +4435,21 @@ EC void func_02052558(shop::Shop * proc)
     index = proc->unk_3c - 6;
     func_020518d0()->unk_44 = index;
 
-    item = GetShopItem(index);
+    unit = func_020518d0()->unk_38;
+
+    if (unit != NULL)
+    {
+        item = &unit->items[index];
+    }
+    else if (data_0219758c[index] == -1)
+    {
+        item = NULL;
+    }
+    else
+    {
+        item = &gConvoy[data_0219758c[index]];
+    }
+
     data = item != NULL ? item->GetData() : NULL;
 
     if (data->attributes & (IA_UNSELLABLE | IA_FIRE_EMBLEM))
@@ -4168,6 +4649,7 @@ EC void func_02052d38(shop::Shop * proc)
     struct Item * item;
     struct ItemData * data;
     shop::Shop * shopProc;
+    struct Unit * unit;
 
     if (proc->unk_3c == 0)
     {
@@ -4178,7 +4660,21 @@ EC void func_02052d38(shop::Shop * proc)
     i = proc->unk_3c - 6;
     func_020518d0()->unk_44 = i;
 
-    item = GetShopItem(i);
+    unit = func_020518d0()->unk_38;
+
+    if (unit != NULL)
+    {
+        item = &unit->items[i];
+    }
+    else if (data_0219758c[i] == -1)
+    {
+        item = NULL;
+    }
+    else
+    {
+        item = &gConvoy[data_0219758c[i]];
+    }
+
     data = item != NULL ? item->GetData() : NULL;
 
     if (!IsRefinableItem(data))
@@ -4190,7 +4686,21 @@ EC void func_02052d38(shop::Shop * proc)
     func_02053c38(proc);
     func_020518d0()->unk_5b = i;
 
-    item = GetShopItem(i);
+    unit = func_020518d0()->unk_38;
+
+    if (unit != NULL)
+    {
+        item = &unit->items[i];
+    }
+    else if (data_0219758c[i] == -1)
+    {
+        item = NULL;
+    }
+    else
+    {
+        item = &gConvoy[data_0219758c[i]];
+    }
+
     data = item != NULL ? item->GetData() : NULL;
     shopProc = func_020518d0();
 
@@ -4281,14 +4791,50 @@ EC void func_02053aac(shop::Shop * unused)
 {
     struct ItemData * data;
     s32 id;
+    struct Item * item;
+    struct Unit * unit;
+    s32 index;
 
-    data = GetShopItemData(func_020518d0()->unk_5b);
+    index = func_020518d0()->unk_5b;
+    unit = func_020518d0()->unk_38;
 
-    id = CreateRefinedItem(data, GetRefineStat(data->might), GetRefineNewParam(0), GetRefineStat(data->hit),
-                           GetRefineNewParam(1), GetRefineStat(data->critical), GetRefineNewParam(2),
-                           GetRefineStat(data->weight), GetRefineNewParam(3));
+    if (unit != NULL)
+    {
+        item = &unit->items[index];
+    }
+    else if (data_0219758c[index] == -1)
+    {
+        item = NULL;
+    }
+    else
+    {
+        item = &gConvoy[data_0219758c[index]];
+    }
 
-    GetShopItem(func_020518d0()->unk_5b)->id = id;
+    data = item != NULL ? item->GetData() : NULL;
+
+    id = func_02041294(
+        GetItemDBIndex(data), func_02068ae4(), GetRefineNewParam(0) - GetRefineStat(data->might),
+        GetRefineNewParam(1) - GetRefineStat(data->hit), GetRefineNewParam(2) - GetRefineStat(data->critical),
+        GetRefineNewParam(3) - GetRefineStat(data->weight), 0, 1);
+
+    index = func_020518d0()->unk_5b;
+    unit = func_020518d0()->unk_38;
+
+    if (unit != NULL)
+    {
+        item = &unit->items[index];
+    }
+    else if (data_0219758c[index] == -1)
+    {
+        item = NULL;
+    }
+    else
+    {
+        item = &gConvoy[data_0219758c[index]];
+    }
+
+    item->id = id;
     data_02196f0c->state |= GAME_STATE_UNK_12;
     return;
 }
@@ -4741,8 +5287,25 @@ EC void func_020542cc(shop::Shop * proc)
     struct Item * item;
     struct ItemData * data;
     Button * button;
+    struct Unit * unit;
+    s32 index;
 
-    item = GetShopItem(func_020518d0()->unk_5b);
+    index = func_020518d0()->unk_5b;
+    unit = func_020518d0()->unk_38;
+
+    if (unit != NULL)
+    {
+        item = &unit->items[index];
+    }
+    else if (data_0219758c[index] == -1)
+    {
+        item = NULL;
+    }
+    else
+    {
+        item = &gConvoy[data_0219758c[index]];
+    }
+
     data = item != NULL ? item->GetData() : NULL;
     button = func_020518d0()->unk_4c;
 
