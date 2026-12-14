@@ -2174,7 +2174,7 @@ public:
 class BuyItem : public ShopListItem
 {
 public:
-    virtual void vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
+    virtual void vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, s32 pal)
     {
         s32 iconPal;
         struct VmMap_Common * vmMap;
@@ -2337,7 +2337,7 @@ public:
 class SellItem : public ShopListItem
 {
 public:
-    virtual void vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
+    virtual void vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, s32 pal)
     {
         struct ItemData * data;
         struct Item * item;
@@ -2486,7 +2486,7 @@ public:
 class RefineItem : public ShopListItem
 {
 public:
-    virtual void vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
+    virtual void vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, s32 pal)
     {
         struct ItemData * data;
         struct Item * item;
@@ -2635,7 +2635,7 @@ public:
         return 3;
     }
 
-    virtual void vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
+    virtual void vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, s32 pal)
     {
         struct Unit * unit;
         char * name;

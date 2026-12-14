@@ -15,7 +15,7 @@ extern struct UnkStruct_02196f20 * data_02196f20;
 EC BOOL _IsProcTutCardActive(void);
 EC BOOL func_02050304(s32);
 
-EC s32 func_020295ec(struct Font *, char *, void *, void *, u32, u32, u32, u32, u32, u32);
+EC s32 func_020295ec(struct Font *, char *, void *, void *, u32, u32, s32, s32, u32, u32);
 
 class TutListMenu : public map::BMapScrollMenu
 {

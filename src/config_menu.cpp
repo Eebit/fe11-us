@@ -855,7 +855,6 @@ public:
         return 26;
     }
 
-    /* NONMATCHING */
     /* 10 */ virtual void vfunc_10(s32 index, s32 bg, u16 * tilemap, s32 x, s32 y, s32 tile, s32 pal)
     {
         CnfItem * item;
