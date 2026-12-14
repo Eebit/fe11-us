@@ -58,7 +58,7 @@ EC void ResetPlayData(void)
     s32 i;
 
     data_02196f20->flagMgr->func_020492a0();
-    data_02196f20->unk_184 = 0;
+    data_02196f20->playTime = 0;
     data_02196f20->unk_188 = 0;
     data_02196f20->elapsedFrames = gElapsedFrames;
     data_02196f20->unk_190 = 0;
@@ -178,7 +178,7 @@ EC void AddChapterLogEntry(void)
         return;
     }
 
-    data_02196f20->chapterLog[count].unk_00 = data_02196f20->unk_184 - data_02196f20->unk_188;
+    data_02196f20->chapterLog[count].unk_00 = data_02196f20->playTime - data_02196f20->unk_188;
     data_02196f20->chapterLog[count].mapIndex = GetMapDBIndex(data_02196f0c->pCurrentMap);
     data_02196f20->chapterLog[count].unk_06 = data_02196f20->unk_1a1;
     data_02196f20->chapterLogCount = count + 1;
@@ -343,7 +343,7 @@ EC void AddWirelessRecord(void)
 EC void GetSaveSlotHeader(struct SaveSlotHeader * header, BOOL withTurn)
 {
     header->unk_00 = 0;
-    header->unk_04 = data_02196f20->unk_184;
+    header->unk_04 = data_02196f20->playTime;
     header->unk_08 = data_02196f20->unk_198;
     header->mapIndex = GetMapDBIndex(data_02196f0c->pCurrentMap);
 
@@ -418,7 +418,7 @@ EC void SavePlayData(SaveBuffer * buf)
     s32 i;
 
     data_02196f20->flagMgr->SaveFlags(buf);
-    buf->WriteWord(data_02196f20->unk_184);
+    buf->WriteWord(data_02196f20->playTime);
     buf->WriteWord(data_02196f20->unk_188);
     buf->WriteWord(data_02196f20->unk_190);
     buf->WriteByte(data_02196f20->unk_198);
@@ -460,7 +460,7 @@ EC void LoadPlayData(SaveBuffer * buf, s32 version)
         buf->unk_04 += 24;
     }
 
-    data_02196f20->unk_184 = buf->ReadWord();
+    data_02196f20->playTime = buf->ReadWord();
     data_02196f20->unk_188 = buf->ReadWord();
     data_02196f20->elapsedFrames = gElapsedFrames;
     data_02196f20->unk_190 = buf->ReadWord();

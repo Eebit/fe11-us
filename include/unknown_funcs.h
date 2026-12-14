@@ -1109,7 +1109,7 @@ EC void func_02021b00(void);
 EC void func_02021b14(void);
 EC void InitOnlineShopItemFlags(void);
 EC void InitOnlineShopItemAmounts(void);
-EC void func_02021d70(void);
+EC void UpdatePlayTime(void);
 EC void func_02021dd4(void);
 EC void func_02021e6c(void);
 EC void func_02021f08(ProcPtr);

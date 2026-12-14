@@ -78,7 +78,7 @@ struct ProcCmd ProcScr_GameCtrl[] =
     PROC_NAME,
     PROC_SLEEP(0),
 
-    PROC_06(0, func_02021d70),
+    PROC_06(0, UpdatePlayTime),
     PROC_CALL(func_020136bc),
     PROC_START_CHILD(ProcScr_020cec14),
 
@@ -632,7 +632,7 @@ EC void InitOnlineShopItemAmounts(void)
     return;
 }
 
-EC void func_02021d70(void)
+EC void UpdatePlayTime(void)
 {
     u32 frames;
     u32 now;
@@ -645,13 +645,13 @@ EC void func_02021d70(void)
     now = gElapsedFrames;
     frames = now - data_02196f20->elapsedFrames;
 
-    if (data_02196f20->unk_184 <= (0x7fffffff - frames))
+    if (data_02196f20->playTime <= (0x7fffffff - frames))
     {
-        data_02196f20->unk_184 += frames;
+        data_02196f20->playTime += frames;
     }
     else
     {
-        data_02196f20->unk_184 = 0x7fffffff;
+        data_02196f20->playTime = 0x7fffffff;
     }
 
     data_02196f20->elapsedFrames = now;
@@ -810,7 +810,7 @@ EC void GameCtrl_BeginMap(ProcPtr proc)
 EC void func_020221bc(void)
 {
     data_ov000_021e3528.unk_2f = 1;
-    data_02196f20->unk_188 = data_02196f20->unk_184;
+    data_02196f20->unk_188 = data_02196f20->playTime;
     return;
 }
 
