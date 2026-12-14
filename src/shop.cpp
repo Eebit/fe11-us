@@ -107,24 +107,25 @@ EC void func_02033efc(menu::ScrollMenu * menu);
 EC s32 func_02032f6c(menu::ScrollMenu *, s32);
 EC s32 func_02032f94(menu::ScrollMenu *, s32);
 
-struct UnkStruct_02197564
+class UnkStruct_02197564
 {
-    /* 00 */ struct ItemData * unk_00;
+public:
+    /* 00 */ ItemData * unk_00;
     /* 04 */ s32 unk_04;
 
     inline BOOL IsEmpty(void)
     {
-        return unk_00 == NULL;
+        return this->unk_00 == NULL;
     }
 
     inline BOOL IsSoldOut(void)
     {
-        if (unk_04 == 0)
+        if (this->unk_04 == 0)
         {
             return FALSE;
         }
 
-        if (data_02196f0c->valueMgr->GetByName((char *)unk_04) > 0)
+        if (data_02196f0c->valueMgr->GetByName((char *)this->unk_04) > 0)
         {
             return FALSE;
         }
@@ -163,7 +164,7 @@ inline void ResetMoneyWindow(void);
 inline void LoadShopObjGraphics(void);
 inline void LoadRefineMoneyWindow(void);
 inline void DrawRefinePrice(void);
-inline void DrawShopItemHelp(struct ItemData * data);
+inline void DrawShopItemHelp(ItemData * data);
 
 namespace shop
 {
@@ -174,7 +175,7 @@ class ShopConst
 class Shop : public ProcEx, public ShopConst
 {
 public:
-    /* 38 */ struct Unit * unk_38;
+    /* 38 */ Unit * unk_38;
     /* 3C */ s32 unk_3c;
     /* 40 */ s32 unk_40;
     /* 44 */ s32 unk_44;
@@ -192,7 +193,7 @@ public:
 
     inline BOOL HasSilverCard(void)
     {
-        struct Unit * unit;
+        Unit * unit;
 
         if (!func_020514a4())
         {
@@ -203,11 +204,11 @@ public:
         return unit != NULL && unit->GetItemAttributes(IA_SILVER_CARD);
     }
 
-    Shop(struct Unit * unit, s32 kind)
+    Shop(Unit * unit, s32 kind)
     {
         s32 pal;
         ScreenState * screen;
-        struct Unit * it;
+        Unit * it;
         s32 bg;
         s32 chr;
         struct VmMap_Common * vmMap;
@@ -218,7 +219,7 @@ public:
 
         if (!func_020514a4())
         {
-            data_02197544 = static_cast<struct Unit **>(gHeap.Alloc(0x230));
+            data_02197544 = static_cast<Unit **>(gHeap.Alloc(0x230));
             this->unk_58 = 0;
             Force::Get(0);
 
@@ -520,7 +521,7 @@ static inline u8 IsSameParam(s32 base, s32 value)
 static inline s32 GetRefinePrice(void)
 {
     shop::Shop * proc;
-    struct ItemData * data;
+    ItemData * data;
     s32 basePrice;
     s32 total;
     s32 price;
@@ -529,8 +530,8 @@ static inline s32 GetRefinePrice(void)
     s32 count;
     s32 rest;
     s32 diff;
-    struct Item * item;
-    struct Unit * unit;
+    Item * item;
+    Unit * unit;
     s32 index;
 
     proc = func_020518d0();
@@ -765,7 +766,7 @@ inline void DrawRefinePrice(void)
     s32 rest;
     s32 step;
     s32 count;
-    struct ItemData * data;
+    ItemData * data;
     s32 diff;
     s32 i;
     s32 price;
@@ -774,8 +775,8 @@ inline void DrawRefinePrice(void)
     shop::Shop * proc;
     s32 total;
     s32 cost;
-    struct Item * item;
-    struct Unit * unit;
+    Item * item;
+    Unit * unit;
     s32 index;
 
     func_020518d0();
@@ -873,7 +874,7 @@ inline void DrawRefinePrice(void)
     gpActiveScreenSt->unk_3e |= 1 << bg;
 }
 
-inline void DrawShopItemHelp(struct ItemData * data)
+inline void DrawShopItemHelp(ItemData * data)
 {
     static s32 data_021975a0;
     s32 bg;
@@ -1207,11 +1208,11 @@ public:
 
     virtual void vfunc_e0(void)
     {
-        struct ItemData * data;
-        struct Item * item;
+        ItemData * data;
+        Item * item;
         s32 bg;
         s32 i;
-        struct Unit * unit;
+        Unit * unit;
         s32 index;
 
         for (i = 0; i < REFINE_PARAM_COUNT; i++)
@@ -1698,7 +1699,7 @@ public:
 
     virtual void vfunc_a8(Menu * menu, MenuItemState * menuItemState)
     {
-        struct ItemData * data;
+        ItemData * data;
         s32 value;
         s32 base;
         s32 num;
@@ -1707,8 +1708,8 @@ public:
         s32 pal;
         s32 diff;
         s32 y;
-        struct Item * item;
-        struct Unit * unit;
+        Item * item;
+        Unit * unit;
         s32 index;
 
         if (static_cast<shop::ShopRefineParamMenu *>(menu)->unk_50[menuItemState->unk_08]->func_02035450())
@@ -1887,9 +1888,9 @@ public:
     virtual BOOL vfunc_e0(void)
     {
         u8 value;
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
         s32 index;
 
         index = func_020518d0()->unk_5b;
@@ -1916,9 +1917,9 @@ public:
     virtual s32 vfunc_e4(void)
     {
         s32 value;
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
         s32 index;
 
         index = func_020518d0()->unk_5b;
@@ -1950,9 +1951,9 @@ public:
     virtual s32 vfunc_e8(void)
     {
         s32 value;
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
         s32 index;
 
         index = func_020518d0()->unk_5b;
@@ -2004,9 +2005,9 @@ public:
     virtual BOOL vfunc_e0(void)
     {
         u8 value;
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
         s32 index;
 
         index = func_020518d0()->unk_5b;
@@ -2033,9 +2034,9 @@ public:
     virtual s32 vfunc_e4(void)
     {
         s32 value;
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
         s32 index;
 
         index = func_020518d0()->unk_5b;
@@ -2067,9 +2068,9 @@ public:
     virtual s32 vfunc_e8(void)
     {
         s32 value;
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
         s32 index;
 
         index = func_020518d0()->unk_5b;
@@ -2121,9 +2122,9 @@ public:
     virtual BOOL vfunc_e0(void)
     {
         u8 value;
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
         s32 index;
 
         index = func_020518d0()->unk_5b;
@@ -2150,9 +2151,9 @@ public:
     virtual s32 vfunc_e4(void)
     {
         s32 value;
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
         s32 index;
 
         index = func_020518d0()->unk_5b;
@@ -2184,9 +2185,9 @@ public:
     virtual s32 vfunc_e8(void)
     {
         s32 value;
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
         s32 index;
 
         index = func_020518d0()->unk_5b;
@@ -2238,9 +2239,9 @@ public:
     virtual BOOL vfunc_e0(void)
     {
         u8 value;
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
         s32 index;
 
         index = func_020518d0()->unk_5b;
@@ -2267,9 +2268,9 @@ public:
     virtual s32 vfunc_e4(void)
     {
         s32 value;
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
         s32 index;
 
         index = func_020518d0()->unk_5b;
@@ -2301,9 +2302,9 @@ public:
     virtual s32 vfunc_e8(void)
     {
         s32 value;
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
         s32 index;
 
         index = func_020518d0()->unk_5b;
@@ -2431,8 +2432,8 @@ public:
         s32 iconPal;
         struct VmMap_Common * vmMap;
         s32 color;
-        struct Unit * unit;
-        struct ItemData * data;
+        Unit * unit;
+        ItemData * data;
         shop::Shop * proc;
         s32 price;
 
@@ -2519,7 +2520,7 @@ public:
 
     virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
     {
-        struct ItemData * data;
+        ItemData * data;
         s32 price;
 
         data = data_02197564[index].unk_00;
@@ -2558,7 +2559,7 @@ public:
     virtual s32 vfunc_48(s32 index)
     {
         UnkStruct_02197564 * entry;
-        struct ItemData * data;
+        ItemData * data;
         s32 price;
 
         func_020518d0();
@@ -2591,11 +2592,11 @@ class SellItem : public ShopListItem
 public:
     virtual void vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
     {
-        struct ItemData * data;
-        struct Item * item;
+        ItemData * data;
+        Item * item;
         s32 iconPal;
         s32 color;
-        struct Unit * unit;
+        Unit * unit;
         struct VmMap_Common * vmMap;
         u8 uses;
         s32 price;
@@ -2723,11 +2724,11 @@ public:
 
     virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
     {
-        struct Item * item;
-        struct ItemData * data;
+        Item * item;
+        ItemData * data;
         u8 uses;
         s32 price;
-        struct Unit * unit;
+        Unit * unit;
 
         unit = func_020518d0()->unk_38;
 
@@ -2755,9 +2756,9 @@ public:
 
     virtual void vfunc_34(s32 index)
     {
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
 
         unit = func_020518d0()->unk_38;
 
@@ -2793,9 +2794,9 @@ public:
 
     virtual s32 vfunc_48(s32 index)
     {
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
 
         unit = func_020518d0()->unk_38;
 
@@ -2828,11 +2829,11 @@ class RefineItem : public ShopListItem
 public:
     virtual void vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
     {
-        struct ItemData * data;
-        struct Item * item;
+        ItemData * data;
+        Item * item;
         s32 iconPal;
         s32 color;
-        struct Unit * unit;
+        Unit * unit;
         struct VmMap_Common * vmMap;
 
         unit = func_020518d0()->unk_38;
@@ -2948,9 +2949,9 @@ public:
 
     virtual void vfunc_34(s32 index)
     {
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
 
         unit = func_020518d0()->unk_38;
 
@@ -2986,9 +2987,9 @@ public:
 
     virtual s32 vfunc_48(s32 index)
     {
-        struct Item * item;
-        struct ItemData * data;
-        struct Unit * unit;
+        Item * item;
+        ItemData * data;
+        Unit * unit;
 
         unit = func_020518d0()->unk_38;
 
@@ -3036,7 +3037,7 @@ public:
 
     virtual void vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
     {
-        struct Unit * unit;
+        Unit * unit;
         char * name;
 
         unit = data_02197544[index];
@@ -3061,7 +3062,7 @@ public:
     {
         s32 x;
         s32 y;
-        struct Unit * unit;
+        Unit * unit;
 
         if (menu->unk_20[index] == 1)
         {
@@ -3084,7 +3085,7 @@ public:
         s32 bg;
         char * name;
         s32 i;
-        struct ItemData * data;
+        ItemData * data;
         s32 color;
         s32 chr;
         s32 y;
@@ -3093,8 +3094,8 @@ public:
         struct FaceInfo * info;
         void * buf;
         s32 ofs;
-        struct Item * item;
-        struct Unit * unit;
+        Item * item;
+        Unit * unit;
 
         unit = data_02197544[index];
         bg = GetFontBg();
@@ -3535,8 +3536,8 @@ public:
     {
         s32 i;
         u16 index;
-        struct Unit * unit;
-        struct Item * item;
+        Unit * unit;
+        Item * item;
 
         this->menu::ScrollMenu::vfunc_d8();
 
@@ -3621,11 +3622,11 @@ public:
     virtual void vfunc_48(void)
     {
         u8 face;
-        struct Unit * unit;
+        Unit * unit;
         s32 i;
-        struct Item * item;
+        Item * item;
 
-        UnitScrollMenu::vfunc_48();
+        this->UnitScrollMenu::vfunc_48();
 
         face = func_020518d0()->unk_5a;
         func_01ffc404(OAM1_X(12), OAM0_Y(12) | OAM0_256COLORS,
@@ -3733,7 +3734,7 @@ public:
         }
     }
 
-    virtual struct Unit * vfunc_f4(s32 index)
+    virtual Unit * vfunc_f4(s32 index)
     {
         return data_02197544[index];
     }
@@ -4274,7 +4275,7 @@ EC void func_02051ec4(shop::Shop * proc)
 {
     s32 index;
     s32 price;
-    struct ItemData * data;
+    ItemData * data;
 
     if (proc->unk_3c == 0)
     {
@@ -4364,9 +4365,9 @@ EC void func_02052478(shop::Shop * proc)
 EC void func_02052558(shop::Shop * proc)
 {
     s32 index;
-    struct Item * item;
-    struct ItemData * data;
-    struct Unit * unit;
+    Item * item;
+    ItemData * data;
+    Unit * unit;
 
     if (proc->unk_3c == 0)
     {
@@ -4596,10 +4597,10 @@ EC void func_02052c58(shop::Shop * proc)
 EC void func_02052d38(shop::Shop * proc)
 {
     s32 i;
-    struct Item * item;
-    struct ItemData * data;
+    Item * item;
+    ItemData * data;
     shop::Shop * shopProc;
-    struct Unit * unit;
+    Unit * unit;
 
     if (proc->unk_3c == 0)
     {
@@ -4739,10 +4740,10 @@ EC void func_02053a58(shop::Shop * proc)
 
 EC void func_02053aac(shop::Shop * unused)
 {
-    struct ItemData * data;
+    ItemData * data;
     s32 id;
-    struct Item * item;
-    struct Unit * unit;
+    Item * item;
+    Unit * unit;
     s32 index;
 
     index = func_020518d0()->unk_5b;
@@ -5072,7 +5073,7 @@ EC void func_020540c8(shop::Shop * proc)
 
 EC void func_020540e0(shop::Shop * proc)
 {
-    struct Unit * unit;
+    Unit * unit;
     BOOL isLast;
 
     func_0205266c(proc);
@@ -5235,10 +5236,10 @@ EC void func_020542b4(shop::Shop * proc)
 
 EC void func_020542cc(shop::Shop * proc)
 {
-    struct Item * item;
-    struct ItemData * data;
+    Item * item;
+    ItemData * data;
     Button * button;
-    struct Unit * unit;
+    Unit * unit;
     s32 index;
 
     index = func_020518d0()->unk_5b;
@@ -5303,7 +5304,7 @@ EC void func_020544b8(shop::Shop * unused)
     return;
 }
 
-EC void func_02054870(struct Unit * unit, ProcPtr parent)
+EC void func_02054870(Unit * unit, ProcPtr parent)
 {
     new (Proc_StartBlocking(ProcScr_Shop, parent)) shop::Shop(unit, 0);
 }
@@ -5395,7 +5396,7 @@ EC void func_0205633c(void)
     return;
 }
 
-EC void func_020563a8(struct ItemData * item, s32 value)
+EC void func_020563a8(ItemData * item, s32 value)
 {
     s32 i;
     UnkStruct_02197564 * entries = data_02197564;
