@@ -91,7 +91,7 @@ public:
     /* NONMATCHING */
     /* 34 */ virtual void DrawLabels(s32 bg, u16 * tilemap, s32 x, s32 y, s32 tile, s32 pal)
     {
-        s32 count;
+        u8 count;
         s32 i;
         s32 value;
         u16 * dst;
