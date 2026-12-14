@@ -222,9 +222,9 @@ struct UnkStruct_02196f20
     STRUCT_PAD(0x000, 0x184);
     s32 unk_184;
     u32 unk_188;
-    u32 elapsedFrames;
+    /* 18C */ u32 elapsedFrames;
     s32 unk_190;
-    u32 randomSt;
+    /* 194 */ u32 randomSt;
     u8 unk_198;
     /* 199 */ u8 difficulty;
     u8 unk_19a;
