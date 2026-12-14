@@ -499,7 +499,12 @@ BOOL DisposGroupProcessor::func_ov000_021da088(s32 x, s32 y)
         }
     }
 
-    return gMapStateManager->unk_14->pMapSpriteMgr->IsMoveUnitAt(x, y) != 0;
+    if (gMapStateManager->unk_14->pMapSpriteMgr->IsMoveUnitAt(x, y))
+    {
+        return TRUE;
+    }
+
+    return FALSE;
 }
 
 EC void DisposGroupProcessor::func_ov000_021da0fc(s32 index)
