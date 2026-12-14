@@ -634,32 +634,27 @@ EC void InitOnlineShopItemAmounts(void)
 
 EC void func_02021d70(void)
 {
-    int r3;
-    int lr;
-    int r1;
+    u32 frames;
+    u32 now;
 
     if (data_02196f0c->state & GAME_STATE_UNK_25)
     {
         return;
     }
 
-    lr = gElapsedFrames;
-    r3 = lr - data_02196f20->elapsedFrames;
+    now = gElapsedFrames;
+    frames = now - data_02196f20->elapsedFrames;
 
-    r1 = 0x7fffffff;
-
-    if ((u32)data_02196f20->unk_184 <= (0x7fffffff - r3))
+    if (data_02196f20->unk_184 <= (0x7fffffff - frames))
     {
-        data_02196f20->unk_184 = data_02196f20->unk_184 + r3;
+        data_02196f20->unk_184 += frames;
     }
     else
     {
-        data_02196f20->unk_184 = r1;
+        data_02196f20->unk_184 = 0x7fffffff;
     }
 
-    data_02196f20->elapsedFrames = lr;
-
-    return;
+    data_02196f20->elapsedFrames = now;
 }
 
 EC void func_02021dd4(void)
