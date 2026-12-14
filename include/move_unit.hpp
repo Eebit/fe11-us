@@ -59,10 +59,10 @@ public:
     /* 5C */ u8 pathIndex;
     /* 5D */ u8 unk_5d;
     /* 5E */ u8 unk_5e;
-    /* 5F */ u8 facing;
+    /* 5F */ u8 anim;
     /* 60 */ s8 unk_60;
     /* 61 */ u8 unk_61;
-    /* 62 */ u8 prevFacing;
+    /* 62 */ u8 prevAnim;
     /* 63 */ u8 unk_63;
     /* 64 */ u8 unk_64;
     /* 65 */ STRUCT_PAD(0x65, 0x66);
@@ -89,9 +89,9 @@ public:
     void ResetFacing(void);
     s32 PlayStepSound(s32 x, s32 y, BOOL first);
 
-    inline void SetFacingDirection(s32 dir)
+    inline void SetAnim(s32 anim)
     {
-        this->facing = dir;
+        this->anim = anim;
 
         if (this->unk_61 != 0)
         {

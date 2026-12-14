@@ -1729,7 +1729,7 @@ EC BOOL MotionBegin(EventEngine * unused, s32 id)
     mu->flags |= MOVE_UNIT_FLAG_UNK_13;
     unit->state2 |= US_NOT_PRESENT;
     mu->unk_68 = 0x1000;
-    mu->SetFacingDirection(MAP_SPRITE_ANIM_IDLE);
+    mu->SetAnim(MAP_SPRITE_ANIM_IDLE);
 
     func_ov000_021a354c(unit, -1, -1);
 
@@ -1754,7 +1754,7 @@ EC BOOL MotionSetAction(EventEngine * unused, s32 id, s32 action)
         return FALSE;
     }
 
-    mu->SetFacingDirection(action);
+    mu->SetAnim(action);
 
     switch (action)
     {
@@ -1772,7 +1772,7 @@ EC BOOL MotionSetAction(EventEngine * unused, s32 id, s32 action)
     return TRUE;
 }
 
-EC BOOL MotionSetActionOnce(EventEngine * unused, s32 id, s32 dir)
+EC BOOL MotionSetActionOnce(EventEngine * unused, s32 id, s32 anim)
 {
     struct Unit * unit;
     MoveUnit * mu;
@@ -1795,8 +1795,8 @@ EC BOOL MotionSetActionOnce(EventEngine * unused, s32 id, s32 dir)
         return TRUE;
     }
 
-    mu->prevFacing = mu->facing;
-    mu->facing = dir;
+    mu->prevAnim = mu->anim;
+    mu->anim = anim;
     mu->pMovingMapSprite->timer = 0;
     mu->flags |= MOVE_UNIT_FLAG_RESTORE_FACING;
 
@@ -1846,7 +1846,7 @@ EC BOOL MotionSetLoopOut(EventEngine * unused, s32 id, s32 dir)
 
     if (EventSkip::IsSkipState4())
     {
-        mu->facing = MAP_SPRITE_ANIM_IDLE;
+        mu->anim = MAP_SPRITE_ANIM_IDLE;
 
         if (mu->unk_61 != 0)
         {
@@ -1858,7 +1858,7 @@ EC BOOL MotionSetLoopOut(EventEngine * unused, s32 id, s32 dir)
     }
 
     mu->unk_61 = gFE11Database->pJob[GetJobDBIndex(mu->pUnit->pJobData)].unk_4c;
-    mu->unk_60 = GetAnimFrameCount(mu->facing) - 1;
+    mu->unk_60 = GetAnimFrameCount(mu->anim) - 1;
 
     return 1;
 }

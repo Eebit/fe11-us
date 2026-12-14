@@ -534,7 +534,7 @@ void MoveUnit::Init(Unit * unit, BOOL useFog)
         this->direction = MOVE_DIR_RIGHT;
     }
 
-    this->facing = func_0203f030(this->direction);
+    this->anim = func_0203f030(this->direction);
     this->unk_60 = -1;
     this->unk_61 = 0;
 
@@ -570,7 +570,7 @@ void MoveUnit::Finish(BOOL end)
 
     if (this->flags & MOVE_UNIT_FLAG_RESTORE_FACING)
     {
-        this->facing = this->prevFacing;
+        this->anim = this->prevAnim;
         this->flags &= ~MOVE_UNIT_FLAG_RESTORE_FACING;
     }
 
@@ -660,7 +660,7 @@ void MoveUnit::ApplyPath(void)
 
     if (!(this->flags & MOVE_UNIT_FLAG_KEEP_FACING))
     {
-        this->facing = func_0203f030(this->direction);
+        this->anim = func_0203f030(this->direction);
     }
 
     this->flags &= ~MOVE_UNIT_FLAG_KEEP_FACING;
@@ -758,7 +758,7 @@ BOOL MoveUnit::UpdateMove(void)
 
             if (!(this->flags & MOVE_UNIT_FLAG_KEEP_FACING))
             {
-                this->facing = func_0203f030(this->direction);
+                this->anim = func_0203f030(this->direction);
             }
         }
 
@@ -866,7 +866,7 @@ void MoveUnit::Update(void)
     {
         if (--this->unk_61 == 0)
         {
-            this->facing = MAP_SPRITE_ANIM_IDLE;
+            this->anim = MAP_SPRITE_ANIM_IDLE;
             this->unk_60 = -1;
         }
     }
@@ -878,7 +878,7 @@ void MoveUnit::Update(void)
 
     if (this->pMovingMapSprite->func_0203f6a0())
     {
-        this->facing = this->prevFacing;
+        this->anim = this->prevAnim;
         this->flags &= ~MOVE_UNIT_FLAG_RESTORE_FACING;
     }
 }
@@ -1036,7 +1036,7 @@ void MoveUnit::ResetPos(void)
         this->direction = MOVE_DIR_RIGHT;
     }
 
-    this->facing = func_0203f030(this->direction);
+    this->anim = func_0203f030(this->direction);
     this->unk_60 = -1;
     this->unk_61 = 0;
 }
@@ -1048,7 +1048,7 @@ void MoveUnit::ResetFacing(void)
         this->unk_61 = 0;
     }
 
-    this->facing = func_0203f030(this->direction);
+    this->anim = func_0203f030(this->direction);
 }
 
 s32 MoveUnit::PlayStepSound(s32 x, s32 y, BOOL first)

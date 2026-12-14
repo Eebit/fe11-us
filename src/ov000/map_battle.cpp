@@ -207,7 +207,7 @@ public:
     /* 38 */ MoveUnit * pMu;
     /* 3C */ Unit * pUnit;
     /* 40 */ struct JobData * pJobData;
-    /* 44 */ s32 savedFacing;
+    /* 44 */ s32 savedAnim;
     /* 48 */ s32 timer; // frame counter
     /* 4C */ s32 unk_4c; // animation length
     /* 50 */ u8 unk_50;
@@ -220,11 +220,11 @@ public:
         this->pMu = moveUnit;
         this->pJobData = job;
         this->pUnit = moveUnit->pUnit;
-        this->savedFacing = moveUnit->facing;
+        this->savedAnim = moveUnit->anim;
 
-        moveUnit->SetFacingDirection(MAP_SPRITE_ANIM_CHANGE);
+        moveUnit->SetAnim(MAP_SPRITE_ANIM_CHANGE);
         moveUnit->pMovingMapSprite->timer = 0;
-        this->unk_4c = func_0203f650(moveUnit->pMovingMapSprite->jid, moveUnit->facing);
+        this->unk_4c = func_0203f650(moveUnit->pMovingMapSprite->jid, moveUnit->anim);
         this->timer = 0;
         this->unk_50 = 0;
         this->unk_51 = 0;
@@ -237,9 +237,9 @@ public:
         this->pMu = moveUnit;
         this->pJobData = job;
         this->pUnit = moveUnit->pUnit;
-        this->savedFacing = moveUnit->facing;
+        this->savedAnim = moveUnit->anim;
 
-        moveUnit->SetFacingDirection(MAP_SPRITE_ANIM_IDLE);
+        moveUnit->SetAnim(MAP_SPRITE_ANIM_IDLE);
 
         this->timer = 0;
         this->unk_50 = 0;
@@ -254,7 +254,7 @@ public:
         {
             this->pMu->flags &= ~MOVE_UNIT_FLAG_STASIS;
             this->pMu->pMovingMapSprite->UpdateJid(GetJobDBIndex(this->pJobData));
-            this->pMu->SetFacingDirection(this->savedFacing);
+            this->pMu->SetAnim(this->savedAnim);
         }
 
         this->unk_51 = 1;
@@ -455,7 +455,7 @@ EC void UnitTransform_Loop(onbat::UnitTransform * self)
         {
             self->pMu->flags &= ~MOVE_UNIT_FLAG_STASIS;
             self->pMu->pMovingMapSprite->UpdateJid(GetJobDBIndex(self->pJobData));
-            self->pMu->SetFacingDirection(self->savedFacing);
+            self->pMu->SetAnim(self->savedAnim);
 
             self->unk_51 = 1;
 
@@ -624,26 +624,26 @@ L_021cb13c:
     {
         if (attacker->xPos > defender->xPos)
         {
-            this->combatantMoveUnits[0]->SetFacingDirection(MAP_SPRITE_ANIM_LEFT);
-            this->combatantMoveUnits[1]->SetFacingDirection(MAP_SPRITE_ANIM_RIGHT);
+            this->combatantMoveUnits[0]->SetAnim(MAP_SPRITE_ANIM_LEFT);
+            this->combatantMoveUnits[1]->SetAnim(MAP_SPRITE_ANIM_RIGHT);
         }
         else
         {
-            this->combatantMoveUnits[0]->SetFacingDirection(MAP_SPRITE_ANIM_RIGHT);
-            this->combatantMoveUnits[1]->SetFacingDirection(MAP_SPRITE_ANIM_LEFT);
+            this->combatantMoveUnits[0]->SetAnim(MAP_SPRITE_ANIM_RIGHT);
+            this->combatantMoveUnits[1]->SetAnim(MAP_SPRITE_ANIM_LEFT);
         }
     }
     else
     {
         if (attacker->yPos > defender->yPos)
         {
-            this->combatantMoveUnits[0]->SetFacingDirection(MAP_SPRITE_ANIM_UP);
-            this->combatantMoveUnits[1]->SetFacingDirection(MAP_SPRITE_ANIM_DOWN);
+            this->combatantMoveUnits[0]->SetAnim(MAP_SPRITE_ANIM_UP);
+            this->combatantMoveUnits[1]->SetAnim(MAP_SPRITE_ANIM_DOWN);
         }
         else
         {
-            this->combatantMoveUnits[0]->SetFacingDirection(MAP_SPRITE_ANIM_DOWN);
-            this->combatantMoveUnits[1]->SetFacingDirection(MAP_SPRITE_ANIM_UP);
+            this->combatantMoveUnits[0]->SetAnim(MAP_SPRITE_ANIM_DOWN);
+            this->combatantMoveUnits[1]->SetAnim(MAP_SPRITE_ANIM_UP);
         }
     }
 
@@ -658,22 +658,22 @@ L_021cb13c:
             {
                 if (this->triAttackMoveUnits[i]->pUnit->xPos > defender->xPos)
                 {
-                    this->triAttackMoveUnits[i]->SetFacingDirection(MAP_SPRITE_ANIM_LEFT);
+                    this->triAttackMoveUnits[i]->SetAnim(MAP_SPRITE_ANIM_LEFT);
                 }
                 else
                 {
-                    this->triAttackMoveUnits[i]->SetFacingDirection(MAP_SPRITE_ANIM_RIGHT);
+                    this->triAttackMoveUnits[i]->SetAnim(MAP_SPRITE_ANIM_RIGHT);
                 }
             }
             else
             {
                 if (this->triAttackMoveUnits[i]->pUnit->yPos > defender->yPos)
                 {
-                    this->triAttackMoveUnits[i]->SetFacingDirection(MAP_SPRITE_ANIM_UP);
+                    this->triAttackMoveUnits[i]->SetAnim(MAP_SPRITE_ANIM_UP);
                 }
                 else
                 {
-                    this->triAttackMoveUnits[i]->SetFacingDirection(MAP_SPRITE_ANIM_DOWN);
+                    this->triAttackMoveUnits[i]->SetAnim(MAP_SPRITE_ANIM_DOWN);
                 }
             }
         }
@@ -889,9 +889,9 @@ void onbat::MapBattle::HandleTransformAttacker(void)
         return;
     }
 
-    this->unk_68 = this->combatantMoveUnits[1]->facing;
+    this->unk_68 = this->combatantMoveUnits[1]->anim;
 
-    this->combatantMoveUnits[1]->SetFacingDirection(MAP_SPRITE_ANIM_IDLE);
+    this->combatantMoveUnits[1]->SetAnim(MAP_SPRITE_ANIM_IDLE);
 
     return;
 }
@@ -913,7 +913,7 @@ void onbat::MapBattle::HandleTransformDefender(void)
         return;
     }
 
-    this->combatantMoveUnits[1]->SetFacingDirection(this->unk_68);
+    this->combatantMoveUnits[1]->SetAnim(this->unk_68);
 
     proc = new (Proc_StartBlocking(ProcScr_onbat_UnitTransform, this))
         onbat::UnitTransform(this->combatantMoveUnits[1], job);
@@ -1478,7 +1478,7 @@ void onbat::MapBattle::_021cc5a8(void)
 
     func_ov000_021c9b1c(this->unk_38);
 
-    this->combatantMoveUnits[0]->SetFacingDirection(MAP_SPRITE_ANIM_IDLE);
+    this->combatantMoveUnits[0]->SetAnim(MAP_SPRITE_ANIM_IDLE);
 
     if (!(this->unk_38->unk_30[1] & 1))
     {
