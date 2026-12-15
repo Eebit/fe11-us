@@ -4256,7 +4256,7 @@ EC void Shop_02053d20(shop::Shop * unused)
 {
     if (!func_020514a4() && !func_020514dc())
     {
-        gSoundManager->unk_a4->vfunc_3c(0x10, 0x49, 0);
+        gSoundManager->unk_a4->vfunc_3c(0x10, BGM_SYS_MENU1, 0);
     }
     else if (data_02196f24->enableBgm != 0)
     {
