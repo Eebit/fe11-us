@@ -9,7 +9,7 @@
 
 EC void * func_02037890(void *);
 
-char data_02197258[TEXT_VAR_COUNT][0x40];
+char data_02197258[TEXT_VAR_COUNT][64];
 char data_021972d8[TEXT_BUFFER_SIZE];
 
 EC void func_02039d4c(char * src, char * dst)
@@ -146,7 +146,7 @@ EC u8 func_02039f24(char * name)
 
 EC void func_02039f40(s32 idx, s32 number)
 {
-    char buf[0x10];
+    char buf[16];
 
     if (idx < 0 || idx >= TEXT_VAR_COUNT)
     {
