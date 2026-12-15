@@ -488,6 +488,26 @@ public:
     {
         return this->unk_82c[x | y << 5] & 0x80;
     }
+
+    inline s32 GetXMin(void)
+    {
+        return this->unk_24;
+    }
+
+    inline s32 GetYMin(void)
+    {
+        return this->unk_25;
+    }
+
+    inline s32 GetXMax(void)
+    {
+        return this->unk_26;
+    }
+
+    inline s32 GetYMax(void)
+    {
+        return this->unk_27;
+    }
 };
 
 extern UnkStruct_021E3324 * data_ov000_021e3324;

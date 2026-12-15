@@ -518,6 +518,16 @@ public:
         this->yPos = y;
     }
 
+    inline s32 GetX(void)
+    {
+        return this->xPos;
+    }
+
+    inline s32 GetY(void)
+    {
+        return this->yPos;
+    }
+
     inline struct PersonData * GetPersonData(void)
     {
         return this->pPersonData;
