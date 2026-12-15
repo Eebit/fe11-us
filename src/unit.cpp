@@ -399,7 +399,7 @@ void Unit::Init(void)
     this->unk_93 = 0;
     this->belong = 0;
     this->unk_95 = 0;
-    this->unk_96 = 0;
+    this->genericId = 0;
 
     this->attributes = 0;
     this->state2 = US_NONE;
@@ -466,7 +466,7 @@ Unit * Unit::Copy(Unit * src)
     this->unk_93 = src->unk_93;
     this->belong = src->belong;
     this->unk_95 = src->unk_95;
-    this->unk_96 = src->unk_96;
+    this->genericId = src->genericId;
 
     this->attributes = src->attributes;
     this->state2 = src->state2;
@@ -551,7 +551,7 @@ void Unit::Save(struct SaveBuffer * buf)
     buf->WriteByte(this->unk_92);
     buf->WriteByte(this->unk_93);
     buf->WriteByte(this->belong);
-    buf->WriteByte(this->unk_96);
+    buf->WriteByte(this->genericId);
     buf->WriteWord(this->attributes);
     buf->WriteWord(this->state2);
 
@@ -658,7 +658,7 @@ void Unit::Load(struct SaveBuffer * buf, s32 param_3)
 
     if (param_3 >= 2)
     {
-        this->unk_96 = buf->ReadByte();
+        this->genericId = buf->ReadByte();
     }
 
     this->attributes = buf->ReadWord();
@@ -1167,16 +1167,16 @@ void Unit::_0203c19c(void)
     return;
 }
 
-char * Unit::_0203c284(void)
+char * Unit::GetName(void)
 {
     Unit * unit = func_0203c378(this);
 
-    if (unit->state2 & US_UNK_19)
+    if (unit->state2 & US_REPLACEMENT)
     {
-        return func_020423e4(unit->unk_96);
+        return GetGenericName(unit->genericId);
     }
 
-    return func_02037eb8(unit->pPersonData);
+    return GetPersonName(unit->pPersonData);
 }
 
 // #func_0203c378

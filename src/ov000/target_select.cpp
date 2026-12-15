@@ -1195,8 +1195,8 @@ void TargetSelectState::StartScrollButtons(ProcPtr param_2)
     struct VmMap_Common * vmMap_ObjFree2;
 
     vmMap_ObjFree2 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_OBJFree2"));
-    uVar2 = vmMap_ObjFree2->unk_04;
-    bVar1 = vmMap_ObjFree2->unk_06;
+    uVar2 = vmMap_ObjFree2->tile;
+    bVar1 = vmMap_ObjFree2->pal;
 
     this->pScrollButtons[0] = StartButton(param_2, BUTTON_KIND_SCROLLER_LEFT, uVar2, bVar1 + 8, 2);
     this->pScrollButtons[0]->func_020354bc(1);

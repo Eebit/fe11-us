@@ -147,8 +147,8 @@ public:
         Menu::vfunc_d8();
 
         iVar5_ = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuSub"));
-        uVar3 = iVar5_->unk_04;
-        uVar2 = iVar5_->unk_06;
+        uVar3 = iVar5_->tile;
+        uVar2 = iVar5_->pal;
 
         iVar5 = 0;
 

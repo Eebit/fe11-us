@@ -2087,7 +2087,7 @@ EC BOOL _ItemGet(EventEngine * self, s32 unitId, char * iidStr)
     else
     {
         s32 idx = GetItemDBIndex(GetItemByIidStr(iidStr));
-        func_ov000_021c2c38(unit, idx, Event::GetRunningEvent());
+        StartProcItemGetByIid(unit, idx, Event::GetRunningEvent());
         self->unk_1c = 1;
     }
 
@@ -2096,20 +2096,20 @@ EC BOOL _ItemGet(EventEngine * self, s32 unitId, char * iidStr)
 
 EC s32 _MoneyGet(EventEngine * self, s32 amount)
 {
-    func_ov000_021c2cc8(amount, Event::GetRunningEvent());
+    StartProcMoneyGet(amount, Event::GetRunningEvent());
     self->unk_1c = 1;
     return 0;
 }
 
 EC s32 MoneyGetSilent(EventEngine * unused, s32 amount)
 {
-    if (data_02196f20->unk_190 + amount > 999999)
+    if (data_02196f20->gold + amount > 999999)
     {
-        data_02196f20->unk_190 = 999999;
+        data_02196f20->gold = 999999;
     }
     else
     {
-        data_02196f20->unk_190 += amount;
+        data_02196f20->gold += amount;
     }
     return 0;
 }

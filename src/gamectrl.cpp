@@ -1054,7 +1054,7 @@ EC void func_02022588(void)
             }
         }
 
-        if (pUnit->state2 & US_UNK_19)
+        if (pUnit->state2 & US_REPLACEMENT)
         {
             pUnit->MoveToForce(4, TRUE);
         }

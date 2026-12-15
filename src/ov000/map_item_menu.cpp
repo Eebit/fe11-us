@@ -24,7 +24,7 @@
 #include "unknown_funcs.h"
 #include "unknown_types.hpp"
 
-extern DialogItemNo data_021970d4;
+extern DialogItemNo gDialogItemNo;
 extern u8 data_ov000_021e3320[];
 
 EC void StartChildMenu(Menu *, void *, ProcPtr, u32, u32);
@@ -47,8 +47,8 @@ EC void func_0202a718(u16 *, s32, s32, s32, s32, s32, s32, s32);
 EC void func_01ffc5d4(s32, s32, u16, u16 *, s32);
 EC BOOL func_02002038(void *, void *);
 EC void func_ov000_021a72a8(void *);
-EC UnkStruct_Func_021d33f4_Ret * func_ov000_021d33f4(char *, s32, s32, s32, u16, s32, s32, u8, u8, u8);
-EC void func_ov000_021d2c58(UnkStruct_Func_021d33f4_Ret *, s32);
+EC map::Effect * StartMapEffect(char *, s32, s32, s32, u16, s32, s32, u8, u8, u8);
+EC void func_ov000_021d2c58(map::Effect *, s32);
 EC s32 func_02039400(s32, s32);
 
 static Unit * sUnit;
@@ -87,7 +87,7 @@ public:
         func_ov000_021bc9e4(gMapStateManager->unk_14->unk_04);
         func_ov000_021b0e34(
             gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_STAFF,
-            gMapStateManager->unk_04->pUnit->id, gActionSt->unk_37);
+            gMapStateManager->unk_04->pUnit->id, gActionSt->selectedSlot);
         PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
         return MENU_ACTION_x40 | MENU_ACTION_x20;
     }
@@ -96,7 +96,7 @@ public:
 class ItemMenu : public BMapMenu
 {
 public:
-    /* 50 */ UnkStruct_Func_021d33f4_Ret * pDeadLockIcon;
+    /* 50 */ Effect * pDeadLockIcon;
 
     ItemMenu(u32 mode)
     {
@@ -127,13 +127,13 @@ public:
 
         vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_OBJFree2"));
         dst = gpActiveScreenSt->objVram;
-        dst += vm->unk_04 * 0x20;
+        dst += vm->tile * 0x20;
         func_0201177c("nameplate.cg", (void *)dst);
-        func_02011a70("nameplate.cl", (vm->unk_06 + 0x11) * 0x20, 0, 0);
+        func_02011a70("nameplate.cl", (vm->pal + 0x11) * 0x20, 0, 0);
 
         if (sMode == ITEM_MENU_MODE_0)
         {
-            this->pDeadLockIcon = func_ov000_021d33f4("DeadLockIcon", 0, 0, 0, 0, 0, 11, 0, 0, 1);
+            this->pDeadLockIcon = StartMapEffect("DeadLockIcon", 0, 0, 0, 0, 0, 11, 0, 0, 1);
             this->pDeadLockIcon->SetPosition(172, 78);
             func_ov000_021d2c58(this->pDeadLockIcon, 1);
 
@@ -198,8 +198,8 @@ public:
             if (data_ov000_021e3340->unk_07 == 1)
             {
                 unit = gMapStateManager->unk_04->pUnit;
-                item = gMapStateManager->unk_04->pUnit->items[gActionSt->unk_37].GetData();
-                minRange = gMapStateManager->unk_04->pUnit->items[gActionSt->unk_37].GetData()->minRange;
+                item = gMapStateManager->unk_04->pUnit->items[gActionSt->selectedSlot].GetData();
+                minRange = gMapStateManager->unk_04->pUnit->items[gActionSt->selectedSlot].GetData()->minRange;
                 y = gActionSt->yDecision;
                 x = gActionSt->xDecision;
                 map = gMapStateManager->unk_08;
@@ -282,8 +282,7 @@ public:
 
         func_01ffc5d4(
             256, 72,
-            OAM2_PAL(vm->unk_06 + 1) | OAM2_LAYER(2) |
-                OAM2_CHR(vm->unk_04 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14),
+            OAM2_PAL(vm->pal + 1) | OAM2_LAYER(2) | OAM2_CHR(vm->tile >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14),
             Sprite_64x32, 0);
 
         return;
@@ -301,17 +300,17 @@ public:
         this->Menu::vfunc_d8();
 
         vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_NamePlate"));
-        bg = vm->unk_07;
+        bg = vm->bg;
 
         func_0202972c(
-            data_021970c4, sUnit->_0203c284(), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 26, 10,
-            vm->unk_04, vm->unk_06, 40, 0, 0);
+            data_021970c4, sUnit->GetName(), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 26, 10,
+            vm->tile, vm->pal, 40, 0, 0);
 
         if (sMode == ITEM_MENU_MODE_5)
         {
             vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuSub"));
-            tile = vm->unk_04;
-            pal = vm->unk_06;
+            tile = vm->tile;
+            pal = vm->pal;
 
             if (!(data_02196f0c->state & GAME_STATE_SUPPLY_OFF))
             {
@@ -343,7 +342,7 @@ public:
 
         this->Menu::vfunc_dc();
 
-        bg = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_NamePlate"))->unk_07;
+        bg = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_NamePlate"))->bg;
 
         func_02010f98(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[bg], 26, 10), 5, 2);
 
@@ -384,7 +383,7 @@ public:
 
     /* 0C */ virtual char * vfunc_0c(MenuItemState * menuItemState)
     {
-        return func_02038060(GetItem(menuItemState->unk_08)->GetData());
+        return GetItemHelpText(GetItem(menuItemState->unk_08)->GetData());
     }
 
     /* C4 */ virtual u32 vfunc_c4(void)
@@ -405,8 +404,7 @@ public:
 
         func_01ffc404(
             OAM1_X(menuItemState->unk_04 * 8 + 4), OAM0_Y(menuItemState->unk_05 * 8 + 4),
-            OAM2_PAL(vm->unk_06) | OAM2_CHR(vm->unk_04 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14), vm->sprite,
-            vm->unk_07);
+            OAM2_PAL(vm->pal) | OAM2_CHR(vm->tile >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14), vm->sprite, vm->bg);
 
         return;
     }
@@ -661,7 +659,7 @@ public:
                 }
                 else
                 {
-                    gActionSt->unk_37 = slot;
+                    gActionSt->selectedSlot = slot;
 
                     if (GetItem(slot)->GetData()->effect == ITEM_EFFECT_HEAL)
                     {
@@ -678,7 +676,7 @@ public:
                 return MENU_ACTION_x40 | MENU_ACTION_x8;
 
             case ITEM_MENU_MODE_4:
-                func_ov000_021c27a8(menu->unk_10, menu->unk_34 + menu->unk_36, menu->unk_35, slot);
+                StartItemSubMenu(menu->unk_10, menu->unk_34 + menu->unk_36, menu->unk_35, slot);
                 return MENU_ACTION_x40;
 
             case ITEM_MENU_MODE_11:
@@ -721,7 +719,7 @@ public:
                 }
 
                 sSlot = slot;
-                func_ov000_021c2960(menu->unk_10);
+                StartItemOverflowDialog(menu->unk_10);
                 return MENU_ACTION_x40;
 
             case ITEM_MENU_MODE_6:
@@ -825,7 +823,7 @@ public:
     /* 000 */ virtual void vfunc_00(void)
     {
         this->BMapMenu::vfunc_00();
-        this->unk_14 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuSub"))->unk_04;
+        this->unk_14 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuSub"))->tile;
         this->unk_40 = 1;
         this->unk_36 = 5;
         return;
@@ -922,8 +920,8 @@ public:
         func_0204e1a4(sUnit, 0, 1);
 
         parent = menu->unk_04;
-        parent->unk_45 = 1;
-        parent->unk_38 = 0;
+        parent->needsRefresh = 1;
+        parent->cursor = 0;
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
 };
@@ -951,7 +949,7 @@ public:
     {
         sUnit->UnequipItem(sSlot);
         func_0204e1a4(sUnit, 0, 1);
-        menu->unk_04->unk_45 = 1;
+        menu->unk_04->needsRefresh = 1;
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
 };
@@ -1094,7 +1092,7 @@ public:
             return MENU_ACTION_x100;
         }
 
-        func_ov000_021c28d0(menu->unk_10);
+        StartItemDropDialog(menu->unk_10);
         return MENU_ACTION_x40;
     }
 };
@@ -1155,7 +1153,7 @@ public:
             return MENU_ACTION_x40 | MENU_ACTION_x4;
         }
 
-        menu->unk_04->unk_04->unk_45 = 1;
+        menu->unk_04->unk_04->needsRefresh = 1;
         return MENU_ACTION_x40 | MENU_ACTION_x2;
     }
 };
@@ -1310,7 +1308,7 @@ EC void func_ov000_021c1e18(ProcPtr parent)
 
     static DialogItem * sItems[] = {
         &sReserveYes,
-        &data_021970d4,
+        &gDialogItemNo,
         NULL,
     };
 
@@ -1334,7 +1332,7 @@ s32 map::MII_UnitItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tile,
     {
         VmMap_Common * vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_IconItem"));
         func_0203565c(gpActiveScreenSt->bgTiles[bg] + tile * 0x20, icon, 1);
-        func_020113d0(gpActiveScreenSt->tilemap[bg] + x + y * 0x20, tile, vm->unk_06);
+        func_020113d0(gpActiveScreenSt->tilemap[bg] + x + y * 0x20, tile, vm->pal);
     }
 
     color = this->vfunc_10(menuItemState);
@@ -1378,9 +1376,9 @@ EC void func_ov000_021c2174(ItemData * item)
     static s32 sToggle;
 
     VmMap_Common * vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuHelp"));
-    s32 tile = vm->unk_04;
-    s32 pal = vm->unk_06;
-    s32 bg = vm->unk_07;
+    s32 tile = vm->tile;
+    s32 pal = vm->pal;
+    s32 bg = vm->bg;
 
     if (sToggle & 1)
     {
@@ -1409,16 +1407,16 @@ EC void func_ov000_021c21e0(ItemData * item)
         return;
     }
 
-    bg = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuHelp"))->unk_07;
+    bg = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuHelp"))->bg;
 
     vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_NamePlate"));
-    tile = vm->unk_04 + 10;
-    pal = vm->unk_06 + 1;
+    tile = vm->tile + 10;
+    pal = vm->pal + 1;
 
     attr = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_IconAttr"));
 
     func_02035694(gpActiveScreenSt->bgTiles[bg] + tile * 0x20, item->type, 1);
-    func_020113d0(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[bg], 17, 14), tile, attr->unk_06);
+    func_020113d0(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[bg], 17, 14), tile, attr->pal);
 
     tile += 4;
 
@@ -1439,7 +1437,7 @@ EC void func_ov000_021c21e0(ItemData * item)
         data_021970c4, GetText("MP_AVO"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 25, 15, tile,
         pal, 24, 0, 0);
 
-    fontTile = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontSt"))->unk_04;
+    fontTile = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontSt"))->tile;
 
     if (item->type == ITYPE_STAFF)
     {
@@ -1485,7 +1483,7 @@ EC void func_ov000_021c25e0(ItemData * item)
 
 EC void func_ov000_021c25f8(void)
 {
-    s32 bg = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuHelp"))->unk_07;
+    s32 bg = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuHelp"))->bg;
 
     func_02010f98(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[bg], 0, 20), 32, 4);
     func_02010f98(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[bg], 16, 12), 16, 6);
@@ -1495,7 +1493,7 @@ EC void func_ov000_021c25f8(void)
     return;
 }
 
-EC void func_ov000_021c266c(ProcPtr parent, s32 mode, Unit * unit)
+EC void StartUnitItemMenu(ProcPtr parent, s32 mode, Unit * unit)
 {
     static map::MII_UnitItem sUnitItem;
 
@@ -1530,29 +1528,29 @@ EC void func_ov000_021c266c(ProcPtr parent, s32 mode, Unit * unit)
     return;
 }
 
-EC void func_ov000_021c27a8(ProcPtr parent, s32 x, s32 y, s32 slot)
+EC void StartItemSubMenu(ProcPtr parent, s32 x, s32 y, s32 slot)
 {
     static map::MIIS_Equip sEquip;
     static map::MIIS_TakeOff sTakeOff;
     static map::MIIS_Use sUse;
     static map::MIIS_Trade sTrade;
-    static map::MIIS_PutOff sPutOff;
+    static map::MIIS_PutOff sDrop;
 
     static MenuItem * sItems[] = {
-        &sEquip, &sTakeOff, &sUse, &sTrade, &sPutOff, NULL,
+        &sEquip, &sTakeOff, &sUse, &sTrade, &sDrop, NULL,
     };
 
     StartChildMenu(new map::ItemSubMenu(x, y, slot), sItems, parent, 1, 0);
     return;
 }
 
-EC void func_ov000_021c28d0(ProcPtr parent)
+EC void StartItemDropDialog(ProcPtr parent)
 {
-    static map::DI_ItemPutOffYes sPutOffYes;
+    static map::DI_ItemPutOffYes sDropYes;
 
     static DialogItem * sItems[] = {
-        &sPutOffYes,
-        &data_021970d4,
+        &sDropYes,
+        &gDialogItemNo,
         NULL,
     };
 
@@ -1561,13 +1559,13 @@ EC void func_ov000_021c28d0(ProcPtr parent)
     return;
 }
 
-EC void func_ov000_021c2960(ProcPtr parent)
+EC void StartItemOverflowDialog(ProcPtr parent)
 {
     static map::DI_ItemToTransporterYes sToTransporterYes;
 
     static DialogItem * sItems[] = {
         &sToTransporterYes,
-        &data_021970d4,
+        &gDialogItemNo,
         NULL,
     };
 
@@ -1590,14 +1588,14 @@ EC void func_ov000_021c2960(ProcPtr parent)
     return;
 }
 
-EC void func_ov000_021c2a24(ProcItemGet * proc)
+EC void ItemGet_Exec(ProcItemGet * proc)
 {
     if (proc->pUnit != NULL)
     {
         if (!proc->pUnit->AddItem(&proc->item))
         {
             sItem = &proc->item;
-            func_ov000_021c266c(proc, ITEM_MENU_MODE_5, proc->pUnit);
+            StartUnitItemMenu(proc, ITEM_MENU_MODE_5, proc->pUnit);
             return;
         }
 
@@ -1605,13 +1603,13 @@ EC void func_ov000_021c2a24(ProcItemGet * proc)
         return;
     }
 
-    if (data_02196f20->unk_190 + proc->amount > 999999)
+    if (data_02196f20->gold + proc->amount > 999999)
     {
-        data_02196f20->unk_190 = 999999;
+        data_02196f20->gold = 999999;
     }
     else
     {
-        data_02196f20->unk_190 = data_02196f20->unk_190 + proc->amount;
+        data_02196f20->gold = data_02196f20->gold + proc->amount;
     }
 
     Proc_End(proc);
@@ -1622,23 +1620,23 @@ struct ProcCmd ProcScr_ItemGet[] = {
     PROC_NAME,
     PROC_SLEEP(0),
 
-    PROC_CALL(func_ov000_021c2a24),
+    PROC_CALL(ItemGet_Exec),
 
     PROC_END,
 };
 
-EC void func_ov000_021c2ab0(Unit * unit, Item * item, ProcPtr parent)
+EC void StartProcItemGet(Unit * unit, Item * item, ProcPtr parent)
 {
     new (Proc_StartBlocking(ProcScr_ItemGet, parent)) ProcItemGet(unit, item);
     return;
 }
 
-EC void func_ov000_021c2c38(Unit * unit, s32 iid, ProcPtr parent)
+EC void StartProcItemGetByIid(Unit * unit, s32 iid, ProcPtr parent)
 {
     Item item;
 
     item.InitFromIid(iid);
-    func_ov000_021c2ab0(unit, &item, parent);
+    StartProcItemGet(unit, &item, parent);
     return;
 }
 
@@ -1666,7 +1664,7 @@ EC void func_ov000_021c2ca0(Unit * unit, s32 iid)
     return;
 }
 
-EC void func_ov000_021c2cc8(s32 amount, ProcPtr parent)
+EC void StartProcMoneyGet(s32 amount, ProcPtr parent)
 {
     new (Proc_StartBlocking(ProcScr_ItemGet, parent)) ProcItemGet(amount);
     return;

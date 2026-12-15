@@ -133,9 +133,9 @@ struct UnkStruct_Func_02021410_Ret
 struct VmMap_Common
 {
     STRUCT_PAD(0x00, 0x04);
-    /* 04 */ u16 unk_04; // tile
-    /* 06 */ u8 unk_06; // palette
-    /* 07 */ u8 unk_07; // bg
+    /* 04 */ u16 tile;
+    /* 06 */ u8 pal;
+    /* 07 */ u8 bg;
     /* 08 */ u16 * sprite;
 };
 

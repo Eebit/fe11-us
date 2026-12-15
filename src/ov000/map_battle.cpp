@@ -1598,7 +1598,7 @@ void onbat::MapBattle::HandleItemDrop(void)
         }
         else
         {
-            func_ov000_021c2ab0(taker, &item, this);
+            StartProcItemGet(taker, &item, this);
         }
     }
 

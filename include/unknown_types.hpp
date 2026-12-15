@@ -266,7 +266,7 @@ public:
     /* 184 */ u32 playTime;
     /* 188 */ u32 unk_188;
     /* 18C */ u32 elapsedFrames;
-    /* 190 */ s32 unk_190; // gold
+    /* 190 */ s32 gold;
     /* 194 */ u32 randomSt;
     /* 198 */ u8 unk_198;
     /* 199 */ u8 difficulty;

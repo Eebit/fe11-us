@@ -2895,7 +2895,7 @@ extern struct UnkStruct_02196f24 * data_02196f24;
 // extern ??? data_021970ac
 /* font.hpp */
 // extern ??? data_021970d0
-// extern ??? data_021970d4
+// extern ??? gDialogItemNo
 // extern ??? data_021970d8
 // extern ??? data_02197120
 // extern ??? data_02197168

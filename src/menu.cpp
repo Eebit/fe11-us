@@ -40,10 +40,10 @@ Menu::Menu(void)
     this->unk_40 = 0;
     this->unk_43 = 1;
     this->unk_44 = 1;
-    this->unk_45 = 0;
+    this->needsRefresh = 0;
     this->unk_46 = 0;
     this->unk_0c = 0;
-    this->unk_38 = 0;
+    this->cursor = 0;
     this->unk_47 = 0;
 
     for (i = 0; i < 4; i++)
@@ -228,7 +228,7 @@ void MenuItem::vfunc_c0(Menu * menu, MenuItemState * menuItemState)
 
 EC BOOL func_0202dad0(MenuItemState * menuItemState, Menu * menu)
 {
-    return (&menu->unk_0c[menu->unk_38] == menuItemState) & 0xff;
+    return (&menu->unk_0c[menu->cursor] == menuItemState) & 0xff;
 }
 
 s32 Menu::vfunc_78(void)
@@ -237,8 +237,8 @@ s32 Menu::vfunc_78(void)
 
     if (this->unk_3b == 0)
     {
-        uVar2 = this->unk_0c[this->unk_38].unk_00->vfunc_24(this, &this->unk_0c[this->unk_38]);
-        return this->vfunc_24(&this->unk_0c[this->unk_38], uVar2);
+        uVar2 = this->unk_0c[this->cursor].unk_00->vfunc_24(this, &this->unk_0c[this->cursor]);
+        return this->vfunc_24(&this->unk_0c[this->cursor], uVar2);
     }
 
     return 0;
@@ -250,8 +250,8 @@ s32 Menu::vfunc_7c(void)
 
     if (this->unk_3b == 0)
     {
-        uVar2 = this->unk_0c[this->unk_38].unk_00->vfunc_30(this, &this->unk_0c[this->unk_38]);
-        return this->vfunc_2c(&this->unk_0c[this->unk_38], uVar2);
+        uVar2 = this->unk_0c[this->cursor].unk_00->vfunc_30(this, &this->unk_0c[this->cursor]);
+        return this->vfunc_2c(&this->unk_0c[this->cursor], uVar2);
     }
 
     return 0x800;
@@ -263,8 +263,8 @@ s32 Menu::vfunc_80(void)
 
     if (this->unk_3b == 0)
     {
-        uVar2 = this->unk_0c[this->unk_38].unk_00->vfunc_3c(this, &this->unk_0c[this->unk_38]);
-        return this->vfunc_34(&this->unk_0c[this->unk_38], uVar2);
+        uVar2 = this->unk_0c[this->cursor].unk_00->vfunc_3c(this, &this->unk_0c[this->cursor]);
+        return this->vfunc_34(&this->unk_0c[this->cursor], uVar2);
     }
 
     return 0;
@@ -276,8 +276,8 @@ s32 Menu::vfunc_84(void)
 
     if (this->unk_3b == 0)
     {
-        uVar2 = this->unk_0c[this->unk_38].unk_00->vfunc_48(this, &this->unk_0c[this->unk_38]);
-        return this->vfunc_3c(&this->unk_0c[this->unk_38], uVar2);
+        uVar2 = this->unk_0c[this->cursor].unk_00->vfunc_48(this, &this->unk_0c[this->cursor]);
+        return this->vfunc_3c(&this->unk_0c[this->cursor], uVar2);
     }
 
     return 0;
@@ -289,8 +289,8 @@ s32 Menu::vfunc_88(void)
 
     if (this->unk_3b == 0)
     {
-        uVar2 = this->unk_0c[this->unk_38].unk_00->vfunc_54(this, &this->unk_0c[this->unk_38]);
-        return this->vfunc_44(&this->unk_0c[this->unk_38], uVar2);
+        uVar2 = this->unk_0c[this->cursor].unk_00->vfunc_54(this, &this->unk_0c[this->cursor]);
+        return this->vfunc_44(&this->unk_0c[this->cursor], uVar2);
     }
 
     return 0;
@@ -302,11 +302,11 @@ s32 Menu::vfunc_8c(void)
 
     if (this->unk_3b != 0)
     {
-        return this->vfunc_4c(&this->unk_0c[this->unk_38], 0x800);
+        return this->vfunc_4c(&this->unk_0c[this->cursor], 0x800);
     }
 
-    uVar2 = this->unk_0c[this->unk_38].unk_00->vfunc_60(this, &this->unk_0c[this->unk_38]);
-    return this->vfunc_4c(&this->unk_0c[this->unk_38], uVar2);
+    uVar2 = this->unk_0c[this->cursor].unk_00->vfunc_60(this, &this->unk_0c[this->cursor]);
+    return this->vfunc_4c(&this->unk_0c[this->cursor], uVar2);
 }
 
 s32 Menu::vfunc_90(void)
@@ -315,8 +315,8 @@ s32 Menu::vfunc_90(void)
 
     if (this->unk_3b == 0)
     {
-        uVar2 = this->unk_0c[this->unk_38].unk_00->vfunc_6c(this, &this->unk_0c[this->unk_38]);
-        return this->vfunc_54(&this->unk_0c[this->unk_38], uVar2);
+        uVar2 = this->unk_0c[this->cursor].unk_00->vfunc_6c(this, &this->unk_0c[this->cursor]);
+        return this->vfunc_54(&this->unk_0c[this->cursor], uVar2);
     }
 
     return 0;
@@ -339,7 +339,7 @@ void Menu::vfunc_64(void)
     touchIndex = -1;
     prevTouchIndex = -1;
 
-    this->unk_39 = this->unk_38;
+    this->prevCursor = this->cursor;
 
     if (this->unk_43 == 0 || this->unk_43 > 1)
     {
@@ -399,7 +399,7 @@ void Menu::vfunc_64(void)
             }
 
             if (touchIndex != -1)
-                this->unk_38 = touchIndex;
+                this->cursor = touchIndex;
 
             prevTouchIndex = touchIndex;
 
@@ -407,13 +407,13 @@ void Menu::vfunc_64(void)
             {
                 if (this->unk_3e == 0)
                 {
-                    this->unk_0c[this->unk_38].unk_00->vfunc_bc(this, &this->unk_0c[this->unk_38]);
+                    this->unk_0c[this->cursor].unk_00->vfunc_bc(this, &this->unk_0c[this->cursor]);
                     this->unk_3e = 1;
                 }
             }
             else if (this->unk_3e != 0)
             {
-                this->unk_0c[this->unk_38].unk_00->vfunc_c0(this, &this->unk_0c[this->unk_38]);
+                this->unk_0c[this->cursor].unk_00->vfunc_c0(this, &this->unk_0c[this->cursor]);
                 this->unk_3e = 0;
             }
         }
@@ -448,18 +448,18 @@ void Menu::vfunc_64(void)
         }
     }
 
-    if (this->unk_39 != this->unk_38)
+    if (this->prevCursor != this->cursor)
     {
         if (this->unk_3e)
         {
-            this->unk_0c[this->unk_38].unk_00->vfunc_c0(this, &this->unk_0c[this->unk_38]);
+            this->unk_0c[this->cursor].unk_00->vfunc_c0(this, &this->unk_0c[this->cursor]);
             this->unk_3e = 0;
         }
 
-        this->unk_0c[this->unk_39].unk_00->vfunc_b8(this, &this->unk_0c[this->unk_39]);
-        this->unk_0c[this->unk_38].unk_00->vfunc_b4(this, &this->unk_0c[this->unk_38]);
-        this->unk_0c[this->unk_39].unk_00->vfunc_84(this, &this->unk_0c[this->unk_39]);
-        this->unk_0c[this->unk_38].unk_00->vfunc_78(this, &this->unk_0c[this->unk_38]);
+        this->unk_0c[this->prevCursor].unk_00->vfunc_b8(this, &this->unk_0c[this->prevCursor]);
+        this->unk_0c[this->cursor].unk_00->vfunc_b4(this, &this->unk_0c[this->cursor]);
+        this->unk_0c[this->prevCursor].unk_00->vfunc_84(this, &this->unk_0c[this->prevCursor]);
+        this->unk_0c[this->cursor].unk_00->vfunc_78(this, &this->unk_0c[this->cursor]);
 
         this->vfunc_bc();
     }
@@ -668,7 +668,7 @@ void Menu::vfunc_68(s32 param_2)
     u32 uVar5;
     MenuItemState * pMVar6;
 
-    iVar2 = IntSys_Div(this->unk_38, this->unk_48);
+    iVar2 = IntSys_Div(this->cursor, this->unk_48);
 
     uVar5 = this->unk_48;
     iVar2 = iVar2 * uVar5;
@@ -677,7 +677,7 @@ void Menu::vfunc_68(s32 param_2)
         uVar5 = this->unk_3a - iVar2;
     }
 
-    iVar3 = this->unk_38 - iVar2;
+    iVar3 = this->cursor - iVar2;
 
     while (TRUE)
     {
@@ -708,7 +708,7 @@ void Menu::vfunc_68(s32 param_2)
         }
     }
 
-    this->unk_38 = iVar2 + iVar3;
+    this->cursor = iVar2 + iVar3;
 
     return;
 }
@@ -720,7 +720,7 @@ void Menu::vfunc_6c(s32 param_2)
     s32 uVar5;
     MenuItemState * pMVar6;
 
-    iVar2 = IntSys_Div(this->unk_38, this->unk_48);
+    iVar2 = IntSys_Div(this->cursor, this->unk_48);
 
     uVar5 = this->unk_48;
     iVar2 = iVar2 * uVar5;
@@ -730,7 +730,7 @@ void Menu::vfunc_6c(s32 param_2)
         uVar5 = this->unk_3a - iVar2;
     }
 
-    iVar3 = this->unk_38 - iVar2;
+    iVar3 = this->cursor - iVar2;
 
     while (TRUE)
     {
@@ -758,7 +758,7 @@ void Menu::vfunc_6c(s32 param_2)
         }
     }
 
-    this->unk_38 = iVar2 + iVar3;
+    this->cursor = iVar2 + iVar3;
 
     return;
 }
@@ -775,7 +775,7 @@ EC void Menu::vfunc_70(s32 param_2)
 
     if (iVar1 != 0)
     {
-        func_020208b0(this->unk_38, this->unk_48, &iStack_18, &acStack_14);
+        func_020208b0(this->cursor, this->unk_48, &iStack_18, &acStack_14);
 
         if (iStack_18 != 0)
         {
@@ -790,7 +790,7 @@ EC void Menu::vfunc_70(s32 param_2)
             }
         }
 
-        this->unk_38 = iStack_18 * this->unk_48 + acStack_14;
+        this->cursor = iStack_18 * this->unk_48 + acStack_14;
     }
 
     return;
@@ -806,7 +806,7 @@ EC void Menu::vfunc_74(s32 param_2)
 
     if (iVar1 != 0)
     {
-        func_020208b0(this->unk_38, this->unk_48, &iStack_18, &acStack_14);
+        func_020208b0(this->cursor, this->unk_48, &iStack_18, &acStack_14);
 
         if (iStack_18 < iVar1 - 1)
         {
@@ -818,7 +818,7 @@ EC void Menu::vfunc_74(s32 param_2)
             this->unk_3f = 1;
         }
 
-        this->unk_38 = iStack_18 * this->unk_48 + acStack_14;
+        this->cursor = iStack_18 * this->unk_48 + acStack_14;
     }
 
     return;
@@ -966,7 +966,7 @@ void Menu::vfunc_e8(void)
 
             this->vfunc_f0(iVar5 + this->unk_36 * iVar6 + this->unk_34, this->unk_35, iVar2, bVar1);
 
-            iVar4 = this->unk_38;
+            iVar4 = this->cursor;
 
             if ((iVar4 >= (this->unk_48 * iVar6)) && (iVar4 < (this->unk_48 * (iVar6 + 1))))
             {
@@ -1113,14 +1113,14 @@ void Menu::_0202f040(s32 param_2, s32 param_3, s32 param_4)
     }
 
     pMVar8 = this->unk_0c;
-    bVar3 = pMVar8[this->unk_39].unk_04;
-    iVar6 = pMVar8[this->unk_39].unk_00->vfunc_cc();
+    bVar3 = pMVar8[this->prevCursor].unk_04;
+    iVar6 = pMVar8[this->prevCursor].unk_00->vfunc_cc();
 
     pMVar9 = this->unk_0c;
-    bVar4 = pMVar8[this->unk_39].unk_05;
-    iVar11 = pMVar9[this->unk_38].unk_04 * 8;
-    iVar7 = pMVar9[this->unk_38].unk_00->vfunc_cc();
-    iVar7 = iVar7 * 4 + pMVar9[this->unk_38].unk_05 * 8;
+    bVar4 = pMVar8[this->prevCursor].unk_05;
+    iVar11 = pMVar9[this->cursor].unk_04 * 8;
+    iVar7 = pMVar9[this->cursor].unk_00->vfunc_cc();
+    iVar7 = iVar7 * 4 + pMVar9[this->cursor].unk_05 * 8;
 
     if (this->unk_3f == 0)
     {
@@ -1380,21 +1380,21 @@ EC void func_0202fc30(Menu * param_1, s32 param_2, s32 param_3);
 
 void Menu::_0202f674(void)
 {
-    this->unk_0c[this->unk_38].unk_00->vfunc_b0(this, &this->unk_0c[this->unk_38]);
-    this->unk_0c[this->unk_38].unk_00->vfunc_78(this, &this->unk_0c[this->unk_38]);
+    this->unk_0c[this->cursor].unk_00->vfunc_b0(this, &this->unk_0c[this->cursor]);
+    this->unk_0c[this->cursor].unk_00->vfunc_78(this, &this->unk_0c[this->cursor]);
     return;
 }
 
 void Menu::_0202f6d0(void)
 {
-    if (this->unk_45 != 0)
+    if (this->needsRefresh != 0)
     {
         func_0202fc30(this, 0, 1);
     }
 
     this->vfunc_64();
 
-    this->unk_0c[this->unk_38].unk_00->vfunc_9c(this, &this->unk_0c[this->unk_38]);
+    this->unk_0c[this->cursor].unk_00->vfunc_9c(this, &this->unk_0c[this->cursor]);
 
     return;
 }
@@ -1404,7 +1404,7 @@ void Menu::_0202f72c(void)
     MenuItemState * pMVar1;
     s32 iVar2;
 
-    if (this->unk_45 != 0)
+    if (this->needsRefresh != 0)
     {
         func_0202fc30(this, 0, 1);
     }
@@ -1418,7 +1418,7 @@ void Menu::_0202f72c(void)
         pMVar1->unk_00->vfunc_a8(this, pMVar1);
     }
 
-    this->unk_39 = this->unk_38;
+    this->prevCursor = this->cursor;
     this->unk_3f = 0;
 
     return;
@@ -1426,7 +1426,7 @@ void Menu::_0202f72c(void)
 
 void Menu::_0202f7d0(void)
 {
-    this->unk_0c[this->unk_38].unk_00->vfunc_84(this, &this->unk_0c[this->unk_38]);
+    this->unk_0c[this->cursor].unk_00->vfunc_84(this, &this->unk_0c[this->cursor]);
     return;
 }
 
@@ -1506,13 +1506,13 @@ void Menu::_0202f8c4(void)
                 this->unk_0c[i].unk_09 = uVar11;
                 this->unk_0c[i].unk_08 = iVar5;
 
-                if (this->unk_38 == iVar5 && uVar11 == 3)
+                if (this->cursor == iVar5 && uVar11 == 3)
                 {
-                    this->unk_38++;
+                    this->cursor++;
                 }
                 else if ((uVar11 & 8) != 0)
                 {
-                    this->unk_38 = iVar6;
+                    this->cursor = iVar6;
                 }
 
                 iVar6++;
@@ -1522,9 +1522,9 @@ void Menu::_0202f8c4(void)
         }
     }
 
-    if (this->unk_38 >= iVar6)
+    if (this->cursor >= iVar6)
     {
-        this->unk_38 = iVar6 - 1;
+        this->cursor = iVar6 - 1;
     }
 
     this->unk_3a = iVar6;
@@ -1536,7 +1536,7 @@ void Menu::_0202f8c4(void)
 
     this->vfunc_1c();
 
-    this->unk_39 = this->unk_38;
+    this->prevCursor = this->cursor;
 
     return;
 }
@@ -1640,7 +1640,7 @@ EC void StartChildMenu(Menu * menu, MenuItem ** menuItems, ProcPtr parent, u32 p
 
 EC void func_0202fc30(Menu * menu, s32 param_2, s32 param_3)
 {
-    menu->unk_0c[menu->unk_38].unk_00->vfunc_84(menu, &menu->unk_0c[menu->unk_38]);
+    menu->unk_0c[menu->cursor].unk_00->vfunc_84(menu, &menu->unk_0c[menu->cursor]);
 
     menu->vfunc_dc();
     menu->vfunc_ec();
@@ -1662,29 +1662,29 @@ EC void func_0202fc30(Menu * menu, s32 param_2, s32 param_3)
 
     menu->unk_3f = 1;
 
-    menu->unk_0c[menu->unk_38].unk_00->vfunc_78(menu, &menu->unk_0c[menu->unk_38]);
+    menu->unk_0c[menu->cursor].unk_00->vfunc_78(menu, &menu->unk_0c[menu->cursor]);
 
-    menu->unk_45 = 0;
+    menu->needsRefresh = 0;
 
     return;
 }
 
 EC void func_0202fd1c(Menu * menu, s32 param_2, s32 param_3)
 {
-    if (param_3 != 0 || param_2 != menu->unk_38)
+    if (param_3 != 0 || param_2 != menu->cursor)
     {
-        menu->unk_0c[menu->unk_38].unk_00->vfunc_b8(menu, &menu->unk_0c[menu->unk_38]);
-        menu->unk_0c[menu->unk_38].unk_00->vfunc_84(menu, &menu->unk_0c[menu->unk_38]);
+        menu->unk_0c[menu->cursor].unk_00->vfunc_b8(menu, &menu->unk_0c[menu->cursor]);
+        menu->unk_0c[menu->cursor].unk_00->vfunc_84(menu, &menu->unk_0c[menu->cursor]);
 
         menu->vfunc_ec();
 
-        menu->unk_39 = param_2;
-        menu->unk_38 = param_2;
+        menu->prevCursor = param_2;
+        menu->cursor = param_2;
 
         menu->vfunc_e8();
 
-        menu->unk_0c[menu->unk_38].unk_00->vfunc_78(menu, &menu->unk_0c[menu->unk_38]);
-        menu->unk_0c[menu->unk_38].unk_00->vfunc_b4(menu, &menu->unk_0c[menu->unk_38]);
+        menu->unk_0c[menu->cursor].unk_00->vfunc_78(menu, &menu->unk_0c[menu->cursor]);
+        menu->unk_0c[menu->cursor].unk_00->vfunc_b4(menu, &menu->unk_0c[menu->cursor]);
 
         menu->unk_3f = 1;
     }

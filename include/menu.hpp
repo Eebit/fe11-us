@@ -331,8 +331,8 @@ public:
     /* 35 */ s8 unk_35;
     /* 36 */ s8 unk_36;
     /* 37 */ s8 unk_37;
-    /* 38 */ s8 unk_38;
-    /* 39 */ s8 unk_39;
+    /* 38 */ s8 cursor;
+    /* 39 */ s8 prevCursor;
     /* 3A */ u8 unk_3a;
     /* 3B */ u8 unk_3b;
     /* 3C */ u8 unk_3c;
@@ -344,7 +344,7 @@ public:
     /* 42 */ u8 unk_42;
     /* 43 */ u8 unk_43;
     /* 44 */ u8 unk_44;
-    /* 45 */ u8 unk_45;
+    /* 45 */ u8 needsRefresh;
     /* 46 */ u8 unk_46;
     /* 47 */ u8 unk_47;
     /* 48 */ u8 unk_48;

@@ -2849,8 +2849,8 @@ EC BOOL func_ov000_021ac0c0(void)
         u32 kind;
 
         r5 = gMapStateManager->unk_04->pUnit;
-        r4 = gMapStateManager->unk_04->pUnit->items[gActionSt->unk_37].GetData();
-        r6_ = gMapStateManager->unk_04->pUnit->items[gActionSt->unk_37].GetData();
+        r4 = gMapStateManager->unk_04->pUnit->items[gActionSt->selectedSlot].GetData();
+        r6_ = gMapStateManager->unk_04->pUnit->items[gActionSt->selectedSlot].GetData();
         r6 = r6_->minRange;
         r7 = gActionSt->yDecision;
         r8 = gActionSt->xDecision;
@@ -3355,7 +3355,7 @@ EC void func_ov000_021acd8c(void)
 
 EC void func_ov000_021acef4(ProcPtr proc)
 {
-    func_ov000_021c266c(proc, (s8)data_ov000_021e3340->unk_02, GetUnit(data_ov000_021e3340->unk_03));
+    StartUnitItemMenu(proc, (s8)data_ov000_021e3340->unk_02, GetUnit(data_ov000_021e3340->unk_03));
 
     Proc_Goto(gPlayerPhaseProc, 39, 0);
     data_ov000_021e3340->unk_02 = 0;
@@ -3410,7 +3410,7 @@ EC void func_ov000_021ad048(void)
 
 EC void func_ov000_021ad098(void)
 {
-    StartTargetSelect(data_ov000_021e3340->unk_07, gActionSt->unk_37, gActionSt->unk_34);
+    StartTargetSelect(data_ov000_021e3340->unk_07, gActionSt->selectedSlot, gActionSt->unk_34);
 
     Proc_Goto(gPlayerPhaseProc, 39, 0);
     data_ov000_021e3340->unk_02 = 0;

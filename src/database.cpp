@@ -201,7 +201,7 @@ EC s32 GetPersonDBIndex(struct PersonData * pPerson)
     return ((s32)pPerson - (s32)gFE11Database->pPerson) / (s32)sizeof(struct PersonData);
 }
 
-EC char * func_02037eb8(struct PersonData * pPerson)
+EC char * GetPersonName(struct PersonData * pPerson)
 {
     if (pPerson->mpid != NULL)
     {
@@ -295,7 +295,7 @@ EC char * func_0203802c(struct ItemData * pItem)
     return GetText(pItem->miid);
 }
 
-EC char * func_02038060(struct ItemData * pItem)
+EC char * GetItemHelpText(struct ItemData * pItem)
 {
     if (pItem->mih != NULL)
     {

@@ -86,7 +86,7 @@ enum
     US_UNK_16 = (1 << 16),
     US_HOVERED = (1 << 17), // this might be "active"
     US_UNK_18 = (1 << 18), // disguised, but different?
-    US_UNK_19 = (1 << 19), // Clear (move to faction 4) after death?
+    US_REPLACEMENT = (1 << 19), // Clear (move to faction 4) after death?
 
     US_EVENT_DEAD = (1 << 29), // Died as a "decoy" for Marth
     US_UNK_30 = (1 << 30),
@@ -332,7 +332,7 @@ public:
     u8 unk_93; // imitate duration
     u8 belong;
     u8 unk_95;
-    u8 unk_96;
+    u8 genericId;
     u8 unk_97;
     /* 98 */ s32 attributes;
     /* 9C */ s32 state2;
@@ -358,7 +358,7 @@ public:
     void _0203bf68(void);
     void _0203c068(Unit *);
     void _0203c19c(void);
-    char * _0203c284(void);
+    char * GetName(void);
     // func_0203c378
     s32 GetMaxHp(void);
     s32 GetStr(ItemData * item, BOOL);

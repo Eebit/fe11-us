@@ -22,7 +22,9 @@ enum
     ITEM_MENU_MODE_12 = 12,
 };
 
-class UnkStruct_Func_021d33f4_Ret
+namespace map
+{
+class Effect
 {
 public:
     STRUCT_PAD(0x00, 0x38);
@@ -36,21 +38,22 @@ public:
         this->y = y;
     }
 };
+} // namespace map
 
 EC void func_ov000_021c1e18(ProcPtr parent);
 EC void func_ov000_021c2174(ItemData * item);
 EC void func_ov000_021c21e0(ItemData * item);
 EC void func_ov000_021c25e0(ItemData * item);
 EC void func_ov000_021c25f8(void);
-EC void func_ov000_021c266c(ProcPtr parent, s32 mode, Unit * unit);
-EC void func_ov000_021c27a8(ProcPtr parent, s32 x, s32 y, s32 slot);
-EC void func_ov000_021c28d0(ProcPtr parent);
-EC void func_ov000_021c2960(ProcPtr parent);
-EC void func_ov000_021c2ab0(Unit * unit, Item * item, ProcPtr parent);
-EC void func_ov000_021c2c38(Unit * unit, s32 iid, ProcPtr parent);
+EC void StartUnitItemMenu(ProcPtr parent, s32 mode, Unit * unit);
+EC void StartItemSubMenu(ProcPtr parent, s32 x, s32 y, s32 slot);
+EC void StartItemDropDialog(ProcPtr parent);
+EC void StartItemOverflowDialog(ProcPtr parent);
+EC void StartProcItemGet(Unit * unit, Item * item, ProcPtr parent);
+EC void StartProcItemGetByIid(Unit * unit, s32 iid, ProcPtr parent);
 EC void func_ov000_021c2c60(Unit * unit, Item * item);
 EC void func_ov000_021c2ca0(Unit * unit, s32 iid);
-EC void func_ov000_021c2cc8(s32 amount, ProcPtr parent);
+EC void StartProcMoneyGet(s32 amount, ProcPtr parent);
 EC void StartWeaponBrokePopupMaybe(Unit * unit, ItemData * item, ProcPtr parent);
 EC void func_ov000_021c2e6c(Unit * unit, s32 slot, ProcPtr parent, BOOL clear);
 
