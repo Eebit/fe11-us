@@ -776,7 +776,14 @@ public:
         item = GetItem(slot)->GetData();
         func_01ff9300(gMapStateManager->unk_08, sUnit->xPos, sUnit->yPos, item->minRange, range);
 
-        kind = gMapStateManager->unk_14->unk_04->unk_10 != 0 ? 2 : 1;
+        if (gMapStateManager->unk_14->unk_04->unk_10 != 0)
+        {
+            kind = 2;
+        }
+        else
+        {
+            kind = 1;
+        }
 
         if (sMode == ITEM_MENU_MODE_0)
         {
@@ -1222,7 +1229,14 @@ public:
         }
         else
         {
-            this->songId = (item->GetData()->attributes & IA_UNK_35) ? FF_ITEM_GET2 : FF_ITEM_GET1;
+            if (item->GetData()->attributes & IA_UNK_35)
+            {
+                this->songId = FF_ITEM_GET2;
+            }
+            else
+            {
+                this->songId = FF_ITEM_GET1;
+            }
             // "Obtained [0]."
             text = "MNT_GETI_P";
         }
