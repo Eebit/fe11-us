@@ -3488,14 +3488,14 @@ EC void func_ov000_021ad3c0(ProcPtr proc)
 {
     gMapStateManager->unk_04->pMu->SetFacingDirection(0);
 
-    func_0205633c();
+    InitShopItems();
 
     TryStartVisitEvent(
         proc, gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, gActionSt->actionId);
 
     if (gActionSt->actionId == ACTION_ARMORY)
     {
-        func_02054870(gMapStateManager->unk_04->pUnit, proc);
+        StartShop(gMapStateManager->unk_04->pUnit, proc);
         return;
     }
 

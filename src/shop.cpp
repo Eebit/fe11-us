@@ -59,15 +59,15 @@ class SellMenu;
 class ShopWhoMenu;
 } // namespace shop
 
-EC shop::Shop * func_020518d0(void);
+EC shop::Shop * GetShopProc(void);
 EC void StartChildMenu(Menu * menu, MenuItem ** menuItems, ProcPtr parent, u32 param_4, u8 param_5);
 EC void func_02053bfc(shop::Shop * proc);
 EC void func_02053c38(shop::Shop * proc);
 EC void func_02031594(menu::ScrollMenu *, menu::ScrollMenuItem *, s32, s32, s32, ProcPtr, s32);
 EC void func_020113d0(u16 * dst, u32 tile, u32 pal);
 EC BOOL func_020514dc(void);
-EC void func_02051964(shop::Shop * proc);
-EC void func_020518e4(shop::Shop * proc, char * label, s32 unk);
+EC void StartShopHowMenu(shop::Shop * proc);
+EC void func_020518e4(shop::Shop * proc, char * label, s32 flag);
 EC void func_020b6e08(char *, char *);
 EC s32 func_020529b4(s16 * entry);
 EC void func_020529e4(s16 * list, s32 count, s32 (*getKey)(s16 *));
@@ -75,7 +75,7 @@ EC void func_020529fc(s16 * list, s32 left, s32 right, s32 (*getKey)(s16 *));
 EC void func_02052ad4(s16 * a, s16 * b);
 EC void StartSoundWaitTo_02017518(SoundHandle *, SoundHandle *, s32, s32, s32);
 EC void func_02051a60(shop::Shop * proc);
-EC void func_02051c1c(shop::Shop * proc);
+EC void StartShopWhoMenu(shop::Shop * proc);
 EC void func_02051cd8(shop::Shop * proc);
 EC void func_02051e0c(void);
 EC void func_02051ec4(shop::Shop * proc);
@@ -83,7 +83,7 @@ EC void func_02052bac(shop::Shop * proc);
 EC void func_02051fc0(shop::Shop * proc);
 EC void func_02051fec(shop::Shop * proc);
 EC void func_020523b0(shop::Shop * proc);
-EC void func_02052478(shop::Shop * proc);
+EC void StartShopSellMenu(shop::Shop * proc);
 EC void func_02052558(shop::Shop * proc);
 EC void func_02052640(shop::Shop * proc);
 EC void func_0205266c(shop::Shop * proc);
@@ -102,30 +102,30 @@ EC void func_02069d74(shop::Shop *, char *, Button *);
 EC void func_0201122c(u16 * src, u16 * dst, s32 w, s32 h, s32 sx, s32 sy, u8 flipX, u8 flipY);
 EC void func_01ff9948(u8);
 EC void func_02051858(s32);
-EC void func_020515c0(ProcPtr parent, s32 unk1, s32 unk2, s32 unk3);
+EC void StartShopProcItemHelpBrightOBJ(ProcPtr parent, s32 chr, s32 pal, s32 coeff);
 EC void func_02033efc(menu::ScrollMenu * menu);
 EC s32 func_02032f6c(menu::ScrollMenu *, s32);
 EC s32 func_02032f94(menu::ScrollMenu *, s32);
 
-class UnkStruct_02197564
+class ShopItem
 {
 public:
-    /* 00 */ ItemData * unk_00;
-    /* 04 */ s32 unk_04;
+    /* 00 */ ItemData * pItemData;
+    /* 04 */ char * limitKey;
 
     inline BOOL IsEmpty(void)
     {
-        return this->unk_00 == NULL;
+        return this->pItemData == NULL;
     }
 
     inline BOOL IsSoldOut(void)
     {
-        if (this->unk_04 == 0)
+        if (this->limitKey == NULL)
         {
             return FALSE;
         }
 
-        if (data_02196f0c->valueMgr->GetByName((char *)this->unk_04) > 0)
+        if (data_02196f0c->valueMgr->GetByName(this->limitKey) > 0)
         {
             return FALSE;
         }
@@ -143,14 +143,14 @@ enum
     SHOP_KIND_SECRET_SHOP = 2,
 };
 
-EC s32 func_020550f8(UnkStruct_02197564 * entry);
-EC void func_02055110(UnkStruct_02197564 * list, s32 count, s32 (*getKey)(UnkStruct_02197564 *));
-EC void func_02055128(UnkStruct_02197564 * list, s32 left, s32 right, s32 (*getKey)(UnkStruct_02197564 *));
-EC void func_02055200(UnkStruct_02197564 * a, UnkStruct_02197564 * b);
+EC s32 func_020550f8(ShopItem * entry);
+EC void func_02055110(ShopItem * list, s32 count, s32 (*getKey)(ShopItem *));
+EC void func_02055128(ShopItem * list, s32 left, s32 right, s32 (*getKey)(ShopItem *));
+EC void SwapShopItems(ShopItem * a, ShopItem * b);
 
 extern Unit ** data_02197544;
 extern BOOL data_02197560;
-extern UnkStruct_02197564 * data_02197564;
+extern ShopItem * data_02197564;
 extern s16 * data_0219758c;
 
 inline s32 GetFontBg(void);
@@ -180,12 +180,12 @@ class ShopConst
 class Shop : public ProcEx, public ShopConst
 {
 public:
-    /* 38 */ Unit * unk_38;
+    /* 38 */ Unit * pUnit;
     /* 3C */ s32 unk_3c;
-    /* 40 */ s32 unk_40;
+    /* 40 */ s32 kind;
     /* 44 */ s32 unk_44;
     /* 48 */ s32 unk_48;
-    /* 4C */ Button * unk_4c;
+    /* 4C */ Button * pButton;
     /* 50 */ s32 unk_50;
     /* 54 */ s32 unk_54;
     /* 58 */ u8 unk_58;
@@ -193,8 +193,8 @@ public:
     /* 5A */ u8 unk_5a;
     /* 5B */ u8 unk_5b;
     /* 5C */ u8 unk_5c[REFINE_PARAM_COUNT];
-    /* 60 */ u8 unk_60;
-    /* 61 */ u8 unk_61;
+    /* 60 */ u8 enableBgm;
+    /* 61 */ u8 enableSoundEffects;
 
     inline BOOL HasSilverCard(void)
     {
@@ -205,7 +205,7 @@ public:
             return FALSE;
         }
 
-        unit = func_020518d0()->unk_38;
+        unit = GetShopProc()->pUnit;
         return unit != NULL && unit->GetItemAttributes(IA_SILVER_CARD);
     }
 
@@ -240,8 +240,8 @@ public:
             data_0219758c = static_cast<s16 *>(gHeap.Alloc(CONVOY_ITEM_COUNT * sizeof(s16)));
         }
 
-        this->unk_38 = unit;
-        this->unk_40 = kind;
+        this->pUnit = unit;
+        this->kind = kind;
         this->unk_50 = 0;
         this->unk_54 = 0;
         this->unk_5a = 0;
@@ -263,8 +263,8 @@ public:
             func_02050aa8(this, 3, 12);
             gpActiveScreenSt = screen;
 
-            this->unk_4c = StartButton(this, BUTTON_KIND_B_CANCEL, 0x80, 7, 2);
-            this->unk_4c->SetPosition(0x70, 0);
+            this->pButton = StartButton(this, BUTTON_KIND_B_CANCEL, 0x80, 7, 2);
+            this->pButton->SetPosition(0x70, 0);
         }
 
         DrawShopGold();
@@ -299,11 +299,11 @@ public:
         }
         else
         {
-            func_020518d0()->unk_4c->func_020354bc(0);
+            GetShopProc()->pButton->func_020354bc(0);
         }
 
-        this->unk_60 = data_02196f24->enableBgm;
-        this->unk_61 = data_02196f24->enableSoundEffects;
+        this->enableBgm = data_02196f24->enableBgm;
+        this->enableSoundEffects = data_02196f24->enableSoundEffects;
 
         if (func_020514a4())
         {
@@ -326,8 +326,8 @@ public:
         s32 bg;
         struct VmMap_Common * vmMap;
 
-        data_02196f24->enableBgm = this->unk_60;
-        data_02196f24->enableSoundEffects = this->unk_61;
+        data_02196f24->enableBgm = this->enableBgm;
+        data_02196f24->enableSoundEffects = this->enableSoundEffects;
 
         bg = GetFontBg();
         func_02010f98(gpActiveScreenSt->tilemap[bg] + 20 + 2 * 0x20, 11, 2);
@@ -339,7 +339,7 @@ public:
         }
         else
         {
-            func_020518d0()->unk_4c->func_020354a0();
+            GetShopProc()->pButton->func_020354a0();
         }
 
         if (func_020514a4())
@@ -461,7 +461,7 @@ static inline Item * GetShopItem(s32 index)
 {
     Unit * unit;
 
-    unit = func_020518d0()->unk_38;
+    unit = GetShopProc()->pUnit;
 
     if (unit != NULL)
     {
@@ -483,7 +483,7 @@ static inline s32 GetRefineStat(u8 value)
 
 static inline u8 GetRefineNewParam(s32 param)
 {
-    return func_020518d0()->unk_5c[param];
+    return GetShopProc()->unk_5c[param];
 }
 
 static inline ItemData * GetShopItemData(s32 index)
@@ -513,8 +513,8 @@ static inline s32 GetRefinePrice(void)
     s32 rest;
     s32 diff;
 
-    proc = func_020518d0();
-    data = GetShopItemData(func_020518d0()->unk_5b);
+    proc = GetShopProc();
+    data = GetShopItemData(GetShopProc()->unk_5b);
     total = 0;
 
     if (data->uses != 0)
@@ -619,7 +619,7 @@ static inline void RefreshConvoyList(void)
     shop::Shop * shop;
     s32 i;
 
-    shop = func_020518d0();
+    shop = GetShopProc();
     shop->unk_59 = 0;
 
     for (i = 0; i < CONVOY_ITEM_COUNT; i++)
@@ -690,7 +690,7 @@ inline void DrawRefinePrice(void)
     s32 total;
     s32 cost;
 
-    func_020518d0();
+    GetShopProc();
 
     bg = GetFontBg();
     func_02010f98(gpActiveScreenSt->tilemap[bg] + 20 + 4 * 0x20, 11, 2);
@@ -699,8 +699,8 @@ inline void DrawRefinePrice(void)
     chr += func_020295ec(data_021970c4, GetText("MD_PRICE2"), gpActiveScreenSt->bgTiles[bg],
                          gpActiveScreenSt->tilemap[bg], 20, 4, chr, 0, 0, 0);
 
-    proc = func_020518d0();
-    data = GetShopItemData(func_020518d0()->unk_5b);
+    proc = GetShopProc();
+    data = GetShopItemData(GetShopProc()->unk_5b);
     total = 0;
 
     if (data->uses != 0)
@@ -852,7 +852,7 @@ public:
         }
         else
         {
-            func_020518d0()->unk_4c->func_020354a0();
+            GetShopProc()->pButton->func_020354a0();
         }
     }
 
@@ -919,7 +919,7 @@ public:
         }
         else
         {
-            if (func_020518d0()->unk_4c->func_02035450())
+            if (GetShopProc()->pButton->func_02035450())
             {
                 return TRUE;
             }
@@ -936,7 +936,7 @@ public:
         }
         else
         {
-            func_020518d0()->unk_4c->func_020354bc(0);
+            GetShopProc()->pButton->func_020354bc(0);
         }
     }
 };
@@ -946,7 +946,7 @@ class ShopMenu : public _ShopMenu
 public:
     /* 028 */ virtual s32 vfunc_28(s32 param_1)
     {
-        func_020518d0()->unk_3c = 0;
+        GetShopProc()->unk_3c = 0;
         return param_1;
     }
 };
@@ -1166,7 +1166,7 @@ public:
             this->unk_60[i]->SetPosition(0x90, (this->unk_35 + 1 + i * 3) * 8);
         }
 
-        data = GetShopItemData(func_020518d0()->unk_5b);
+        data = GetShopItemData(GetShopProc()->unk_5b);
         bg = this->unk_2c;
 
         if (data->weaponIcon != 0)
@@ -1183,7 +1183,7 @@ public:
             return;
         }
 
-        item = GetShopItem(func_020518d0()->unk_5b);
+        item = GetShopItem(GetShopProc()->unk_5b);
         func_02029850(data_021970c4, item->uses, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 13, 4, 0x162,
                       0, 0);
 
@@ -1401,7 +1401,7 @@ public:
         }
         else
         {
-            if (func_020518d0()->unk_4c->func_02035450())
+            if (GetShopProc()->pButton->func_02035450())
             {
                 return TRUE;
             }
@@ -1451,8 +1451,8 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        func_020518d0()->unk_3c = 3;
-        func_020518d0()->unk_48 = 3;
+        GetShopProc()->unk_3c = 3;
+        GetShopProc()->unk_48 = 3;
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
 };
@@ -1472,7 +1472,7 @@ public:
             return 0;
         }
 
-        if (static_cast<u8>(func_020518d0()->unk_38->items[0].id ? TRUE : FALSE))
+        if (static_cast<u8>(GetShopProc()->pUnit->items[0].id ? TRUE : FALSE))
         {
             return 0;
         }
@@ -1484,8 +1484,8 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        func_020518d0()->unk_3c = 4;
-        func_020518d0()->unk_48 = 4;
+        GetShopProc()->unk_3c = 4;
+        GetShopProc()->unk_48 = 4;
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
 };
@@ -1515,8 +1515,8 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        func_020518d0()->unk_3c = 5;
-        func_020518d0()->unk_48 = 5;
+        GetShopProc()->unk_3c = 5;
+        GetShopProc()->unk_48 = 5;
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
 };
@@ -1533,7 +1533,7 @@ public:
     {
         s32 i;
 
-        func_020518d0()->unk_3c = 1;
+        GetShopProc()->unk_3c = 1;
         LockMenu(menu);
 
         for (i = 0; i < REFINE_PARAM_COUNT; i++)
@@ -1572,7 +1572,7 @@ public:
             return 0;
         }
 
-        func_020518d0()->unk_3c = 1;
+        GetShopProc()->unk_3c = 1;
         LockMenu(menu);
 
         for (i = 0; i < REFINE_PARAM_COUNT; i++)
@@ -1657,7 +1657,7 @@ public:
 
         pal = 13;
 
-        data = GetShopItemData(func_020518d0()->unk_5b);
+        data = GetShopItemData(GetShopProc()->unk_5b);
         base = data->GetRefineBaseParam(menuItemState->unk_08);
         diff = this->vfunc_d8() - base;
 
@@ -1777,12 +1777,12 @@ public:
 
     /* D8 */ virtual u8 vfunc_d8(void)
     {
-        return func_020518d0()->unk_5c[REFINE_PARAM_MIGHT];
+        return GetShopProc()->unk_5c[REFINE_PARAM_MIGHT];
     }
 
     /* DC */ virtual void vfunc_dc(s32 value)
     {
-        func_020518d0()->unk_5c[REFINE_PARAM_MIGHT] = value;
+        GetShopProc()->unk_5c[REFINE_PARAM_MIGHT] = value;
         return;
     }
 
@@ -1790,7 +1790,7 @@ public:
     {
         u8 value;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->might;
+        value = GetShopItemData(GetShopProc()->unk_5b)->might;
         return IsSameParam(value, this->vfunc_d8());
     }
 
@@ -1798,7 +1798,7 @@ public:
     {
         s32 value;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->might - 10;
+        value = GetShopItemData(GetShopProc()->unk_5b)->might - 10;
         if (value < 0)
         {
             value = 0;
@@ -1811,7 +1811,7 @@ public:
     {
         s32 value;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->might + 10;
+        value = GetShopItemData(GetShopProc()->unk_5b)->might + 10;
         if (value > 30)
         {
             value = 30;
@@ -1831,12 +1831,12 @@ public:
 
     /* D8 */ virtual u8 vfunc_d8(void)
     {
-        return func_020518d0()->unk_5c[REFINE_PARAM_HIT];
+        return GetShopProc()->unk_5c[REFINE_PARAM_HIT];
     }
 
     /* DC */ virtual void vfunc_dc(s32 value)
     {
-        func_020518d0()->unk_5c[REFINE_PARAM_HIT] = value;
+        GetShopProc()->unk_5c[REFINE_PARAM_HIT] = value;
         return;
     }
 
@@ -1844,7 +1844,7 @@ public:
     {
         u8 value;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->hit;
+        value = GetShopItemData(GetShopProc()->unk_5b)->hit;
         return IsSameParam(value, this->vfunc_d8());
     }
 
@@ -1852,7 +1852,7 @@ public:
     {
         s32 value;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->hit - 50;
+        value = GetShopItemData(GetShopProc()->unk_5b)->hit - 50;
         if (value < 0)
         {
             value = 0;
@@ -1865,7 +1865,7 @@ public:
     {
         s32 value;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->hit + 50;
+        value = GetShopItemData(GetShopProc()->unk_5b)->hit + 50;
         if (value > 200)
         {
             value = 200;
@@ -1885,12 +1885,12 @@ public:
 
     /* D8 */ virtual u8 vfunc_d8(void)
     {
-        return func_020518d0()->unk_5c[REFINE_PARAM_CRITICAL];
+        return GetShopProc()->unk_5c[REFINE_PARAM_CRITICAL];
     }
 
     /* DC */ virtual void vfunc_dc(s32 value)
     {
-        func_020518d0()->unk_5c[REFINE_PARAM_CRITICAL] = value;
+        GetShopProc()->unk_5c[REFINE_PARAM_CRITICAL] = value;
         return;
     }
 
@@ -1898,7 +1898,7 @@ public:
     {
         u8 value;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->critical;
+        value = GetShopItemData(GetShopProc()->unk_5b)->critical;
         return IsSameParam(value, this->vfunc_d8());
     }
 
@@ -1906,7 +1906,7 @@ public:
     {
         s32 value;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->critical - 30;
+        value = GetShopItemData(GetShopProc()->unk_5b)->critical - 30;
         if (value < 0)
         {
             value = 0;
@@ -1919,7 +1919,7 @@ public:
     {
         s32 value;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->critical + 30;
+        value = GetShopItemData(GetShopProc()->unk_5b)->critical + 30;
         if (value > 50)
         {
             value = 50;
@@ -1939,12 +1939,12 @@ public:
 
     /* D8 */ virtual u8 vfunc_d8(void)
     {
-        return func_020518d0()->unk_5c[REFINE_PARAM_WEIGHT];
+        return GetShopProc()->unk_5c[REFINE_PARAM_WEIGHT];
     }
 
     /* DC */ virtual void vfunc_dc(s32 value)
     {
-        func_020518d0()->unk_5c[REFINE_PARAM_WEIGHT] = value;
+        GetShopProc()->unk_5c[REFINE_PARAM_WEIGHT] = value;
         return;
     }
 
@@ -1952,7 +1952,7 @@ public:
     {
         u8 value;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->weight;
+        value = GetShopItemData(GetShopProc()->unk_5b)->weight;
         return IsSameParam(value, this->vfunc_d8());
     }
 
@@ -1960,7 +1960,7 @@ public:
     {
         s32 value;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->weight - 10;
+        value = GetShopItemData(GetShopProc()->unk_5b)->weight - 10;
         if (value < 1)
         {
             value = 1;
@@ -1973,7 +1973,7 @@ public:
     {
         s32 value;
 
-        value = GetShopItemData(func_020518d0()->unk_5b)->weight + 10;
+        value = GetShopItemData(GetShopProc()->unk_5b)->weight + 10;
         if (value > 30)
         {
             value = 30;
@@ -1998,7 +1998,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        func_020518d0()->unk_3c = 1;
+        GetShopProc()->unk_3c = 1;
         UnlockMenu(func_0202ffd8(NULL));
         return MENU_ACTION_x40 | MENU_ACTION_x4;
     }
@@ -2019,7 +2019,7 @@ public:
 
     /* 24 */ virtual s32 vfunc_24(Menu * unused, MenuItemState * unused2)
     {
-        func_020518d0()->unk_3c = 2;
+        GetShopProc()->unk_3c = 2;
         return MENU_ACTION_x80 | MENU_ACTION_x1;
     }
 
@@ -2039,7 +2039,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        func_020518d0()->unk_3c = 1;
+        GetShopProc()->unk_3c = 1;
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
 };
@@ -2054,7 +2054,7 @@ public:
 
     /* 24 */ virtual s32 vfunc_24(Menu * unused, MenuItemState * unused2)
     {
-        func_020518d0()->unk_3c = 2;
+        GetShopProc()->unk_3c = 2;
         return MENU_ACTION_x80 | MENU_ACTION_x1;
     }
 };
@@ -2087,7 +2087,7 @@ public:
         shop::Shop * proc;
         s32 price;
 
-        data = data_02197564[index].unk_00;
+        data = data_02197564[index].pItemData;
 
         if (data->weaponIcon != 0)
         {
@@ -2105,8 +2105,8 @@ public:
             func_020113d0(tilemap + (x + 1) + y * 0x20, (u16)chr, (u16)iconPal);
         }
 
-        proc = func_020518d0();
-        unit = proc->unk_38;
+        proc = GetShopProc();
+        unit = proc->pUnit;
 
         if (unit == NULL)
         {
@@ -2153,10 +2153,10 @@ public:
 
         data_021970c4->colorTable = data_021970cc[color];
 
-        data = data_02197564[index].unk_00;
+        data = data_02197564[index].pItemData;
         price = data->uses != 0 ? data->price * data->uses : data->price;
 
-        if (func_020518d0()->HasSilverCard())
+        if (GetShopProc()->HasSilverCard())
         {
             price >>= 1;
         }
@@ -2173,16 +2173,16 @@ public:
         ItemData * data;
         s32 price;
 
-        data = data_02197564[index].unk_00;
+        data = data_02197564[index].pItemData;
         price = data->uses != 0 ? data->price * data->uses : data->price;
 
-        if (func_020518d0()->HasSilverCard())
+        if (GetShopProc()->HasSilverCard())
         {
             price >>= 1;
         }
 
         func_02039f40(0, price);
-        func_020518d0()->unk_3c = index + 6;
+        GetShopProc()->unk_3c = index + 6;
         func_02033fd8(menu);
 
         return 0x40;
@@ -2190,7 +2190,7 @@ public:
 
     /* 34 */ virtual void vfunc_34(s32 index)
     {
-        DrawShopItemHelp(data_02197564[index].unk_00);
+        DrawShopItemHelp(data_02197564[index].pItemData);
         return;
     }
 
@@ -2208,11 +2208,11 @@ public:
 
     /* 48 */ virtual s32 vfunc_48(s32 index)
     {
-        UnkStruct_02197564 * entry;
+        ShopItem * entry;
         ItemData * data;
         s32 price;
 
-        func_020518d0();
+        GetShopProc();
         entry = &data_02197564[index];
 
         if (entry->IsEmpty())
@@ -2225,10 +2225,10 @@ public:
             return 2;
         }
 
-        data = data_02197564[index].unk_00;
+        data = data_02197564[index].pItemData;
         price = data->uses != 0 ? data->price * data->uses : data->price;
 
-        if (func_020518d0()->HasSilverCard())
+        if (GetShopProc()->HasSilverCard())
         {
             price >>= 1;
         }
@@ -2270,7 +2270,7 @@ public:
             func_020113d0(tilemap + (x + 1) + y * 0x20, (u16)chr, (u16)iconPal);
         }
 
-        unit = func_020518d0()->unk_38;
+        unit = GetShopProc()->pUnit;
 
         if (unit == NULL)
         {
@@ -2342,7 +2342,7 @@ public:
         data = item->GetData();
         price = data->uses != 0 ? data->price * uses : data->price;
         func_02039f40(0, price >> 1);
-        func_020518d0()->unk_3c = index + 6;
+        GetShopProc()->unk_3c = index + 6;
         func_02033fd8(menu);
         return 0x40;
     }
@@ -2411,7 +2411,7 @@ public:
             func_020113d0(tilemap + (x + 1) + y * 0x20, (u16)chr, (u16)iconPal);
         }
 
-        unit = func_020518d0()->unk_38;
+        unit = GetShopProc()->pUnit;
 
         if (unit == NULL)
         {
@@ -2470,7 +2470,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
     {
-        func_020518d0()->unk_3c = index + 6;
+        GetShopProc()->unk_3c = index + 6;
         func_02033fd8(menu);
         return 0x40;
     }
@@ -2562,12 +2562,12 @@ public:
         }
 
         x = menu->unk_52;
-        func_020518d0()->unk_50 = x;
+        GetShopProc()->unk_50 = x;
         y = menu->unk_54;
-        func_020518d0()->unk_54 = y;
+        GetShopProc()->unk_54 = y;
         unit = data_02197544[index];
-        func_020518d0()->unk_38 = unit;
-        func_020518d0()->unk_3c = 1;
+        GetShopProc()->pUnit = unit;
+        GetShopProc()->unk_3c = 1;
 
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
@@ -2686,7 +2686,7 @@ public:
         data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
         gpActiveScreenSt->unk_3e |= 1 << bg;
 
-        proc = func_020518d0();
+        proc = GetShopProc();
         face = proc->unk_5a + 1;
         face &= 1;
         proc->unk_5a = face;
@@ -2743,7 +2743,7 @@ public:
         }
         else
         {
-            func_020518d0()->unk_4c->func_020354a0();
+            GetShopProc()->pButton->func_020354a0();
         }
     }
 
@@ -2871,7 +2871,7 @@ public:
 
     /* 7C */ virtual s32 vfunc_7c(s32 action)
     {
-        func_020518d0()->unk_3c = 0;
+        GetShopProc()->unk_3c = 0;
         return action;
     }
 
@@ -2886,7 +2886,7 @@ public:
         }
         else
         {
-            if (func_020518d0()->unk_4c->func_02035450())
+            if (GetShopProc()->pButton->func_02035450())
             {
                 return TRUE;
             }
@@ -2921,7 +2921,7 @@ public:
         chr += func_020295ec(data_021970c4, GetText("MD_TIMES"), gpActiveScreenSt->bgTiles[bg],
                              gpActiveScreenSt->tilemap[bg], 17, 6, chr, pal, 0, 0);
 
-        if (func_020518d0()->unk_48 != 5)
+        if (GetShopProc()->unk_48 != 5)
         {
             func_020295ec(data_021970c4, GetText("MD_PRICE"), gpActiveScreenSt->bgTiles[bg],
                           gpActiveScreenSt->tilemap[bg], 25, 6, chr, pal, 0, 0);
@@ -2947,7 +2947,7 @@ public:
 
         if (!func_020514a4())
         {
-            func_020515c0(this->unk_18, 504, 12, 0);
+            StartShopProcItemHelpBrightOBJ(this->unk_18, 504, 12, 0);
         }
 
         return;
@@ -2966,7 +2966,7 @@ public:
         }
         else
         {
-            func_020518d0()->unk_4c->func_020354bc(0);
+            GetShopProc()->pButton->func_020354bc(0);
         }
     }
 };
@@ -3059,7 +3059,7 @@ public:
         }
         else
         {
-            func_020518d0()->unk_4c->func_020354a0();
+            GetShopProc()->pButton->func_020354a0();
         }
     }
 
@@ -3080,8 +3080,8 @@ public:
         this->unk_40 = 1;
         this->unk_4c = 19;
         this->unk_4d = 6;
-        this->unk_52 = func_020518d0()->unk_50;
-        this->unk_54 = func_020518d0()->unk_54;
+        this->unk_52 = GetShopProc()->unk_50;
+        this->unk_54 = GetShopProc()->unk_54;
 
         tilemap = gpActiveScreenSt->tilemap[2];
 
@@ -3108,7 +3108,7 @@ public:
 
         this->UnitScrollMenu::vfunc_48();
 
-        face = func_020518d0()->unk_5a;
+        face = GetShopProc()->unk_5a;
         func_01ffc404(OAM1_X(12), OAM0_Y(12) | OAM0_256COLORS,
                       (u16)(OAM2_PAL(face) | OAM2_LAYER(2) |
                             OAM2_CHR((face * 0xa2 + 0x94) >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14)),
@@ -3176,9 +3176,9 @@ public:
 
     /* 7C */ virtual s32 vfunc_7c(s32 action)
     {
-        func_020518d0()->unk_50 = 0;
-        func_020518d0()->unk_54 = 0;
-        func_020518d0()->unk_3c = 0;
+        GetShopProc()->unk_50 = 0;
+        GetShopProc()->unk_54 = 0;
+        GetShopProc()->unk_3c = 0;
         return action;
     }
 
@@ -3193,7 +3193,7 @@ public:
         }
         else
         {
-            if (func_020518d0()->unk_4c->func_02035450())
+            if (GetShopProc()->pButton->func_02035450())
             {
                 return TRUE;
             }
@@ -3210,7 +3210,7 @@ public:
         }
         else
         {
-            func_020518d0()->unk_4c->func_020354bc(0);
+            GetShopProc()->pButton->func_020354bc(0);
         }
     }
 
@@ -3241,7 +3241,7 @@ EC BOOL func_020514dc(void)
     return data_02196f0c->IsBattlePrep() ? TRUE : FALSE;
 }
 
-EC void func_02051514(shop::ProcItemHelpBrightOBJ * proc)
+EC void Shop_ProcItemHelpBrightOBJ_02051514(shop::ProcItemHelpBrightOBJ * proc)
 {
     proc->Init();
     return;
@@ -3262,65 +3262,65 @@ void shop::ProcItemHelpBrightOBJ::Init(void)
     return;
 }
 
-EC void func_02053c58(shop::Shop * unused);
-EC void func_02054478(shop::Shop * proc);
-EC void func_02053dc0(shop::Shop * proc);
-EC void func_02053d88(shop::Shop * proc);
-EC void func_02053df8(shop::Shop * proc);
-EC void func_02053e10(shop::Shop * proc);
-EC void func_02053e1c(shop::Shop * proc);
-EC void func_02053e28(shop::Shop * proc);
-EC void func_02053e80(shop::Shop * proc);
-EC void func_02053e8c(shop::Shop * proc);
-EC void func_02053e98(shop::Shop * proc);
-EC void func_02053eb0(shop::Shop * unused);
-EC void func_02053ebc(shop::Shop * proc);
-EC void func_02053ec8(shop::Shop * proc);
-EC void func_02053ee0(shop::Shop * proc);
-EC void func_02053eec(shop::Shop * proc);
-EC void func_02053ef8(shop::Shop * proc);
-EC void func_02054044(shop::Shop * proc);
-EC void func_02053f10(shop::Shop * proc);
-EC void func_02053f1c(shop::Shop * proc);
-EC void func_02053fe8(shop::Shop * proc);
-EC void func_02054000(shop::Shop * proc);
-EC void func_02054018(shop::Shop * proc);
-EC void func_02054050(shop::Shop * proc);
-EC void func_02054068(shop::Shop * proc);
-EC void func_02054080(shop::Shop * proc);
-EC void func_0205408c(shop::Shop * proc);
-EC void func_02054098(shop::Shop * proc);
-EC void func_020540b0(shop::Shop * proc);
-EC void func_020540bc(shop::Shop * proc);
-EC void func_020540c8(shop::Shop * proc);
-EC void func_02054170(shop::Shop * proc);
-EC void func_020540e0(shop::Shop * proc);
-EC void func_02054158(shop::Shop * proc);
-EC void func_0205417c(shop::Shop * proc);
-EC void func_02054194(shop::Shop * proc);
-EC void func_020541a0(shop::Shop * proc);
-EC void func_020541b8(shop::Shop * proc);
-EC void func_020541c4(shop::Shop * proc);
-EC void func_02054284(shop::Shop * proc);
-EC void func_020541d0(shop::Shop * proc);
-EC void func_020544b8(shop::Shop * unused);
-EC void func_020541dc(shop::Shop * proc);
-EC void func_020541f4(shop::Shop * proc);
-EC void func_02054200(shop::Shop * proc);
-EC void func_0205423c(shop::Shop * proc);
-EC void func_0205420c(shop::Shop * proc);
-EC void func_02054224(shop::Shop * proc);
-EC void func_02054230(shop::Shop * proc);
-EC void func_02054248(shop::Shop * proc);
-EC void func_020542cc(shop::Shop * proc);
-EC void func_0205435c(shop::Shop * unused);
-EC void func_02054260(shop::Shop * proc);
-EC void func_02054278(shop::Shop * proc);
-EC void func_0205429c(shop::Shop * proc);
-EC void func_020542b4(shop::Shop * proc);
-EC void func_02054448(shop::Shop * proc);
-EC void func_02053d20(shop::Shop * unused);
-EC void func_02054498(shop::Shop * proc);
+EC void Shop_PlayBgm_02053c58(shop::Shop * unused);
+EC void Shop_02054478(shop::Shop * proc);
+EC void Shop_Welcome_02053dc0(shop::Shop * proc);
+EC void Shop_02053d88(shop::Shop * proc);
+EC void Shop_TalkHow_02053df8(shop::Shop * proc);
+EC void Shop_StartHowMenu_02053e10(shop::Shop * proc);
+EC void Shop_02053e1c(shop::Shop * proc);
+EC void Shop_TalkWho_02053e28(shop::Shop * proc);
+EC void Shop_StartWhoMenu_02053e80(shop::Shop * proc);
+EC void Shop_02053e8c(shop::Shop * proc);
+EC void Shop_TalkBuy_02053e98(shop::Shop * proc);
+EC void Shop_02053eb0(shop::Shop * unused);
+EC void Shop_02053ebc(shop::Shop * proc);
+EC void Shop_TalkBuyPrice_02053ec8(shop::Shop * proc);
+EC void Shop_02053ee0(shop::Shop * proc);
+EC void Shop_02053eec(shop::Shop * proc);
+EC void Shop_TalkBuyNoMoney_02053ef8(shop::Shop * proc);
+EC void Shop_02054044(shop::Shop * proc);
+EC void Shop_02053f10(shop::Shop * proc);
+EC void Shop_TalkBuyYes_02053f1c(shop::Shop * proc);
+EC void Shop_TalkBuyNo_02053fe8(shop::Shop * proc);
+EC void Shop_TalkFull_02054000(shop::Shop * proc);
+EC void Shop_TalkGoConvoy_02054018(shop::Shop * proc);
+EC void Shop_TalkBuyNoGoods_02054050(shop::Shop * proc);
+EC void Shop_TalkSell_02054068(shop::Shop * proc);
+EC void Shop_StartSellMenu_02054080(shop::Shop * proc);
+EC void Shop_0205408c(shop::Shop * proc);
+EC void Shop_TalkSellPrice_02054098(shop::Shop * proc);
+EC void Shop_020540b0(shop::Shop * proc);
+EC void Shop_020540bc(shop::Shop * proc);
+EC void Shop_TalkSellValuable_020540c8(shop::Shop * proc);
+EC void Shop_02054170(shop::Shop * proc);
+EC void Shop_020540e0(shop::Shop * proc);
+EC void Shop_TalkSellNo_02054158(shop::Shop * proc);
+EC void Shop_TalkSellNoGoods_0205417c(shop::Shop * proc);
+EC void Shop_02054194(shop::Shop * proc);
+EC void Shop_TalkRefineMaterial_020541a0(shop::Shop * proc);
+EC void Shop_020541b8(shop::Shop * proc);
+EC void Shop_020541c4(shop::Shop * proc);
+EC void Shop_TalkRefineDisable_02054284(shop::Shop * proc);
+EC void Shop_020541d0(shop::Shop * proc);
+EC void Shop_020544b8(shop::Shop * unused);
+EC void Shop_TalkRefineParameter_020541dc(shop::Shop * proc);
+EC void Shop_020541f4(shop::Shop * proc);
+EC void Shop_02054200(shop::Shop * proc);
+EC void Shop_0205423c(shop::Shop * proc);
+EC void Shop_TalkRefinePrice_0205420c(shop::Shop * proc);
+EC void Shop_02054224(shop::Shop * proc);
+EC void Shop_02054230(shop::Shop * proc);
+EC void Shop_TalkRefineNaming_02054248(shop::Shop * proc);
+EC void Shop_020542cc(shop::Shop * proc);
+EC void Shop_LoadObjGraphics_0205435c(shop::Shop * unused);
+EC void Shop_TalkRefineComplete_02054260(shop::Shop * proc);
+EC void Shop_02054278(shop::Shop * proc);
+EC void Shop_TalkRefineNoGoods_0205429c(shop::Shop * proc);
+EC void Shop_TalkRefineNoMore_020542b4(shop::Shop * proc);
+EC void Shop_TalkBye_02054448(shop::Shop * proc);
+EC void Shop_02053d20(shop::Shop * unused);
+EC void Shop_02054498(shop::Shop * proc);
 
 enum
 {
@@ -3330,7 +3330,7 @@ enum
     L_SHOP_BUY = 3,
     L_SHOP_BUY_PRICE = 4,
     L_SHOP_BUY_NO_MONEY = 5,
-    L_SHOP_6 = 6,
+    L_SHOP_BUY_CHOICE = 6,
     L_SHOP_BUY_YES = 7,
     L_SHOP_BUY_NO = 8,
     L_SHOP_FULL = 9,
@@ -3339,21 +3339,21 @@ enum
     L_SHOP_SELL = 12,
     L_SHOP_SELL_VALUABLE = 13,
     L_SHOP_SELL_PRICE = 14,
-    L_SHOP_15 = 15,
+    L_SHOP_SELL_CHOICE = 15,
     L_SHOP_SELL_YES = 16,
     L_SHOP_SELL_NO = 17,
     L_SHOP_SELL_NO_GOODS = 18,
     L_SHOP_REFINE_MATERIAL = 19,
     L_SHOP_REFINE_DISABLE = 20,
-    L_SHOP_21 = 21,
+    L_SHOP_REFINE_MATERIAL_CHOICE = 21,
     L_SHOP_REFINE_NO_GOODS = 22,
     L_SHOP_REFINE_PARAMETER = 23,
-    L_SHOP_24 = 24,
+    L_SHOP_REFINE_PARAMETER_CHOICE = 24,
     L_SHOP_REFINE_NO_MONEY = 25,
     L_SHOP_REFINE_NAMING = 26,
     L_SHOP_REFINE_COMPLETE = 27,
     L_SHOP_REFINE_PRICE = 28,
-    L_SHOP_29 = 29,
+    L_SHOP_REFINE_PARAMETER_RESUME = 29,
     L_SHOP_REFINE_NO_MORE = 30,
     L_SHOP_END = 31,
 };
@@ -3361,7 +3361,7 @@ enum
 extern struct ProcCmd data_020d6a88[];
 extern struct ProcCmd ProcScr_Shop[];
 
-EC void func_020515c0(ProcPtr parent, s32 chr, s32 pal, s32 coeff)
+EC void StartShopProcItemHelpBrightOBJ(ProcPtr parent, s32 chr, s32 pal, s32 coeff)
 {
     new (Proc_Start(data_020d6a88, parent)) shop::ProcItemHelpBrightOBJ(chr, pal, coeff);
 }
@@ -3380,20 +3380,20 @@ EC void func_02051858(s32 coeff)
     return;
 }
 
-EC shop::Shop * func_020518d0(void)
+EC shop::Shop * GetShopProc(void)
 {
     return static_cast<shop::Shop *>(Proc_Find(ProcScr_Shop));
 }
 
-EC void func_020518e4(shop::Shop * proc, char * label, s32 unk)
+EC void func_020518e4(shop::Shop * proc, char * label, s32 flag)
 {
     static char sBuffer[0x20];
 
-    if (proc->unk_40 == SHOP_KIND_ARMORY)
+    if (proc->kind == SHOP_KIND_ARMORY)
     {
         func_020b6c98(sBuffer, "M武器屋_");
     }
-    else if (proc->unk_40 == SHOP_KIND_VENDOR)
+    else if (proc->kind == SHOP_KIND_VENDOR)
     {
         func_020b6c98(sBuffer, "M道具屋_");
     }
@@ -3403,7 +3403,7 @@ EC void func_020518e4(shop::Shop * proc, char * label, s32 unk)
     }
 
     func_020b6e08(sBuffer, label);
-    StartTalk(sBuffer, proc, unk);
+    StartTalk(sBuffer, proc, flag);
     return;
 }
 
@@ -3418,178 +3418,178 @@ struct ProcCmd ProcScr_Shop[] =
     PROC_SLEEP(0),
     PROC_CALL(func_0204b39c),
     PROC_WHILE(_IsProcTutCardActive),
-    PROC_CALL(func_02053c58),
-    PROC_CALL(func_02054478),
+    PROC_CALL(Shop_PlayBgm_02053c58),
+    PROC_CALL(Shop_02054478),
     PROC_CALL(func_0204ac18),
-    PROC_CALL(func_02053dc0),
+    PROC_CALL(Shop_Welcome_02053dc0),
 
 PROC_LABEL(L_SHOP_HOW),
-    PROC_REPEAT(func_02053d88),
-    PROC_CALL(func_02053df8),
+    PROC_REPEAT(Shop_02053d88),
+    PROC_CALL(Shop_TalkHow_02053df8),
 
 PROC_LABEL(L_SHOP_HOW_MENU),
-    PROC_CALL(func_02053e10),
-    PROC_CALL(func_02053e1c),
+    PROC_CALL(Shop_StartHowMenu_02053e10),
+    PROC_CALL(Shop_02053e1c),
 
 PROC_LABEL(L_SHOP_WHO),
-    PROC_REPEAT(func_02053d88),
-    PROC_CALL(func_02053e28),
-    PROC_CALL(func_02053e80),
-    PROC_CALL(func_02053e8c),
+    PROC_REPEAT(Shop_02053d88),
+    PROC_CALL(Shop_TalkWho_02053e28),
+    PROC_CALL(Shop_StartWhoMenu_02053e80),
+    PROC_CALL(Shop_02053e8c),
 
 PROC_LABEL(L_SHOP_BUY),
-    PROC_CALL(func_02053e98),
-    PROC_CALL(func_02053eb0),
+    PROC_CALL(Shop_TalkBuy_02053e98),
+    PROC_CALL(Shop_02053eb0),
 
-PROC_LABEL(L_SHOP_6),
-    PROC_REPEAT(func_02053d88),
-    PROC_CALL(func_02053ebc),
+PROC_LABEL(L_SHOP_BUY_CHOICE),
+    PROC_REPEAT(Shop_02053d88),
+    PROC_CALL(Shop_02053ebc),
     PROC_02,
 
 PROC_LABEL(L_SHOP_BUY_PRICE),
-    PROC_CALL(func_02053ec8),
-    PROC_CALL(func_02053ee0),
-    PROC_CALL(func_02053eec),
+    PROC_CALL(Shop_TalkBuyPrice_02053ec8),
+    PROC_CALL(Shop_02053ee0),
+    PROC_CALL(Shop_02053eec),
     PROC_02,
 
 PROC_LABEL(L_SHOP_BUY_NO_MONEY),
-    PROC_CALL(func_02053ef8),
-    PROC_CALL(func_02054044),
-    PROC_GOTO(L_SHOP_6),
+    PROC_CALL(Shop_TalkBuyNoMoney_02053ef8),
+    PROC_CALL(Shop_02054044),
+    PROC_GOTO(L_SHOP_BUY_CHOICE),
 
 PROC_LABEL(L_SHOP_BUY_YES),
-    PROC_CALL(func_02053f10),
-    PROC_CALL(func_02053f1c),
-    PROC_CALL(func_02054044),
-    PROC_GOTO(L_SHOP_6),
+    PROC_CALL(Shop_02053f10),
+    PROC_CALL(Shop_TalkBuyYes_02053f1c),
+    PROC_CALL(Shop_02054044),
+    PROC_GOTO(L_SHOP_BUY_CHOICE),
 
 PROC_LABEL(L_SHOP_BUY_NO),
-    PROC_CALL(func_02053fe8),
-    PROC_CALL(func_02054044),
-    PROC_GOTO(L_SHOP_6),
+    PROC_CALL(Shop_TalkBuyNo_02053fe8),
+    PROC_CALL(Shop_02054044),
+    PROC_GOTO(L_SHOP_BUY_CHOICE),
 
 PROC_LABEL(L_SHOP_FULL),
-    PROC_CALL(func_02054000),
-    PROC_CALL(func_02054044),
-    PROC_GOTO(L_SHOP_6),
+    PROC_CALL(Shop_TalkFull_02054000),
+    PROC_CALL(Shop_02054044),
+    PROC_GOTO(L_SHOP_BUY_CHOICE),
 
 PROC_LABEL(L_SHOP_GO_CONVOY),
-    PROC_CALL(func_02054018),
-    PROC_CALL(func_02054044),
-    PROC_GOTO(L_SHOP_6),
+    PROC_CALL(Shop_TalkGoConvoy_02054018),
+    PROC_CALL(Shop_02054044),
+    PROC_GOTO(L_SHOP_BUY_CHOICE),
 
 PROC_LABEL(L_SHOP_BUY_NO_GOODS),
-    PROC_CALL(func_02054050),
+    PROC_CALL(Shop_TalkBuyNoGoods_02054050),
     PROC_GOTO(L_SHOP_HOW),
 
 PROC_LABEL(L_SHOP_SELL),
-    PROC_CALL(func_02054068),
-    PROC_CALL(func_02054080),
+    PROC_CALL(Shop_TalkSell_02054068),
+    PROC_CALL(Shop_StartSellMenu_02054080),
 
-PROC_LABEL(L_SHOP_15),
-    PROC_REPEAT(func_02053d88),
-    PROC_CALL(func_0205408c),
+PROC_LABEL(L_SHOP_SELL_CHOICE),
+    PROC_REPEAT(Shop_02053d88),
+    PROC_CALL(Shop_0205408c),
 
 PROC_LABEL(L_SHOP_SELL_PRICE),
-    PROC_CALL(func_02054098),
-    PROC_CALL(func_020540b0),
-    PROC_CALL(func_020540bc),
+    PROC_CALL(Shop_TalkSellPrice_02054098),
+    PROC_CALL(Shop_020540b0),
+    PROC_CALL(Shop_020540bc),
     PROC_02,
 
 PROC_LABEL(L_SHOP_SELL_VALUABLE),
-    PROC_CALL(func_020540c8),
-    PROC_CALL(func_02054170),
-    PROC_GOTO(L_SHOP_15),
+    PROC_CALL(Shop_TalkSellValuable_020540c8),
+    PROC_CALL(Shop_02054170),
+    PROC_GOTO(L_SHOP_SELL_CHOICE),
 
 PROC_LABEL(L_SHOP_SELL_YES),
-    PROC_CALL(func_020540e0),
-    PROC_CALL(func_02054170),
-    PROC_GOTO(L_SHOP_15),
+    PROC_CALL(Shop_020540e0),
+    PROC_CALL(Shop_02054170),
+    PROC_GOTO(L_SHOP_SELL_CHOICE),
 
 PROC_LABEL(L_SHOP_SELL_NO),
-    PROC_CALL(func_02054158),
-    PROC_CALL(func_02054170),
-    PROC_GOTO(L_SHOP_15),
+    PROC_CALL(Shop_TalkSellNo_02054158),
+    PROC_CALL(Shop_02054170),
+    PROC_GOTO(L_SHOP_SELL_CHOICE),
 
 PROC_LABEL(L_SHOP_SELL_NO_GOODS),
-    PROC_CALL(func_0205417c),
-    PROC_CALL(func_02054194),
+    PROC_CALL(Shop_TalkSellNoGoods_0205417c),
+    PROC_CALL(Shop_02054194),
     PROC_02,
 
 PROC_LABEL(L_SHOP_REFINE_MATERIAL),
-    PROC_CALL(func_020541a0),
-    PROC_CALL(func_020541b8),
+    PROC_CALL(Shop_TalkRefineMaterial_020541a0),
+    PROC_CALL(Shop_020541b8),
 
-PROC_LABEL(L_SHOP_21),
-    PROC_REPEAT(func_02053d88),
-    PROC_CALL(func_020541c4),
+PROC_LABEL(L_SHOP_REFINE_MATERIAL_CHOICE),
+    PROC_REPEAT(Shop_02053d88),
+    PROC_CALL(Shop_020541c4),
     PROC_02,
 
 PROC_LABEL(L_SHOP_REFINE_DISABLE),
-    PROC_CALL(func_02054284),
-    PROC_CALL(func_020541d0),
-    PROC_GOTO(L_SHOP_21),
+    PROC_CALL(Shop_TalkRefineDisable_02054284),
+    PROC_CALL(Shop_020541d0),
+    PROC_GOTO(L_SHOP_REFINE_MATERIAL_CHOICE),
 
 PROC_LABEL(L_SHOP_REFINE_PARAMETER),
-    PROC_REPEAT(func_02053d88),
-    PROC_CALL(func_020544b8),
-    PROC_CALL(func_020541dc),
-    PROC_CALL(func_020541f4),
+    PROC_REPEAT(Shop_02053d88),
+    PROC_CALL(Shop_020544b8),
+    PROC_CALL(Shop_TalkRefineParameter_020541dc),
+    PROC_CALL(Shop_020541f4),
 
-PROC_LABEL(L_SHOP_24),
-    PROC_REPEAT(func_02053d88),
-    PROC_CALL(func_02054200),
+PROC_LABEL(L_SHOP_REFINE_PARAMETER_CHOICE),
+    PROC_REPEAT(Shop_02053d88),
+    PROC_CALL(Shop_02054200),
     PROC_02,
 
 PROC_LABEL(L_SHOP_REFINE_NO_MONEY),
-    PROC_CALL(func_02053ef8),
-    PROC_CALL(func_0205423c),
-    PROC_GOTO(L_SHOP_6),
+    PROC_CALL(Shop_TalkBuyNoMoney_02053ef8),
+    PROC_CALL(Shop_0205423c),
+    PROC_GOTO(L_SHOP_BUY_CHOICE),
 
 PROC_LABEL(L_SHOP_REFINE_PRICE),
-    PROC_CALL(func_0205420c),
-    PROC_CALL(func_02054224),
-    PROC_CALL(func_02054230),
+    PROC_CALL(Shop_TalkRefinePrice_0205420c),
+    PROC_CALL(Shop_02054224),
+    PROC_CALL(Shop_02054230),
     PROC_02,
 
-PROC_LABEL(L_SHOP_29),
-    PROC_CALL(func_020541dc),
-    PROC_CALL(func_0205423c),
-    PROC_GOTO(L_SHOP_24),
+PROC_LABEL(L_SHOP_REFINE_PARAMETER_RESUME),
+    PROC_CALL(Shop_TalkRefineParameter_020541dc),
+    PROC_CALL(Shop_0205423c),
+    PROC_GOTO(L_SHOP_REFINE_PARAMETER_CHOICE),
 
 PROC_LABEL(L_SHOP_REFINE_NAMING),
-    PROC_CALL(func_02054248),
-    PROC_REPEAT(func_02053d88),
-    PROC_CALL(func_020542cc),
-    PROC_CALL(func_0205435c),
+    PROC_CALL(Shop_TalkRefineNaming_02054248),
+    PROC_REPEAT(Shop_02053d88),
+    PROC_CALL(Shop_020542cc),
+    PROC_CALL(Shop_LoadObjGraphics_0205435c),
     PROC_GOTO(L_SHOP_REFINE_COMPLETE),
 
 PROC_LABEL(L_SHOP_REFINE_COMPLETE),
-    PROC_CALL(func_02054260),
-    PROC_CALL(func_02054278),
+    PROC_CALL(Shop_TalkRefineComplete_02054260),
+    PROC_CALL(Shop_02054278),
     PROC_GOTO(L_SHOP_HOW_MENU),
 
 PROC_LABEL(L_SHOP_REFINE_NO_GOODS),
-    PROC_CALL(func_0205429c),
+    PROC_CALL(Shop_TalkRefineNoGoods_0205429c),
     PROC_GOTO(L_SHOP_WHO),
 
 PROC_LABEL(L_SHOP_REFINE_NO_MORE),
-    PROC_CALL(func_020542b4),
+    PROC_CALL(Shop_TalkRefineNoMore_020542b4),
     PROC_GOTO(L_SHOP_HOW),
 
 PROC_LABEL(L_SHOP_END),
-    PROC_REPEAT(func_02053d88),
-    PROC_CALL(func_02054448),
-    PROC_CALL(func_02053d20),
+    PROC_REPEAT(Shop_02053d88),
+    PROC_CALL(Shop_TalkBye_02054448),
+    PROC_CALL(Shop_02053d20),
     PROC_CALL(func_0204aca8),
-    PROC_CALL(func_02054498),
+    PROC_CALL(Shop_02054498),
     PROC_CALL(func_0204b3b8),
     PROC_END,
 };
 
 // clang-format on
 
-EC void func_02051964(shop::Shop * proc)
+EC void StartShopHowMenu(shop::Shop * proc)
 {
     static shop::HowBuy sHowBuy;
     static shop::HowSell sHowSell;
@@ -3633,7 +3633,7 @@ EC void func_02051a60(shop::Shop * proc)
                 return;
             }
 
-            if (static_cast<u8>(proc->unk_38->items[0].id ? TRUE : FALSE))
+            if (static_cast<u8>(proc->pUnit->items[0].id ? TRUE : FALSE))
             {
                 Proc_Goto(proc, L_SHOP_SELL, 0);
                 return;
@@ -3662,14 +3662,14 @@ EC void func_02051a60(shop::Shop * proc)
 
 BOOL data_02197560;
 
-EC void func_02051c1c(shop::Shop * proc)
+EC void StartShopWhoMenu(shop::Shop * proc)
 {
     static shop::ShopWhoMenuItem sShopWhoMenuItem;
     shop::ShopWhoMenu * menu;
     s32 index;
 
     menu = new shop::ShopWhoMenu();
-    index = func_020518d0()->unk_58;
+    index = GetShopProc()->unk_58;
 
     func_02031594(menu, &sShopWhoMenuItem, index, 1, 5, proc, 1);
     return;
@@ -3690,7 +3690,7 @@ EC void func_02051cd8(shop::Shop * proc)
             break;
 
         case 4:
-            if (proc->unk_38 == NULL)
+            if (proc->pUnit == NULL)
             {
                 if (CountConvoyItems() != 0)
                 {
@@ -3703,7 +3703,7 @@ EC void func_02051cd8(shop::Shop * proc)
             }
             else
             {
-                if ((proc->unk_38->items[0].id != 0 ? TRUE : FALSE) & 0xFF)
+                if ((proc->pUnit->items[0].id != 0 ? TRUE : FALSE) & 0xFF)
                 {
                     Proc_Goto(proc, L_SHOP_SELL, 0);
                 }
@@ -3715,7 +3715,7 @@ EC void func_02051cd8(shop::Shop * proc)
             break;
 
         case 5:
-            if (proc->unk_38 == NULL)
+            if (proc->pUnit == NULL)
             {
                 if (CountConvoyItems() != 0)
                 {
@@ -3728,7 +3728,7 @@ EC void func_02051cd8(shop::Shop * proc)
             }
             else
             {
-                if ((proc->unk_38->items[0].id != 0 ? TRUE : FALSE) & 0xFF)
+                if ((proc->pUnit->items[0].id != 0 ? TRUE : FALSE) & 0xFF)
                 {
                     Proc_Goto(proc, L_SHOP_REFINE_MATERIAL, 0);
                 }
@@ -3772,12 +3772,12 @@ EC void func_02051ec4(shop::Shop * proc)
     }
 
     index = proc->unk_3c - 6;
-    func_020518d0()->unk_44 = index;
+    GetShopProc()->unk_44 = index;
 
-    data = data_02197564[index].unk_00;
+    data = data_02197564[index].pItemData;
     price = data->uses != 0 ? data->price * data->uses : data->price;
 
-    if (func_020518d0()->HasSilverCard())
+    if (GetShopProc()->HasSilverCard())
     {
         price >>= 1;
     }
@@ -3822,9 +3822,9 @@ EC void func_020523b0(shop::Shop * proc)
 }
 
 Unit ** data_02197544;
-UnkStruct_02197564 * data_02197564;
+ShopItem * data_02197564;
 
-EC void func_02052478(shop::Shop * proc)
+EC void StartShopSellMenu(shop::Shop * proc)
 {
     static shop::SellItem sSellItem;
     shop::SellMenu * menu;
@@ -3833,7 +3833,7 @@ EC void func_02052478(shop::Shop * proc)
     menu = new shop::SellMenu();
     count = UNIT_ITEM_COUNT;
 
-    if (func_020518d0()->unk_38 == NULL)
+    if (GetShopProc()->pUnit == NULL)
     {
         count = CONVOY_ITEM_COUNT;
     }
@@ -3862,7 +3862,7 @@ EC void func_02052558(shop::Shop * proc)
     }
 
     index = proc->unk_3c - 6;
-    func_020518d0()->unk_44 = index;
+    GetShopProc()->unk_44 = index;
 
     data = GetShopItemData(index);
 
@@ -3965,7 +3965,7 @@ EC void func_02052ae8(shop::Shop * proc)
 
     hasItem = TRUE;
 
-    if (proc->unk_38 == NULL)
+    if (proc->pUnit == NULL)
     {
         if (CountConvoyItems() == 0)
         {
@@ -3974,7 +3974,7 @@ EC void func_02052ae8(shop::Shop * proc)
     }
     else
     {
-        if (!((proc->unk_38->items[0].id != 0 ? TRUE : FALSE) & 0xFF))
+        if (!((proc->pUnit->items[0].id != 0 ? TRUE : FALSE) & 0xFF))
         {
             hasItem = FALSE;
         }
@@ -4033,7 +4033,7 @@ EC void func_02052bac(shop::Shop * proc)
 struct ProcCmd data_020d6a88[] =
 {
     PROC_NAME,
-    PROC_06(0, func_02051514),
+    PROC_06(0, Shop_ProcItemHelpBrightOBJ_02051514),
     PROC_02,
     PROC_END,
 };
@@ -4048,7 +4048,7 @@ EC void func_02052c58(shop::Shop * proc)
     menu = new shop::SellMenu();
     count = UNIT_ITEM_COUNT;
 
-    if (func_020518d0()->unk_38 == NULL)
+    if (GetShopProc()->pUnit == NULL)
     {
         count = CONVOY_ITEM_COUNT;
     }
@@ -4070,7 +4070,7 @@ EC void func_02052d38(shop::Shop * proc)
     }
 
     i = proc->unk_3c - 6;
-    func_020518d0()->unk_44 = i;
+    GetShopProc()->unk_44 = i;
 
     data = GetShopItemData(i);
 
@@ -4081,10 +4081,10 @@ EC void func_02052d38(shop::Shop * proc)
     }
 
     func_02053c38(proc);
-    func_020518d0()->unk_5b = i;
+    GetShopProc()->unk_5b = i;
 
     data = GetShopItemData(i);
-    shopProc = func_020518d0();
+    shopProc = GetShopProc();
 
     for (i = 0; i < REFINE_PARAM_COUNT; i++)
     {
@@ -4098,7 +4098,7 @@ EC void func_02052d38(shop::Shop * proc)
 EC void func_02052ef4(shop::Shop * proc)
 {
     func_02053bfc(proc);
-    Proc_Goto(proc, L_SHOP_21, 0);
+    Proc_Goto(proc, L_SHOP_REFINE_MATERIAL_CHOICE, 0);
     return;
 }
 
@@ -4129,7 +4129,7 @@ EC void func_02053054(shop::Shop * proc)
         func_02011a30("money.rect", gpActiveScreenSt->tilemap[bg] + 0x10, 0, 2);
         gpActiveScreenSt->unk_3e |= 1 << bg;
 
-        func_020518d0();
+        GetShopProc();
 
         bg = GetFontBg();
         func_02010f98(gpActiveScreenSt->tilemap[bg] + 20 + 4 * 0x20, 11, 2);
@@ -4178,7 +4178,7 @@ EC void func_02053a58(shop::Shop * proc)
         menu->unk_60[i]->func_020354a0();
     }
 
-    Proc_Goto(proc, L_SHOP_24, 0);
+    Proc_Goto(proc, L_SHOP_REFINE_PARAMETER_CHOICE, 0);
     return;
 }
 
@@ -4187,7 +4187,7 @@ EC void func_02053aac(shop::Shop * unused)
     ItemData * data;
     s32 id;
 
-    data = GetShopItemData(func_020518d0()->unk_5b);
+    data = GetShopItemData(GetShopProc()->unk_5b);
 
     id = func_02041294(
         GetItemDBIndex(data), func_02068ae4(), GetRefineNewParam(REFINE_PARAM_MIGHT) - GetRefineStat(data->might),
@@ -4195,7 +4195,7 @@ EC void func_02053aac(shop::Shop * unused)
         GetRefineNewParam(REFINE_PARAM_CRITICAL) - GetRefineStat(data->critical),
         GetRefineNewParam(REFINE_PARAM_WEIGHT) - GetRefineStat(data->weight), 0, 1);
 
-    GetShopItem(func_020518d0()->unk_5b)->id = id;
+    GetShopItem(GetShopProc()->unk_5b)->id = id;
     data_02196f0c->state |= GAME_STATE_UNK_12;
     return;
 }
@@ -4220,11 +4220,11 @@ EC void func_02053c38(shop::Shop * unused)
     return;
 }
 
-EC void func_02053c58(shop::Shop * unused)
+EC void Shop_PlayBgm_02053c58(shop::Shop * unused)
 {
     s32 songId;
 
-    switch (func_020518d0()->unk_40)
+    switch (GetShopProc()->kind)
     {
         default:
         case SHOP_KIND_ARMORY:
@@ -4252,7 +4252,7 @@ EC void func_02053c58(shop::Shop * unused)
     return;
 }
 
-EC void func_02053d20(shop::Shop * unused)
+EC void Shop_02053d20(shop::Shop * unused)
 {
     if (!func_020514a4() && !func_020514dc())
     {
@@ -4266,7 +4266,7 @@ EC void func_02053d20(shop::Shop * unused)
     return;
 }
 
-EC void func_02053d88(shop::Shop * proc)
+EC void Shop_02053d88(shop::Shop * proc)
 {
     if (func_0202ffb4(NULL) == NULL && !func_02034030(0))
     {
@@ -4276,7 +4276,7 @@ EC void func_02053d88(shop::Shop * proc)
     return;
 }
 
-EC void func_02053dc0(shop::Shop * proc)
+EC void Shop_Welcome_02053dc0(shop::Shop * proc)
 {
     func_020518e4(proc, "WELCOME", 0);
 
@@ -4288,25 +4288,25 @@ EC void func_02053dc0(shop::Shop * proc)
     return;
 }
 
-EC void func_02053df8(shop::Shop * proc)
+EC void Shop_TalkHow_02053df8(shop::Shop * proc)
 {
     func_020518e4(proc, "HOW", 0);
     return;
 }
 
-EC void func_02053e10(shop::Shop * proc)
+EC void Shop_StartHowMenu_02053e10(shop::Shop * proc)
 {
-    func_02051964(proc);
+    StartShopHowMenu(proc);
     return;
 }
 
-EC void func_02053e1c(shop::Shop * proc)
+EC void Shop_02053e1c(shop::Shop * proc)
 {
     func_02051a60(proc);
     return;
 }
 
-EC void func_02053e28(shop::Shop * proc)
+EC void Shop_TalkWho_02053e28(shop::Shop * proc)
 {
     char * label;
 
@@ -4333,67 +4333,67 @@ EC void func_02053e28(shop::Shop * proc)
     return;
 }
 
-EC void func_02053e80(shop::Shop * proc)
+EC void Shop_StartWhoMenu_02053e80(shop::Shop * proc)
 {
-    func_02051c1c(proc);
+    StartShopWhoMenu(proc);
     return;
 }
 
-EC void func_02053e8c(shop::Shop * proc)
+EC void Shop_02053e8c(shop::Shop * proc)
 {
     func_02051cd8(proc);
     return;
 }
 
-EC void func_02053e98(shop::Shop * proc)
+EC void Shop_TalkBuy_02053e98(shop::Shop * proc)
 {
     func_020518e4(proc, "BUY", 0);
     return;
 }
 
-EC void func_02053eb0(shop::Shop * unused)
+EC void Shop_02053eb0(shop::Shop * unused)
 {
     func_02051e0c();
     return;
 }
 
-EC void func_02053ebc(shop::Shop * proc)
+EC void Shop_02053ebc(shop::Shop * proc)
 {
     func_02051ec4(proc);
     return;
 }
 
-EC void func_02053ec8(shop::Shop * proc)
+EC void Shop_TalkBuyPrice_02053ec8(shop::Shop * proc)
 {
     func_020518e4(proc, "BUYPRICE", 0);
     return;
 }
 
-EC void func_02053ee0(shop::Shop * proc)
+EC void Shop_02053ee0(shop::Shop * proc)
 {
     func_02052bac(proc);
     return;
 }
 
-EC void func_02053eec(shop::Shop * proc)
+EC void Shop_02053eec(shop::Shop * proc)
 {
     func_02051fc0(proc);
     return;
 }
 
-EC void func_02053ef8(shop::Shop * proc)
+EC void Shop_TalkBuyNoMoney_02053ef8(shop::Shop * proc)
 {
     func_020518e4(proc, "BUYNOMONEY", 0);
     return;
 }
 
-EC void func_02053f10(shop::Shop * proc)
+EC void Shop_02053f10(shop::Shop * proc)
 {
     func_02051fec(proc);
     return;
 }
 
-EC void func_02053f1c(shop::Shop * proc)
+EC void Shop_TalkBuyYes_02053f1c(shop::Shop * proc)
 {
     if (!IsBuyListSoldOut())
     {
@@ -4407,87 +4407,87 @@ EC void func_02053f1c(shop::Shop * proc)
     return;
 }
 
-EC void func_02053fe8(shop::Shop * proc)
+EC void Shop_TalkBuyNo_02053fe8(shop::Shop * proc)
 {
     func_020518e4(proc, "BUYNO", 0);
     return;
 }
 
-EC void func_02054000(shop::Shop * proc)
+EC void Shop_TalkFull_02054000(shop::Shop * proc)
 {
     func_020518e4(proc, "FULL", 0);
     return;
 }
 
-EC void func_02054018(shop::Shop * proc)
+EC void Shop_TalkGoConvoy_02054018(shop::Shop * proc)
 {
     gTalkFlags &= ~TALK_FLAG_ADVANCE;
     func_020518e4(proc, "GOCONVOY", 0);
     return;
 }
 
-EC void func_02054044(shop::Shop * proc)
+EC void Shop_02054044(shop::Shop * proc)
 {
     func_020523b0(proc);
     return;
 }
 
-EC void func_02054050(shop::Shop * proc)
+EC void Shop_TalkBuyNoGoods_02054050(shop::Shop * proc)
 {
     func_020518e4(proc, "BUYNOGOODS", 0);
     return;
 }
 
-EC void func_02054068(shop::Shop * proc)
+EC void Shop_TalkSell_02054068(shop::Shop * proc)
 {
     func_020518e4(proc, "SELL", 0);
     return;
 }
 
-EC void func_02054080(shop::Shop * proc)
+EC void Shop_StartSellMenu_02054080(shop::Shop * proc)
 {
-    func_02052478(proc);
+    StartShopSellMenu(proc);
     return;
 }
 
-EC void func_0205408c(shop::Shop * proc)
+EC void Shop_0205408c(shop::Shop * proc)
 {
     func_02052558(proc);
     return;
 }
 
-EC void func_02054098(shop::Shop * proc)
+EC void Shop_TalkSellPrice_02054098(shop::Shop * proc)
 {
     func_020518e4(proc, "SELLPRICE", 0);
     return;
 }
 
-EC void func_020540b0(shop::Shop * proc)
+EC void Shop_020540b0(shop::Shop * proc)
 {
     func_02052bac(proc);
     return;
 }
 
-EC void func_020540bc(shop::Shop * proc)
+EC void Shop_020540bc(shop::Shop * proc)
 {
     func_02052640(proc);
     return;
 }
 
-EC void func_020540c8(shop::Shop * proc)
+EC void Shop_TalkSellValuable_020540c8(shop::Shop * proc)
 {
     func_020518e4(proc, "SELLVALUABLE", 0);
     return;
 }
 
-EC void func_020540e0(shop::Shop * proc)
+EC void Shop_020540e0(shop::Shop * proc)
 {
     Unit * unit;
     BOOL isLast;
 
     func_0205266c(proc);
 
-    unit = func_020518d0()->unk_38;
+    unit = GetShopProc()->pUnit;
     isLast = FALSE;
 
     if (unit != NULL)
@@ -4517,157 +4517,157 @@ EC void func_020540e0(shop::Shop * proc)
     return;
 }
 
-EC void func_02054158(shop::Shop * proc)
+EC void Shop_TalkSellNo_02054158(shop::Shop * proc)
 {
     func_020518e4(proc, "SELLNO", 0);
     return;
 }
 
-EC void func_02054170(shop::Shop * proc)
+EC void Shop_02054170(shop::Shop * proc)
 {
     func_02052ae8(proc);
     return;
 }
 
-EC void func_0205417c(shop::Shop * proc)
+EC void Shop_TalkSellNoGoods_0205417c(shop::Shop * proc)
 {
     func_020518e4(proc, "SELLNOGOODS", 0);
     return;
 }
 
-EC void func_02054194(shop::Shop * proc)
+EC void Shop_02054194(shop::Shop * proc)
 {
     func_02052b70(proc);
     return;
 }
 
-EC void func_020541a0(shop::Shop * proc)
+EC void Shop_TalkRefineMaterial_020541a0(shop::Shop * proc)
 {
     func_020518e4(proc, "ART_MATERIAL", 0);
     return;
 }
 
-EC void func_020541b8(shop::Shop * proc)
+EC void Shop_020541b8(shop::Shop * proc)
 {
     func_02052c58(proc);
     return;
 }
 
-EC void func_020541c4(shop::Shop * proc)
+EC void Shop_020541c4(shop::Shop * proc)
 {
     func_02052d38(proc);
     return;
 }
 
-EC void func_020541d0(shop::Shop * proc)
+EC void Shop_020541d0(shop::Shop * proc)
 {
     func_02052ef4(proc);
     return;
 }
 
-EC void func_020541dc(shop::Shop * proc)
+EC void Shop_TalkRefineParameter_020541dc(shop::Shop * proc)
 {
     func_020518e4(proc, "ART_PARAMETER", 0);
     return;
 }
 
-EC void func_020541f4(shop::Shop * proc)
+EC void Shop_020541f4(shop::Shop * proc)
 {
     func_02052f14(proc);
     return;
 }
 
-EC void func_02054200(shop::Shop * proc)
+EC void Shop_02054200(shop::Shop * proc)
 {
     func_02053054(proc);
     return;
 }
 
-EC void func_0205420c(shop::Shop * proc)
+EC void Shop_TalkRefinePrice_0205420c(shop::Shop * proc)
 {
     func_020518e4(proc, "ART_PRICE", 0);
     return;
 }
 
-EC void func_02054224(shop::Shop * proc)
+EC void Shop_02054224(shop::Shop * proc)
 {
     func_020534cc(proc);
     return;
 }
 
-EC void func_02054230(shop::Shop * proc)
+EC void Shop_02054230(shop::Shop * proc)
 {
     func_020535a4(proc);
     return;
 }
 
-EC void func_0205423c(shop::Shop * proc)
+EC void Shop_0205423c(shop::Shop * proc)
 {
     func_02053a58(proc);
     return;
 }
 
-EC void func_02054248(shop::Shop * proc)
+EC void Shop_TalkRefineNaming_02054248(shop::Shop * proc)
 {
     func_020518e4(proc, "ART_NAMING", 0);
     return;
 }
 
-EC void func_02054260(shop::Shop * proc)
+EC void Shop_TalkRefineComplete_02054260(shop::Shop * proc)
 {
     func_020518e4(proc, "ART_COMPLETE", 0);
     return;
 }
 
-EC void func_02054278(shop::Shop * proc)
+EC void Shop_02054278(shop::Shop * proc)
 {
     func_02053aac(proc);
     return;
 }
 
-EC void func_02054284(shop::Shop * proc)
+EC void Shop_TalkRefineDisable_02054284(shop::Shop * proc)
 {
     func_020518e4(proc, "ARTDISABLE", 0);
     return;
 }
 
-EC void func_0205429c(shop::Shop * proc)
+EC void Shop_TalkRefineNoGoods_0205429c(shop::Shop * proc)
 {
     func_020518e4(proc, "ARTNOGOODS", 0);
     return;
 }
 
-EC void func_020542b4(shop::Shop * proc)
+EC void Shop_TalkRefineNoMore_020542b4(shop::Shop * proc)
 {
     func_020518e4(proc, "ART_NOMORE", 0);
     return;
 }
 
-EC void func_020542cc(shop::Shop * proc)
+EC void Shop_020542cc(shop::Shop * proc)
 {
     ItemData * data;
     Button * button;
 
-    data = GetShopItemData(func_020518d0()->unk_5b);
-    button = func_020518d0()->unk_4c;
+    data = GetShopItemData(GetShopProc()->unk_5b);
+    button = GetShopProc()->pButton;
 
     func_02069d74(proc, func_0203802c(data), button);
     return;
 }
 
-EC void func_0205435c(shop::Shop * unused)
+EC void Shop_LoadObjGraphics_0205435c(shop::Shop * unused)
 {
     LoadShopObjGraphics();
     return;
 }
 
-EC void func_02054448(shop::Shop * proc)
+EC void Shop_TalkBye_02054448(shop::Shop * proc)
 {
     func_020518e4(proc, "BYE", (func_020514a4() ? FALSE : TRUE) & 0xFF);
     return;
 }
 
-EC void func_02054478(shop::Shop * proc)
+EC void Shop_02054478(shop::Shop * proc)
 {
     if (func_020514a4())
     {
@@ -4677,7 +4677,7 @@ EC void func_02054478(shop::Shop * proc)
     return;
 }
 
-EC void func_02054498(shop::Shop * proc)
+EC void Shop_02054498(shop::Shop * proc)
 {
     if (func_020514a4())
     {
@@ -4687,7 +4687,7 @@ EC void func_02054498(shop::Shop * proc)
     return;
 }
 
-EC void func_020544b8(shop::Shop * unused)
+EC void Shop_020544b8(shop::Shop * unused)
 {
     s32 bg;
 
@@ -4700,23 +4700,23 @@ EC void func_020544b8(shop::Shop * unused)
     return;
 }
 
-EC void func_02054870(Unit * unit, ProcPtr parent)
+EC void StartShop(Unit * unit, ProcPtr parent)
 {
     new (Proc_StartBlocking(ProcScr_Shop, parent)) shop::Shop(unit, SHOP_KIND_ARMORY);
 }
 
-EC s32 func_020550f8(UnkStruct_02197564 * entry)
+EC s32 func_020550f8(ShopItem * entry)
 {
-    return entry->unk_00 != NULL ? entry->unk_00->unk_38 : 0xFFFF;
+    return entry->pItemData != NULL ? entry->pItemData->unk_38 : 0xFFFF;
 }
 
-EC void func_02055110(UnkStruct_02197564 * list, s32 count, s32 (*getKey)(UnkStruct_02197564 *))
+EC void func_02055110(ShopItem * list, s32 count, s32 (*getKey)(ShopItem *))
 {
     func_02055128(list, 0, count - 1, getKey);
     return;
 }
 
-EC void func_02055128(UnkStruct_02197564 * list, s32 left, s32 right, s32 (*getKey)(UnkStruct_02197564 *))
+EC void func_02055128(ShopItem * list, s32 left, s32 right, s32 (*getKey)(ShopItem *))
 {
     s32 i;
     s32 j;
@@ -4743,7 +4743,7 @@ EC void func_02055128(UnkStruct_02197564 * list, s32 left, s32 right, s32 (*getK
             break;
         }
 
-        func_02055200(&list[i], &list[j]);
+        SwapShopItems(&list[i], &list[j]);
         i++;
         j--;
     }
@@ -4761,9 +4761,9 @@ EC void func_02055128(UnkStruct_02197564 * list, s32 left, s32 right, s32 (*getK
     return;
 }
 
-EC void func_02055200(UnkStruct_02197564 * a, UnkStruct_02197564 * b)
+EC void SwapShopItems(ShopItem * a, ShopItem * b)
 {
-    UnkStruct_02197564 temp;
+    ShopItem temp;
 
     temp = *a;
     *a = *b;
@@ -4771,31 +4771,31 @@ EC void func_02055200(UnkStruct_02197564 * a, UnkStruct_02197564 * b)
     return;
 }
 
-EC void func_0205633c(void)
+EC void InitShopItems(void)
 {
     s32 i;
-    UnkStruct_02197564 * entry;
+    ShopItem * entry;
 
     if (data_02197564 == NULL)
     {
-        data_02197564 = static_cast<UnkStruct_02197564 *>(gHeap.Alloc(SHOP_ITEM_COUNT * sizeof(UnkStruct_02197564)));
+        data_02197564 = static_cast<ShopItem *>(gHeap.Alloc(SHOP_ITEM_COUNT * sizeof(ShopItem)));
     }
 
     for (i = 0; i < SHOP_ITEM_COUNT; i++)
     {
         entry = &data_02197564[i];
-        entry->unk_00 = NULL;
-        entry->unk_04 = 0;
+        entry->pItemData = NULL;
+        entry->limitKey = NULL;
     }
 
     data_02197560 = FALSE;
     return;
 }
 
-EC void func_020563a8(ItemData * item, s32 value)
+EC void AddShopItem(ItemData * item, char * limitKey)
 {
     s32 i;
-    UnkStruct_02197564 * entries = data_02197564;
+    ShopItem * entries = data_02197564;
 
     for (i = 0; i < SHOP_ITEM_COUNT; i++)
     {
@@ -4807,8 +4807,8 @@ EC void func_020563a8(ItemData * item, s32 value)
 
     if (i != SHOP_ITEM_COUNT)
     {
-        entries[i].unk_00 = item;
-        entries[i].unk_04 = value;
+        entries[i].pItemData = item;
+        entries[i].limitKey = limitKey;
     }
 
     return;

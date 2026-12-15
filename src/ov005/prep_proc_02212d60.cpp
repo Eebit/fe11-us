@@ -193,16 +193,16 @@ EC void func_ov005_02204ee8(ProcPtr proc)
 
 EC void func_ov005_02204f3c(ProcPtr proc)
 {
-    func_0205633c();
+    InitShopItems();
 
-    func_020563a8(GetItemByIidStr("IID_IRONSWORD"), 0);
-    func_020563a8(GetItemByIidStr("IID_IRONLANCE"), 0);
-    func_020563a8(GetItemByIidStr("IID_IRONAXE"), 0);
-    func_020563a8(GetItemByIidStr("IID_IRONBOW"), 0);
-    func_020563a8(GetItemByIidStr("IID_FIRE"), 0);
-    func_020563a8(GetItemByIidStr("IID_LIVE"), 0);
+    AddShopItem(GetItemByIidStr("IID_IRONSWORD"), NULL);
+    AddShopItem(GetItemByIidStr("IID_IRONLANCE"), NULL);
+    AddShopItem(GetItemByIidStr("IID_IRONAXE"), NULL);
+    AddShopItem(GetItemByIidStr("IID_IRONBOW"), NULL);
+    AddShopItem(GetItemByIidStr("IID_FIRE"), NULL);
+    AddShopItem(GetItemByIidStr("IID_LIVE"), NULL);
 
-    func_02054870(NULL, proc);
+    StartShop(NULL, proc);
 
     return;
 }
