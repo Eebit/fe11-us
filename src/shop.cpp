@@ -134,6 +134,15 @@ public:
     }
 };
 
+#define SHOP_ITEM_COUNT 40
+
+enum
+{
+    SHOP_KIND_ARMORY = 0,
+    SHOP_KIND_VENDOR = 1,
+    SHOP_KIND_SECRET_SHOP = 2,
+};
+
 EC s32 func_020550f8(UnkStruct_02197564 * entry);
 EC void func_02055110(UnkStruct_02197564 * list, s32 count, s32 (*getKey)(UnkStruct_02197564 *));
 EC void func_02055128(UnkStruct_02197564 * list, s32 left, s32 right, s32 (*getKey)(UnkStruct_02197564 *));
@@ -213,13 +222,13 @@ public:
         s32 chr;
         struct VmMap_Common * vmMap;
 
-        func_02055110(data_02197564, 40, func_020550f8);
+        func_02055110(data_02197564, SHOP_ITEM_COUNT, func_020550f8);
         data_02197560 = FALSE;
         func_02039eac("shop");
 
         if (!func_020514a4())
         {
-            data_02197544 = static_cast<Unit **>(gHeap.Alloc(0x230));
+            data_02197544 = static_cast<Unit **>(gHeap.Alloc(UNIT_LIST_COUNT * sizeof(Unit *)));
             this->unk_58 = 0;
             Force::Get(0);
 
@@ -258,7 +267,7 @@ public:
             func_02050aa8(this, 3, 12);
             gpActiveScreenSt = screen;
 
-            this->unk_4c = StartButton(this, 1, 0x80, 7, 2);
+            this->unk_4c = StartButton(this, BUTTON_KIND_B_CANCEL, 0x80, 7, 2);
             this->unk_4c->SetPosition(0x70, 0);
         }
 
@@ -492,7 +501,7 @@ static inline BOOL IsBuyListSoldOut(void)
 {
     s32 i;
 
-    for (i = 0; i < 40; i++)
+    for (i = 0; i < SHOP_ITEM_COUNT; i++)
     {
         if (!(data_02197564[i].IsEmpty() || data_02197564[i].IsSoldOut()))
         {
@@ -863,14 +872,14 @@ inline void DrawRefinePrice(void)
 
     if (data_02196f20->unk_190 < cost)
     {
-        data_021970c4->colorTable = data_021970cc[2];
+        data_021970c4->colorTable = data_021970cc[MENU_COLOR_GRAY];
     }
 
     chr += func_020295ec(data_021970c4, GetText("MD_GOLD"), gpActiveScreenSt->bgTiles[bg],
                          gpActiveScreenSt->tilemap[bg], 30, 4, chr, 0, 0, 0);
     func_02029850(data_021970c4, cost, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 29, 4, chr, 0, 0);
 
-    data_021970c4->colorTable = data_021970cc[1];
+    data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
     gpActiveScreenSt->unk_3e |= 1 << bg;
 }
 
@@ -1217,10 +1226,10 @@ public:
 
         for (i = 0; i < REFINE_PARAM_COUNT; i++)
         {
-            this->unk_50[i] = StartButton(this->unk_10, 14, 0x8c, 9, 0x12);
+            this->unk_50[i] = StartButton(this->unk_10, BUTTON_KIND_L_REFINE, 0x8c, 9, 0x12);
             this->unk_50[i]->SetPosition(0x40, (this->unk_35 + 1 + i * 3) * 8);
 
-            this->unk_60[i] = StartButton(this->unk_10, 15, 0x90, 9, 0x12);
+            this->unk_60[i] = StartButton(this->unk_10, BUTTON_KIND_R_REFINE, 0x90, 9, 0x12);
             this->unk_60[i]->SetPosition(0x90, (this->unk_35 + 1 + i * 3) * 8);
         }
 
@@ -1831,14 +1840,14 @@ public:
 
         if (!this->vfunc_e0())
         {
-            data_021970c4->colorTable = data_021970cc[3];
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_BLUE];
         }
 
         screenSt = gpActiveScreenSt;
         num = this->vfunc_d8();
         func_02029850(data_021970c4, num, screenSt->bgTiles[bg], screenSt->tilemap[bg], x + 11, y, tileNum + width, pal, 0);
 
-        data_021970c4->colorTable = data_021970cc[1];
+        data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
 
         width += 6;
         return width;
@@ -2460,24 +2469,24 @@ public:
 
         if (unit == NULL)
         {
-            color = 1;
+            color = MENU_COLOR_WHITE;
         }
         else if (unit->CanEquip(data, 1))
         {
-            color = 1;
+            color = MENU_COLOR_WHITE;
         }
         else if (data->IsUsableBy(unit))
         {
-            color = 1;
+            color = MENU_COLOR_WHITE;
         }
         else
         {
-            color = 2;
+            color = MENU_COLOR_GRAY;
         }
 
         if (data->attributes & IA_UNK_63)
         {
-            data_021970c4->colorTable = data_021970cc[3];
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_BLUE];
         }
         else
         {
@@ -2496,9 +2505,9 @@ public:
 
         color = this->vfunc_4c(index, menu->unk_20[index]);
 
-        if (color == 1 && proc->HasSilverCard())
+        if (color == MENU_COLOR_WHITE && proc->HasSilverCard())
         {
-            color = 3;
+            color = MENU_COLOR_BLUE;
         }
 
         data_021970c4->colorTable = data_021970cc[color];
@@ -2638,24 +2647,24 @@ public:
 
         if (unit == NULL)
         {
-            color = 1;
+            color = MENU_COLOR_WHITE;
         }
         else if (unit->CanEquip(data, 1))
         {
-            color = 1;
+            color = MENU_COLOR_WHITE;
         }
         else if (data->IsUsableBy(unit))
         {
-            color = 1;
+            color = MENU_COLOR_WHITE;
         }
         else
         {
-            color = 2;
+            color = MENU_COLOR_GRAY;
         }
 
         if (data->attributes & IA_UNK_63)
         {
-            data_021970c4->colorTable = data_021970cc[3];
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_BLUE];
         }
         else
         {
@@ -2873,24 +2882,24 @@ public:
 
         if (unit == NULL)
         {
-            color = 1;
+            color = MENU_COLOR_WHITE;
         }
         else if (unit->CanEquip(data, 1))
         {
-            color = 1;
+            color = MENU_COLOR_WHITE;
         }
         else if (data->IsUsableBy(unit))
         {
-            color = 1;
+            color = MENU_COLOR_WHITE;
         }
         else
         {
-            color = 2;
+            color = MENU_COLOR_GRAY;
         }
 
         if (data->attributes & IA_UNK_63)
         {
-            data_021970c4->colorTable = data_021970cc[3];
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_BLUE];
         }
         else
         {
@@ -3113,7 +3122,7 @@ public:
         func_0202972c(data_021970c4, name, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 1, 11, 0x1dc, 0, 40,
                       1, 0);
 
-        for (i = 0, y = 13; i < 5; i++)
+        for (i = 0, y = 13; i < UNIT_ITEM_COUNT; i++)
         {
             if (unit != NULL)
             {
@@ -3148,24 +3157,24 @@ public:
 
             if (unit == NULL)
             {
-                color = 1;
+                color = MENU_COLOR_WHITE;
             }
             else if (unit->CanEquip(data, 1))
             {
-                color = 1;
+                color = MENU_COLOR_WHITE;
             }
             else if (data->IsUsableBy(unit))
             {
-                color = 1;
+                color = MENU_COLOR_WHITE;
             }
             else
             {
-                color = 2;
+                color = MENU_COLOR_GRAY;
             }
 
             if (data->attributes & IA_UNK_63)
             {
-                data_021970c4->colorTable = data_021970cc[3];
+                data_021970c4->colorTable = data_021970cc[MENU_COLOR_BLUE];
             }
             else
             {
@@ -3191,7 +3200,7 @@ public:
             y += 2;
         }
 
-        data_021970c4->colorTable = data_021970cc[1];
+        data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
         gpActiveScreenSt->unk_3e |= 1 << bg;
 
         proc = func_020518d0();
@@ -3646,7 +3655,7 @@ public:
 
         item = unit->items;
 
-        for (i = 0; i < 5; i++, item++)
+        for (i = 0; i < UNIT_ITEM_COUNT; i++, item++)
         {
             if (item->flags & ITEM_FLAG_EQUIPPED)
             {
@@ -3909,11 +3918,11 @@ EC void func_020518e4(shop::Shop * proc, char * label, s32 unk)
 {
     static char sBuffer[0x20];
 
-    if (proc->unk_40 == 0)
+    if (proc->unk_40 == SHOP_KIND_ARMORY)
     {
         func_020b6c98(sBuffer, "M武器屋_");
     }
-    else if (proc->unk_40 == 1)
+    else if (proc->unk_40 == SHOP_KIND_VENDOR)
     {
         func_020b6c98(sBuffer, "M道具屋_");
     }
@@ -4267,7 +4276,7 @@ EC void func_02051e0c(void)
 {
     static shop::BuyItem sBuyItem;
 
-    func_02031594(new shop::ShopListMenu(), &sBuyItem, 40, 1, 5, NULL, 1);
+    func_02031594(new shop::ShopListMenu(), &sBuyItem, SHOP_ITEM_COUNT, 1, 5, NULL, 1);
     return;
 }
 
@@ -4351,7 +4360,7 @@ EC void func_02052478(shop::Shop * proc)
     s32 count;
 
     menu = new shop::SellMenu();
-    count = 5;
+    count = UNIT_ITEM_COUNT;
 
     if (func_020518d0()->unk_38 == NULL)
     {
@@ -4583,7 +4592,7 @@ EC void func_02052c58(shop::Shop * proc)
     s32 count;
 
     menu = new shop::SellMenu();
-    count = 5;
+    count = UNIT_ITEM_COUNT;
 
     if (func_020518d0()->unk_38 == NULL)
     {
@@ -4818,15 +4827,15 @@ EC void func_02053c58(shop::Shop * unused)
     switch (func_020518d0()->unk_40)
     {
         default:
-        case 0:
+        case SHOP_KIND_ARMORY:
             songId = BGM_SYS_BUKIYA1;
             break;
 
-        case 1:
+        case SHOP_KIND_VENDOR:
             songId = BGM_SYS_DOUGUYA1;
             break;
 
-        case 2:
+        case SHOP_KIND_SECRET_SHOP:
             songId = BGM_SYS_SECRET1;
             break;
     }
@@ -5306,7 +5315,7 @@ EC void func_020544b8(shop::Shop * unused)
 
 EC void func_02054870(Unit * unit, ProcPtr parent)
 {
-    new (Proc_StartBlocking(ProcScr_Shop, parent)) shop::Shop(unit, 0);
+    new (Proc_StartBlocking(ProcScr_Shop, parent)) shop::Shop(unit, SHOP_KIND_ARMORY);
 }
 
 EC s32 func_020550f8(UnkStruct_02197564 * entry)
@@ -5382,10 +5391,10 @@ EC void func_0205633c(void)
 
     if (data_02197564 == NULL)
     {
-        data_02197564 = static_cast<UnkStruct_02197564 *>(gHeap.Alloc(40 * sizeof(UnkStruct_02197564)));
+        data_02197564 = static_cast<UnkStruct_02197564 *>(gHeap.Alloc(SHOP_ITEM_COUNT * sizeof(UnkStruct_02197564)));
     }
 
-    for (i = 0; i < 40; i++)
+    for (i = 0; i < SHOP_ITEM_COUNT; i++)
     {
         entry = &data_02197564[i];
         entry->unk_00 = NULL;
@@ -5401,7 +5410,7 @@ EC void func_020563a8(ItemData * item, s32 value)
     s32 i;
     UnkStruct_02197564 * entries = data_02197564;
 
-    for (i = 0; i < 40; i++)
+    for (i = 0; i < SHOP_ITEM_COUNT; i++)
     {
         if (entries[i].IsEmpty())
         {
@@ -5409,7 +5418,7 @@ EC void func_020563a8(ItemData * item, s32 value)
         }
     }
 
-    if (i != 40)
+    if (i != SHOP_ITEM_COUNT)
     {
         entries[i].unk_00 = item;
         entries[i].unk_04 = value;

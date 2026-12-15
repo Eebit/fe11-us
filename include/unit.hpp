@@ -606,6 +606,8 @@ inline struct Unit * func_0203c378(struct Unit * unit)
     return m ? func_0203c378(unit->unk_a0) : unit;
 }
 
+#define UNIT_LIST_COUNT 140
+
 extern Unit * gUnitList;
 
 inline Unit * GetUnit(s32 unitId)
