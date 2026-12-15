@@ -5,6 +5,8 @@
 
 #include "disposition.hpp"
 #include "heap.hpp"
+#include "map_sprite.hpp"
+#include "move_unit.hpp"
 
 class UnkStruct_021e334c
 {
@@ -113,66 +115,15 @@ public:
     {
         return this->state >= 2;
     }
-};
 
-struct MovingMapSprite;
-
-class MoveUnit
-{
-public:
-    /* 00 */ Unit * pUnit;
-    /* 04 */ MovingMapSprite * pMovingMapSprite;
-    /* 08 */ STRUCT_PAD(0x08, 0x50);
-    /* 50 */ s16 xPos;
-    /* 52 */ s16 yPos;
-    /* 54 */ u16 flags;
-    /* 56 */ STRUCT_PAD(0x56, 0x5d);
-    /* 5D */ u8 unk_5d;
-    /* 5E */ u8 unk_5e;
-    /* 5F */ u8 facing;
-    /* 60 */ s8 unk_60;
-    /* 61 */ u8 unk_61;
-    /* 62 */ u8 prevFacing;
-    /* 63 */ u8 unk_63;
-    /* 64 */ u8 unk_64;
-    /* 65 */ STRUCT_PAD(0x65, 0x66);
-    /* 66 */ s16 unk_66;
-    /* 68 */ u32 unk_68;
-
-    inline void SetFacingDirection(s32 dir)
+    inline s32 GetX(void)
     {
-        this->facing = dir;
-
-        if (this->unk_61 != 0)
-        {
-            this->unk_61 = 0;
-            this->unk_60 = -1;
-        }
-
-        return;
+        return this->x;
     }
 
-    inline u8 CheckFlag1(void)
+    inline void FollowMoveUnit(MoveUnit * mu, s32 x, s32 y)
     {
-        return (!(this->flags & 1)) & 0xFF;
-    }
-
-    inline u8 CheckFlag(s32 flag)
-    {
-        return ((this->flags & flag) != 0) & 0xFF;
-    }
-
-    inline u8 HasUnit(void)
-    {
-        return (this->pUnit != NULL) ? TRUE : FALSE;
-    }
-
-    inline void SetPos(s32 x, s32 y)
-    {
-        this->xPos = x;
-        this->yPos = y;
-
-        return;
+        this->SetGoalPx(x * GetTileSize() + mu->xPos, y * GetTileSize() + mu->yPos, FALSE);
     }
 };
 
@@ -339,14 +290,6 @@ public:
     BOOL _021a6ea8(s32);
 };
 
-class MapStateManager_14_00
-{
-public:
-    STRUCT_PAD(0x00, 0x08);
-    u16 unk_08;
-    u16 unk_0a;
-};
-
 EC void func_ov000_021b9a1c(struct MapStateManager_14 *);
 
 class MapStateManager_14_04
@@ -374,7 +317,7 @@ public:
 class MapStateManager_14
 {
 public:
-    /* 00 */ MapStateManager_14_00 * unk_00;
+    /* 00 */ MapSpriteMgr * pMapSpriteMgr;
     /* 04 */ MapStateManager_14_04 * unk_04;
     /* 08 */ u32 unk_08;
     /* 0C */ u32 unk_0c;
@@ -395,7 +338,7 @@ public:
 
     MapStateManager_14()
     {
-        this->unk_00 = 0;
+        this->pMapSpriteMgr = NULL;
         this->unk_04 = 0;
         this->unk_08 = 0;
         this->unk_0c = 0;

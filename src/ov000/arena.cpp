@@ -1394,7 +1394,7 @@ EC void Arena_ov000_021d9250(arena::Arena * proc)
         }
 
         data_ov000_021e3340->unk_06 |= 8;
-        gMapStateManager->unk_04->pMu->SetFacingDirection(0);
+        gMapStateManager->unk_04->pMu->SetAnim(0);
 
         return;
     }
