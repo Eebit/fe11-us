@@ -99,7 +99,7 @@ EC void func_020535a4(shop::Shop * proc);
 EC void func_02053a58(shop::Shop * proc);
 EC void func_02053aac(shop::Shop * proc);
 EC void func_02069d74(shop::Shop *, char *, Button *);
-EC void func_0201122c(u16 * src, u16 * dst, s32 w, s32 h, s32 scaleX, s32 scaleY, s32 param_7, s32 param_8);
+EC void func_0201122c(u16 * src, u16 * dst, s32 w, s32 h, s32 sx, s32 sy, u8 flipX, u8 flipY);
 EC void func_01ff9948(u8);
 EC void func_02051858(s32);
 EC void func_020515c0(ProcPtr parent, s32 unk1, s32 unk2, s32 unk3);
