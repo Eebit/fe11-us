@@ -905,6 +905,8 @@ public:
 
     /* 24 */ virtual s32 vfunc_24(Menu * menu, MenuItemState * menuItemState)
     {
+        Menu * parent;
+
         if (sUnit->EquipItem(sSlot))
         {
             sSlot = 0;
@@ -912,7 +914,9 @@ public:
 
         func_0204e1a4(sUnit, 0, 1);
 
-        menu->unk_04->ResetCursorAndRefresh();
+        parent = menu->unk_04;
+        parent->unk_45 = 1;
+        parent->unk_38 = 0;
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
 };

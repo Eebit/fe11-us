@@ -352,12 +352,6 @@ public:
     /* 4A */ s8 unk_4a[4];
     STRUCT_PAD(0x4E, 0x50);
 
-    inline void ResetCursorAndRefresh(void)
-    {
-        this->unk_45 = 1;
-        this->unk_38 = 0;
-    }
-
     Menu();
 
     /* 000 */ virtual void vfunc_00(void); // func_0202806c
