@@ -350,10 +350,12 @@ public:
 
             if (!(data_02196f0c->state & GAME_STATE_SUPPLY_OFF))
             {
+                // "Too many items. Send\none to the convoy."
                 text = "MIH_溢輸送隊";
             }
             else
             {
+                // "Too many items.\nChoose one to discard."
                 text = "MIH_溢捨てる";
             }
 
@@ -917,6 +919,7 @@ class MIIS_Equip : public MenuItem
 public:
     /* 00 */ virtual char * vfunc_00(void)
     {
+        // "Equip"
         return GetText("MIM_装備");
     }
 
@@ -954,6 +957,7 @@ class MIIS_TakeOff : public MenuItem
 public:
     /* 00 */ virtual char * vfunc_00(void)
     {
+        // "Rmv"
         return GetText("MIM_外す");
     }
 
@@ -981,6 +985,7 @@ class MIIS_Use : public MenuItem
 public:
     /* 00 */ virtual char * vfunc_00(void)
     {
+        // "Use"
         return GetText("MIM_使う");
     }
 
@@ -1092,6 +1097,7 @@ class MIIS_PutOff : public MenuItem
 public:
     /* 00 */ virtual char * vfunc_00(void)
     {
+        // "Drop"
         return GetText("MIM_捨てる");
     }
 
@@ -1242,11 +1248,13 @@ public:
         if (unit->force->id == 1)
         {
             this->songId = FF_ITEM_LOST1;
+            // "Enemy swiped [0]."
             text = "MNT_GETI_E";
         }
         else
         {
             this->songId = (item->GetData()->attributes & IA_UNK_35) ? FF_ITEM_GET2 : FF_ITEM_GET1;
+            // "Obtained [0]."
             text = "MNT_GETI_P";
         }
 
@@ -1274,6 +1282,7 @@ public:
         this->songId = FF_ITEM_GET1;
 
         func_02039f40(0, amount);
+        // "Obtained [0] gold."
         func_ov000_021d67d0(this, "MNT_GETM");
 
         gSoundManager->unk_b0->vfunc_28(this->songId, 0, 0);
@@ -1322,6 +1331,7 @@ EC void func_ov000_021c1e18(ProcPtr parent)
         NULL,
     };
 
+    // "Use the Fortify staff?"
     func_020303bc(new map::BMapDialogYesNo(), GetText("MD_リザーブ"), sItems, parent, 1, 0);
     return;
 }
@@ -1429,15 +1439,19 @@ EC void func_ov000_021c21e0(ItemData * item)
 
     tile += 4;
 
+    // "Atk"
     tile += func_0202972c(
         data_021970c4, GetText("MP_ATK"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 19, 13, tile,
         pal, 24, 0, 0);
+    // "Hit"
     tile += func_0202972c(
         data_021970c4, GetText("MP_HIT"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 19, 15, tile,
         pal, 24, 0, 0);
+    // "Crit"
     tile += func_0202972c(
         data_021970c4, GetText("MP_CRIT"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 25, 13, tile,
         pal, 24, 0, 0);
+    // "Avo"
     func_0202972c(
         data_021970c4, GetText("MP_AVO"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 25, 15, tile,
         pal, 24, 0, 0);
@@ -1559,6 +1573,7 @@ EC void func_ov000_021c28d0(ProcPtr parent)
         NULL,
     };
 
+    // "Are you sure?"
     func_020303bc(new map::ItemPutOffDialogYesNo(), GetText("MD_捨てる"), sItems, parent, 1, 0);
     return;
 }
@@ -1578,10 +1593,12 @@ EC void func_ov000_021c2960(ProcPtr parent)
 
     if (data_02196f0c->state & GAME_STATE_SUPPLY_OFF)
     {
+        // "Discard this item?"
         text = "MD_溢捨てる";
     }
     else
     {
+        // "Send this item to the convoy?"
         text = "MD_溢輸送隊";
     }
 
@@ -1700,6 +1717,7 @@ EC void StartWeaponBrokePopupMaybe(Unit * unit, ItemData * item, ProcPtr parent)
 
     gSoundManager->unk_b0->vfunc_28(FF_ITEM_LOST1, 0, 0);
     StartVolumeDownPlayingSE(FF_ITEM_LOST1, 0x20);
+    // "[0] broke!"
     func_ov000_021d67e4(parent, item, "MNT_BROKEN", 1);
 
     return;
