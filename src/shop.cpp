@@ -155,9 +155,6 @@ extern s16 * data_0219758c;
 
 inline s32 GetFontBg(void);
 inline s32 GetWindowBg(void);
-inline s32 GetDialogBg(void);
-inline void SetMapMenuGraphics(Menu * menu);
-inline void LoadUnitSelectGraphics(void);
 inline void LoadShopWindow(void);
 static inline BOOL IsBuyListSoldOut(void);
 static inline s32 GetRefineStat(u8 value);
@@ -165,13 +162,10 @@ static inline u8 GetRefineNewParam(s32 param);
 static inline u8 IsSameParam(s32 base, s32 value);
 static inline s32 GetRefinePrice(void);
 static inline void LoadShopWindowOutsideMap(void);
-inline void LoadShopMenuRect(Menu * menu);
 inline void DrawShopGoldTo(s32 bg);
 static inline void DrawShopGold(void);
 static inline void RefreshConvoyList(void);
-inline void ResetMoneyWindow(void);
 inline void LoadShopObjGraphics(void);
-inline void LoadRefineMoneyWindow(void);
 inline void DrawRefinePrice(void);
 inline void DrawShopItemHelp(ItemData * data);
 
@@ -398,56 +392,6 @@ inline s32 GetWindowBg(void)
     return static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Window"))->unk_07;
 }
 
-inline s32 GetDialogBg(void)
-{
-    if (!func_020514a4())
-    {
-        return 0;
-    }
-
-    return static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Dialog"))->unk_07;
-}
-
-inline void SetMapMenuGraphics(Menu * menu)
-{
-    struct VmMap_Common * vmMap;
-
-    vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Font"));
-    menu->unk_2c = vmMap->unk_07;
-    menu->unk_14 = vmMap->unk_04 + 0xc0;
-    menu->unk_18 = vmMap->unk_06;
-
-    vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Window"));
-    menu->unk_30 = vmMap->unk_07;
-    menu->unk_1c = vmMap->unk_04;
-    menu->unk_20 = vmMap->unk_06;
-
-    vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_MenuCursor"));
-    menu->unk_24 = vmMap->unk_04;
-    menu->unk_28 = vmMap->unk_06;
-
-    menu->unk_41 = 1;
-    menu->unk_42 = 2;
-
-    if (data_02196f24->controlSettings == CONTROL_SETTINGS_BUTTONS)
-    {
-        menu->unk_44 = 0;
-    }
-
-    return;
-}
-
-inline void LoadUnitSelectGraphics(void)
-{
-    s32 bg;
-
-    bg = GetWindowBg();
-
-    func_020a8f40("/shop");
-    func_0201177c("unitselect.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + 0x800);
-    func_02011a70("unitselect.cl", 0xa0, 0, 0);
-}
-
 inline void LoadShopWindow(void)
 {
     struct VmMap_Common * vmMap;
@@ -624,28 +568,6 @@ static inline void LoadShopWindowOutsideMap(void)
     }
 }
 
-inline void LoadShopMenuRect(Menu * menu)
-{
-    u16 * tilemap;
-
-    tilemap = gpActiveScreenSt->tilemap[2] + 0x400;
-
-    LoadShopWindowOutsideMap();
-
-    func_020a8f40("/shop");
-
-    if (!func_020514dc())
-    {
-        func_02011a30("menu.rect", tilemap + 0x12B, menu->unk_1c, menu->unk_20);
-        menu->unk_35 = 10;
-    }
-    else
-    {
-        func_02011a30("menusally.rect", tilemap + 0x10B, menu->unk_1c, menu->unk_20);
-        menu->unk_35 = 9;
-    }
-}
-
 inline void DrawShopGoldTo(s32 bg)
 {
     struct VmMap_Common * vmMap;
@@ -709,23 +631,6 @@ static inline void RefreshConvoyList(void)
     }
 }
 
-inline void ResetMoneyWindow(void)
-{
-    s32 bg;
-
-    bg = GetWindowBg();
-    func_02010f98(gpActiveScreenSt->tilemap[bg] + 0x10, 16, 7);
-    func_020a8f40("/shop");
-    func_02011a30("money.rect", gpActiveScreenSt->tilemap[bg] + 0x10, 0, 2);
-    gpActiveScreenSt->unk_3e |= 1 << bg;
-
-    func_020518d0();
-
-    bg = GetFontBg();
-    func_02010f98(gpActiveScreenSt->tilemap[bg] + 20 + 4 * 0x20, 11, 2);
-    gpActiveScreenSt->unk_3e |= 1 << bg;
-}
-
 inline void LoadShopObjGraphics(void)
 {
     u32 dst;
@@ -756,16 +661,6 @@ inline void LoadShopObjGraphics(void)
     func_02011a70("levelupobj.cl", 0x3a0, 0, 0);
 
     return;
-}
-
-inline void LoadRefineMoneyWindow(void)
-{
-    s32 bg;
-
-    bg = GetWindowBg();
-    func_020a8f40("/shop");
-    func_02011a30("money2.rect", gpActiveScreenSt->tilemap[bg] + 0x10, 0, 2);
-    gpActiveScreenSt->unk_3e |= 1 << bg;
 }
 
 inline void DrawRefinePrice(void)
@@ -969,11 +864,40 @@ public:
         }
     }
 
+    inline void SetMapMenuGraphics(void)
+    {
+        struct VmMap_Common * vmMap;
+
+        vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Font"));
+        this->unk_2c = vmMap->unk_07;
+        this->unk_14 = vmMap->unk_04 + 0xc0;
+        this->unk_18 = vmMap->unk_06;
+
+        vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Window"));
+        this->unk_30 = vmMap->unk_07;
+        this->unk_1c = vmMap->unk_04;
+        this->unk_20 = vmMap->unk_06;
+
+        vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_MenuCursor"));
+        this->unk_24 = vmMap->unk_04;
+        this->unk_28 = vmMap->unk_06;
+
+        this->unk_41 = 1;
+        this->unk_42 = 2;
+
+        if (data_02196f24->controlSettings == CONTROL_SETTINGS_BUTTONS)
+        {
+            this->unk_44 = 0;
+        }
+
+        return;
+    }
+
     /* 000 */ virtual void vfunc_00(void)
     {
         if (func_020514a4())
         {
-            SetMapMenuGraphics(this);
+            this->SetMapMenuGraphics();
         }
         else
         {
@@ -1038,11 +962,33 @@ public:
 class ShopHowMenu : public ShopMenu
 {
 public:
+    inline void LoadShopMenuRect(void)
+    {
+        u16 * tilemap;
+
+        tilemap = gpActiveScreenSt->tilemap[2] + 0x400;
+
+        LoadShopWindowOutsideMap();
+
+        func_020a8f40("/shop");
+
+        if (!func_020514dc())
+        {
+            func_02011a30("menu.rect", tilemap + 0x12B, this->unk_1c, this->unk_20);
+            this->unk_35 = 10;
+        }
+        else
+        {
+            func_02011a30("menusally.rect", tilemap + 0x10B, this->unk_1c, this->unk_20);
+            this->unk_35 = 9;
+        }
+    }
+
     /* 000 */ virtual void vfunc_00(void)
     {
         if (func_020514a4())
         {
-            SetMapMenuGraphics(this);
+            this->SetMapMenuGraphics();
         }
         else
         {
@@ -1060,7 +1006,7 @@ public:
 
         this->unk_40 = 1;
 
-        LoadShopMenuRect(this);
+        this->LoadShopMenuRect();
 
         return;
     }
@@ -1143,7 +1089,7 @@ public:
 
         if (func_020514a4())
         {
-            SetMapMenuGraphics(this);
+            this->SetMapMenuGraphics();
         }
         else
         {
@@ -1355,7 +1301,7 @@ public:
     {
         if (func_020514a4())
         {
-            SetMapMenuGraphics(this);
+            this->SetMapMenuGraphics();
         }
         else
         {
@@ -1452,7 +1398,16 @@ public:
         {
             this->unk_14 = 100;
             this->unk_18 = 4;
-            this->unk_30 = GetDialogBg();
+
+            if (!func_020514a4())
+            {
+                this->unk_30 = 0;
+            }
+            else
+            {
+                this->unk_30 = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Dialog"))->unk_07;
+            }
+
             this->unk_1c = 0x40;
             this->unk_20 = 5;
             this->unk_24 = 0;
@@ -3601,6 +3556,7 @@ public:
     /* 10 */ virtual void vfunc_10(void)
     {
         u16 * tilemap;
+        s32 bg;
 
         this->unk_44 = GetFontBg();
         this->unk_24 = 0xc0;
@@ -3619,7 +3575,11 @@ public:
 
         tilemap = gpActiveScreenSt->tilemap[2];
 
-        LoadUnitSelectGraphics();
+        bg = GetWindowBg();
+
+        func_020a8f40("/shop");
+        func_0201177c("unitselect.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + 0x800);
+        func_02011a70("unitselect.cl", 0xa0, 0, 0);
 
         func_020a8f40("/shop");
         func_0201177c("unitselect.sc", tilemap + 0x400);
@@ -4698,9 +4658,22 @@ EC void func_02052f14(shop::Shop * proc)
 
 EC void func_02053054(shop::Shop * proc)
 {
+    s32 bg;
+
     if (proc->unk_3c == 0)
     {
-        ResetMoneyWindow();
+        bg = GetWindowBg();
+        func_02010f98(gpActiveScreenSt->tilemap[bg] + 0x10, 16, 7);
+        func_020a8f40("/shop");
+        func_02011a30("money.rect", gpActiveScreenSt->tilemap[bg] + 0x10, 0, 2);
+        gpActiveScreenSt->unk_3e |= 1 << bg;
+
+        func_020518d0();
+
+        bg = GetFontBg();
+        func_02010f98(gpActiveScreenSt->tilemap[bg] + 20 + 4 * 0x20, 11, 2);
+        gpActiveScreenSt->unk_3e |= 1 << bg;
+
         Proc_Goto(proc, L_SHOP_REFINE_MATERIAL, 0);
         return;
     }
@@ -5309,7 +5282,13 @@ EC void func_02054498(shop::Shop * proc)
 
 EC void func_020544b8(shop::Shop * unused)
 {
-    LoadRefineMoneyWindow();
+    s32 bg;
+
+    bg = GetWindowBg();
+    func_020a8f40("/shop");
+    func_02011a30("money2.rect", gpActiveScreenSt->tilemap[bg] + 0x10, 0, 2);
+    gpActiveScreenSt->unk_3e |= 1 << bg;
+
     DrawRefinePrice();
     return;
 }
