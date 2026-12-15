@@ -292,9 +292,9 @@ public:
         }
 
         func_020a8f40("/shop");
-        func_0201177c("money.cg", (u32)gpActiveScreenSt->bgTiles[bg] + chr * 0x20);
+        func_0201177c("money.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + chr * 0x20);
         func_02011a70("money.cl", pal * 0x20, 0, 0);
-        func_02011a30("money.rect", gpActiveScreenSt->tilemap[bg] + 0x10, (u16)chr, (u16)pal);
+        func_02011a30("money.rect", gpActiveScreenSt->tilemap[bg] + 0x10, chr, pal);
         gpActiveScreenSt->unk_3e |= 1 << bg;
 
         if (func_020514a4())
@@ -445,7 +445,7 @@ inline void LoadUnitSelectGraphics(void)
     bg = GetWindowBg();
 
     func_020a8f40("/shop");
-    func_0201177c("unitselect.cg", (u32)gpActiveScreenSt->bgTiles[bg] + 0x800);
+    func_0201177c("unitselect.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + 0x800);
     func_02011a70("unitselect.cl", 0xa0, 0, 0);
 }
 
@@ -491,7 +491,7 @@ inline void LoadShopWindow(void)
     }
 
     func_020a8f40("/shop");
-    func_0201177c("shop.cg", (u32)gpActiveScreenSt->bgTiles[bg] + chr * 0x20);
+    func_0201177c("shop.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + chr * 0x20);
     func_02011a70("shop.cl", pal * 0x20, 0, 0);
     func_020356c8(gpActiveScreenSt->objVram + 0x900);
     func_020356dc(0x16);
@@ -637,12 +637,12 @@ inline void LoadShopMenuRect(Menu * menu)
 
     if (!func_020514dc())
     {
-        func_02011a30("menu.rect", tilemap + 0x12B, (u16)menu->unk_1c, (u16)menu->unk_20);
+        func_02011a30("menu.rect", tilemap + 0x12B, menu->unk_1c, menu->unk_20);
         menu->unk_35 = 10;
     }
     else
     {
-        func_02011a30("menusally.rect", tilemap + 0x10B, (u16)menu->unk_1c, (u16)menu->unk_20);
+        func_02011a30("menusally.rect", tilemap + 0x10B, menu->unk_1c, menu->unk_20);
         menu->unk_35 = 9;
     }
 }
@@ -744,16 +744,16 @@ inline void LoadShopObjGraphics(void)
     func_020a8f40("/shop");
     dst = (u32)gpActiveScreenSt->bgTiles[0];
     dst += 0x800;
-    func_0201177c("unitselect.cg", dst);
+    func_0201177c("unitselect.cg", (void *)dst);
 
     func_020a8f40("/window");
     dst = gpActiveScreenSt->objVram;
     dst += 0x3b00;
-    func_0201177c("nameplate.cg", dst);
+    func_0201177c("nameplate.cg", (void *)dst);
     func_02011a70("nameplate.cl", 0x360, 0, 0);
     dst = 0x4300;
     dst += gpActiveScreenSt->objVram;
-    func_0201177c("levelupobjex4.cg", dst);
+    func_0201177c("levelupobjex4.cg", (void *)dst);
     func_02011a70("levelupobj.cl", 0x3a0, 0, 0);
 
     return;
@@ -1167,8 +1167,8 @@ public:
         tilemap = gpActiveScreenSt->tilemap[2];
 
         func_020a8f40("/shop");
-        func_0201177c("refine.cg", (u32)gpActiveScreenSt->bgTiles[this->unk_30] + this->unk_1c * 0x20);
-        func_0201177c("refine.sc", (u32)(tilemap + 0x400));
+        func_0201177c("refine.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[this->unk_30]) + this->unk_1c * 0x20);
+        func_0201177c("refine.sc", tilemap + 0x400);
         func_02011a70("refine.cl", this->unk_20 * 0x20, 0, 0);
         func_02010d98(tilemap + 0x400, 0x800, (u16)this->unk_1c, (u16)this->unk_20);
 
@@ -3219,7 +3219,7 @@ public:
         }
 
         func_020a8f40("/sf");
-        func_0201177c(info->sfImgFile, gpActiveScreenSt->objVram + ofs * 0x20);
+        func_0201177c(info->sfImgFile, (void *)(gpActiveScreenSt->objVram + ofs * 0x20));
 
         buf = gHeap.Alloc(0x100);
         LoadFileWithOffset(info->sfPalFile, static_cast<u16 *>(buf), gHeap.SizeOf(buf), 0);
@@ -3321,7 +3321,7 @@ public:
         }
 
         func_020a8f40("/shop");
-        func_02011a30("list.rect", tilemap + 0x4A0, (u16)this->unk_2c, (u16)this->unk_30);
+        func_02011a30("list.rect", tilemap + 0x4A0, this->unk_2c, this->unk_30);
 
         this->unk_4d = 8;
 
@@ -3621,7 +3621,7 @@ public:
         LoadUnitSelectGraphics();
 
         func_020a8f40("/shop");
-        func_0201177c("unitselect.sc", (u32)(tilemap + 0x400));
+        func_0201177c("unitselect.sc", tilemap + 0x400);
         func_02010d98(tilemap + 0x400, 0x600, (u16)this->unk_2c, (u16)this->unk_30);
 
         RefreshConvoyList();

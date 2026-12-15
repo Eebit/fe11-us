@@ -113,7 +113,7 @@ public:
         func_020a8f40("/mm");
 
         iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuSub"));
-        func_0201177c("gradefont.cg", (u32)((u16 *)(gpActiveScreenSt->bgTiles[iVar1->unk_07]) + iVar1->unk_04 * 0x20));
+        func_0201177c("gradefont.cg", (u16 *)(gpActiveScreenSt->bgTiles[iVar1->unk_07]) + iVar1->unk_04 * 0x20);
 
         iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Window"));
         func_02011a70("gradefont.cl", (iVar1->unk_06 + 7) * 0x20, 0, 0);
@@ -125,21 +125,21 @@ public:
         this->unk_30 = iVar1->unk_07;
         this->unk_1c = iVar1->unk_04;
 
-        func_0201177c("savemenu.cg", (u32)((u16 *)(gpActiveScreenSt->bgTiles[iVar1->unk_07]) + iVar1->unk_04 * 0x20));
+        func_0201177c("savemenu.cg", (u16 *)(gpActiveScreenSt->bgTiles[iVar1->unk_07]) + iVar1->unk_04 * 0x20);
 
         iVar3 = this->vfunc_138();
 
         // FIXME
         uVar4 = (u32 *)__func_0201177c("savemenu_point.sc", iVar3);
 
-        func_0201177c("savemenu_time.sc", (u32)iVar3 + ((u32)uVar4 & ~1));
+        func_0201177c("savemenu_time.sc", (void *)((u32)iVar3 + ((u32)uVar4 & ~1)));
         func_02011a70("savemenu.cl", this->unk_20 << 5, 0, 0);
         func_02010d98((u16 *)iVar3, 0x600, (s16)this->unk_1c, (s16)this->unk_20);
 
         iVar3 = this->unk_28;
         iVar5 = this->unk_24 + 0x30;
 
-        func_0201177c("playtime.cg", gpActiveScreenSt->objVram + iVar5 * 0x20);
+        func_0201177c("playtime.cg", (void *)(gpActiveScreenSt->objVram + iVar5 * 0x20));
         func_02011a70("playtime.cl", (iVar3 + 0x12) * 0x20, 0, 0);
 
         this->unk_50 = StartAnimByName(

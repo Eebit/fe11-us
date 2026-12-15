@@ -192,8 +192,8 @@ public:
 
             func_020a8f40("/troop");
 
-            func_0201177c("sub.cg", (u32)gpActiveScreenSt->bgTiles[3]);
-            func_0201177c("sub.sc", (u32)gpActiveScreenSt->tilemap[3]);
+            func_0201177c("sub.cg", gpActiveScreenSt->bgTiles[3]);
+            func_0201177c("sub.sc", gpActiveScreenSt->tilemap[3]);
 
             func_02011a70("sub.cl", 0x40, 0, 0);
 
@@ -216,15 +216,15 @@ public:
 
         func_020a8f40("/sally");
 
-        func_0201177c("sallymenu.cg", (u32)gpActiveScreenSt->bgTiles[3]);
+        func_0201177c("sallymenu.cg", gpActiveScreenSt->bgTiles[3]);
 
         if (data_ov005_02217560->unk_11 != 0)
         {
-            func_0201177c("sallymenu.sc", (u32)gpActiveScreenSt->tilemap[3]);
+            func_0201177c("sallymenu.sc", gpActiveScreenSt->tilemap[3]);
         }
         else
         {
-            func_0201177c("sallytroopmenu.sc", (u32)gpActiveScreenSt->tilemap[3]);
+            func_0201177c("sallytroopmenu.sc", gpActiveScreenSt->tilemap[3]);
         }
 
         func_02011a70("sallymenu.cl", 0x40, 0, 0);
