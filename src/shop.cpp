@@ -599,8 +599,10 @@ inline void DrawShopGoldTo(s32 bg)
 
     func_02010f98(gpActiveScreenSt->tilemap[bg] + 20 + 2 * 0x20, 11, 2);
 
+    // "Funds:"
     chr += func_020295ec(data_021970c4, GetText("MD_MONEY"), gpActiveScreenSt->bgTiles[bg],
                          gpActiveScreenSt->tilemap[bg], 20, 2, chr, pal, 0, 0);
+    // "G"
     chr += func_020295ec(data_021970c4, GetText("MD_GOLD"), gpActiveScreenSt->bgTiles[bg],
                          gpActiveScreenSt->tilemap[bg], 30, 2, chr, pal, 0, 0);
     func_02029850(data_021970c4, data_02196f20->unk_190, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
@@ -696,6 +698,7 @@ inline void DrawRefinePrice(void)
     func_02010f98(gpActiveScreenSt->tilemap[bg] + 20 + 4 * 0x20, 11, 2);
 
     chr = 0x1dc;
+    // "Price"
     chr += func_020295ec(data_021970c4, GetText("MD_PRICE2"), gpActiveScreenSt->bgTiles[bg],
                          gpActiveScreenSt->tilemap[bg], 20, 4, chr, 0, 0, 0);
 
@@ -761,6 +764,7 @@ inline void DrawRefinePrice(void)
         data_021970c4->colorTable = data_021970cc[MENU_COLOR_GRAY];
     }
 
+    // "G"
     chr += func_020295ec(data_021970c4, GetText("MD_GOLD"), gpActiveScreenSt->bgTiles[bg],
                          gpActiveScreenSt->tilemap[bg], 30, 4, chr, 0, 0, 0);
     func_02029850(data_021970c4, cost, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 29, 4, chr, 0, 0);
@@ -1436,6 +1440,7 @@ class HowBuy : public ShopMenuItem
 public:
     /* 00 */ virtual char * vfunc_00(void)
     {
+        // "Buy"
         return GetText("MSHOP_買う");
     }
 
@@ -1462,6 +1467,7 @@ class HowSell : public ShopMenuItem
 public:
     /* 00 */ virtual char * vfunc_00(void)
     {
+        // "Sell"
         return GetText("MSHOP_売る");
     }
 
@@ -1495,6 +1501,7 @@ class HowRefine : public ShopMenuItem
 public:
     /* 00 */ virtual char * vfunc_00(void)
     {
+        // "Forge"
         return GetText("MSHOP_練成");
     }
 
@@ -1526,6 +1533,7 @@ class RefineDecide : public ShopMenuItem
 public:
     /* 00 */ virtual char * vfunc_00(void)
     {
+        // "OK"
         return GetText("MSHOP_決定");
     }
 
@@ -1772,6 +1780,7 @@ class RefinePower : public RefineParamMenuItem
 public:
     /* 00 */ virtual char * vfunc_00(void)
     {
+        // "Mt"
         return GetText("MP_POW");
     }
 
@@ -1826,6 +1835,7 @@ class RefineHit : public RefineParamMenuItem
 public:
     /* 00 */ virtual char * vfunc_00(void)
     {
+        // "Hit"
         return GetText("MP_HIT");
     }
 
@@ -1880,6 +1890,7 @@ class RefineCritical : public RefineParamMenuItem
 public:
     /* 00 */ virtual char * vfunc_00(void)
     {
+        // "Crit"
         return GetText("MP_CRIT");
     }
 
@@ -1934,6 +1945,7 @@ class RefineWeight : public RefineParamMenuItem
 public:
     /* 00 */ virtual char * vfunc_00(void)
     {
+        // "Wt"
         return GetText("MP_WEI");
     }
 
@@ -1993,6 +2005,7 @@ class RefineYes : public MenuItem
 public:
     /* 04 */ virtual char * vfunc_04(MenuItemState * unused)
     {
+        // "Yes"
         return GetText("M_はい");
     }
 
@@ -2014,6 +2027,7 @@ class RefineNo : public MenuItem
 public:
     /* 04 */ virtual char * vfunc_04(MenuItemState * unused)
     {
+        // "No"
         return GetText("M_いいえ");
     }
 
@@ -2034,6 +2048,7 @@ class ShopYes : public DialogItem
 public:
     /* 04 */ virtual char * vfunc_04(MenuItemState * unused)
     {
+        // "Yes"
         return GetText("M_はい");
     }
 
@@ -2049,6 +2064,7 @@ class ShopNo : public DialogItem
 public:
     /* 04 */ virtual char * vfunc_04(MenuItemState * unused)
     {
+        // "No"
         return GetText("M_いいえ");
     }
 
@@ -2162,6 +2178,7 @@ public:
         }
 
         func_02029850(data_021970c4, price, gpActiveScreenSt->bgTiles[bg], tilemap, x + 23, y, chr + 22, pal, 0);
+        // "G"
         func_020295ec(data_021970c4, GetText("MD_GOLD"), gpActiveScreenSt->bgTiles[bg], tilemap, x + 24, y, chr + 32, pal, 0,
                       0);
 
@@ -2324,6 +2341,7 @@ public:
         price = data->uses != 0 ? data->price * uses : data->price;
 
         func_02029850(data_021970c4, price >> 1, gpActiveScreenSt->bgTiles[bg], tilemap, x + 23, y, chr + 28, pal, 0);
+        // "G"
         func_020295ec(data_021970c4, GetText("MD_GOLD"), gpActiveScreenSt->bgTiles[bg], tilemap, x + 24, y, chr + 38, pal, 0,
                       0);
 
@@ -2456,11 +2474,13 @@ public:
 
         if (menu->unk_20[index] != 1)
         {
+            // "Yes"
             func_0202972c(data_021970c4, GetText("MSHOP_可"), gpActiveScreenSt->bgTiles[bg], tilemap, x + 22, y, chr + 28, pal,
                           16, 0, 0);
         }
         else
         {
+            // "No"
             func_0202972c(data_021970c4, GetText("MSHOP_不可"), gpActiveScreenSt->bgTiles[bg], tilemap, x + 22, y, chr + 28,
                           pal, 16, 0, 0);
         }
@@ -2542,6 +2562,7 @@ public:
         }
         else
         {
+            // "Convoy"
             name = GetText("MPID_TRANSPORTER");
         }
 
@@ -2599,6 +2620,7 @@ public:
         }
         else
         {
+            // "Convoy"
             name = GetText("MPID_TRANSPORTER");
         }
 
@@ -2916,18 +2938,22 @@ public:
             pal = 0;
         }
 
+        // "Name"
         chr += func_020295ec(data_021970c4, GetText("MD_GOODS"), gpActiveScreenSt->bgTiles[bg],
                              gpActiveScreenSt->tilemap[bg], 6, 6, chr, pal, 0, 0);
+        // "Uses"
         chr += func_020295ec(data_021970c4, GetText("MD_TIMES"), gpActiveScreenSt->bgTiles[bg],
                              gpActiveScreenSt->tilemap[bg], 17, 6, chr, pal, 0, 0);
 
         if (GetShopProc()->unk_48 != 5)
         {
+            // "Price"
             func_020295ec(data_021970c4, GetText("MD_PRICE"), gpActiveScreenSt->bgTiles[bg],
                           gpActiveScreenSt->tilemap[bg], 25, 6, chr, pal, 0, 0);
         }
         else
         {
+            // "Forge"
             func_020295ec(data_021970c4, GetText("MD_REFINE"), gpActiveScreenSt->bgTiles[bg],
                           gpActiveScreenSt->tilemap[bg], 25, 6, chr, pal, 0, 0);
         }
