@@ -325,8 +325,7 @@ public:
         return;
     }
 
-
-    virtual ~Shop()
+    /* 00 */ virtual ~Shop()
     {
         s32 bg;
         struct VmMap_Common * vmMap;
@@ -952,9 +951,7 @@ public:
         gpActiveScreenSt->dispIo->bldcnt.target2_bd_on = 0;
     }
 
-
-
-    virtual void Init(void);
+    /* 0C */ virtual void Init(void);
 };
 
 class _ShopMenu : public Menu
@@ -972,7 +969,7 @@ public:
         }
     }
 
-    virtual void vfunc_00(void)
+    /* 000 */ virtual void vfunc_00(void)
     {
         if (func_020514a4())
         {
@@ -995,7 +992,7 @@ public:
         return;
     }
 
-    virtual BOOL vfunc_a0(void)
+    /* 0A0 */ virtual BOOL vfunc_a0(void)
     {
         if (func_020514a4())
         {
@@ -1015,7 +1012,7 @@ public:
         return FALSE;
     }
 
-    virtual ~_ShopMenu()
+    /* 130 */ virtual ~_ShopMenu()
     {
         if (func_020514a4())
         {
@@ -1031,7 +1028,7 @@ public:
 class ShopMenu : public _ShopMenu
 {
 public:
-    virtual s32 vfunc_28(s32 param_1)
+    /* 028 */ virtual s32 vfunc_28(s32 param_1)
     {
         func_020518d0()->unk_3c = 0;
         return param_1;
@@ -1041,7 +1038,7 @@ public:
 class ShopHowMenu : public ShopMenu
 {
 public:
-    virtual void vfunc_00(void)
+    /* 000 */ virtual void vfunc_00(void)
     {
         if (func_020514a4())
         {
@@ -1068,7 +1065,7 @@ public:
         return;
     }
 
-    virtual void vfunc_e8(void)
+    /* 0E8 */ virtual void vfunc_e8(void)
     {
         s32 y;
         s32 h;
@@ -1108,7 +1105,7 @@ public:
         return;
     }
 
-    virtual void vfunc_ec(void)
+    /* 0EC */ virtual void vfunc_ec(void)
     {
         s32 scale;
         s32 h;
@@ -1140,7 +1137,7 @@ public:
     /* 50 */ Button * unk_50[REFINE_PARAM_COUNT];
     /* 60 */ Button * unk_60[REFINE_PARAM_COUNT];
 
-    virtual void vfunc_00(void)
+    /* 000 */ virtual void vfunc_00(void)
     {
         u16 * tilemap;
 
@@ -1179,7 +1176,7 @@ public:
         return;
     }
 
-    virtual s32 vfunc_58(s32 unused)
+    /* 058 */ virtual s32 vfunc_58(s32 unused)
     {
         if (this->unk_39 == this->unk_38 && this->unk_38 != 4)
         {
@@ -1191,7 +1188,7 @@ public:
         return 0x200;
     }
 
-    virtual void vfunc_bc(void)
+    /* 0BC */ virtual void vfunc_bc(void)
     {
         s32 i;
 
@@ -1215,7 +1212,7 @@ public:
         return;
     }
 
-    virtual void vfunc_e0(void)
+    /* 0E0 */ virtual void vfunc_e0(void)
     {
         ItemData * data;
         Item * item;
@@ -1288,7 +1285,7 @@ public:
         return;
     }
 
-    virtual void vfunc_e4(void)
+    /* 0E4 */ virtual void vfunc_e4(void)
     {
         s32 i;
         s32 bg;
@@ -1306,7 +1303,7 @@ public:
         return;
     }
 
-    virtual void vfunc_e8(void)
+    /* 0E8 */ virtual void vfunc_e8(void)
     {
         s32 scale;
         u16 * src;
@@ -1337,7 +1334,7 @@ public:
         return;
     }
 
-    virtual void vfunc_ec(void)
+    /* 0EC */ virtual void vfunc_ec(void)
     {
         s32 scale;
 
@@ -1354,7 +1351,7 @@ public:
 class ShopRefineYesNoMenu : public ShopMenu
 {
 public:
-    virtual void vfunc_00(void)
+    /* 000 */ virtual void vfunc_00(void)
     {
         if (func_020514a4())
         {
@@ -1382,7 +1379,7 @@ public:
         return;
     }
 
-    virtual void vfunc_e8(void)
+    /* 0E8 */ virtual void vfunc_e8(void)
     {
         s32 scale;
         u16 * src;
@@ -1409,7 +1406,7 @@ public:
         return;
     }
 
-    virtual void vfunc_ec(void)
+    /* 0EC */ virtual void vfunc_ec(void)
     {
         s32 scale;
 
@@ -1425,7 +1422,7 @@ public:
 class ShopYesNoMenu : public DialogBase
 {
 public:
-    virtual void vfunc_00(void)
+    /* 000 */ virtual void vfunc_00(void)
     {
         struct VmMap_Common * vmMap;
 
@@ -1469,7 +1466,7 @@ public:
         return;
     }
 
-    virtual s32 vfunc_28(s32 arg0)
+    /* 028 */ virtual s32 vfunc_28(s32 arg0)
     {
         if ((arg0 & 0x3f) == 0 ? TRUE : FALSE)
         {
@@ -1479,7 +1476,7 @@ public:
         return this->unk_0c[1].unk_00->vfunc_24(this, &this->unk_0c[1]);
     }
 
-    virtual BOOL vfunc_a0(void)
+    /* 0A0 */ virtual BOOL vfunc_a0(void)
     {
         if (func_020514a4())
         {
@@ -1499,13 +1496,13 @@ public:
         return FALSE;
     }
 
-    virtual void vfunc_f0(s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+    /* 0F0 */ virtual void vfunc_f0(s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     {
         func_0202ab44(gpActiveScreenSt->tilemap[this->unk_30], arg1, arg2, arg3, arg4, this->unk_1c, this->unk_20);
         return;
     }
 
-    virtual ~ShopYesNoMenu()
+    /* 130 */ virtual ~ShopYesNoMenu()
     {
         func_0202a4dc(this->unk_18 + 0x10, 0);
     }
@@ -1514,7 +1511,7 @@ public:
 class ShopMenuItem : public MenuItem
 {
 public:
-    virtual u32 vfunc_c4(void)
+    /* C4 */ virtual u32 vfunc_c4(void)
     {
         return 6;
     }
@@ -1523,12 +1520,12 @@ public:
 class HowBuy : public ShopMenuItem
 {
 public:
-    virtual char * vfunc_00(void)
+    /* 00 */ virtual char * vfunc_00(void)
     {
         return GetText("MSHOP_買う");
     }
 
-    virtual s32 vfunc_14(void)
+    /* 14 */ virtual s32 vfunc_14(void)
     {
         if (!func_020514a4())
         {
@@ -1538,7 +1535,7 @@ public:
         return IsBuyListSoldOut() ? TRUE : FALSE;
     }
 
-    virtual s32 vfunc_1c(void)
+    /* 1C */ virtual s32 vfunc_1c(void)
     {
         func_020518d0()->unk_3c = 3;
         func_020518d0()->unk_48 = 3;
@@ -1549,12 +1546,12 @@ public:
 class HowSell : public ShopMenuItem
 {
 public:
-    virtual char * vfunc_00(void)
+    /* 00 */ virtual char * vfunc_00(void)
     {
         return GetText("MSHOP_売る");
     }
 
-    virtual s32 vfunc_14(void)
+    /* 14 */ virtual s32 vfunc_14(void)
     {
         if (!func_020514a4())
         {
@@ -1571,7 +1568,7 @@ public:
         }
     }
 
-    virtual s32 vfunc_1c(void)
+    /* 1C */ virtual s32 vfunc_1c(void)
     {
         func_020518d0()->unk_3c = 4;
         func_020518d0()->unk_48 = 4;
@@ -1582,12 +1579,12 @@ public:
 class HowRefine : public ShopMenuItem
 {
 public:
-    virtual char * vfunc_00(void)
+    /* 00 */ virtual char * vfunc_00(void)
     {
         return GetText("MSHOP_練成");
     }
 
-    virtual s32 vfunc_14(void)
+    /* 14 */ virtual s32 vfunc_14(void)
     {
         if (!func_020514dc())
         {
@@ -1602,7 +1599,7 @@ public:
         return data_02196f0c->state & GAME_STATE_UNK_12 ? TRUE : FALSE;
     }
 
-    virtual s32 vfunc_1c(void)
+    /* 1C */ virtual s32 vfunc_1c(void)
     {
         func_020518d0()->unk_3c = 5;
         func_020518d0()->unk_48 = 5;
@@ -1613,12 +1610,12 @@ public:
 class RefineDecide : public ShopMenuItem
 {
 public:
-    virtual char * vfunc_00(void)
+    /* 00 */ virtual char * vfunc_00(void)
     {
         return GetText("MSHOP_決定");
     }
 
-    virtual s32 vfunc_24(Menu * menu, MenuItemState * unused)
+    /* 24 */ virtual s32 vfunc_24(Menu * menu, MenuItemState * unused)
     {
         s32 i;
 
@@ -1634,7 +1631,7 @@ public:
         return MENU_ACTION_x40;
     }
 
-    virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tileNum, s32 param_5, s32 unused)
+    /* AC */ virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tileNum, s32 param_5, s32 unused)
     {
         ScreenState * screenSt;
         s32 width;
@@ -1652,7 +1649,7 @@ public:
 class RefineParamMenuItem : public ShopMenuItem
 {
 public:
-    virtual s32 vfunc_24(Menu * menu, MenuItemState * unused)
+    /* 24 */ virtual s32 vfunc_24(Menu * menu, MenuItemState * unused)
     {
         s32 i;
 
@@ -1673,7 +1670,7 @@ public:
         return MENU_ACTION_x40;
     }
 
-    virtual s32 vfunc_6c(Menu * menu, MenuItemState * unused)
+    /* 6C */ virtual s32 vfunc_6c(Menu * menu, MenuItemState * unused)
     {
         s32 value;
 
@@ -1706,7 +1703,7 @@ public:
         return 0;
     }
 
-    virtual void vfunc_a8(Menu * menu, MenuItemState * menuItemState)
+    /* A8 */ virtual void vfunc_a8(Menu * menu, MenuItemState * menuItemState)
     {
         ItemData * data;
         s32 value;
@@ -1820,7 +1817,7 @@ public:
         return;
     }
 
-    virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tileNum, s32 pal, s32 unused)
+    /* AC */ virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tileNum, s32 pal, s32 unused)
     {
         ScreenState * screenSt;
         char * text;
@@ -1853,23 +1850,23 @@ public:
         return width;
     }
 
-    virtual u32 vfunc_c4(void)
+    /* C4 */ virtual u32 vfunc_c4(void)
     {
         return 20;
     }
 
-    virtual u32 vfunc_d0(void)
+    /* D0 */ virtual u32 vfunc_d0(void)
     {
         return 1;
     }
 
-    virtual u8 vfunc_d8(void) = 0;
-    virtual void vfunc_dc(s32) = 0;
-    virtual BOOL vfunc_e0(void) = 0;
-    virtual s32 vfunc_e4(void) = 0;
-    virtual s32 vfunc_e8(void) = 0;
+    /* D8 */ virtual u8 vfunc_d8(void) = 0;
+    /* DC */ virtual void vfunc_dc(s32) = 0;
+    /* E0 */ virtual BOOL vfunc_e0(void) = 0;
+    /* E4 */ virtual s32 vfunc_e4(void) = 0;
+    /* E8 */ virtual s32 vfunc_e8(void) = 0;
 
-    virtual s32 vfunc_ec(void)
+    /* EC */ virtual s32 vfunc_ec(void)
     {
         return 1;
     }
@@ -1878,23 +1875,23 @@ public:
 class RefinePower : public RefineParamMenuItem
 {
 public:
-    virtual char * vfunc_00(void)
+    /* 00 */ virtual char * vfunc_00(void)
     {
         return GetText("MP_POW");
     }
 
-    virtual u8 vfunc_d8(void)
+    /* D8 */ virtual u8 vfunc_d8(void)
     {
         return func_020518d0()->unk_5c[REFINE_PARAM_MIGHT];
     }
 
-    virtual void vfunc_dc(s32 value)
+    /* DC */ virtual void vfunc_dc(s32 value)
     {
         func_020518d0()->unk_5c[REFINE_PARAM_MIGHT] = value;
         return;
     }
 
-    virtual BOOL vfunc_e0(void)
+    /* E0 */ virtual BOOL vfunc_e0(void)
     {
         u8 value;
         Item * item;
@@ -1923,7 +1920,7 @@ public:
         return IsSameParam(value, this->vfunc_d8());
     }
 
-    virtual s32 vfunc_e4(void)
+    /* E4 */ virtual s32 vfunc_e4(void)
     {
         s32 value;
         Item * item;
@@ -1957,7 +1954,7 @@ public:
         return value;
     }
 
-    virtual s32 vfunc_e8(void)
+    /* E8 */ virtual s32 vfunc_e8(void)
     {
         s32 value;
         Item * item;
@@ -1995,23 +1992,23 @@ public:
 class RefineHit : public RefineParamMenuItem
 {
 public:
-    virtual char * vfunc_00(void)
+    /* 00 */ virtual char * vfunc_00(void)
     {
         return GetText("MP_HIT");
     }
 
-    virtual u8 vfunc_d8(void)
+    /* D8 */ virtual u8 vfunc_d8(void)
     {
         return func_020518d0()->unk_5c[REFINE_PARAM_HIT];
     }
 
-    virtual void vfunc_dc(s32 value)
+    /* DC */ virtual void vfunc_dc(s32 value)
     {
         func_020518d0()->unk_5c[REFINE_PARAM_HIT] = value;
         return;
     }
 
-    virtual BOOL vfunc_e0(void)
+    /* E0 */ virtual BOOL vfunc_e0(void)
     {
         u8 value;
         Item * item;
@@ -2040,7 +2037,7 @@ public:
         return IsSameParam(value, this->vfunc_d8());
     }
 
-    virtual s32 vfunc_e4(void)
+    /* E4 */ virtual s32 vfunc_e4(void)
     {
         s32 value;
         Item * item;
@@ -2074,7 +2071,7 @@ public:
         return value;
     }
 
-    virtual s32 vfunc_e8(void)
+    /* E8 */ virtual s32 vfunc_e8(void)
     {
         s32 value;
         Item * item;
@@ -2112,23 +2109,23 @@ public:
 class RefineCritical : public RefineParamMenuItem
 {
 public:
-    virtual char * vfunc_00(void)
+    /* 00 */ virtual char * vfunc_00(void)
     {
         return GetText("MP_CRIT");
     }
 
-    virtual u8 vfunc_d8(void)
+    /* D8 */ virtual u8 vfunc_d8(void)
     {
         return func_020518d0()->unk_5c[REFINE_PARAM_CRITICAL];
     }
 
-    virtual void vfunc_dc(s32 value)
+    /* DC */ virtual void vfunc_dc(s32 value)
     {
         func_020518d0()->unk_5c[REFINE_PARAM_CRITICAL] = value;
         return;
     }
 
-    virtual BOOL vfunc_e0(void)
+    /* E0 */ virtual BOOL vfunc_e0(void)
     {
         u8 value;
         Item * item;
@@ -2157,7 +2154,7 @@ public:
         return IsSameParam(value, this->vfunc_d8());
     }
 
-    virtual s32 vfunc_e4(void)
+    /* E4 */ virtual s32 vfunc_e4(void)
     {
         s32 value;
         Item * item;
@@ -2191,7 +2188,7 @@ public:
         return value;
     }
 
-    virtual s32 vfunc_e8(void)
+    /* E8 */ virtual s32 vfunc_e8(void)
     {
         s32 value;
         Item * item;
@@ -2229,23 +2226,23 @@ public:
 class RefineWeight : public RefineParamMenuItem
 {
 public:
-    virtual char * vfunc_00(void)
+    /* 00 */ virtual char * vfunc_00(void)
     {
         return GetText("MP_WEI");
     }
 
-    virtual u8 vfunc_d8(void)
+    /* D8 */ virtual u8 vfunc_d8(void)
     {
         return func_020518d0()->unk_5c[REFINE_PARAM_WEIGHT];
     }
 
-    virtual void vfunc_dc(s32 value)
+    /* DC */ virtual void vfunc_dc(s32 value)
     {
         func_020518d0()->unk_5c[REFINE_PARAM_WEIGHT] = value;
         return;
     }
 
-    virtual BOOL vfunc_e0(void)
+    /* E0 */ virtual BOOL vfunc_e0(void)
     {
         u8 value;
         Item * item;
@@ -2274,7 +2271,7 @@ public:
         return IsSameParam(value, this->vfunc_d8());
     }
 
-    virtual s32 vfunc_e4(void)
+    /* E4 */ virtual s32 vfunc_e4(void)
     {
         s32 value;
         Item * item;
@@ -2308,7 +2305,7 @@ public:
         return value;
     }
 
-    virtual s32 vfunc_e8(void)
+    /* E8 */ virtual s32 vfunc_e8(void)
     {
         s32 value;
         Item * item;
@@ -2342,7 +2339,7 @@ public:
         return value;
     }
 
-    virtual s32 vfunc_ec(void)
+    /* EC */ virtual s32 vfunc_ec(void)
     {
         return 0;
     }
@@ -2351,19 +2348,19 @@ public:
 class RefineYes : public MenuItem
 {
 public:
-    virtual char * vfunc_04(MenuItemState * unused)
+    /* 04 */ virtual char * vfunc_04(MenuItemState * unused)
     {
         return GetText("M_はい");
     }
 
-    virtual s32 vfunc_1c(void)
+    /* 1C */ virtual s32 vfunc_1c(void)
     {
         func_020518d0()->unk_3c = 1;
         UnlockMenu(func_0202ffd8(NULL));
         return MENU_ACTION_x40 | MENU_ACTION_x4;
     }
 
-    virtual u32 vfunc_c4(void)
+    /* C4 */ virtual u32 vfunc_c4(void)
     {
         return MENU_COLOR_GREEN;
     }
@@ -2372,18 +2369,18 @@ public:
 class RefineNo : public MenuItem
 {
 public:
-    virtual char * vfunc_04(MenuItemState * unused)
+    /* 04 */ virtual char * vfunc_04(MenuItemState * unused)
     {
         return GetText("M_いいえ");
     }
 
-    virtual s32 vfunc_24(Menu * unused, MenuItemState * unused2)
+    /* 24 */ virtual s32 vfunc_24(Menu * unused, MenuItemState * unused2)
     {
         func_020518d0()->unk_3c = 2;
         return MENU_ACTION_x80 | MENU_ACTION_x1;
     }
 
-    virtual u32 vfunc_c4(void)
+    /* C4 */ virtual u32 vfunc_c4(void)
     {
         return MENU_COLOR_GREEN;
     }
@@ -2392,12 +2389,12 @@ public:
 class ShopYes : public DialogItem
 {
 public:
-    virtual char * vfunc_04(MenuItemState * unused)
+    /* 04 */ virtual char * vfunc_04(MenuItemState * unused)
     {
         return GetText("M_はい");
     }
 
-    virtual s32 vfunc_1c(void)
+    /* 1C */ virtual s32 vfunc_1c(void)
     {
         func_020518d0()->unk_3c = 1;
         return MENU_ACTION_x40 | MENU_ACTION_x1;
@@ -2407,12 +2404,12 @@ public:
 class ShopNo : public DialogItem
 {
 public:
-    virtual char * vfunc_04(MenuItemState * unused)
+    /* 04 */ virtual char * vfunc_04(MenuItemState * unused)
     {
         return GetText("M_いいえ");
     }
 
-    virtual s32 vfunc_24(Menu * unused, MenuItemState * unused2)
+    /* 24 */ virtual s32 vfunc_24(Menu * unused, MenuItemState * unused2)
     {
         func_020518d0()->unk_3c = 2;
         return MENU_ACTION_x80 | MENU_ACTION_x1;
@@ -2422,12 +2419,12 @@ public:
 class ShopListItem : public menu::ScrollMenuItem
 {
 public:
-    virtual s32 vfunc_04(void)
+    /* 04 */ virtual s32 vfunc_04(void)
     {
         return 40;
     }
 
-    virtual s32 vfunc_08(void)
+    /* 08 */ virtual s32 vfunc_08(void)
     {
         return 25;
     }
@@ -2436,7 +2433,8 @@ public:
 class BuyItem : public ShopListItem
 {
 public:
-    virtual void vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
+    /* 14 */ virtual void
+    vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
     {
         s32 iconPal;
         struct VmMap_Common * vmMap;
@@ -2527,7 +2525,7 @@ public:
         return;
     }
 
-    virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
+    /* 1C */ virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
     {
         ItemData * data;
         s32 price;
@@ -2547,13 +2545,13 @@ public:
         return 0x40;
     }
 
-    virtual void vfunc_34(s32 index)
+    /* 34 */ virtual void vfunc_34(s32 index)
     {
         DrawShopItemHelp(data_02197564[index].unk_00);
         return;
     }
 
-    virtual void vfunc_3c(void)
+    /* 3C */ virtual void vfunc_3c(void)
     {
         s32 bg;
 
@@ -2565,7 +2563,7 @@ public:
         return;
     }
 
-    virtual s32 vfunc_48(s32 index)
+    /* 48 */ virtual s32 vfunc_48(s32 index)
     {
         UnkStruct_02197564 * entry;
         ItemData * data;
@@ -2599,7 +2597,8 @@ public:
 class SellItem : public ShopListItem
 {
 public:
-    virtual void vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
+    /* 14 */ virtual void
+    vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
     {
         ItemData * data;
         Item * item;
@@ -2731,7 +2730,7 @@ public:
         return;
     }
 
-    virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
+    /* 1C */ virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
     {
         Item * item;
         ItemData * data;
@@ -2763,7 +2762,7 @@ public:
         return 0x40;
     }
 
-    virtual void vfunc_34(s32 index)
+    /* 34 */ virtual void vfunc_34(s32 index)
     {
         Item * item;
         ItemData * data;
@@ -2789,7 +2788,7 @@ public:
         return;
     }
 
-    virtual void vfunc_3c(void)
+    /* 3C */ virtual void vfunc_3c(void)
     {
         s32 bg;
 
@@ -2801,7 +2800,7 @@ public:
         return;
     }
 
-    virtual s32 vfunc_48(s32 index)
+    /* 48 */ virtual s32 vfunc_48(s32 index)
     {
         Item * item;
         ItemData * data;
@@ -2836,7 +2835,8 @@ public:
 class RefineItem : public ShopListItem
 {
 public:
-    virtual void vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
+    /* 14 */ virtual void
+    vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
     {
         ItemData * data;
         Item * item;
@@ -2949,14 +2949,14 @@ public:
         return;
     }
 
-    virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
+    /* 1C */ virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
     {
         func_020518d0()->unk_3c = index + 6;
         func_02033fd8(menu);
         return 0x40;
     }
 
-    virtual void vfunc_34(s32 index)
+    /* 34 */ virtual void vfunc_34(s32 index)
     {
         Item * item;
         ItemData * data;
@@ -2982,7 +2982,7 @@ public:
         return;
     }
 
-    virtual void vfunc_3c(void)
+    /* 3C */ virtual void vfunc_3c(void)
     {
         s32 bg;
 
@@ -2994,7 +2994,7 @@ public:
         return;
     }
 
-    virtual s32 vfunc_48(s32 index)
+    /* 48 */ virtual s32 vfunc_48(s32 index)
     {
         Item * item;
         ItemData * data;
@@ -3029,22 +3029,23 @@ public:
 class ShopWhoMenuItem : public menu::ScrollMenuItem
 {
 public:
-    virtual s32 vfunc_04(void)
+    /* 04 */ virtual s32 vfunc_04(void)
     {
         return 12;
     }
 
-    virtual s32 vfunc_08(void)
+    /* 08 */ virtual s32 vfunc_08(void)
     {
         return 9;
     }
 
-    virtual s32 vfunc_0c(void)
+    /* 0C */ virtual s32 vfunc_0c(void)
     {
         return 3;
     }
 
-    virtual void vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
+    /* 14 */ virtual void
+    vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
     {
         Unit * unit;
         char * name;
@@ -3067,7 +3068,7 @@ public:
         return;
     }
 
-    virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
+    /* 1C */ virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
     {
         s32 x;
         s32 y;
@@ -3089,7 +3090,7 @@ public:
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
 
-    virtual void vfunc_34(s32 index)
+    /* 34 */ virtual void vfunc_34(s32 index)
     {
         s32 bg;
         char * name;
@@ -3228,7 +3229,7 @@ public:
         return;
     }
 
-    virtual void vfunc_3c(void)
+    /* 3C */ virtual void vfunc_3c(void)
     {
         s32 bg;
 
@@ -3241,7 +3242,7 @@ public:
         return;
     }
 
-    virtual s32 vfunc_48(s32 unused)
+    /* 48 */ virtual s32 vfunc_48(s32 unused)
     {
         return 0;
     }
@@ -3264,7 +3265,7 @@ public:
         }
     }
 
-    virtual void vfunc_10(void)
+    /* 10 */ virtual void vfunc_10(void)
     {
         struct VmMap_Common * vmMap;
         u16 * tilemap;
@@ -3328,7 +3329,7 @@ public:
         return;
     }
 
-    virtual void vfunc_4c(s32 frame)
+    /* 4C */ virtual void vfunc_4c(s32 frame)
     {
         s32 brightness;
 
@@ -3346,7 +3347,7 @@ public:
         return;
     }
 
-    virtual void vfunc_54(void)
+    /* 54 */ virtual void vfunc_54(void)
     {
         u8 width;
         u16 * src;
@@ -3374,7 +3375,7 @@ public:
         return;
     }
 
-    virtual void vfunc_58(void)
+    /* 58 */ virtual void vfunc_58(void)
     {
         s32 scale;
 
@@ -3386,13 +3387,13 @@ public:
         return;
     }
 
-    virtual s32 vfunc_7c(s32 action)
+    /* 7C */ virtual s32 vfunc_7c(s32 action)
     {
         func_020518d0()->unk_3c = 0;
         return action;
     }
 
-    virtual BOOL vfunc_ac(void)
+    /* AC */ virtual BOOL vfunc_ac(void)
     {
         if (func_020514a4())
         {
@@ -3412,7 +3413,7 @@ public:
         return FALSE;
     }
 
-    virtual void vfunc_dc(void)
+    /* DC */ virtual void vfunc_dc(void)
     {
         struct VmMap_Common * vmMap;
         s32 bg;
@@ -3452,13 +3453,13 @@ public:
         return;
     }
 
-    virtual void vfunc_e4(void)
+    /* E4 */ virtual void vfunc_e4(void)
     {
         func_02010f98(gpActiveScreenSt->tilemap[this->unk_44] + 3 + 6 * 0x20, 26, 2);
         return;
     }
 
-    virtual void vfunc_e8(void)
+    /* E8 */ virtual void vfunc_e8(void)
     {
         func_02033efc(this);
 
@@ -3470,7 +3471,7 @@ public:
         return;
     }
 
-    virtual ~ShopListMenu()
+    /* EC */ virtual ~ShopListMenu()
     {
         if (func_020514a4())
         {
@@ -3498,7 +3499,7 @@ public:
         this->unk_84 = -1;
     }
 
-    virtual void vfunc_48(void)
+    /* 48 */ virtual void vfunc_48(void)
     {
         s32 index;
         s32 x;
@@ -3541,7 +3542,7 @@ public:
         return;
     }
 
-    virtual void vfunc_d8(void)
+    /* D8 */ virtual void vfunc_d8(void)
     {
         s32 i;
         u16 index;
@@ -3597,7 +3598,7 @@ public:
         }
     }
 
-    virtual void vfunc_10(void)
+    /* 10 */ virtual void vfunc_10(void)
     {
         u16 * tilemap;
 
@@ -3628,7 +3629,7 @@ public:
         return;
     }
 
-    virtual void vfunc_48(void)
+    /* 48 */ virtual void vfunc_48(void)
     {
         u8 face;
         Unit * unit;
@@ -3668,7 +3669,7 @@ public:
         return;
     }
 
-    virtual void vfunc_54(void)
+    /* 54 */ virtual void vfunc_54(void)
     {
         s32 scale;
         u16 * src;
@@ -3689,7 +3690,7 @@ public:
         gpActiveScreenSt->unk_3e |= 1 << this->unk_48;
     }
 
-    virtual void vfunc_58(void)
+    /* 58 */ virtual void vfunc_58(void)
     {
         s32 scale;
 
@@ -3703,7 +3704,7 @@ public:
         return;
     }
 
-    virtual s32 vfunc_7c(s32 action)
+    /* 7C */ virtual s32 vfunc_7c(s32 action)
     {
         func_020518d0()->unk_50 = 0;
         func_020518d0()->unk_54 = 0;
@@ -3711,7 +3712,7 @@ public:
         return action;
     }
 
-    virtual BOOL vfunc_ac(void)
+    /* AC */ virtual BOOL vfunc_ac(void)
     {
         if (func_020514a4())
         {
@@ -3731,7 +3732,7 @@ public:
         return FALSE;
     }
 
-    virtual ~ShopWhoMenu()
+    /* EC */ virtual ~ShopWhoMenu()
     {
         if (func_020514a4())
         {
@@ -3743,7 +3744,7 @@ public:
         }
     }
 
-    virtual Unit * vfunc_f4(s32 index)
+    /* F4 */ virtual Unit * vfunc_f4(s32 index)
     {
         return data_02197544[index];
     }
