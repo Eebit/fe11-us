@@ -391,7 +391,7 @@ EC void SetupBackgrounds(const struct BgConfig *, BOOL);
 EC void func_02010c84(const struct BgConfig *);
 // EC ??? func_02010d04
 // EC ??? func_02010d18
-EC void func_02010d98(u16 *, s32, u32, u32);
+EC void func_02010d98(u16 *, s32, u16, u16);
 // EC ??? func_02010dcc
 // EC ??? func_02010dfc
 // EC ??? func_02010e74
@@ -726,9 +726,9 @@ EC void func_02015fb4(void);
 EC u32 func_0201619c(char *);
 EC u32 func_020161b4(void);
 EC void func_02016200(u32);
-EC BOOL func_02016250(s16);
-EC BOOL func_020162ec(s16, s32);
-EC BOOL func_02016304(s16);
+EC BOOL func_02016250(s32);
+EC BOOL func_020162ec(s32, u16);
+EC BOOL func_02016304(u16);
 // EC ??? func_0201631c
 EC BOOL func_020163c0(void);
 // EC ??? SoundWaitTo_Loop
