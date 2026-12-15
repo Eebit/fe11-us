@@ -1105,7 +1105,7 @@ public:
         func_0201177c("refine.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[this->unk_30]) + this->unk_1c * 0x20);
         func_0201177c("refine.sc", tilemap + 0x400);
         func_02011a70("refine.cl", this->unk_20 * 0x20, 0, 0);
-        func_02010d98(tilemap + 0x400, 0x800, (u16)this->unk_1c, (u16)this->unk_20);
+        func_02010d98(tilemap + 0x400, 0x800, this->unk_1c, this->unk_20);
 
         this->unk_40 = 0;
         this->unk_34 = 1;
@@ -3093,7 +3093,7 @@ public:
 
         func_020a8f40("/shop");
         func_0201177c("unitselect.sc", tilemap + 0x400);
-        func_02010d98(tilemap + 0x400, 0x600, (u16)this->unk_2c, (u16)this->unk_30);
+        func_02010d98(tilemap + 0x400, 0x600, this->unk_2c, this->unk_30);
 
         RefreshConvoyList();
         return;
