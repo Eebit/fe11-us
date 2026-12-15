@@ -356,8 +356,6 @@ EC void UnitMove_021ca974(onbat::UnitMove * proc)
     return;
 }
 
-EC s32 Interpolate(s32, s32, s32, s32, s32);
-
 EC void UnitMove_021ca98c(onbat::UnitMove * proc)
 {
     s16 x;

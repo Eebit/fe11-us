@@ -122,7 +122,7 @@ public:
         func_ov000_021bc9e4(gMapStateManager->unk_14->unk_04);
         func_ov000_021b0e34(
             gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_STAFF,
-            gMapStateManager->unk_04->pUnit->unk_68, gActionSt->unk_37);
+            gMapStateManager->unk_04->pUnit->id, gActionSt->unk_37);
         PlayerPhase_GotoLabel(40, 0, 0);
         return MENU_ACTION_x40 | MENU_ACTION_x20;
     }

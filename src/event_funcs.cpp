@@ -2,6 +2,7 @@
 
 #include "action.hpp"
 #include "event.hpp"
+#include "game_init.hpp"
 #include "hardware.hpp"
 #include "map.hpp"
 #include "map_item_menu.hpp"
@@ -37,12 +38,6 @@ struct MovingMapSprite
     /* 28 */ u32 timer;
 
     void func_0203f8a0(s32 arg1);
-};
-
-struct CpuSeqData
-{
-    /* 00 */ STRUCT_PAD(0x00, 0x04);
-    /* 04 */ u8 unk_04;
 };
 
 EC s16 func_020424f4(EventEngine * self, s32 index)
@@ -781,10 +776,9 @@ EC BOOL IsScroll(void)
     return gMapStateManager->camera->IsMoving();
 }
 
-EC void IsAccel(void)
+EC BOOL IsAccel(EventEngine * unused)
 {
-    func_020252fc();
-    return;
+    return IsAccelerated();
 }
 
 EC u16 MapGetW(void)
@@ -803,7 +797,7 @@ EC u8 UnitGetByPID(EventEngine * unused, char * pid)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return 0;
@@ -815,7 +809,7 @@ EC u8 UnitSafetyGetByPID(EventEngine * unused, char * pid)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return 0;
@@ -833,7 +827,7 @@ EC s32 UnitGetByPos(EventEngine * unused, s32 x, s32 y)
         return 0;
     }
 
-    return unit->unk_68;
+    return unit->id;
 }
 
 EC s32 UnitSafetyGetByPos(EventEngine * unused, s32 x, s32 y)
@@ -848,7 +842,7 @@ EC s32 UnitSafetyGetByPos(EventEngine * unused, s32 x, s32 y)
         return 0;
     }
 
-    return unit->unk_68;
+    return unit->id;
 }
 
 EC s32 UnitGetHero(void)
@@ -865,7 +859,7 @@ EC s32 UnitGetHero(void)
         return 0;
     }
 
-    return unit->unk_68;
+    return unit->id;
 }
 
 EC s32 UnitGetNext(EventEngine * unused, s32 id)
@@ -883,7 +877,7 @@ EC s32 UnitGetNext(EventEngine * unused, s32 id)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return 0;
@@ -1487,11 +1481,11 @@ EC BOOL UnitSetDontMove(EventEngine * unused, s32 id, s32 flag)
 
     if (flag)
     {
-        unit->state1 |= CA_UNK_27;
+        unit->attributes |= CA_UNK_27;
     }
     else
     {
-        unit->state1 &= ~CA_UNK_27;
+        unit->attributes &= ~CA_UNK_27;
     }
 
     return TRUE;
@@ -1525,11 +1519,11 @@ EC BOOL UnitSetFaceChange(EventEngine * unused, s32 id, s32 flag)
 
     if (flag)
     {
-        unit->state1 |= CA_UNK_26;
+        unit->attributes |= CA_UNK_26;
     }
     else
     {
-        unit->state1 &= ~CA_UNK_26;
+        unit->attributes &= ~CA_UNK_26;
     }
 
     return TRUE;
@@ -2029,7 +2023,7 @@ EC BOOL ForceUnitGetByPID(EventEngine * unused, s32 force, char * pid)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return FALSE;
@@ -2041,7 +2035,7 @@ EC BOOL ForceUnitSafetyGetByPID(EventEngine * unused, s32 force, char * pid)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return FALSE;
@@ -2053,7 +2047,7 @@ EC u8 ForceUnitGetFirst(EventEngine * unused, s32 force)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return 0;
@@ -2848,9 +2842,9 @@ EC BOOL _Dialog_02046168(EventEngine * self, char * arg)
     return FALSE;
 }
 
-EC BOOL IncRound(EventEngine * self)
+EC BOOL IncRound(EventEngine * unused)
 {
-    func_0202518c(self);
+    IncRoundCount();
     return FALSE;
 }
 

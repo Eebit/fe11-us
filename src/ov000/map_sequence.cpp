@@ -1569,7 +1569,7 @@ EC struct Unit * func_ov000_021a995c(struct Unit * unit, s32 forceId)
         }
         else
         {
-            if (cur->unk_68 == gMapStateManager->unk_028[cur->xPos | cur->yPos << 5])
+            if (cur->id == gMapStateManager->unk_028[cur->xPos | cur->yPos << 5])
             {
                 return cur;
             }
@@ -1756,7 +1756,7 @@ EC void func_ov000_021a9d98(Unit * unit)
     gActionSt->unk_2c = unit->xPos;
     gActionSt->unk_2d = unit->yPos;
     gActionSt->unk_2e = func_ov000_021a4854(unit);
-    gActionSt->unitId = unit->unk_68;
+    gActionSt->unitId = unit->id;
 
     if (IsWirelessBattle())
     {

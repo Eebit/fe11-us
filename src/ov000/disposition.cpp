@@ -148,8 +148,6 @@ EC struct TMP * func_ov000_021bb210(void *, struct Unit *);
 
 EC s32 GetPersonDBIndex(struct PersonData *);
 
-EC void func_02039ff8(struct Unit *, Spawn *);
-
 EC void func_01ff8204(void *, s8, s8, s32, s32, u16);
 
 extern struct UnkStruct_02196f0c * data_02196f0c;
@@ -212,7 +210,7 @@ EC void func_02001ca0(void *, s8, s8, s8, s8);
 EC void func_ov000_021bb734(void *, struct Unit *, BOOL);
 EC void func_ov000_021bc2b8(void *, void *, s32);
 
-EC BOOL func_020252fc(void);
+EC BOOL IsAccelerated(void);
 
 EC BOOL func_ov000_021baafc(void *, struct Unit *, BOOL);
 
@@ -276,7 +274,7 @@ void Spawn::func_ov000_021d9ca8(struct Unit * unit, s8 x, s8 y)
 {
     if (unit->force->id == 4)
     {
-        func_02039ff8(unit, this);
+        unit->InitFromSpawn(this);
     }
 
     if ((GetPersonDBIndex(unit->pPersonData) == this->pid) && ((this->flags & 8) != 0))
@@ -291,20 +289,20 @@ void Spawn::func_ov000_021d9ca8(struct Unit * unit, s8 x, s8 y)
 
     if ((this->flags & 0x20) != 0)
     {
-        unit->state1 |= CA_BOSS;
+        unit->attributes |= CA_BOSS;
     }
     else
     {
-        unit->state1 &= ~CA_BOSS;
+        unit->attributes &= ~CA_BOSS;
     }
 
     if ((this->flags & 0x40) != 0)
     {
-        unit->state1 |= CA_UNK_27;
+        unit->attributes |= CA_UNK_27;
     }
     else
     {
-        unit->state1 &= ~CA_UNK_27;
+        unit->attributes &= ~CA_UNK_27;
     }
 
     unit->MoveToForce(this->faction, TRUE);
@@ -586,7 +584,7 @@ EC void DisposGroupProcessor::func_ov000_021da0fc(s32 index)
     }
 
     unit->MoveToForce(spawn->faction + 2, TRUE);
-    func_02039ff8(unit, spawn);
+    unit->InitFromSpawn(spawn);
 
     return;
 }
@@ -677,7 +675,7 @@ void DisposGroupProcessor::func_ov000_021da230(s32 index, s32 param_3)
     }
 
     spawn->func_ov000_021d9c94(unit);
-    state->unitId = unit->unk_68;
+    state->unitId = unit->id;
     this->unk_1e++;
 
     return;
@@ -842,7 +840,7 @@ void DisposGroupProcessor::func_ov000_021da3c0(s32 index, s32 param_3)
     }
 
     func_ov000_021d9ca8(spawn, unit, uStack_38, iStack_3c);
-    state->unitId = unit->unk_68;
+    state->unitId = unit->id;
     this->unk_1e++;
 
     return;
@@ -1120,7 +1118,7 @@ void DisposGroupProcessor::func_ov000_021dad04(void)
             {
                 alpha = alpha + 2;
 
-                if (func_020252fc() != 0)
+                if (IsAccelerated())
                 {
                     alpha = alpha + 2;
                 }
