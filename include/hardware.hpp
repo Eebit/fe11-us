@@ -242,7 +242,7 @@ public:
     /* 00 */ struct DispIo * volatile dispIo;
     void * unk_04;
     STRUCT_PAD(0x08, 0x0C);
-    /* 0C */ void * bgTiles[4];
+    /* 0C */ u8 * bgTiles[4];
     /* 1C */ s32 objVram;
     /* 20 */ u16 * tilemap[4];
     void * unk_30;

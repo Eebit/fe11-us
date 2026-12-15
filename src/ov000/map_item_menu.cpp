@@ -1350,7 +1350,7 @@ s32 map::MII_UnitItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tile,
     if (icon != 0)
     {
         VmMap_Common * vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_IconItem"));
-        func_0203565c(static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + tile * 0x20, icon, 1);
+        func_0203565c(gpActiveScreenSt->bgTiles[bg] + tile * 0x20, icon, 1);
         func_020113d0(gpActiveScreenSt->tilemap[bg] + x + y * 0x20, tile, vm->unk_06);
     }
 
@@ -1434,7 +1434,7 @@ EC void func_ov000_021c21e0(ItemData * item)
 
     attr = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_IconAttr"));
 
-    func_02035694(static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + tile * 0x20, item->type, 1);
+    func_02035694(gpActiveScreenSt->bgTiles[bg] + tile * 0x20, item->type, 1);
     func_020113d0(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[bg], 17, 14), tile, attr->unk_06);
 
     tile += 4;
