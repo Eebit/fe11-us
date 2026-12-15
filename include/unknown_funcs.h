@@ -432,7 +432,7 @@ EC void func_020120f4(void);
 // EC ??? func_02012108
 // EC ??? func_02012114
 EC void func_02012124(void);
-// EC ??? func_02012138
+EC BOOL func_02012138(char *);
 // EC ??? func_02012144
 // EC ??? func_02012154
 EC void * func_02012164(char *);
@@ -1786,16 +1786,16 @@ EC s32 func_02039088(struct Unit * unit, int b, int c, int d, int e, u8 f, int g
 // EC ??? func_0203944c
 // EC ??? func_0203983c
 // EC ??? func_02039854
-// EC ??? func_02039d4c
+EC void func_02039d4c(char *, char *);
 EC char * GetText(char *);
-// EC ??? func_02039e4c
+EC char * func_02039e4c(char *);
 EC BOOL func_02039e7c(char *);
 EC void func_02039eac(char *);
 EC void func_02039f00(char *, s32);
-// EC ??? func_02039f24
-EC void func_02039f40(char *, s32);
-// EC ??? func_02039f88
-// EC ??? func_02039fb8
+EC u8 func_02039f24(char *);
+EC void func_02039f40(s32, s32);
+EC void func_02039f88(s32, char *);
+EC char * func_02039fb8(s32);
 // EC ??? _ZN4Unit4InitEl
 // EC ??? _ZN4Unit13InitFromSpawnEP5Spawn
 // EC ??? _ZN4Unit17InitFromPersonJobEP10PersonDataP7JobDatal
@@ -4507,7 +4507,7 @@ EC void func_020a27ac(s32);
 // EC ??? func_020a2bc8
 // EC ??? func_020a2bf8
 // EC ??? func_020a2c20
-// EC ??? func_020a2c38
+EC s32 func_020a2c38(char *, s32, const char *, ...);
 // EC ??? func_020a2c60
 // EC ??? func_020a2c6c
 // EC ??? func_020a2c84
@@ -5146,7 +5146,7 @@ EC void func_020b6c98(char *, char *); // strcpy?
 EC char * func_020b6d18(char *, char *, s32);
 // EC ??? func_020b6d78
 EC s32 func_020b6de0(char *); // strlen?
-// EC ??? func_020b6e08
+EC void func_020b6e08(char *, char *);
 EC s32 func_020b6e2c(char *, char *);
 // EC ??? func_020b6e58
 // EC ??? func_020b6e98
