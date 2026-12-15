@@ -8,6 +8,7 @@
 #include "item.hpp"
 #include "map.hpp"
 #include "map_item_menu.hpp"
+#include "map_sprite.hpp"
 #include "proc_ex.hpp"
 #include "sound_manager.hpp"
 #include "unit.hpp"
@@ -26,32 +27,6 @@ EC struct PersonData * GetPersonByPidStr(char *);
 EC struct ItemData * GetItemByIidStr(char *);
 EC s32 GetJobDBIndex(struct JobData *);
 EC void StartSoundWaitTo_02017518(void *, void *, s32, s32, s32);
-
-struct MovingMapSprite
-{
-    /* 00 */ void * frames[6];
-    /* 18 */ u32 imgAddr;
-    /* 1C */ u32 palAddr;
-    /* 20 */ u16 jid;
-    /* 22 */ u8 unk_22;
-    /* 23 */ u8 unk_23;
-    /* 24 */ s8 animId;
-    /* 25 */ s8 frame;
-    /* 26 */ s8 prevAnimId;
-    /* 27 */ s8 prevFrame;
-    /* 28 */ u32 timer;
-
-    MovingMapSprite(s32, s32, s32, s32);
-    ~MovingMapSprite();
-
-    s32 DrawSpriteExt(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-    void DrawSprite(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-    void StartFlash(s32 arg1, s32 arg2);
-    s32 func_0203f6a0(void);
-    void UpdateJid(s32 arg1);
-    void func_0203f8a0(s32 arg1);
-    void Free(void);
-};
 
 class MapBattle_38;
 class MapBattle_3C;
@@ -89,8 +64,8 @@ public:
     /* 38 */ MapBattle_38 * unk_38;
     /* 3C */ MapBattle_3C * unk_3c;
     /* 40 */ BattleRound * pRound;
-    /* 44 */ MoveUnit * unk_44[2];
-    /* 4C */ MoveUnit * unk_4c[2];
+    /* 44 */ MoveUnit * combatantMoveUnits[2];
+    /* 4C */ MoveUnit * triAttackMoveUnits[2];
     /* 54 */ ProcPtr unk_54[2];
     /* 5C */ u32 timer; // frame counter within current round
     STRUCT_PAD(0x60, 0x64);
@@ -171,14 +146,14 @@ public:
         this->y = yOffset;
         this->unk_44 = 0;
 
-        moveUnit->flags |= 4;
+        moveUnit->flags |= MOVE_UNIT_FLAG_UNK_2;
     }
 
     virtual ~UnitMove()
     {
         this->pMu->xPos = 0;
         this->pMu->yPos = 0;
-        this->pMu->flags &= ~4;
+        this->pMu->flags &= ~MOVE_UNIT_FLAG_UNK_2;
     }
 };
 
@@ -224,9 +199,6 @@ public:
 EC s32 func_0203f650(s32 jid, s32 animId);
 
 EC void func_ov000_021d2c20(ProcPtr, BOOL);
-EC void func_ov000_021bab40(void *, Unit *);
-EC void func_ov000_021baafc(void *, Unit *, BOOL);
-EC void func_ov000_021bb944(MoveUnit *);
 
 namespace onbat
 {
@@ -236,7 +208,7 @@ public:
     /* 38 */ MoveUnit * pMu;
     /* 3C */ Unit * pUnit;
     /* 40 */ struct JobData * pJobData;
-    /* 44 */ s32 savedFacing;
+    /* 44 */ s32 savedAnim;
     /* 48 */ s32 timer; // frame counter
     /* 4C */ s32 unk_4c; // animation length
     /* 50 */ u8 unk_50;
@@ -249,11 +221,11 @@ public:
         this->pMu = moveUnit;
         this->pJobData = job;
         this->pUnit = moveUnit->pUnit;
-        this->savedFacing = moveUnit->facing;
+        this->savedAnim = moveUnit->anim;
 
-        moveUnit->SetFacingDirection(7);
+        moveUnit->SetAnim(MAP_SPRITE_ANIM_CHANGE);
         moveUnit->pMovingMapSprite->timer = 0;
-        this->unk_4c = func_0203f650(moveUnit->pMovingMapSprite->jid, moveUnit->facing);
+        this->unk_4c = func_0203f650(moveUnit->pMovingMapSprite->jid, moveUnit->anim);
         this->timer = 0;
         this->unk_50 = 0;
         this->unk_51 = 0;
@@ -266,9 +238,9 @@ public:
         this->pMu = moveUnit;
         this->pJobData = job;
         this->pUnit = moveUnit->pUnit;
-        this->savedFacing = moveUnit->facing;
+        this->savedAnim = moveUnit->anim;
 
-        moveUnit->SetFacingDirection(0);
+        moveUnit->SetAnim(MAP_SPRITE_ANIM_IDLE);
 
         this->timer = 0;
         this->unk_50 = 0;
@@ -281,19 +253,19 @@ public:
     {
         if (!this->unk_51)
         {
-            this->pMu->flags &= ~2;
+            this->pMu->flags &= ~MOVE_UNIT_FLAG_STASIS;
             this->pMu->pMovingMapSprite->UpdateJid(GetJobDBIndex(this->pJobData));
-            this->pMu->SetFacingDirection(this->savedFacing);
+            this->pMu->SetAnim(this->savedAnim);
         }
 
         this->unk_51 = 1;
 
         if (this->unk_52)
         {
-            func_ov000_021bab40(gMapStateManager->unk_14->unk_00, this->pUnit);
+            gMapStateManager->unk_14->pMapSpriteMgr->UnloadUnitSprite(this->pUnit);
             this->pUnit->pJobData = this->pJobData;
             this->pUnit->state2 &= ~US_UNK_30;
-            func_ov000_021baafc(gMapStateManager->unk_14->unk_00, this->pUnit, FALSE);
+            gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(this->pUnit, FALSE);
         }
 
         Proc_EndEachMarked(PROC_MARK_8);
@@ -301,7 +273,7 @@ public:
         if (this->unk_53)
         {
             this->pMu->pUnit->state2 &= ~US_HOVERED;
-            func_ov000_021bb944(this->pMu);
+            this->pMu->End();
         }
     }
 };
@@ -473,7 +445,7 @@ EC void UnitTransform_Loop(onbat::UnitTransform * self)
 
     if (self->timer == self->unk_4c - 1 && !self->unk_51)
     {
-        self->pMu->flags |= 2;
+        self->pMu->flags |= MOVE_UNIT_FLAG_STASIS;
         self->pMu->pMovingMapSprite->timer = 0;
         self->pMu->pMovingMapSprite->timer = self->unk_4c - 1;
     }
@@ -482,18 +454,18 @@ EC void UnitTransform_Loop(onbat::UnitTransform * self)
     {
         if (!self->unk_51)
         {
-            self->pMu->flags &= ~2;
+            self->pMu->flags &= ~MOVE_UNIT_FLAG_STASIS;
             self->pMu->pMovingMapSprite->UpdateJid(GetJobDBIndex(self->pJobData));
-            self->pMu->SetFacingDirection(self->savedFacing);
+            self->pMu->SetAnim(self->savedAnim);
 
             self->unk_51 = 1;
 
             if (self->unk_52)
             {
-                func_ov000_021bab40(gMapStateManager->unk_14->unk_00, self->pUnit);
+                gMapStateManager->unk_14->pMapSpriteMgr->UnloadUnitSprite(self->pUnit);
                 self->pUnit->pJobData = self->pJobData;
                 self->pUnit->state2 &= ~US_UNK_30;
-                func_ov000_021baafc(gMapStateManager->unk_14->unk_00, self->pUnit, FALSE);
+                gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(self->pUnit, FALSE);
             }
         }
     }
@@ -560,8 +532,6 @@ EC BOOL func_ov000_021ca91c(MapBattle_38 *);
 EC s32 func_02012410(void);
 EC BOOL func_020146c4(s32);
 
-EC MoveUnit * func_ov000_021bb4c8(void *);
-EC void func_ov000_021bb734(MoveUnit *, Unit *, BOOL);
 EC BOOL func_ov000_021ca8ac(MapBattle_38 *);
 EC void func_ov000_021a820c(void);
 
@@ -580,13 +550,13 @@ void onbat::MapBattle::_021cae10(void)
 
     this->unk_6a = 1;
 
-    this->unk_44[0] = gMapStateManager->unk_04->pMu;
+    this->combatantMoveUnits[0] = gMapStateManager->unk_04->pMu;
     this->unk_3c->unk_00[1]->state2 |= US_HOVERED;
 
-    this->unk_44[1] = func_ov000_021bb4c8(gMapStateManager->unk_14->unk_00);
-    func_ov000_021bb734(this->unk_44[1], this->unk_3c->unk_00[1], FALSE);
+    this->combatantMoveUnits[1] = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
+    this->combatantMoveUnits[1]->Init(this->unk_3c->unk_00[1], FALSE);
 
-    this->unk_44[1]->pMovingMapSprite->timer = this->unk_44[0]->pMovingMapSprite->timer;
+    this->combatantMoveUnits[1]->pMovingMapSprite->timer = this->combatantMoveUnits[0]->pMovingMapSprite->timer;
 
     if (this->unk_3c->unk_38[0] & 0x100)
     {
@@ -632,10 +602,10 @@ void onbat::MapBattle::_021cae10(void)
 
                 unit->state2 |= US_HOVERED;
 
-                this->unk_4c[i] = func_ov000_021bb4c8(gMapStateManager->unk_14->unk_00);
-                func_ov000_021bb734(this->unk_4c[i], unit, FALSE);
+                this->triAttackMoveUnits[i] = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
+                this->triAttackMoveUnits[i]->Init(unit, FALSE);
 
-                this->unk_4c[i]->pMovingMapSprite->timer++;
+                this->triAttackMoveUnits[i]->pMovingMapSprite->timer++;
 
                 i++;
 
@@ -655,26 +625,26 @@ L_021cb13c:
     {
         if (attacker->xPos > defender->xPos)
         {
-            this->unk_44[0]->SetFacingDirection(2);
-            this->unk_44[1]->SetFacingDirection(3);
+            this->combatantMoveUnits[0]->SetAnim(MAP_SPRITE_ANIM_LEFT);
+            this->combatantMoveUnits[1]->SetAnim(MAP_SPRITE_ANIM_RIGHT);
         }
         else
         {
-            this->unk_44[0]->SetFacingDirection(3);
-            this->unk_44[1]->SetFacingDirection(2);
+            this->combatantMoveUnits[0]->SetAnim(MAP_SPRITE_ANIM_RIGHT);
+            this->combatantMoveUnits[1]->SetAnim(MAP_SPRITE_ANIM_LEFT);
         }
     }
     else
     {
         if (attacker->yPos > defender->yPos)
         {
-            this->unk_44[0]->SetFacingDirection(5);
-            this->unk_44[1]->SetFacingDirection(4);
+            this->combatantMoveUnits[0]->SetAnim(MAP_SPRITE_ANIM_UP);
+            this->combatantMoveUnits[1]->SetAnim(MAP_SPRITE_ANIM_DOWN);
         }
         else
         {
-            this->unk_44[0]->SetFacingDirection(4);
-            this->unk_44[1]->SetFacingDirection(5);
+            this->combatantMoveUnits[0]->SetAnim(MAP_SPRITE_ANIM_DOWN);
+            this->combatantMoveUnits[1]->SetAnim(MAP_SPRITE_ANIM_UP);
         }
     }
 
@@ -684,27 +654,27 @@ L_021cb13c:
         {
             defender = this->unk_3c->unk_00[1];
 
-            if (ABS(this->unk_4c[i]->pUnit->xPos - defender->xPos) >=
-                ABS(this->unk_4c[i]->pUnit->yPos - defender->yPos))
+            if (ABS(this->triAttackMoveUnits[i]->pUnit->xPos - defender->xPos) >=
+                ABS(this->triAttackMoveUnits[i]->pUnit->yPos - defender->yPos))
             {
-                if (this->unk_4c[i]->pUnit->xPos > defender->xPos)
+                if (this->triAttackMoveUnits[i]->pUnit->xPos > defender->xPos)
                 {
-                    this->unk_4c[i]->SetFacingDirection(2);
+                    this->triAttackMoveUnits[i]->SetAnim(MAP_SPRITE_ANIM_LEFT);
                 }
                 else
                 {
-                    this->unk_4c[i]->SetFacingDirection(3);
+                    this->triAttackMoveUnits[i]->SetAnim(MAP_SPRITE_ANIM_RIGHT);
                 }
             }
             else
             {
-                if (this->unk_4c[i]->pUnit->yPos > defender->yPos)
+                if (this->triAttackMoveUnits[i]->pUnit->yPos > defender->yPos)
                 {
-                    this->unk_4c[i]->SetFacingDirection(5);
+                    this->triAttackMoveUnits[i]->SetAnim(MAP_SPRITE_ANIM_UP);
                 }
                 else
                 {
-                    this->unk_4c[i]->SetFacingDirection(4);
+                    this->triAttackMoveUnits[i]->SetAnim(MAP_SPRITE_ANIM_DOWN);
                 }
             }
         }
@@ -898,8 +868,8 @@ void onbat::MapBattle::HandleTransformAttacker(void)
 
         if (job != this->unk_3c->unk_00[0]->pJobData)
         {
-            proc =
-                new (Proc_StartBlocking(ProcScr_onbat_UnitTransform, this)) onbat::UnitTransform(this->unk_44[0], job);
+            proc = new (Proc_StartBlocking(ProcScr_onbat_UnitTransform, this))
+                onbat::UnitTransform(this->combatantMoveUnits[0], job);
 
             if (func_ov000_021a8248())
             {
@@ -920,9 +890,9 @@ void onbat::MapBattle::HandleTransformAttacker(void)
         return;
     }
 
-    this->unk_68 = this->unk_44[1]->facing;
+    this->unk_68 = this->combatantMoveUnits[1]->anim;
 
-    this->unk_44[1]->SetFacingDirection(0);
+    this->combatantMoveUnits[1]->SetAnim(MAP_SPRITE_ANIM_IDLE);
 
     return;
 }
@@ -944,9 +914,10 @@ void onbat::MapBattle::HandleTransformDefender(void)
         return;
     }
 
-    this->unk_44[1]->SetFacingDirection(this->unk_68);
+    this->combatantMoveUnits[1]->SetAnim(this->unk_68);
 
-    proc = new (Proc_StartBlocking(ProcScr_onbat_UnitTransform, this)) onbat::UnitTransform(this->unk_44[1], job);
+    proc = new (Proc_StartBlocking(ProcScr_onbat_UnitTransform, this))
+        onbat::UnitTransform(this->combatantMoveUnits[1], job);
 
     if (func_ov000_021a8248())
     {
@@ -973,7 +944,7 @@ void onbat::MapBattle::_021cb9b8(void)
         }
 
         job = weapon->GetEffectiveJob(this->unk_3c->unk_00[i]);
-        moveUnit = this->unk_44[i];
+        moveUnit = this->combatantMoveUnits[i];
         moveUnit->pMovingMapSprite->UpdateJid(GetJobDBIndex(job));
     }
 
@@ -986,7 +957,7 @@ void onbat::MapBattle::_021cba08(void)
 
     for (i = 0; i < 2; i++)
     {
-        MoveUnit * moveUnit = this->unk_44[i];
+        MoveUnit * moveUnit = this->combatantMoveUnits[i];
         moveUnit->pMovingMapSprite->UpdateJid(GetJobDBIndex(this->unk_3c->unk_00[i]->pJobData));
     }
 
@@ -1246,20 +1217,20 @@ void onbat::MapBattle::Unwind(void)
         xOffset = xDelta * step;
 
         moveProc = new (Proc_Start(ProcScr_onbat_UnitMove, this))
-            onbat::UnitMove(this->unk_44[this->unk_66], xOffset, yOffset);
+            onbat::UnitMove(this->combatantMoveUnits[this->unk_66], xOffset, yOffset);
 
         if (this->pRound->flags & ROUND_FLAG_x80)
         {
             for (i = 0; i < 2; i++)
             {
-                xDelta = func_ov000_021cbd58(this->unk_4c[i]->pUnit, this->unk_3c->unk_00[this->unk_67]);
-                yDelta = func_ov000_021cbd78(this->unk_4c[i]->pUnit, this->unk_3c->unk_00[this->unk_67]);
+                xDelta = func_ov000_021cbd58(this->triAttackMoveUnits[i]->pUnit, this->unk_3c->unk_00[this->unk_67]);
+                yDelta = func_ov000_021cbd78(this->triAttackMoveUnits[i]->pUnit, this->unk_3c->unk_00[this->unk_67]);
 
                 yOffset = yDelta * step;
                 xOffset = xDelta * step;
 
-                moveProc =
-                    new (Proc_Start(ProcScr_onbat_UnitMove, this)) onbat::UnitMove(this->unk_4c[i], xOffset, yOffset);
+                moveProc = new (Proc_Start(ProcScr_onbat_UnitMove, this))
+                    onbat::UnitMove(this->triAttackMoveUnits[i], xOffset, yOffset);
             }
         }
     }
@@ -1270,7 +1241,7 @@ void onbat::MapBattle::Unwind(void)
 
         if (this->pRound->damage != 0)
         {
-            this->unk_44[this->unk_67]->pMovingMapSprite->StartFlash(12, 0x7fff);
+            this->combatantMoveUnits[this->unk_67]->pMovingMapSprite->StartFlash(12, 0x7fff);
         }
     }
 
@@ -1285,8 +1256,8 @@ void onbat::MapBattle::Unwind(void)
         {
             gSoundManager->unk_b0->vfunc_28(SE_MAP_HIT1, 0, 0);
 
-            surpriseProc =
-                new (Proc_Start(ProcScr_020ce750, this)) onbat::UnitSurprise(this->unk_44[this->unk_67], 0, 24);
+            surpriseProc = new (Proc_Start(ProcScr_020ce750, this))
+                onbat::UnitSurprise(this->combatantMoveUnits[this->unk_67], 0, 24);
 
             Proc_SetMark((struct Proc *)surpriseProc, PROC_MARK_8);
 
@@ -1309,8 +1280,8 @@ void onbat::MapBattle::Unwind(void)
 
             Proc_SetMark((struct Proc *)StartMapEffectQuake(24, this), PROC_MARK_8);
 
-            surpriseProc =
-                new (Proc_Start(ProcScr_020ce750, this)) onbat::UnitSurprise(this->unk_44[this->unk_67], 0, 24);
+            surpriseProc = new (Proc_Start(ProcScr_020ce750, this))
+                onbat::UnitSurprise(this->combatantMoveUnits[this->unk_67], 0, 24);
 
             Proc_SetMark((struct Proc *)surpriseProc, PROC_MARK_8);
 
@@ -1508,21 +1479,21 @@ void onbat::MapBattle::_021cc5a8(void)
 
     func_ov000_021c9b1c(this->unk_38);
 
-    this->unk_44[0]->SetFacingDirection(0);
+    this->combatantMoveUnits[0]->SetAnim(MAP_SPRITE_ANIM_IDLE);
 
     if (!(this->unk_38->unk_30[1] & 1))
     {
         this->unk_3c->unk_00[1]->state2 &= ~US_HOVERED;
     }
 
-    func_ov000_021bb944(this->unk_44[1]);
+    this->combatantMoveUnits[1]->End();
 
     if (this->unk_3c->unk_38[0] & 0x100)
     {
         for (i = 0; i < 2; i++)
         {
-            this->unk_4c[i]->pUnit->state2 &= ~US_HOVERED;
-            func_ov000_021bb944(this->unk_4c[i]);
+            this->triAttackMoveUnits[i]->pUnit->state2 &= ~US_HOVERED;
+            this->triAttackMoveUnits[i]->End();
         }
     }
 
@@ -2034,20 +2005,18 @@ EC void StartMapBattle(ProcPtr parent)
     new (Proc_StartBlocking(ProcScr_MapBattle, parent)) onbat::MapBattle();
 }
 
-EC MoveUnit * func_ov000_021bb210(void *, Unit *);
-
 EC void func_ov000_021ccaf8(Unit * pUnit, struct JobData * pJobData, ProcPtr parent)
 {
     MoveUnit * pMu;
     BOOL bVar3 = FALSE;
 
-    pMu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, pUnit);
+    pMu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(pUnit);
 
     if (pMu == NULL)
     {
         pUnit->state2 |= US_HOVERED;
-        pMu = func_ov000_021bb4c8(gMapStateManager->unk_14->unk_00);
-        func_ov000_021bb734(pMu, pUnit, 0);
+        pMu = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
+        pMu->Init(pUnit, 0);
         bVar3 = TRUE;
     }
 
