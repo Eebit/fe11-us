@@ -8,6 +8,12 @@
 
 #define BG_COUNT 4
 
+// Some functions only match with one of the macros.
+#define TILEMAP_INDEX(x, y) (0x20 * (y) + (x))
+#define TILEMAP_INDEX2(x, y) (((y) << 5) + (x))
+
+#define TILEMAP_LOCATED(map, x, y) (TILEMAP_INDEX((x), (y)) + (map))
+
 enum
 {
     OVERLAY_ID_0, // Battle Map

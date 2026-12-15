@@ -157,8 +157,8 @@ public:
         tilemap = gpActiveScreenSt->tilemap[2];
 
         func_020a8f40("/window");
-        func_0201177c("itemmenu.sc", (u32)(tilemap + 0x400));
-        func_02010d98(tilemap + 0x400, 0x600, this->unk_1c, this->unk_20);
+        func_0201177c("itemmenu.sc", (u32)TILEMAP_LOCATED(tilemap, 0, 32));
+        func_02010d98(TILEMAP_LOCATED(tilemap, 0, 32), 0x600, this->unk_1c, this->unk_20);
 
         vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_OBJFree2"));
         dst = gpActiveScreenSt->objVram;
@@ -266,7 +266,7 @@ public:
         src = gpActiveScreenSt->tilemap[2];
 
         func_0201122c(
-            src + 0x590, gpActiveScreenSt->tilemap[this->unk_30] + 0x190, 16, 6,
+            TILEMAP_LOCATED(src, 16, 44), TILEMAP_LOCATED(gpActiveScreenSt->tilemap[this->unk_30], 16, 12), 16, 6,
             Interpolate(0, 0, 0x100, this->vfunc_cc(), 4), 0x100, 0, 0);
 
         if (sMode != ITEM_MENU_MODE_5)
@@ -296,7 +296,7 @@ public:
 
         this->Menu::vfunc_ec();
 
-        func_02010f98(gpActiveScreenSt->tilemap[this->unk_30] + 0x190, 16, 6);
+        func_02010f98(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[this->unk_30], 16, 12), 16, 6);
 
         if (sMode != ITEM_MENU_MODE_5)
         {
@@ -380,11 +380,11 @@ public:
 
         bg = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_NamePlate"))->unk_07;
 
-        func_02010f98(gpActiveScreenSt->tilemap[bg] + 26 + 10 * 0x20, 5, 2);
+        func_02010f98(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[bg], 26, 10), 5, 2);
 
         if (sMode == ITEM_MENU_MODE_5)
         {
-            func_02010f98(gpActiveScreenSt->tilemap[bg] + 17 + 4 * 0x20, 15, 4);
+            func_02010f98(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[bg], 17, 4), 15, 4);
         }
 
         return;
@@ -439,7 +439,7 @@ public:
         vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_IconEquip"));
 
         func_01ffc404(
-            (menuItemState->unk_04 * 8 + 4) & 0x1FF, (menuItemState->unk_05 * 8 + 4) & 0xFF,
+            OAM1_X(menuItemState->unk_04 * 8 + 4), OAM0_Y(menuItemState->unk_05 * 8 + 4),
             OAM2_PAL(vm->unk_06) | OAM2_CHR(vm->unk_04 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14), vm->sprite,
             vm->unk_07);
 
@@ -1435,7 +1435,7 @@ EC void func_ov000_021c21e0(ItemData * item)
     attr = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_IconAttr"));
 
     func_02035694(static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + tile * 0x20, item->type, 1);
-    func_020113d0(gpActiveScreenSt->tilemap[bg] + 17 + 14 * 0x20, tile, attr->unk_06);
+    func_020113d0(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[bg], 17, 14), tile, attr->unk_06);
 
     tile += 4;
 
@@ -1504,8 +1504,8 @@ EC void func_ov000_021c25f8(void)
 {
     s32 bg = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuHelp"))->unk_07;
 
-    func_02010f98(gpActiveScreenSt->tilemap[bg] + 0x280, 32, 4);
-    func_02010f98(gpActiveScreenSt->tilemap[bg] + 0x190, 16, 6);
+    func_02010f98(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[bg], 0, 20), 32, 4);
+    func_02010f98(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[bg], 16, 12), 16, 6);
 
     gpActiveScreenSt->unk_3e |= 1 << bg;
 
