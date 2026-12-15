@@ -157,13 +157,13 @@ public:
         tilemap = gpActiveScreenSt->tilemap[2];
 
         func_020a8f40("/window");
-        func_0201177c("itemmenu.sc", (u32)TILEMAP_LOCATED(tilemap, 0, 32));
+        func_0201177c("itemmenu.sc", TILEMAP_LOCATED(tilemap, 0, 32));
         func_02010d98(TILEMAP_LOCATED(tilemap, 0, 32), 0x600, this->unk_1c, this->unk_20);
 
         vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_OBJFree2"));
         dst = gpActiveScreenSt->objVram;
         dst += vm->unk_04 * 0x20;
-        func_0201177c("nameplate.cg", dst);
+        func_0201177c("nameplate.cg", (void *)dst);
         func_02011a70("nameplate.cl", (vm->unk_06 + 0x11) * 0x20, 0, 0);
 
         if (sMode == ITEM_MENU_MODE_0)

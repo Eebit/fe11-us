@@ -117,7 +117,7 @@ public:
         vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuSub"));
         dst = (u32)gpActiveScreenSt->bgTiles[vmMap->unk_07];
         dst += vmMap->unk_04 * 0x20;
-        func_0201177c("gradefont.cg", dst);
+        func_0201177c("gradefont.cg", (void *)dst);
 
         vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Window"));
         func_02011a70("gradefont.cl", (vmMap->unk_06 + 7) * 0x20, 0, 0);
@@ -131,21 +131,21 @@ public:
 
         dst = (u32)gpActiveScreenSt->bgTiles[vmMap->unk_07];
         dst += vmMap->unk_04 * 0x20;
-        func_0201177c("savemenu.cg", dst);
+        func_0201177c("savemenu.cg", (void *)dst);
 
         tilemap = this->vfunc_138();
 
         // FIXME
         size = (u32 *)__func_0201177c("savemenu_point.sc", tilemap);
 
-        func_0201177c("savemenu_time.sc", (u32)tilemap + ((u32)size & ~1));
+        func_0201177c("savemenu_time.sc", (void *)((u32)tilemap + ((u32)size & ~1)));
         func_02011a70("savemenu.cl", this->unk_20 << 5, 0, 0);
         func_02010d98((u16 *)tilemap, 0x600, this->unk_1c, this->unk_20);
 
         chr = this->unk_24 + 0x30;
         pal = this->unk_28 + 2;
 
-        func_0201177c("playtime.cg", gpActiveScreenSt->objVram + chr * 0x20);
+        func_0201177c("playtime.cg", (void *)(gpActiveScreenSt->objVram + chr * 0x20));
         func_02011a70("playtime.cl", (pal + 0x10) * 0x20, 0, 0);
 
         this->unk_50 = StartAnimByName(

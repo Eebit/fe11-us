@@ -413,7 +413,7 @@ EC void func_020115d4(void);
 EC BOOL FileExists(char *);
 EC s32 GetFileSize(char *);
 EC void LoadFileWithOffset(char *, u16 *, s32, s32);
-EC void func_0201177c(char *, u32);
+EC void func_0201177c(char *, void *);
 EC void * LoadUncompressedFile(char *, s32);
 EC void * LoadCompressedFile(char *, BOOL);
 // EC ??? func_02011a30
