@@ -89,7 +89,12 @@ EC char * func_02039e4c(char * name)
 EC BOOL func_02039e7c(char * name)
 {
     func_02012180("/m");
-    return func_02012138(func_02039e4c(name)) ? TRUE : FALSE;
+    if (func_02012138(func_02039e4c(name)))
+    {
+        return TRUE;
+    }
+
+    return FALSE;
 }
 
 EC void func_02039eac(char * name)
