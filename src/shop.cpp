@@ -241,7 +241,7 @@ public:
             data_02197544[this->unk_58] = NULL;
             this->unk_58++;
 
-            data_0219758c = static_cast<s16 *>(gHeap.Alloc(400));
+            data_0219758c = static_cast<s16 *>(gHeap.Alloc(CONVOY_ITEM_COUNT * sizeof(s16)));
         }
 
         this->unk_38 = unit;
@@ -689,7 +689,7 @@ static inline void RefreshConvoyList(void)
     shop = func_020518d0();
     shop->unk_59 = 0;
 
-    for (i = 0; i < 200; i++)
+    for (i = 0; i < CONVOY_ITEM_COUNT; i++)
     {
         if (GetItemDBIndex(gConvoy[i].GetData()) != 0)
         {
@@ -698,7 +698,7 @@ static inline void RefreshConvoyList(void)
         }
     }
 
-    for (i = shop->unk_59; i < 200; i++)
+    for (i = shop->unk_59; i < CONVOY_ITEM_COUNT; i++)
     {
         data_0219758c[i] = -1;
     }
@@ -4365,7 +4365,7 @@ EC void func_02052478(shop::Shop * proc)
 
     if (func_020518d0()->unk_38 == NULL)
     {
-        count = 200;
+        count = CONVOY_ITEM_COUNT;
     }
 
     func_02031594(menu, &sSellItem, count, 1, 5, NULL, 1);
@@ -4597,7 +4597,7 @@ EC void func_02052c58(shop::Shop * proc)
 
     if (func_020518d0()->unk_38 == NULL)
     {
-        count = 200;
+        count = CONVOY_ITEM_COUNT;
     }
 
     func_02031594(menu, &sRefineItem, count, 1, 5, NULL, 1);
