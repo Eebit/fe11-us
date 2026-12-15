@@ -489,6 +489,11 @@ public:
         return this->unk_82c[x | y << 5] & 0x80;
     }
 
+    inline struct MapStateManager_04 * GetMapState04(void)
+    {
+        return this->unk_04;
+    }
+
     inline s32 GetXMin(void)
     {
         return this->unk_24;
