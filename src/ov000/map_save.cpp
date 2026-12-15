@@ -11,6 +11,7 @@
 #include "map.hpp"
 #include "map_menu_base.hpp"
 #include "map_object.hpp"
+#include "map_sequence.hpp"
 #include "menu.hpp"
 #include "proc_ex.hpp"
 #include "sound_manager.hpp"
@@ -30,7 +31,6 @@ EC void func_020512f8(s32, s32, s32);
 EC void * __func_0201177c(char *, u32);
 
 EC void StartChoice_SaveHere(ProcPtr parent);
-EC void PlayerPhase_GotoLabel(s32 label, s32 arg_1, s32 arg_2);
 
 class SaveMenuItem : public MenuItem
 {
@@ -192,7 +192,7 @@ public:
     {
         if (!(((arg0 & 0x3f) == 0) ? TRUE : FALSE))
         {
-            PlayerPhase_GotoLabel(11, -1, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_11, -1, 0);
             gMapStateManager->unk_14->unk_25 = 0;
             return 0x88;
         }
@@ -225,7 +225,7 @@ public:
             func_ov000_021b0de8(
                 gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_SAVE_POINT,
                 gActionSt->unk_37);
-            PlayerPhase_GotoLabel(0x28, 0, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
 
             return 0x60;
         }

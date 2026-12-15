@@ -6,6 +6,7 @@
 #include "hardware.hpp"
 #include "hashtable.hpp"
 #include "map.hpp"
+#include "map_sequence.hpp"
 #include "menu.hpp"
 
 #include "unknown_funcs.h"
@@ -941,8 +942,6 @@ BOOL InputHandler::_021a63cc(s32 arg1, s32 arg2)
     return TRUE;
 }
 
-EC void PlayerPhase_GotoLabel(s32, s32, s32);
-
 void InputHandler::_021a6438(void)
 {
     s32 var_r0_2;
@@ -1112,7 +1111,7 @@ void InputHandler::_021a6438(void)
                 var_r4 = gTargetSelectSt->FindNearest();
                 if (var_r4 != -1)
                 {
-                    PlayerPhase_GotoLabel(39, 0, 0);
+                    PlayerPhase_GotoLabel(L_PLAYERPHASE_39, 0, 0);
                 }
             }
         }

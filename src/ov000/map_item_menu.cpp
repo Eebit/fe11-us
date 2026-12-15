@@ -13,6 +13,7 @@
 #include "map.hpp"
 #include "map_item_menu.hpp"
 #include "map_menu_base.hpp"
+#include "map_sequence.hpp"
 #include "menu.hpp"
 #include "oam.h"
 #include "proc_ex.hpp"
@@ -28,7 +29,6 @@ extern u8 data_ov000_021e3320[];
 
 EC void StartChildMenu(Menu *, void *, ProcPtr, u32, u32);
 EC void func_020303bc(Dialog *, char *, void *, ProcPtr, s32, s32);
-EC void PlayerPhase_GotoLabel(s32, s32, s32);
 EC void func_ov000_021d67d0(ProcPtr, char *);
 EC void func_ov000_021d67e4(ProcPtr, ItemData *, char *, s32);
 EC void func_0203565c(void *, u32, s32);
@@ -123,7 +123,7 @@ public:
         func_ov000_021b0e34(
             gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_STAFF,
             gMapStateManager->unk_04->pUnit->id, gActionSt->unk_37);
-        PlayerPhase_GotoLabel(40, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
         return MENU_ACTION_x40 | MENU_ACTION_x20;
     }
 };
@@ -222,13 +222,13 @@ public:
         if (sMode == ITEM_MENU_MODE_6)
         {
             gMapStateManager->unk_04->pUnit = NULL;
-            PlayerPhase_GotoLabel(36, 0, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_36, 0, 0);
             return arg0;
         }
 
         if (sMode == ITEM_MENU_MODE_11)
         {
-            PlayerPhase_GotoLabel(18, 0, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_18, 0, 0);
 
             if (data_ov000_021e3340->unk_07 == 1)
             {
@@ -250,7 +250,7 @@ public:
         }
 
         func_ov000_021bc9e4(gMapStateManager->unk_14->unk_04);
-        PlayerPhase_GotoLabel(11, -1, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_11, -1, 0);
 
         return arg0;
     }
@@ -679,7 +679,7 @@ public:
                     return MENU_ACTION_x100;
                 }
 
-                PlayerPhase_GotoLabel(17, sMode, slot);
+                PlayerPhase_GotoLabel(L_PLAYERPHASE_TALK, sMode, slot);
                 return MENU_ACTION_x40 | MENU_ACTION_x8;
 
             case ITEM_MENU_MODE_1:
@@ -692,7 +692,7 @@ public:
 
                 if (GetItem(slot)->GetData()->GetMaxRange(unit) != 0)
                 {
-                    PlayerPhase_GotoLabel(17, sMode, slot);
+                    PlayerPhase_GotoLabel(L_PLAYERPHASE_TALK, sMode, slot);
                 }
                 else
                 {
@@ -706,7 +706,7 @@ public:
 
                     if (GetItem(slot)->GetData()->effect == ITEM_EFFECT_REVIVE)
                     {
-                        PlayerPhase_GotoLabel(19, slot, 0);
+                        PlayerPhase_GotoLabel(L_PLAYERPHASE_19, slot, 0);
                     }
                 }
 
@@ -738,7 +738,7 @@ public:
                     func_ov000_021a72a8(gMapStateManager->unk_04);
                 }
 
-                PlayerPhase_GotoLabel(40, 0, 0);
+                PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
                 return MENU_ACTION_x40 | MENU_ACTION_x8;
 
             case ITEM_MENU_MODE_5:
@@ -1013,7 +1013,7 @@ public:
 
         func_ov000_021b0de8(
             gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_ITEM, sSlot);
-        PlayerPhase_GotoLabel(40, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
 
         return MENU_ACTION_x40 | MENU_ACTION_x4;
     }
@@ -1087,7 +1087,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(17, 8, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_TALK, 8, 0);
         return MENU_ACTION_x40 | MENU_ACTION_x4;
     }
 };
@@ -1175,7 +1175,7 @@ public:
 
         if (!sUnit->items[0].IsValid())
         {
-            PlayerPhase_GotoLabel(11, -1, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_11, -1, 0);
             return MENU_ACTION_x40 | MENU_ACTION_x4;
         }
 

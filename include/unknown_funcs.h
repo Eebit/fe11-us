@@ -5744,7 +5744,7 @@ EC BOOL func_ov000_021abf30(void);
 // EC ??? func_ov000_021ae0a8
 // EC ??? func_ov000_021ae104
 // EC ??? StartPlayerPhase
-// EC ??? PlayerPhase_GotoLabel
+/* map_sequence.hpp */
 // EC ??? GetPlayerPhaseProc
 // EC ??? func_ov000_021ae1d0
 // EC ??? func_ov000_021ae1fc

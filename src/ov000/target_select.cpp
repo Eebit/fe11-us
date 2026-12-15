@@ -11,6 +11,7 @@
 #include "hashtable.hpp"
 #include "item.hpp"
 #include "map.hpp"
+#include "map_sequence.hpp"
 #include "proc_ex.hpp"
 #include "sound_manager.hpp"
 #include "unit.hpp"
@@ -1393,8 +1394,6 @@ s32 TargetSelectState::_021b665c(s32 * param_2)
     return 3;
 }
 
-EC void PlayerPhase_GotoLabel(s32 label, s32 arg_1, s32 arg_2);
-
 EC TargetInfo * func_ov000_021b4210(void);
 EC void func_ov000_021b3e68(TargetInfo *, Unit *, ItemData *, s32, s32, s32, s32);
 EC void func_0202ff08(void);
@@ -1483,7 +1482,7 @@ void TargetSelectState::Loop(void)
         if (prevIdx == -1)
         {
             func_0202ff08();
-            PlayerPhase_GotoLabel(39, 0, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_39, 0, 0);
 
             gMapStateManager->cursor->isVisible = 1;
             gMapStateManager->cursor->unk_0e = 1;
@@ -1596,13 +1595,13 @@ BOOL TargetSelectState::_021b6cb0(void)
     switch (gMapStateManager->unk_04->pUnit->items[this->unk_12a].GetData()->effect)
     {
         case ITEM_EFFECT_WARP:
-            PlayerPhase_GotoLabel(7, 0, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_WARP, 0, 0);
             func_ov000_021bc9e4(gMapStateManager->unk_14->unk_04);
             StartSubtitleHelp(GetText("MSPMH_ワープ"), 0);
             break;
 
         case ITEM_EFFECT_REPAIR:
-            PlayerPhase_GotoLabel(12, 11, unitId);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_ACT, 11, unitId);
             gMapStateManager->cursor->isVisible = FALSE;
             func_ov000_021bc9e4(gMapStateManager->unk_14->unk_04);
             func_ov000_021d6dfc(0);
@@ -1666,7 +1665,7 @@ void TargetSelectState::Confirm(void)
                 if ((this->unk_000[this->selected][0] & 0x80) != 0)
                 {
                     this->_021b4358();
-                    PlayerPhase_GotoLabel(20, targetId, 0);
+                    PlayerPhase_GotoLabel(L_PLAYERPHASE_20, targetId, 0);
                     func_ov000_021d6dfc(0);
                     break;
                 }
@@ -1681,7 +1680,7 @@ void TargetSelectState::Confirm(void)
                 }
             }
 
-            PlayerPhase_GotoLabel(40, 0, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
             func_ov000_021d6dfc(0);
 
             break;
@@ -1703,7 +1702,7 @@ void TargetSelectState::Confirm(void)
                 this->_021b4358();
                 unitId = gMapStateManager->unk_028[this->GetX() | (this->GetY() << 5)];
 
-                PlayerPhase_GotoLabel(20, GetUnit(unitId)->id, 0);
+                PlayerPhase_GotoLabel(L_PLAYERPHASE_20, GetUnit(unitId)->id, 0);
             }
             else
             {
@@ -1727,7 +1726,7 @@ void TargetSelectState::Confirm(void)
                         gMapStateManager->unk_08->unk_0042, gMapStateManager->unk_08->unk_0043, 0x17, 0);
                 }
 
-                PlayerPhase_GotoLabel(40, 0, 0);
+                PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
             }
 
             func_ov000_021a72a8(gMapStateManager->unk_04);
@@ -1747,7 +1746,7 @@ void TargetSelectState::Confirm(void)
 
             unitId = gMapStateManager->unk_028[this->GetX() | (this->GetY() << 5)];
 
-            PlayerPhase_GotoLabel(13, GetUnit(unitId)->id, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_TRADE, GetUnit(unitId)->id, 0);
             func_ov000_021d6dfc(0);
 
             break;
@@ -1758,7 +1757,7 @@ void TargetSelectState::Confirm(void)
 
             unitId = gMapStateManager->unk_028[this->GetX() | (this->GetY() << 5)];
 
-            PlayerPhase_GotoLabel(20, GetUnit(unitId)->id, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_20, GetUnit(unitId)->id, 0);
             func_ov000_021d6dfc(0);
 
             break;
@@ -1771,7 +1770,7 @@ void TargetSelectState::Confirm(void)
 
             func_ov000_021b0e34(this->xOrigin, this->yOrigin, ACTION_IMITATION, GetUnit(unitId)->id, 0);
 
-            PlayerPhase_GotoLabel(40, 0, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
             func_ov000_021d6dfc(0);
 
             break;
@@ -1795,7 +1794,7 @@ void TargetSelectState::Cancel(void)
 
             this->_021b4224();
 
-            PlayerPhase_GotoLabel(12, this->kind, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_ACT, this->kind, 0);
             func_ov000_021d6dfc(0);
 
             gMapStateManager->cursor->isVisible = 0;
@@ -1817,7 +1816,7 @@ void TargetSelectState::Cancel(void)
 
             gMapStateManager->inputHandler->SetButtonVisibility(0x8f);
 
-            PlayerPhase_GotoLabel(6, 0, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_6, 0, 0);
             func_ov000_021d6e30(2);
 
             break;
@@ -1828,7 +1827,7 @@ void TargetSelectState::Cancel(void)
             gMapStateManager->cursor->isVisible = FALSE;
             gMapStateManager->cursor->SetPosAnimated(this->xOrigin, this->yOrigin, 1, 1);
 
-            PlayerPhase_GotoLabel(11, -1, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_11, -1, 0);
 
             func_0204e1a4(gMapStateManager->unk_04->pUnit, 0, 1);
             func_0204eab8(gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, 0);
@@ -1846,11 +1845,11 @@ void TargetSelectState::Cancel(void)
 
             if (this->kind != TARGET_SELECT_KIND_8)
             {
-                PlayerPhase_GotoLabel(11, -1, 0);
+                PlayerPhase_GotoLabel(L_PLAYERPHASE_11, -1, 0);
             }
             else
             {
-                PlayerPhase_GotoLabel(12, 4, 0);
+                PlayerPhase_GotoLabel(L_PLAYERPHASE_ACT, 4, 0);
                 func_ov000_021d6dfc(0);
             }
 

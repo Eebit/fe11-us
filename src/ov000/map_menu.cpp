@@ -6,6 +6,7 @@
 #include "hashtable.hpp"
 #include "map.hpp"
 #include "map_menu_base.hpp"
+#include "map_sequence.hpp"
 #include "menu.hpp"
 #include "sound_manager.hpp"
 
@@ -27,7 +28,6 @@ EC BOOL func_0202dad0(MenuItemState * menuItemState, Menu * menu);
 EC void StartChoice_TemporarySave(ProcPtr);
 EC void StartChoice_Surrender(ProcPtr);
 EC void StartSubtitleHelp(char *, s32);
-EC void PlayerPhase_GotoLabel(s32, s32, s32);
 
 class UnkStruct_02217560
 {
@@ -276,7 +276,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(31, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_UNIT_LIST, 0, 0);
         func_ov000_021d6dfc(0);
         return MENU_ACTION_x1 | MENU_ACTION_x40;
     }
@@ -326,7 +326,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(32, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_GUIDE, 0, 0);
         func_ov000_021d6dfc(0);
         return MENU_ACTION_x1 | MENU_ACTION_x40;
     }
@@ -371,7 +371,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(33, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_CONFIG, 0, 0);
         func_ov000_021d6dfc(0);
         return MENU_ACTION_x1 | MENU_ACTION_x40;
     }
@@ -396,13 +396,13 @@ public:
 
         if (IsLinkArena())
         {
-            PlayerPhase_GotoLabel(26, 0, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_EXIT, 0, 0);
             gWirelessSettings->unk_07 = 2;
             return MENU_ACTION_x4 | MENU_ACTION_x40;
         }
         else
         {
-            PlayerPhase_GotoLabel(27, 0, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_SUSPEND, 0, 0);
             GameCtrl_GotoLabel(L_GAMECTRL_39);
             return MENU_ACTION_x20 | MENU_ACTION_x40;
         }
@@ -524,7 +524,7 @@ public:
     /* 1C */ virtual s32 vfunc_1c(void)
     {
         func_ov000_021d6dfc(0);
-        PlayerPhase_GotoLabel(38, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_SURRENDER, 0, 0);
         gWirelessSettings->unk_07 = 1;
         return MENU_ACTION_x4 | MENU_ACTION_x40;
     }
@@ -618,7 +618,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(23, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_END_TURN, 0, 0);
         func_ov000_021d6dfc(0);
         return MENU_ACTION_x1 | MENU_ACTION_x40;;
     }
@@ -641,7 +641,7 @@ class BMapSallyEndYes : public DialogItemNo
 public:
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(3, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_END_PREP, 0, 0);
         return MENU_ACTION_x1 | MENU_ACTION_x40;;
     }
 };
