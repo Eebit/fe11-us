@@ -2115,13 +2115,13 @@ EC s32 MoneyGetSilent(EventEngine * unused, s32 amount)
 
 EC BOOL Goods_02045418(EventEngine * unused, char * iid)
 {
-    func_020563a8(GetItemByIidStr(iid), 0);
+    AddShopItem(GetItemByIidStr(iid), NULL);
     return 0;
 }
 
-EC s32 GoodsLimit(EventEngine * unused, char * iidStr, s32 count)
+EC s32 GoodsLimit(EventEngine * unused, char * iidStr, char * limitKey)
 {
-    func_020563a8(GetItemByIidStr(iidStr), count);
+    AddShopItem(GetItemByIidStr(iidStr), limitKey);
     return 0;
 }
 

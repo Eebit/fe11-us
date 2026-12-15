@@ -15,6 +15,7 @@ EXTERN_C
 #define UNIT_ITEM_COUNT 5
 #define UNIT_WEAPON_LEVEL_COUNT 6
 #define UNIT_SUPPORT_COUNT 5
+#define CONVOY_ITEM_COUNT 200
 #define MAX_MOV 32
 
 enum
@@ -147,6 +148,15 @@ struct JobData
     STRUCT_PAD(0x55, 0x5C);
 };
 
+enum
+{
+    REFINE_PARAM_MIGHT = 0,
+    REFINE_PARAM_HIT = 1,
+    REFINE_PARAM_CRITICAL = 2,
+    REFINE_PARAM_WEIGHT = 3,
+    REFINE_PARAM_COUNT = 4,
+};
+
 class ItemData
 {
 public:
@@ -172,7 +182,8 @@ public:
     STRUCT_PAD(0x2C, 0x30);
     /* 30 */ char * mapAnimFile;
     /* 34 */ char * battleAnimFile;
-    STRUCT_PAD(0x38, 0x3A);
+    /* 38 */ u8 unk_38;
+    STRUCT_PAD(0x39, 0x3A);
     /* 3A */ u8 unk_3a; // item difficulty adjustment
     /* 3B */ u8 unk_3b;
 
@@ -193,6 +204,48 @@ public:
     inline BOOL CheckItemAttr(u32 mask)
     {
         return this->attributes & mask;
+    }
+
+    inline BOOL IsRefinableItem(void)
+    {
+        if (this->type == ITYPE_ITEM)
+        {
+            return FALSE;
+        }
+
+        if (this->type == ITYPE_STAFF)
+        {
+            return FALSE;
+        }
+
+        if (this->attributes & IA_UNK_62)
+        {
+            return FALSE;
+        }
+
+        if (this->attributes & IA_UNK_63)
+        {
+            return FALSE;
+        }
+
+        return TRUE;
+    }
+
+    inline s32 GetRefineBaseParam(s32 param)
+    {
+        switch (param)
+        {
+            case REFINE_PARAM_MIGHT:
+                return this->might;
+            case REFINE_PARAM_HIT:
+                return this->hit;
+            case REFINE_PARAM_CRITICAL:
+                return this->critical;
+            case REFINE_PARAM_WEIGHT:
+                return this->weight;
+        }
+
+        return 0;
     }
 };
 
@@ -567,6 +620,8 @@ inline struct Unit * func_0203c378(struct Unit * unit)
 
     return m ? func_0203c378(unit->unk_a0) : unit;
 }
+
+#define UNIT_LIST_COUNT 140
 
 extern Unit * gUnitList;
 

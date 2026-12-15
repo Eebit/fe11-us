@@ -320,64 +320,64 @@ EC void func_02034930(s32 kind, s32 param_2, s32 param_3)
     switch (kind)
     {
         case BUTTON_KIND_A_MENU:
-            func_0201177c("a_menu.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("a_menu.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_B_CANCEL:
-            func_0201177c("b_cancel.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("b_cancel.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_R_CHANGE:
-            func_0201177c("r_change.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("r_change.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_START_START:
-            func_0201177c("start_start.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("start_start.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_B_MENU:
-            func_0201177c("b_menu.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("b_menu.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_B_END:
-            func_0201177c("b_end.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("b_end.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_A_DECIDE:
-            func_0201177c("a_decide.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("a_decide.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_B_STOP:
-            func_0201177c("b_stop.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("b_stop.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_A_START:
-            func_0201177c("a_start.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("a_start.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_SELECT_RANDOM:
-            func_0201177c("select_random.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("select_random.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_START_END:
-            func_0201177c("start_end.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("start_end.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_X_DANGER:
-            func_0201177c("x_danger.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("x_danger.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_L_ARROW:
-            func_0201177c("l_arrow.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("l_arrow.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_R_ARROW:
-            func_0201177c("r_arrow.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("r_arrow.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_L_REFINE:
-            func_0201177c("l_refine.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("l_refine.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_R_REFINE:
-            func_0201177c("r_refine.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("r_refine.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_SCROLLER_UP:
-            func_0201177c("scrollerU.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("scrollerU.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_SCROLLER_DOWN:
-            func_0201177c("scrollerD.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("scrollerD.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_SCROLLER_LEFT:
-            func_0201177c("scrollerL.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("scrollerL.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
         case BUTTON_KIND_SCROLLER_RIGHT:
-            func_0201177c("scrollerR.cg", ((u32)gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
+            func_0201177c("scrollerR.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[4]) + param_2 * 0x20);
             break;
     }
 

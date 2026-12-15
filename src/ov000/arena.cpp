@@ -27,7 +27,7 @@ class Arena;
 EC void StartTalk(char *, ProcPtr, s32);
 EC void StartSoundWaitTo_02017518(void *, void *, s32, s32, s32);
 EC void func_01ff9948(u8);
-EC void func_02011a30(char *, u16 *, u32, u32);
+EC void func_02011a30(char *, u16 *, u16, u16);
 
 EC void func_020303bc(DialogYesNo *, char *, void *, ProcPtr, s32, s32);
 
@@ -1298,7 +1298,7 @@ void arena::Arena::_021d9078(void)
 
     func_020a8f40("/shop");
 
-    func_0201177c("money.cg", ((u32)(gpActiveScreenSt->bgTiles[uVar4])) + uVar2 * 0x20);
+    func_0201177c("money.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[uVar4]) + uVar2 * 0x20);
     func_02011a70("money.cl", bVar1 * 0x20, 0, 0);
     func_02011a30("money.rect", gpActiveScreenSt->tilemap[uVar4] + 0x10, uVar2, bVar1);
 
