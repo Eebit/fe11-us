@@ -4,10 +4,13 @@
 
 #include "hashtable.hpp"
 
+#define TEXT_VAR_COUNT 2
+#define TEXT_BUFFER_SIZE 512
+
 EC void * func_02037890(void *);
 
-char data_02197258[2][0x40];
-char data_021972d8[0x200];
+char data_02197258[TEXT_VAR_COUNT][0x40];
+char data_021972d8[TEXT_BUFFER_SIZE];
 
 EC void func_02039d4c(char * src, char * dst)
 {
@@ -15,7 +18,7 @@ EC void func_02039d4c(char * src, char * dst)
     char * var;
     s32 idx;
 
-    end = dst + 0x1ff;
+    end = dst + TEXT_BUFFER_SIZE - 1;
 
     for (;;)
     {
@@ -28,7 +31,7 @@ EC void func_02039d4c(char * src, char * dst)
         {
             idx = src[1] - '0';
 
-            if (idx < 0 || idx >= 2)
+            if (idx < 0 || idx >= TEXT_VAR_COUNT)
             {
                 idx = 0;
             }
@@ -145,7 +148,7 @@ EC void func_02039f40(s32 idx, s32 number)
 {
     char buf[0x10];
 
-    if (idx < 0 || idx >= 2)
+    if (idx < 0 || idx >= TEXT_VAR_COUNT)
     {
         idx = 0;
     }
@@ -158,7 +161,7 @@ EC void func_02039f40(s32 idx, s32 number)
 
 EC void func_02039f88(s32 idx, char * str)
 {
-    if (idx < 0 || idx >= 2)
+    if (idx < 0 || idx >= TEXT_VAR_COUNT)
     {
         idx = 0;
     }
@@ -170,7 +173,7 @@ EC void func_02039f88(s32 idx, char * str)
 
 EC char * func_02039fb8(s32 idx)
 {
-    if (idx < 0 || idx >= 2)
+    if (idx < 0 || idx >= TEXT_VAR_COUNT)
     {
         idx = 0;
     }
