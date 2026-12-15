@@ -169,7 +169,7 @@ public:
         if (sMode == ITEM_MENU_MODE_0)
         {
             this->pDeadLockIcon = func_ov000_021d33f4("DeadLockIcon", 0, 0, 0, 0, 0, 11, 0, 0, 1);
-            this->pDeadLockIcon->SetPosition(0xAC, 0x4E);
+            this->pDeadLockIcon->SetPosition(172, 78);
             func_ov000_021d2c58(this->pDeadLockIcon, 1);
 
             this->pDeadLockIcon->anime->SetLoopingEnabled(TRUE);
@@ -266,7 +266,7 @@ public:
         src = gpActiveScreenSt->tilemap[2];
 
         func_0201122c(
-            src + 0x590, gpActiveScreenSt->tilemap[this->unk_30] + 0x190, 0x10, 6,
+            src + 0x590, gpActiveScreenSt->tilemap[this->unk_30] + 0x190, 16, 6,
             Interpolate(0, 0, 0x100, this->vfunc_cc(), 4), 0x100, 0, 0);
 
         if (sMode != ITEM_MENU_MODE_5)
@@ -274,9 +274,9 @@ public:
             return;
         }
 
-        width = this->vfunc_d4(0x10);
+        width = this->vfunc_d4(16);
 
-        x = 0x10;
+        x = 16;
 
         if (width < 2)
         {
@@ -296,15 +296,15 @@ public:
 
         this->Menu::vfunc_ec();
 
-        func_02010f98(gpActiveScreenSt->tilemap[this->unk_30] + 0x190, 0x10, 6);
+        func_02010f98(gpActiveScreenSt->tilemap[this->unk_30] + 0x190, 16, 6);
 
         if (sMode != ITEM_MENU_MODE_5)
         {
             return;
         }
 
-        width = this->vfunc_d4(0x10);
-        x = 0x10;
+        width = this->vfunc_d4(16);
+        x = 16;
         x += 8 - (width >> 1);
         func_0202b260(gpActiveScreenSt->tilemap[this->unk_30], x, 3, width, 6);
 
@@ -316,7 +316,7 @@ public:
         VmMap_Common * vm = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_OBJFree2"));
 
         func_01ffc5d4(
-            0x100, 0x48,
+            256, 72,
             OAM2_PAL(vm->unk_06 + 1) | OAM2_LAYER(2) |
                 OAM2_CHR(vm->unk_04 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14),
             Sprite_64x32, 0);
@@ -412,7 +412,7 @@ public:
 
     /* D4 */ virtual u32 vfunc_d4(void)
     {
-        return sMode == ITEM_MENU_MODE_5 ? 6 : 5;
+        return sMode == ITEM_MENU_MODE_5 ? UNIT_ITEM_COUNT + 1 : UNIT_ITEM_COUNT;
     }
 
     /* 0C */ virtual char * vfunc_0c(MenuItemState * menuItemState)
@@ -1271,7 +1271,7 @@ public:
         this->amount = amount;
         this->unk_48 = 0;
         this->unk_49 = 0;
-        this->songId = 0x39;
+        this->songId = FF_ITEM_GET1;
 
         func_02039f40(0, amount);
         func_ov000_021d67d0(this, "MNT_GETM");
@@ -1372,7 +1372,7 @@ s32 map::MII_UnitItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tile,
             tile + 18, pal, 0);
     }
 
-    return 0x16;
+    return 22;
 }
 
 char * map::MII_UnitItem::vfunc_04(MenuItemState * menuItemState)
@@ -1490,8 +1490,8 @@ EC void func_ov000_021c25f8(void)
 {
     s32 bg = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuHelp"))->unk_07;
 
-    func_02010f98(gpActiveScreenSt->tilemap[bg] + 0x280, 0x20, 4);
-    func_02010f98(gpActiveScreenSt->tilemap[bg] + 0x190, 0x10, 6);
+    func_02010f98(gpActiveScreenSt->tilemap[bg] + 0x280, 32, 4);
+    func_02010f98(gpActiveScreenSt->tilemap[bg] + 0x190, 16, 6);
 
     gpActiveScreenSt->unk_3e |= 1 << bg;
 
@@ -1698,8 +1698,8 @@ EC void StartWeaponBrokePopupMaybe(Unit * unit, ItemData * item, ProcPtr parent)
         return;
     }
 
-    gSoundManager->unk_b0->vfunc_28(0x3a, 0, 0);
-    StartVolumeDownPlayingSE(0x3a, 0x20);
+    gSoundManager->unk_b0->vfunc_28(FF_ITEM_LOST1, 0, 0);
+    StartVolumeDownPlayingSE(FF_ITEM_LOST1, 0x20);
     func_ov000_021d67e4(parent, item, "MNT_BROKEN", 1);
 
     return;

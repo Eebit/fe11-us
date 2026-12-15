@@ -9,6 +9,8 @@
 #include "proc_ex.hpp"
 #include "unit.hpp"
 
+class Anime;
+
 enum
 {
     ITEM_MENU_MODE_0 = 0,
@@ -24,7 +26,7 @@ class UnkStruct_Func_021d33f4_Ret
 {
 public:
     STRUCT_PAD(0x00, 0x38);
-    /* 38 */ class Anime * anime;
+    /* 38 */ Anime * anime;
     /* 3C */ s32 x;
     /* 40 */ s32 y;
 
