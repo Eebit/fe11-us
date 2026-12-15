@@ -8,6 +8,7 @@
 
 #include "hardware.hpp"
 #include "map.hpp"
+#include "map_sprite.hpp"
 #include "proc_ex.hpp"
 
 class UnitFlash : public ProcEx
@@ -85,70 +86,6 @@ public:
     }
 };
 
-struct IdleMapSprite
-{
-    /* 00 */ u32 imgAddr;
-    /* 04 */ u16 palAddr;
-    /* 06 */ u16 size;
-
-    IdleMapSprite();
-
-    BOOL IsLoaded(void);
-    void Set(u32 imgAddr, u32 palAddr, s32 size);
-};
-
-class IdleMapSpriteMgr
-{
-public:
-    /* 00 */ IdleMapSprite * sprites;
-    /* 04 */ s32 imgAddrBase;
-    /* 08 */ s32 palAddrBase;
-    /* 0C */ s32 unk_0c;
-    /* 10 */ s32 count;
-    /* 14 */ u64 imgSlotFlags;
-    /* 1C */ u64 palSlotFlags;
-
-    IdleMapSpriteMgr(s32, s32, s32);
-    ~IdleMapSpriteMgr();
-
-    IdleMapSprite * GetSpriteFor(s32 index);
-    s32 ReserveImgBlocks(s32 size);
-    s32 ReservePalBlocks(s32 size);
-    void ClearImgBlocks(u32 addr, s32 size);
-    void ClearPalBlocks(u32 addr, s32 size);
-    BOOL LoadSprite(s32 jid, s32 arg2, s32 arg3, u8 arg4);
-    void UnloadSprite(s32 jid);
-
-    void Init(void);
-    void DrawSprite(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-};
-
-struct MovingMapSprite
-{
-    /* 00 */ void * frames[6];
-    /* 18 */ u32 imgAddr;
-    /* 1C */ u32 palAddr;
-    /* 20 */ u16 jid;
-    /* 22 */ u8 unk_22;
-    /* 23 */ u8 unk_23;
-    /* 24 */ s8 animId;
-    /* 25 */ s8 frame;
-    /* 26 */ s8 prevAnimId;
-    /* 27 */ s8 prevFrame;
-    /* 28 */ u32 timer;
-
-    MovingMapSprite(s32, s32, s32, s32);
-    ~MovingMapSprite();
-
-    s32 DrawSpriteExt(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-    void DrawSprite(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-    void StartFlash(s32 arg1, s32 arg2);
-    s32 func_0203f6a0(void);
-    void UpdateJid(s32 arg1);
-    void func_0203f8a0(s32 arg1);
-    void Free(void);
-};
-
 #define GFX_FIFO_POLYGONS_BEGIN *(vu32 *)(0x04000500)
 #define GFX_FIFO_POLYGONS_END *(vu32 *)(0x04000504)
 #define GFX_FIFO_VERTEX_TEXCOORD *(vu32 *)(0x04000488)
@@ -156,8 +93,6 @@ struct MovingMapSprite
 #define GFX_FIFO_VERTEX_XY *(vu32 *)(0x04000494)
 
 extern vu32 gElapsedFrames;
-
-extern const u8 data_020c515c[];
 
 extern u16 Sprite_32x32[];
 
@@ -450,7 +385,7 @@ BOOL IdleMapSpriteMgr::LoadSprite(s32 jid, s32 arg2, s32 arg3, u8 arg4)
     return TRUE;
 }
 
-void IdleMapSpriteMgr::UnloadSprite(s32 jid)
+void IdleMapSpriteMgr::UnloadSprite(s32 jid, s32 forceId)
 {
     s32 imgAddr;
     s32 palAddr;
@@ -696,8 +631,8 @@ EC void func_0203ede8(s32 jid, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5,
 
 EC void func_0203ee78(s32 jid, s32 arg1, s32 x, s32 y, s32 arg4, s32 palId, s32 arg6)
 {
-    s32 uVar1;
-    s32 iVar2;
+    s32 step;
+    s32 frameIndex;
     s32 isFlipped;
     s32 yOam0;
 
@@ -714,12 +649,12 @@ EC void func_0203ee78(s32 jid, s32 arg1, s32 x, s32 y, s32 arg4, s32 palId, s32 
         isFlipped = 0x1000;
     }
 
-    uVar1 = IntSys_Div(gElapsedFrames, 10);
-    iVar2 = IntSys_Mod(uVar1, 6);
+    step = IntSys_Div(gElapsedFrames, 10);
+    frameIndex = IntSys_Mod(step, sizeof(gMapSpriteFrameLut));
 
     func_01ffc404(
         (x & 0x1ff) | isFlipped, (yOam0 & 0xff) | 0x2000,
-        (arg4 + data_020c515c[iVar2] * 0x20) >> (gpActiveScreenSt->dispIo->dispcnt.unk_02_bit_0 & 0x3ff) |
+        (arg4 + gMapSpriteFrameLut[frameIndex] * 0x20) >> (gpActiveScreenSt->dispIo->dispcnt.unk_02_bit_0 & 0x3ff) |
             (palId << 0xc),
         Sprite_32x32, arg6);
 
@@ -767,17 +702,17 @@ EC u32 func_0203f030(s32 param_1)
 {
     switch (param_1)
     {
-        case 1:
-            return 2;
+        case MOVE_DIR_LEFT:
+            return MAP_SPRITE_ANIM_LEFT;
 
-        case 2:
-            return 3;
+        case MOVE_DIR_RIGHT:
+            return MAP_SPRITE_ANIM_RIGHT;
 
-        case 4:
-            return 4;
+        case MOVE_DIR_DOWN:
+            return MAP_SPRITE_ANIM_DOWN;
 
-        case 8:
-            return 5;
+        case MOVE_DIR_UP:
+            return MAP_SPRITE_ANIM_UP;
     }
 
     return -1;
@@ -955,11 +890,11 @@ EC s32 func_0203f650(s32 jid, s32 animId)
 {
     switch (animId)
     {
-        case 0:
-        case 1:
+        case MAP_SPRITE_ANIM_IDLE:
+        case MAP_SPRITE_ANIM_ACTIVE:
             return 60;
 
-        case 6:
+        case MAP_SPRITE_ANIM_STAFF:
             return 0;
 
         default:
@@ -983,27 +918,27 @@ EC s32 func_0203f6d0(s32 jid, s32 animId, s32 time, s32 arg3, u8 arg4)
 {
     s32 temp_r0;
     s32 temp_r0_2;
-    s32 var_r3;
+    s32 frameIndex;
 
     switch (animId)
     {
-        case 0:
+        case MAP_SPRITE_ANIM_IDLE:
             if (arg4 != 0)
             {
-                var_r3 = IntSys_Mod(IntSys_Div(time, 10), 6);
-                return data_020c515c[var_r3];
+                frameIndex = IntSys_Mod(IntSys_Div(time, 10), sizeof(gMapSpriteFrameLut));
+                return gMapSpriteFrameLut[frameIndex];
             }
             else
             {
-                var_r3 = IntSys_Mod(IntSys_Div(gElapsedFrames, 10), 6);
-                return data_020c515c[var_r3];
+                frameIndex = IntSys_Mod(IntSys_Div(gElapsedFrames, 10), sizeof(gMapSpriteFrameLut));
+                return gMapSpriteFrameLut[frameIndex];
             }
 
-        case 1:
-            var_r3 = IntSys_Mod(IntSys_Div(time, 10), 6);
-            return data_020c515c[var_r3];
+        case MAP_SPRITE_ANIM_ACTIVE:
+            frameIndex = IntSys_Mod(IntSys_Div(time, 10), sizeof(gMapSpriteFrameLut));
+            return gMapSpriteFrameLut[frameIndex];
 
-        case 6:
+        case MAP_SPRITE_ANIM_STAFF:
             if (arg3 == 0)
             {
                 arg3 = gFE11Database->pJob[jid].unk_4c;
@@ -1066,11 +1001,11 @@ EC s32 func_0203f864(s32 animId)
 {
     switch (animId)
     {
-        case 2:
-            return 3;
+        case MAP_SPRITE_ANIM_LEFT:
+            return MAP_SPRITE_ANIM_RIGHT;
 
-        case 3:
-            return 2;
+        case MAP_SPRITE_ANIM_RIGHT:
+            return MAP_SPRITE_ANIM_LEFT;
     }
 }
 
