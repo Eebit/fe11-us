@@ -9,10 +9,10 @@
 
 EC void * func_02037890(void *);
 
-char data_02197258[TEXT_VAR_COUNT][64];
-char data_021972d8[TEXT_BUFFER_SIZE];
+char gTextVars[TEXT_VAR_COUNT][64];
+char gTextBuffer[TEXT_BUFFER_SIZE];
 
-EC void func_02039d4c(char * src, char * dst)
+EC void ExpandTextVars(char * src, char * dst)
 {
     char * end;
     char * var;
@@ -36,8 +36,8 @@ EC void func_02039d4c(char * src, char * dst)
                 idx = 0;
             }
 
-            var = data_02197258[idx];
-            StrLCpy(dst, var, sizeof(data_02197258[0]));
+            var = gTextVars[idx];
+            StrLCpy(dst, var, sizeof(gTextVars[0]));
             src += 2;
             dst += func_020b6de0(var);
         }
@@ -74,25 +74,25 @@ EC char * GetText(char * key)
         return text;
     }
 
-    func_02039d4c(text + 1, data_021972d8);
+    ExpandTextVars(text + 1, gTextBuffer);
 
-    return data_021972d8;
+    return gTextBuffer;
 }
 
-EC char * func_02039e4c(char * name)
+EC char * GetMessageFileName(char * name)
 {
     char * lang;
 
     lang = "en_";
-    func_020b6c98(data_021972d8, lang);
-    func_020b6e08(data_021972d8, name);
-    return data_021972d8;
+    func_020b6c98(gTextBuffer, lang);
+    func_020b6e08(gTextBuffer, name);
+    return gTextBuffer;
 }
 
 EC BOOL func_02039e7c(char * name)
 {
     func_02012180("/m");
-    if (func_02012138(func_02039e4c(name)))
+    if (func_02012138(GetMessageFileName(name)))
     {
         return TRUE;
     }
@@ -110,7 +110,7 @@ EC void func_02039eac(char * name)
     }
 
     func_02012180("/m");
-    path = func_02039e4c(name);
+    path = GetMessageFileName(name);
 
     if (!func_02012138(path))
     {
@@ -139,7 +139,7 @@ EC void func_02039f00(char * name, s32 unused)
     return;
 }
 
-EC u8 func_02039f24(char * name)
+EC u8 IsMessageFileLoaded(char * name)
 {
     return HashTable::Get1(name) != NULL ? TRUE : FALSE;
 }
@@ -154,29 +154,29 @@ EC void func_02039f40(s32 idx, s32 number)
     }
 
     func_020a2c38(buf, sizeof(buf), "%d", number);
-    func_02039f88(idx, buf);
+    SetTextVar(idx, buf);
 
     return;
 }
 
-EC void func_02039f88(s32 idx, char * str)
+EC void SetTextVar(s32 idx, char * str)
 {
     if (idx < 0 || idx >= TEXT_VAR_COUNT)
     {
         idx = 0;
     }
 
-    StrLCpy(data_02197258[idx], str, sizeof(data_02197258[idx]));
+    StrLCpy(gTextVars[idx], str, sizeof(gTextVars[idx]));
 
     return;
 }
 
-EC char * func_02039fb8(s32 idx)
+EC char * GetTextVar(s32 idx)
 {
     if (idx < 0 || idx >= TEXT_VAR_COUNT)
     {
         idx = 0;
     }
 
-    return data_02197258[idx];
+    return gTextVars[idx];
 }

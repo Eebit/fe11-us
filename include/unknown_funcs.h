@@ -1786,16 +1786,16 @@ EC s32 func_02039088(struct Unit * unit, int b, int c, int d, int e, u8 f, int g
 // EC ??? func_0203944c
 // EC ??? func_0203983c
 // EC ??? func_02039854
-EC void func_02039d4c(char *, char *);
+EC void ExpandTextVars(char *, char *);
 EC char * GetText(char *);
-EC char * func_02039e4c(char *);
+EC char * GetMessageFileName(char *);
 EC BOOL func_02039e7c(char *);
 EC void func_02039eac(char *);
 EC void func_02039f00(char *, s32);
-EC u8 func_02039f24(char *);
+EC u8 IsMessageFileLoaded(char *);
 EC void func_02039f40(s32, s32);
-EC void func_02039f88(s32, char *);
-EC char * func_02039fb8(s32);
+EC void SetTextVar(s32, char *);
+EC char * GetTextVar(s32);
 // EC ??? _ZN4Unit4InitEl
 // EC ??? _ZN4Unit13InitFromSpawnEP5Spawn
 // EC ??? _ZN4Unit17InitFromPersonJobEP10PersonDataP7JobDatal

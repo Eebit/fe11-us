@@ -2905,8 +2905,8 @@ extern struct UnkStruct_02196f24 * data_02196f24;
 // extern ??? data_02197234
 // extern ??? _ZN9HashTable10gHashTableE
 // extern ??? gFE11Database
-// extern ??? data_02197258
-// extern ??? data_021972d8
+// extern ??? gTextVars
+// extern ??? gTextBuffer
 // extern ??? gUnitList
 // extern ??? gForces
 extern struct Item * gConvoy;
