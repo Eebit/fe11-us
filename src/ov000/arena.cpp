@@ -1105,15 +1105,15 @@ void * arena::Arena::_021d8bfc(void)
 void arena::Arena::_021d8c2c(void)
 {
     s32 iVar1 = this->unk_54;
-    iVar1 = (u32)data_02196f20->unk_190 + iVar1;
+    iVar1 = (u32)data_02196f20->gold + iVar1;
 
     if (iVar1 > 999999)
     {
-        data_02196f20->unk_190 = 999999;
+        data_02196f20->gold = 999999;
     }
     else
     {
-        data_02196f20->unk_190 = iVar1;
+        data_02196f20->gold = iVar1;
     }
 
     this->_021d8ed4();
@@ -1126,15 +1126,15 @@ void arena::Arena::_021d8c2c(void)
 void arena::Arena::_021d8c90(void)
 {
     s32 iVar1 = -this->unk_54;
-    iVar1 = (u32)data_02196f20->unk_190 + iVar1;
+    iVar1 = (u32)data_02196f20->gold + iVar1;
 
     if (iVar1 > 999999)
     {
-        data_02196f20->unk_190 = 999999;
+        data_02196f20->gold = 999999;
     }
     else
     {
-        data_02196f20->unk_190 = iVar1;
+        data_02196f20->gold = iVar1;
     }
 
     this->_021d8ed4();
@@ -1251,9 +1251,9 @@ void arena::Arena::_021d8ed4(void)
     u32 bg;
 
     pUVar3 = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Font"));
-    bg = pUVar3->unk_07;
-    uVar2 = pUVar3->unk_04;
-    bVar1 = pUVar3->unk_06;
+    bg = pUVar3->bg;
+    uVar2 = pUVar3->tile;
+    bVar1 = pUVar3->pal;
 
     func_02010f98(gpActiveScreenSt->tilemap[bg] + 0x54, 0xb, 2);
 
@@ -1264,8 +1264,8 @@ void arena::Arena::_021d8ed4(void)
         data_021970c4, GetText("MD_GOLD"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
         0x1e, 2, uVar2, bVar1, 0, 0);
     func_02029850(
-        data_021970c4, data_02196f20->unk_190, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 0x1d,
-        2, uVar2, bVar1, 0);
+        data_021970c4, data_02196f20->gold, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 0x1d, 2,
+        uVar2, bVar1, 0);
 
     gpActiveScreenSt->unk_3e |= 1 << bg;
 
@@ -1277,7 +1277,7 @@ void arena::Arena::_021d9024(void)
     u8 bVar1;
     struct VmMap_Common * pUVar2 = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Font"));
 
-    bVar1 = pUVar2->unk_07;
+    bVar1 = pUVar2->bg;
     func_02010f98(gpActiveScreenSt->tilemap[bVar1] + 0xa8, 0xb, 2);
     gpActiveScreenSt->unk_3e |= 1 << bVar1;
 
@@ -1292,13 +1292,13 @@ void arena::Arena::_021d9078(void)
     u8 bVar1;
     struct VmMap_Common * pUVar4 = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_BG2Free"));
 
-    uVar4 = pUVar4->unk_07;
-    uVar2 = pUVar4->unk_04;
-    bVar1 = pUVar4->unk_06;
+    uVar4 = pUVar4->bg;
+    uVar2 = pUVar4->tile;
+    bVar1 = pUVar4->pal;
 
     func_020a8f40("/shop");
 
-    func_0201177c("money.cg", ((u32)(gpActiveScreenSt->bgTiles[uVar4])) + uVar2 * 0x20);
+    func_0201177c("money.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[uVar4]) + uVar2 * 0x20);
     func_02011a70("money.cl", bVar1 * 0x20, 0, 0);
     func_02011a30("money.rect", gpActiveScreenSt->tilemap[uVar4] + 0x10, uVar2, bVar1);
 
@@ -1311,7 +1311,7 @@ void arena::Arena::_021d9120(void)
 {
     u8 bVar1;
     struct VmMap_Common * pUVar2 = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_BG2Free"));
-    bVar1 = pUVar2->unk_07;
+    bVar1 = pUVar2->bg;
 
     func_01ff9948(bVar1);
     gpActiveScreenSt->unk_3e |= 1 << bVar1;
@@ -1387,7 +1387,7 @@ EC void Arena_ov000_021d9250(arena::Arena * proc)
 {
     if (proc->unk_58 != 0)
     {
-        if (data_02196f20->unk_190 < proc->unk_54)
+        if (data_02196f20->gold < proc->unk_54)
         {
             Proc_Goto(proc, 1, 0);
             return;
@@ -1640,7 +1640,7 @@ public:
     u8 unk_34; // target unit ID?
     u8 unk_35;
     u8 unk_36;
-    u8 unk_37; // item slot?
+    u8 selectedSlot;
 
     void func_ov000_021b0eb4(struct Unit *);
 };

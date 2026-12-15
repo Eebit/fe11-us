@@ -18,9 +18,9 @@ EC s32 func_02028e7c(struct Font *, s32, s32);
 struct VmMap_Common
 {
     STRUCT_PAD(0x00, 0x04);
-    u16 unk_04;
-    u8 unk_06;
-    u8 unk_07;
+    u16 tile;
+    u8 pal;
+    u8 bg;
     void * unk_08;
 };
 
@@ -120,17 +120,17 @@ public:
         if ((gMapStateManager != NULL) && (gMapStateManager->unk_14->unk_24 == 0))
         {
             iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_DialogFont"));
-            this->unk_14 = iVar1->unk_04;
-            this->unk_18 = iVar1->unk_06;
+            this->unk_14 = iVar1->tile;
+            this->unk_18 = iVar1->pal;
 
             iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Dialog"));
-            this->unk_30 = iVar1->unk_07;
-            this->unk_1c = iVar1->unk_04;
-            this->unk_20 = iVar1->unk_06;
+            this->unk_30 = iVar1->bg;
+            this->unk_1c = iVar1->tile;
+            this->unk_20 = iVar1->pal;
 
             iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_MenuCursor"));
-            this->unk_24 = iVar1->unk_04;
-            this->unk_28 = iVar1->unk_06;
+            this->unk_24 = iVar1->tile;
+            this->unk_28 = iVar1->pal;
         }
         else
         {
@@ -208,17 +208,17 @@ public:
         if ((gMapStateManager != NULL) && (gMapStateManager->unk_14->unk_24 == 0))
         {
             iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_DialogFont"));
-            this->unk_14 = iVar1->unk_04;
-            this->unk_18 = iVar1->unk_06;
+            this->unk_14 = iVar1->tile;
+            this->unk_18 = iVar1->pal;
 
             iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Dialog"));
-            this->unk_30 = iVar1->unk_07;
-            this->unk_1c = iVar1->unk_04;
-            this->unk_20 = iVar1->unk_06;
+            this->unk_30 = iVar1->bg;
+            this->unk_1c = iVar1->tile;
+            this->unk_20 = iVar1->pal;
 
             iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_MenuCursor"));
-            this->unk_24 = iVar1->unk_04;
-            this->unk_28 = iVar1->unk_06;
+            this->unk_24 = iVar1->tile;
+            this->unk_28 = iVar1->pal;
         }
         else
         {
@@ -422,7 +422,7 @@ public:
 class LinkDialogItemNone : public DialogItem
 {
 public:
-    /* 0AC */ virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+    /* 0AC */ virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 arg1, s32 arg2, u32 arg3, s32 arg4)
     {
         return 0;
     }

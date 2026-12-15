@@ -6,6 +6,7 @@
 #include "hardware.hpp"
 #include "hashtable.hpp"
 #include "map.hpp"
+#include "map_sequence.hpp"
 #include "menu.hpp"
 
 #include "unknown_funcs.h"
@@ -82,7 +83,7 @@ void InputHandler::CreateButtons(void)
 
     this->buttons[0] = new (Proc_Start(ProcScr_020ce750, PROC_TREE_6)) map::Button_Main;
 
-    this->buttons[0]->func_02034838(BUTTON_KIND_A_MENU, iVar1->unk_04, iVar1->unk_06, 0, 2);
+    this->buttons[0]->func_02034838(BUTTON_KIND_A_MENU, iVar1->tile, iVar1->pal, 0, 2);
     this->buttons[0]->proc_mark = PROC_MARK_6;
     this->buttons[0]->SetPosition(112, 0);
     this->buttons[0]->func_020354bc(0);
@@ -90,7 +91,7 @@ void InputHandler::CreateButtons(void)
 
     this->buttons[1] = new (Proc_Start(ProcScr_020ce750, PROC_TREE_6)) map::Button_Common;
 
-    this->buttons[1]->func_02034838(BUTTON_KIND_R_CHANGE, iVar1->unk_04 + 0x18, iVar1->unk_06, 0, 2);
+    this->buttons[1]->func_02034838(BUTTON_KIND_R_CHANGE, iVar1->tile + 0x18, iVar1->pal, 0, 2);
     this->buttons[1]->proc_mark = PROC_MARK_6;
     this->buttons[1]->SetPosition(200, 0);
     this->buttons[1]->func_020354bc(0);
@@ -98,7 +99,7 @@ void InputHandler::CreateButtons(void)
 
     this->buttons[2] = new (Proc_Start(ProcScr_020ce750, PROC_TREE_6)) map::Button_Common;
 
-    this->buttons[2]->func_02034838(BUTTON_KIND_X_DANGER, iVar1->unk_04 + 0x24, iVar1->unk_06, 0, 2);
+    this->buttons[2]->func_02034838(BUTTON_KIND_X_DANGER, iVar1->tile + 0x24, iVar1->pal, 0, 2);
     this->buttons[2]->proc_mark = PROC_MARK_6;
     this->buttons[2]->SetPosition(156, 0);
     this->buttons[2]->func_020354bc(0);
@@ -108,7 +109,7 @@ void InputHandler::CreateButtons(void)
     {
         this->buttons[3] = new (Proc_Start(ProcScr_020ce750, PROC_TREE_6)) map::Button_Common;
 
-        this->buttons[3]->func_02034838(BUTTON_KIND_START_START, iVar1->unk_04 + 0x30, iVar1->unk_06, 0, 2);
+        this->buttons[3]->func_02034838(BUTTON_KIND_START_START, iVar1->tile + 0x30, iVar1->pal, 0, 2);
         this->buttons[3]->proc_mark = PROC_MARK_6;
         this->buttons[3]->SetPosition(68, 0);
         this->buttons[3]->func_020354bc(0);
@@ -159,16 +160,16 @@ void InputHandler::_021a5688(void)
     s32 uVar3;
 
     iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Button"));
-    uVar3 = iVar1->unk_04;
+    uVar3 = iVar1->tile;
 
     if (data_02196f0c->state & GAME_STATE_BATTLE_PREP)
     {
-        func_02034930(4, uVar3, iVar1->unk_06);
+        func_02034930(4, uVar3, iVar1->pal);
         iVar2 = func_02034f74(4);
     }
     else
     {
-        func_02034930(0, uVar3, iVar1->unk_06);
+        func_02034930(0, uVar3, iVar1->pal);
         iVar2 = func_02034f74(0);
     }
 
@@ -941,8 +942,6 @@ BOOL InputHandler::_021a63cc(s32 arg1, s32 arg2)
     return TRUE;
 }
 
-EC void PlayerPhase_GotoLabel(s32, s32, s32);
-
 void InputHandler::_021a6438(void)
 {
     s32 var_r0_2;
@@ -1112,7 +1111,7 @@ void InputHandler::_021a6438(void)
                 var_r4 = gTargetSelectSt->FindNearest();
                 if (var_r4 != -1)
                 {
-                    PlayerPhase_GotoLabel(39, 0, 0);
+                    PlayerPhase_GotoLabel(L_PLAYERPHASE_39, 0, 0);
                 }
             }
         }

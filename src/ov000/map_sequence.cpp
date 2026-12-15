@@ -12,7 +12,9 @@
 #include "gamectrl.hpp"
 #include "hardware.hpp"
 #include "map.hpp"
+#include "map_item_menu.hpp"
 #include "map_object.hpp"
+#include "map_sequence.hpp"
 #include "menu.hpp"
 #include "proc_ex.hpp"
 #include "sound_manager.hpp"
@@ -30,41 +32,6 @@ enum
     L_SEQUENCE_COMPLETE = 8,
     L_SEQUENCE_GAME_OVER = 9,
     L_SEQUENCE_10 = 10,
-};
-
-enum
-{
-    L_PLAYERPHASE_1 = 1,
-
-    L_PLAYERPHASE_END_PREP = 3,
-    L_PLAYERPHASE_4 = 4,
-
-    L_PLAYERPHASE_WARP = 7,
-
-    L_PLAYERPHASE_ACT = 12, // 0 attack, 1 staff, 4 item, 7 trade, 10 imitate
-    L_PLAYERPHASE_TRADE = 13,
-    L_PLAYERPHASE_SAVE_POINT = 14,
-
-    L_PLAYERPHASE_TALK = 17,
-
-    L_PLAYERPHASE_SHOP = 21,
-    L_PLAYERPHASE_ARENA = 22,
-    L_PLAYERPHASE_END_TURN = 23,
-    L_PLAYERPHASE_24 = 24,
-    L_PLAYERPHASE_END = 25,
-    L_PLAYERPHASE_EXIT = 26,
-    L_PLAYERPHASE_SUSPEND = 27,
-
-    L_PLAYERPHASE_UNIT_LIST = 31,
-    L_PLAYERPHASE_GUIDE = 32,
-    L_PLAYERPHASE_CONFIG = 33,
-    L_PLAYERPHASE_CONVOY = 34,
-    L_PLAYERPHASE_35 = 35,
-    L_PLAYERPHASE_36 = 36,
-
-    L_PLAYERPHASE_SURRENDER = 38,
-
-    L_PLAYERPHASE_40 = 40,
 };
 
 enum
@@ -1918,7 +1885,6 @@ EC void func_ov000_021aa210(void)
 EC BOOL func_ov000_021a475c(void);
 EC BOOL func_ov000_021a47ac(void);
 EC void StartMotionDispDelay(Unit *);
-EC void PlayerPhase_GotoLabel(s32 label, s32 arg_1, s32 arg_2);
 EC void StartChoice_EndPreparations(ProcPtr);
 EC BOOL func_ov000_021aaad8(s32, s32, s32);
 EC BOOL func_ov000_021aad64(s32, s32, s32);
@@ -1965,7 +1931,7 @@ EC void func_ov000_021aa278(s32 param)
                     func_01ff8db8(gMapStateManager->unk_08, pUnit, -1, 6, 1, 1);
                     func_ov000_021a3ee4(pUnit, 1);
 
-                    func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag & 0xff, 0);
+                    func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag, 0);
 
                     gMapStateManager->unk_14->unk_04->SetUnk14Unk16(4, 0);
 
@@ -1983,7 +1949,7 @@ EC void func_ov000_021aa278(s32 param)
 
                 func_020a5734(0, gMapStateManager->unk_e30, 0x80);
 
-                func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag & 0xff, 0);
+                func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag, 0);
 
                 gMapStateManager->unk_14->unk_04->SetUnk14Unk16(4, 0);
             }
@@ -2150,7 +2116,7 @@ EC void func_ov000_021aa278(s32 param)
         func_020a5734(0, gMapStateManager->unk_e30, 0x80);
     }
 
-    func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag & 0xff, 0);
+    func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag, 0);
 
     gMapStateManager->unk_14->unk_04->SetUnk14Unk16(4, 0);
 
@@ -2512,7 +2478,7 @@ EC BOOL func_ov000_021ab4f0(s32 x, s32 y, s32 arg2, s32 arg3)
 
         if (pUnit != NULL)
         {
-            if ((pUnit->items[0].id != 0 ? TRUE : FALSE) & 0xff)
+            if (pUnit->items[0].IsValid())
             {
                 func_ov000_021aa1d0();
 
@@ -2880,11 +2846,11 @@ EC BOOL func_ov000_021ac0c0(void)
         int r8;
         struct MapStateManager_08 * r9;
         int sp_00;
-        u32 uVar7;
+        u32 kind;
 
         r5 = gMapStateManager->unk_04->pUnit;
-        r4 = gMapStateManager->unk_04->pUnit->items[gActionSt->unk_37].GetData();
-        r6_ = gMapStateManager->unk_04->pUnit->items[gActionSt->unk_37].GetData();
+        r4 = gMapStateManager->unk_04->pUnit->items[gActionSt->selectedSlot].GetData();
+        r6_ = gMapStateManager->unk_04->pUnit->items[gActionSt->selectedSlot].GetData();
         r6 = r6_->minRange;
         r7 = gActionSt->yDecision;
         r8 = gActionSt->xDecision;
@@ -2895,14 +2861,14 @@ EC BOOL func_ov000_021ac0c0(void)
 
         if (gMapStateManager->unk_14->unk_04->unk_10 != 0)
         {
-            uVar7 = 2;
+            kind = 2;
         }
         else
         {
-            uVar7 = 1;
+            kind = 1;
         }
 
-        func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 0, uVar7 & 0xff, 2);
+        func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 0, kind, 2);
     }
 
     gMapStateManager->unk_04->unk_08 = 1;
@@ -3389,7 +3355,7 @@ EC void func_ov000_021acd8c(void)
 
 EC void func_ov000_021acef4(ProcPtr proc)
 {
-    func_ov000_021c266c(proc, (s8)data_ov000_021e3340->unk_02, GetUnit(data_ov000_021e3340->unk_03));
+    StartUnitItemMenu(proc, (s8)data_ov000_021e3340->unk_02, GetUnit(data_ov000_021e3340->unk_03));
 
     Proc_Goto(gPlayerPhaseProc, 39, 0);
     data_ov000_021e3340->unk_02 = 0;
@@ -3444,7 +3410,7 @@ EC void func_ov000_021ad048(void)
 
 EC void func_ov000_021ad098(void)
 {
-    StartTargetSelect(data_ov000_021e3340->unk_07, gActionSt->unk_37, gActionSt->unk_34);
+    StartTargetSelect(data_ov000_021e3340->unk_07, gActionSt->selectedSlot, gActionSt->unk_34);
 
     Proc_Goto(gPlayerPhaseProc, 39, 0);
     data_ov000_021e3340->unk_02 = 0;
@@ -3988,7 +3954,7 @@ PROC_LABEL(4),
 PROC_LABEL(5),
     PROC_CALL(func_ov000_021acb78),
 
-PROC_LABEL(6),
+PROC_LABEL(L_PLAYERPHASE_6),
     PROC_REPEAT(func_ov000_021acb88),
 
 PROC_LABEL(L_PLAYERPHASE_WARP),
@@ -4008,7 +3974,7 @@ PROC_LABEL(10),
     PROC_CALL(func_ov000_021acc7c),
     PROC_CALL(func_ov000_021aa210),
 
-PROC_LABEL(11),
+PROC_LABEL(L_PLAYERPHASE_11),
     PROC_CALL(func_ov000_021accfc),
     PROC_CALL(func_ov000_021acd8c),
 
@@ -4021,16 +3987,16 @@ PROC_LABEL(L_PLAYERPHASE_TRADE),
 PROC_LABEL(L_PLAYERPHASE_SAVE_POINT),
     PROC_CALL(PlayerPhase_StartSavePointMenu),
 
-PROC_LABEL(19),
+PROC_LABEL(L_PLAYERPHASE_19),
     PROC_CALL(func_ov000_021ad00c),
 
 PROC_LABEL(L_PLAYERPHASE_TALK),
     PROC_REPEAT(func_ov000_021ad048),
 
-PROC_LABEL(18),
+PROC_LABEL(L_PLAYERPHASE_18),
     PROC_REPEAT(func_ov000_021ad098),
 
-PROC_LABEL(20),
+PROC_LABEL(L_PLAYERPHASE_20),
     PROC_REPEAT(func_ov000_021acc08),
     PROC_CALL(func_ov000_021ad0f4),
     PROC_CALL(MapBattle_021a43e8),
@@ -4100,7 +4066,7 @@ PROC_LABEL(L_PLAYERPHASE_END_TURN),
 PROC_LABEL(L_PLAYERPHASE_SURRENDER),
     PROC_CALL(PlayerPhase_Surrender),
 
-PROC_LABEL(39),
+PROC_LABEL(L_PLAYERPHASE_39),
     PROC_02,
 
 PROC_LABEL(24),

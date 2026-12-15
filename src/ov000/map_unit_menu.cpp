@@ -7,6 +7,7 @@
 #include "map.hpp"
 #include "map_menu_base.hpp"
 #include "map_object.hpp"
+#include "map_sequence.hpp"
 #include "menu.hpp"
 #include "proc_ex.hpp"
 #include "unit.hpp"
@@ -32,7 +33,6 @@ EC void func_ov000_021bfaf0(ProcPtr);
 EC BOOL IsLinkArena(void);
 
 EC BOOL func_0202dad0(MenuItemState * menuItemState, Menu * menu);
-EC void PlayerPhase_GotoLabel(s32, s32, s32);
 EC void func_ov000_021bfa3c(void);
 EC void StartSubtitleHelp(char *, s32);
 
@@ -99,7 +99,7 @@ public:
         {
             func_ov000_021b0de8(
                 gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_WAIT, 0);
-            PlayerPhase_GotoLabel(40, 0, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
             func_ov000_021bfa3c();
 
             return 0x81;
@@ -206,7 +206,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(17, 9, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_TALK, 9, 0);
         return MENU_ACTION_x40 | MENU_ACTION_x8;
     }
 };
@@ -290,7 +290,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(12, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_ACT, 0, 0);
         func_ov000_021d6dfc(0);
         return MENU_ACTION_x40 | MENU_ACTION_x8;
     }
@@ -367,7 +367,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(12, 1, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_ACT, 1, 0);
         func_ov000_021d6dfc(0);
         return MENU_ACTION_x40 | MENU_ACTION_x8;
     }
@@ -388,7 +388,7 @@ public:
             return 2;
         }
 
-        if (!((gMapStateManager->unk_04->pUnit->items[0].id != 0 ? TRUE : FALSE) & 0xFF))
+        if (!gMapStateManager->unk_04->pUnit->items[0].IsValid())
         {
             return 2;
         }
@@ -418,7 +418,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(12, 4, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_ACT, 4, 0);
         func_ov000_021d6dfc(0);
         return MENU_ACTION_x40 | MENU_ACTION_x8;
     }
@@ -434,8 +434,6 @@ public:
 
     /* 14 */ virtual s32 vfunc_14(void)
     {
-        s32 ux;
-        s32 uy;
         s16 xMin;
         s16 yMin;
         s16 xMax;
@@ -446,29 +444,29 @@ public:
         s32 yDiff;
         s32 itemId;
         Unit * unit;
+        Unit * pUnit;
 
         if (data_ov000_021e3340->unk_06 & 1)
         {
             return MENU_NOTSHOWN;
         }
 
-        itemId = (((gMapStateManager->unk_04->pUnit->items[0].id != 0) ? TRUE : FALSE) & 0xFF);
+        itemId = gMapStateManager->unk_04->pUnit->items[0].IsValid();
 
-        ux = gMapStateManager->unk_04->pUnit->xPos;
-        uy = gMapStateManager->unk_04->pUnit->yPos;
+        xMin = MAX(gMapStateManager->unk_04->pUnit->xPos - 1, gMapStateManager->unk_24);
+        yMin = MAX(gMapStateManager->unk_04->pUnit->yPos - 1, gMapStateManager->unk_25);
 
-        xMin = MAX(ux - 1, gMapStateManager->unk_24);
-        yMin = MAX(uy - 1, gMapStateManager->unk_25);
-
-        xMax = MIN(ux + 1, gMapStateManager->unk_26 - 1);
-        yMax = MIN(uy + 1, gMapStateManager->unk_27 - 1);
+        xMax = MIN(gMapStateManager->unk_04->pUnit->xPos + 1, gMapStateManager->unk_26 - 1);
+        yMax = MIN(gMapStateManager->unk_04->pUnit->yPos + 1, gMapStateManager->unk_27 - 1);
 
         for (iy = yMin; iy <= yMax; iy++)
         {
             for (ix = xMin; ix <= xMax; ix++)
             {
-                yDiff = ABS(gMapStateManager->unk_04->pUnit->yPos - iy);
-                xDiff = ABS(gMapStateManager->unk_04->pUnit->xPos - ix);
+                pUnit = gMapStateManager->unk_04->pUnit;
+
+                yDiff = ABS(pUnit->yPos - iy);
+                xDiff = ABS(pUnit->xPos - ix);
 
                 if (xDiff + yDiff < 1)
                 {
@@ -487,7 +485,7 @@ public:
                     continue;
                 }
 
-                if (gMapStateManager->unk_04->pUnit->force->id != unit->force->id)
+                if (pUnit->force->id != unit->force->id)
                 {
                     continue;
                 }
@@ -526,7 +524,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(17, 7, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_TALK, 7, 0);
         return MENU_ACTION_x40 | MENU_ACTION_x8;
     }
 };
@@ -604,7 +602,7 @@ public:
         }
 
         func_ov000_021b0de8(gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, actionId, 0);
-        PlayerPhase_GotoLabel(40, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
         func_ov000_021d6dfc(0);
 
         return MENU_ACTION_x40 | MENU_ACTION_x1;
@@ -705,7 +703,7 @@ public:
     {
         func_ov000_021b0de8(
             gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_DOOR, 0);
-        PlayerPhase_GotoLabel(40, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
         func_ov000_021d6dfc(0);
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
@@ -805,7 +803,7 @@ public:
     {
         func_ov000_021b0de8(
             gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_BRIDGE, 0);
-        PlayerPhase_GotoLabel(40, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
         func_ov000_021d6dfc(0);
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
@@ -865,7 +863,7 @@ public:
     {
         func_ov000_021b0de8(
             gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_CHEST, 0);
-        PlayerPhase_GotoLabel(40, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
         func_ov000_021d6dfc(0);
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
@@ -919,7 +917,7 @@ public:
     /* 1C */ virtual s32 vfunc_1c(void)
     {
         gActionSt->actionId = ACTION_ARMORY;
-        PlayerPhase_GotoLabel(21, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_SHOP, 0, 0);
         func_ov000_021d6dfc(0);
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
@@ -972,7 +970,7 @@ public:
     /* 1C */ virtual s32 vfunc_1c(void)
     {
         gActionSt->actionId = ACTION_VENDOR;
-        PlayerPhase_GotoLabel(21, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_SHOP, 0, 0);
         func_ov000_021d6dfc(0);
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
@@ -1029,7 +1027,7 @@ public:
     /* 1C */ virtual s32 vfunc_1c(void)
     {
         gActionSt->actionId = ACTION_SECRET_SHOP;
-        PlayerPhase_GotoLabel(21, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_SHOP, 0, 0);
         func_ov000_021d6dfc(0);
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
@@ -1053,7 +1051,8 @@ public:
         }
 
         if (gMapStateManager
-                ->unk_828[gMapStateManager->unk_04->pUnit->xPos | gMapStateManager->unk_04->pUnit->yPos << 5] != TERRAIN_ARENA)
+                ->unk_828[gMapStateManager->unk_04->pUnit->xPos | gMapStateManager->unk_04->pUnit->yPos << 5] !=
+            TERRAIN_ARENA)
         {
             return MENU_NOTSHOWN;
         }
@@ -1098,7 +1097,7 @@ public:
     {
         if ((menuItemState->unk_09 & 7) != 1)
         {
-            PlayerPhase_GotoLabel(22, 0, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_ARENA, 0, 0);
             func_ov000_021d6dfc(0);
             return MENU_ACTION_x40 | MENU_ACTION_x1;
         }
@@ -1224,7 +1223,7 @@ public:
     {
         if ((menuItemState->unk_09 & 7) != 1)
         {
-            PlayerPhase_GotoLabel(34, 0, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_CONVOY, 0, 0);
             func_ov000_021d6dfc(0);
             return MENU_ACTION_x40 | MENU_ACTION_x1;
         }
@@ -1240,7 +1239,7 @@ public:
     {
         func_ov000_021b0de8(
             gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_SEIZE, 0);
-        PlayerPhase_GotoLabel(40, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
         func_ov000_021bfa3c();
         func_ov000_021d6dfc(0);
 
@@ -1369,7 +1368,7 @@ public:
     {
         if ((menuItemState->unk_09 & 7) != 1)
         {
-            PlayerPhase_GotoLabel(14, 0, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_SAVE_POINT, 0, 0);
             func_ov000_021d6dfc(0);
             return MENU_ACTION_x40 | MENU_ACTION_x8;
         }
@@ -1484,7 +1483,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(17, 10, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_TALK, 10, 0);
         return MENU_ACTION_x40 | MENU_ACTION_x8;
     }
 };
@@ -1500,7 +1499,7 @@ public:
     {
         func_ov000_021b0de8(
             gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_DECOY, 0);
-        PlayerPhase_GotoLabel(40, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
         func_ov000_021bfa3c();
         func_ov000_021d6dfc(0);
 
@@ -1600,7 +1599,7 @@ public:
     {
         func_ov000_021b0de8(
             gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_WAIT, 0);
-        PlayerPhase_GotoLabel(40, 0, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
         func_ov000_021d6dfc(0);
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }

@@ -61,7 +61,7 @@ EC void ResetPlayData(void)
     data_02196f20->playTime = 0;
     data_02196f20->unk_188 = 0;
     data_02196f20->elapsedFrames = gElapsedFrames;
-    data_02196f20->unk_190 = 0;
+    data_02196f20->gold = 0;
     data_02196f20->difficulty = DIFFICULTY_NORMAL;
     data_02196f20->unk_19a = 0;
     data_02196f20->unk_19b = 1;
@@ -420,7 +420,7 @@ EC void SavePlayData(SaveBuffer * buf)
     data_02196f20->flagMgr->SaveFlags(buf);
     buf->WriteWord(data_02196f20->playTime);
     buf->WriteWord(data_02196f20->unk_188);
-    buf->WriteWord(data_02196f20->unk_190);
+    buf->WriteWord(data_02196f20->gold);
     buf->WriteByte(data_02196f20->unk_198);
     buf->WriteByte(data_02196f20->difficulty);
     buf->WriteByte(data_02196f20->unk_19a);
@@ -463,7 +463,7 @@ EC void LoadPlayData(SaveBuffer * buf, s32 version)
     data_02196f20->playTime = buf->ReadWord();
     data_02196f20->unk_188 = buf->ReadWord();
     data_02196f20->elapsedFrames = gElapsedFrames;
-    data_02196f20->unk_190 = buf->ReadWord();
+    data_02196f20->gold = buf->ReadWord();
     data_02196f20->unk_198 = buf->ReadByte();
 
     if (version >= 7)

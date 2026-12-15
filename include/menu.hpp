@@ -69,12 +69,12 @@ public:
         return this->vfunc_00();
     }
 
-    /* 08 */ virtual s32 vfunc_08(void)
+    /* 08 */ virtual char * vfunc_08(void)
     {
-        return 0;
+        return NULL;
     }
 
-    /* 0C */ virtual s32 vfunc_0c(MenuItemState * menuItemState)
+    /* 0C */ virtual char * vfunc_0c(MenuItemState * menuItemState)
     {
         return this->vfunc_08();
     }
@@ -277,7 +277,7 @@ public:
     }
 
     /* A8 */ virtual void vfunc_a8(Menu *, MenuItemState *); //
-    /* AC */ virtual s32 vfunc_ac(MenuItemState *, s32, s32, s32, s32);
+    /* AC */ virtual s32 vfunc_ac(MenuItemState *, s32, s32, u32, s32);
 
     /* B0 */ virtual void vfunc_b0(Menu * menu, MenuItemState * menuItemState)
     {
@@ -331,8 +331,8 @@ public:
     /* 35 */ s8 unk_35;
     /* 36 */ s8 unk_36;
     /* 37 */ s8 unk_37;
-    /* 38 */ s8 unk_38;
-    /* 39 */ s8 unk_39;
+    /* 38 */ s8 cursor;
+    /* 39 */ s8 prevCursor;
     /* 3A */ u8 unk_3a;
     /* 3B */ u8 unk_3b;
     /* 3C */ u8 unk_3c;
@@ -344,7 +344,7 @@ public:
     /* 42 */ u8 unk_42;
     /* 43 */ u8 unk_43;
     /* 44 */ u8 unk_44;
-    /* 45 */ u8 unk_45;
+    /* 45 */ u8 needsRefresh;
     /* 46 */ u8 unk_46;
     /* 47 */ u8 unk_47;
     /* 48 */ u8 unk_48;
@@ -670,7 +670,7 @@ class DialogItem : public MenuItem
 {
 public:
     /* A8 */ virtual void vfunc_a8(Menu *, MenuItemState *);
-    /* AC */ virtual s32 vfunc_ac(MenuItemState *, s32, s32, s32, s32);
+    /* AC */ virtual s32 vfunc_ac(MenuItemState *, s32, s32, u32, s32);
     /* C8 */ virtual u32 vfunc_c8(MenuItemState *);
 };
 
@@ -685,6 +685,18 @@ public:
     {
     }
 
+    /* 008 */ virtual void vfunc_08(void);
+    /* 010 */ virtual void vfunc_10(void);
+    /* 014 */ virtual void vfunc_14(void);
+    /* 018 */ virtual void vfunc_18(void);
+    /* 0D8 */ virtual void vfunc_d8(void);
+    /* 0E8 */ virtual void vfunc_e8(void);
+    /* 0EC */ virtual void vfunc_ec(void);
+    /* 0F0 */ virtual void vfunc_f0(s32, s32, s32, s32);
+    /* 0F4 */ virtual void vfunc_f4(s32, s32, s32, s32);
+    /* 0FC */ virtual void vfunc_fc(s32, s32, s32, s32);
+    /* 100 */ virtual void vfunc_100(s32, s32, s32, s32);
+    /* 108 */ virtual void vfunc_108(s32, s32, s32, s32);
     /* 128 */ virtual void vfunc_128(void);
 };
 

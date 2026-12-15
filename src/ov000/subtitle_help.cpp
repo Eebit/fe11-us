@@ -65,8 +65,8 @@ public:
 
         iVar3 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_LineHelp"));
 
-        this->unk_60 = this->unk_58 = iVar3->unk_04;
-        this->unk_5c = iVar3->unk_06;
+        this->unk_60 = this->unk_58 = iVar3->tile;
+        this->unk_5c = iVar3->pal;
     }
 
     virtual ~ProcLineHelp()

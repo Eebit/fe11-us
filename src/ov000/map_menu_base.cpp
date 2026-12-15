@@ -16,18 +16,18 @@ void map::BMapMenu::vfunc_00(void)
     VmMap_Common * vmMap;
 
     vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenu"));
-    this->unk_2c = vmMap->unk_07;
-    this->unk_14 = vmMap->unk_04;
-    this->unk_18 = vmMap->unk_06;
+    this->unk_2c = vmMap->bg;
+    this->unk_14 = vmMap->tile;
+    this->unk_18 = vmMap->pal;
 
     vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Window"));
-    this->unk_30 = vmMap->unk_07;
-    this->unk_1c = vmMap->unk_04;
-    this->unk_20 = vmMap->unk_06;
+    this->unk_30 = vmMap->bg;
+    this->unk_1c = vmMap->tile;
+    this->unk_20 = vmMap->pal;
 
     vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_MenuCursor"));
-    this->unk_24 = vmMap->unk_04;
-    this->unk_28 = vmMap->unk_06;
+    this->unk_24 = vmMap->tile;
+    this->unk_28 = vmMap->pal;
 
     this->unk_41 = 1;
     this->unk_42 = 2;
@@ -200,17 +200,17 @@ void map::BMapDialogYesNo::vfunc_00(void)
     this->unk_40 = 1;
 
     vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_DialogFont"));
-    this->unk_14 = vmMap->unk_04;
-    this->unk_18 = vmMap->unk_06;
+    this->unk_14 = vmMap->tile;
+    this->unk_18 = vmMap->pal;
 
     vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Dialog"));
-    this->unk_30 = vmMap->unk_07;
-    this->unk_1c = vmMap->unk_04;
-    this->unk_20 = vmMap->unk_06;
+    this->unk_30 = vmMap->bg;
+    this->unk_1c = vmMap->tile;
+    this->unk_20 = vmMap->pal;
 
     vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_MenuCursor"));
-    this->unk_24 = vmMap->unk_04;
-    this->unk_28 = vmMap->unk_06;
+    this->unk_24 = vmMap->tile;
+    this->unk_28 = vmMap->pal;
 
     if (data_02196f24->controlSettings == CONTROL_SETTINGS_BUTTONS)
     {
@@ -225,22 +225,22 @@ void map::BMapScrollMenu::vfunc_10(void)
     VmMap_Common * vmMap;
 
     vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenu"));
-    this->unk_44 = vmMap->unk_07;
-    this->unk_24 = vmMap->unk_04;
-    this->unk_28 = vmMap->unk_06;
+    this->unk_44 = vmMap->bg;
+    this->unk_24 = vmMap->tile;
+    this->unk_28 = vmMap->pal;
 
     vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Window"));
-    this->unk_48 = vmMap->unk_07;
-    this->unk_2c = vmMap->unk_04;
-    this->unk_30 = vmMap->unk_06;
+    this->unk_48 = vmMap->bg;
+    this->unk_2c = vmMap->tile;
+    this->unk_30 = vmMap->pal;
 
     vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_MenuCursor"));
-    this->unk_34 = vmMap->unk_04;
-    this->unk_38 = vmMap->unk_06;
+    this->unk_34 = vmMap->tile;
+    this->unk_38 = vmMap->pal;
 
     vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_OBJFree2"));
-    this->unk_3c = vmMap->unk_04;
-    this->unk_40 = vmMap->unk_06;
+    this->unk_3c = vmMap->tile;
+    this->unk_40 = vmMap->pal;
 
     this->unk_56 = 1;
     this->unk_57 = 2;
