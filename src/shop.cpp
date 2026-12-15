@@ -264,7 +264,7 @@ public:
             gpActiveScreenSt = screen;
 
             this->pButton = StartButton(this, BUTTON_KIND_B_CANCEL, 0x80, 7, 2);
-            this->pButton->SetPosition(0x70, 0);
+            this->pButton->SetPosition(112, 0);
         }
 
         DrawShopGold();
@@ -1030,7 +1030,7 @@ public:
         this->vfunc_f8(tilemap, this->unk_0c[this->unk_38].unk_04, this->unk_0c[this->unk_38].unk_05, this->unk_36 - 2,
                        this->unk_0c[this->unk_38].unk_07);
 
-        func_0201122c(src + 0xb + (y << 5), gpActiveScreenSt->tilemap[this->unk_30] + 0xb + (y << 5), 10, (u16)h, scale,
+        func_0201122c(src + 11 + (y << 5), gpActiveScreenSt->tilemap[this->unk_30] + 11 + (y << 5), 10, (u16)h, scale,
                       0x100, 0, 0);
 
         tilemap = gpActiveScreenSt->tilemap[2];
@@ -1062,7 +1062,7 @@ public:
             y = 8;
         }
 
-        func_020111a4(gpActiveScreenSt->tilemap[this->unk_30] + 0xb + y * 0x20, 10, (u16)h, scale, 0x100);
+        func_020111a4(gpActiveScreenSt->tilemap[this->unk_30] + 11 + y * 0x20, 10, (u16)h, scale, 0x100);
         gpActiveScreenSt->unk_3e |= 1 << this->unk_30;
 
         return;
@@ -1160,10 +1160,10 @@ public:
         for (i = 0; i < REFINE_PARAM_COUNT; i++)
         {
             this->unk_50[i] = StartButton(this->unk_10, BUTTON_KIND_L_REFINE, 0x8c, 9, 0x12);
-            this->unk_50[i]->SetPosition(0x40, (this->unk_35 + 1 + i * 3) * 8);
+            this->unk_50[i]->SetPosition(64, (this->unk_35 + 1 + i * 3) * 8);
 
             this->unk_60[i] = StartButton(this->unk_10, BUTTON_KIND_R_REFINE, 0x90, 9, 0x12);
-            this->unk_60[i]->SetPosition(0x90, (this->unk_35 + 1 + i * 3) * 8);
+            this->unk_60[i]->SetPosition(144, (this->unk_35 + 1 + i * 3) * 8);
         }
 
         data = GetShopItemData(GetShopProc()->unk_5b);
@@ -1317,7 +1317,7 @@ public:
 
         scale = Interpolate(0, 0, 0x100, this->vfunc_cc(), 4);
 
-        func_020111a4(gpActiveScreenSt->tilemap[this->unk_30] + 0x17 + 11 * 0x20, 9, 8, scale, 0x100);
+        func_020111a4(gpActiveScreenSt->tilemap[this->unk_30] + 23 + 11 * 0x20, 9, 8, scale, 0x100);
         gpActiveScreenSt->unk_3e |= 1 << this->unk_30;
 
         return;
@@ -2200,7 +2200,7 @@ public:
 
         bg = GetFontBg();
 
-        func_02010f98(gpActiveScreenSt->tilemap[bg] + 0x280, 0x20, 4);
+        func_02010f98(gpActiveScreenSt->tilemap[bg] + 0x280, 32, 4);
         gpActiveScreenSt->unk_3e |= 1 << bg;
 
         return;
@@ -2359,7 +2359,7 @@ public:
 
         bg = GetFontBg();
 
-        func_02010f98(gpActiveScreenSt->tilemap[bg] + 0x280, 0x20, 4);
+        func_02010f98(gpActiveScreenSt->tilemap[bg] + 0x280, 32, 4);
         gpActiveScreenSt->unk_3e |= 1 << bg;
 
         return;
@@ -2487,7 +2487,7 @@ public:
 
         bg = GetFontBg();
 
-        func_02010f98(gpActiveScreenSt->tilemap[bg] + 0x280, 0x20, 4);
+        func_02010f98(gpActiveScreenSt->tilemap[bg] + 0x280, 32, 4);
         gpActiveScreenSt->unk_3e |= 1 << bg;
 
         return;
