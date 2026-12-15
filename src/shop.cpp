@@ -1034,8 +1034,9 @@ public:
         this->vfunc_f8(tilemap, this->unk_0c[this->unk_38].unk_04, this->unk_0c[this->unk_38].unk_05, this->unk_36 - 2,
                        this->unk_0c[this->unk_38].unk_07);
 
-        func_0201122c(src + 11 + (y << 5), gpActiveScreenSt->tilemap[this->unk_30] + 11 + (y << 5), 10, (u16)h, scale,
-                      0x100, 0, 0);
+        func_0201122c(
+            src + 11 + (y << 5), gpActiveScreenSt->tilemap[this->unk_30] + 11 + (y << 5), 10, (u16)h, scale, 0x100, 0,
+            0);
 
         tilemap = gpActiveScreenSt->tilemap[2];
         tilemap += 0x400;
