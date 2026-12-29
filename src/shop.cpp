@@ -1226,8 +1226,9 @@ public:
         item = &this->unk_0c[this->cursor];
         this->vfunc_f8(tilemap, item->unk_04, item->unk_05, this->unk_36 - 2, item->unk_07);
 
-        func_0201122c(TILEMAP_LOCATED(src, 1, 7), TILEMAP_LOCATED(gpActiveScreenSt->tilemap[this->unk_30], 1, 7), 22, 16, scale, 0x100, 0,
-                      0);
+        func_0201122c(
+            TILEMAP_LOCATED(src, 1, 7), TILEMAP_LOCATED(gpActiveScreenSt->tilemap[this->unk_30], 1, 7), 22, 16, scale,
+            0x100, 0, 0);
 
         item = &this->unk_0c[this->cursor];
         tilemap = gpActiveScreenSt->tilemap[2];
@@ -1302,7 +1303,9 @@ public:
         item = &this->unk_0c[this->cursor];
         this->vfunc_f8(tilemap, item->unk_04, item->unk_05, this->unk_36 - 2, item->unk_07);
 
-        func_0201122c(TILEMAP_LOCATED(src, 0, 56), TILEMAP_LOCATED(gpActiveScreenSt->tilemap[this->unk_30], 23, 11), 9, 8, scale, 0x100, 0, 0);
+        func_0201122c(
+            TILEMAP_LOCATED(src, 0, 56), TILEMAP_LOCATED(gpActiveScreenSt->tilemap[this->unk_30], 23, 11), 9, 8, scale,
+            0x100, 0, 0);
 
         item = &this->unk_0c[this->cursor];
         tilemap = TILEMAP_LOCATED(gpActiveScreenSt->tilemap[2], 0, 32);
@@ -2864,14 +2867,17 @@ public:
         width = this->unk_60;
         height = this->unk_61;
         page = IntSys_Div(this->unk_54, this->unk_5d);
-        this->vfunc_2c(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[2], 0, 32), this->unk_4c + 1,
-                       this->unk_4d + 1 + height * page, width, height);
-        func_0201122c(TILEMAP_LOCATED(src, 1, 5), TILEMAP_LOCATED(gpActiveScreenSt->tilemap[this->unk_48], 1, 5), 30, 17, scale, 0x100, 0,
-                      0);
+        this->vfunc_2c(
+            TILEMAP_LOCATED(gpActiveScreenSt->tilemap[2], 0, 32), this->unk_4c + 1, this->unk_4d + 1 + height * page,
+            width, height);
+        func_0201122c(
+            TILEMAP_LOCATED(src, 1, 5), TILEMAP_LOCATED(gpActiveScreenSt->tilemap[this->unk_48], 1, 5), 30, 17, scale,
+            0x100, 0, 0);
         width = this->unk_60;
         page = IntSys_Div(this->unk_54, this->unk_5d);
-        this->vfunc_38(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[2], 0, 32), this->unk_4c + 1,
-                       this->unk_4d + 1 + this->unk_61 * page, width, this->unk_61);
+        this->vfunc_38(
+            TILEMAP_LOCATED(gpActiveScreenSt->tilemap[2], 0, 32), this->unk_4c + 1,
+            this->unk_4d + 1 + this->unk_61 * page, width, this->unk_61);
 
         gpActiveScreenSt->unk_3e |= 1 << this->unk_48;
 
@@ -3172,15 +3178,21 @@ public:
         src = TILEMAP_LOCATED(gpActiveScreenSt->tilemap[2], 0, 32);
         scale = Interpolate(0, 0, 0x100, this->vfunc_1c(), 4);
 
-        this->vfunc_2c(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[2], 0, 32), this->unk_4c + 1,
-                       this->unk_61 * IntSys_Div(this->unk_54, this->unk_5d) + this->unk_4d + 1, this->unk_60, this->unk_61);
-        func_0201122c(TILEMAP_LOCATED(src, 19, 6), TILEMAP_LOCATED(gpActiveScreenSt->tilemap[this->unk_48], 19, 6), 13, 17, scale,
-                      0x100, 0, 0);
-        this->vfunc_38(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[2], 0, 32), this->unk_4c + 1,
-                       this->unk_61 * IntSys_Div(this->unk_54, this->unk_5d) + this->unk_4d + 1, this->unk_60, this->unk_61);
-        func_0201122c(TILEMAP_LOCATED(src, 0, 1), TILEMAP_LOCATED(gpActiveScreenSt->tilemap[this->unk_48], 0, 1), 12, 10, scale, 0x100, 0, 0);
-        func_0201122c(TILEMAP_LOCATED(src, 1, 12), TILEMAP_LOCATED(gpActiveScreenSt->tilemap[this->unk_48], 1, 12), 17, 12, scale,
-                      0x100, 0, 0);
+        this->vfunc_2c(
+            TILEMAP_LOCATED(gpActiveScreenSt->tilemap[2], 0, 32), this->unk_4c + 1,
+            this->unk_61 * IntSys_Div(this->unk_54, this->unk_5d) + this->unk_4d + 1, this->unk_60, this->unk_61);
+        func_0201122c(
+            TILEMAP_LOCATED(src, 19, 6), TILEMAP_LOCATED(gpActiveScreenSt->tilemap[this->unk_48], 19, 6), 13, 17, scale,
+            0x100, 0, 0);
+        this->vfunc_38(
+            TILEMAP_LOCATED(gpActiveScreenSt->tilemap[2], 0, 32), this->unk_4c + 1,
+            this->unk_61 * IntSys_Div(this->unk_54, this->unk_5d) + this->unk_4d + 1, this->unk_60, this->unk_61);
+        func_0201122c(
+            TILEMAP_LOCATED(src, 0, 1), TILEMAP_LOCATED(gpActiveScreenSt->tilemap[this->unk_48], 0, 1), 12, 10, scale,
+            0x100, 0, 0);
+        func_0201122c(
+            TILEMAP_LOCATED(src, 1, 12), TILEMAP_LOCATED(gpActiveScreenSt->tilemap[this->unk_48], 1, 12), 17, 12, scale,
+            0x100, 0, 0);
 
         gpActiveScreenSt->unk_3e |= 1 << this->unk_48;
     }
