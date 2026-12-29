@@ -1783,8 +1783,8 @@ EC s32 func_02039088(struct Unit * unit, int b, int c, int d, int e, u8 f, int g
 EC s32 func_020391e0(struct Unit *, struct Unit *, s32, u8, u8, s32);
 EC s32 func_0203935c(struct Unit *, s32);
 EC s32 func_02039400(s32, s32);
-EC s32 func_0203944c(struct ItemData *, s32, s32, s32, s32, u32);
-EC char * func_0203983c(s32);
+EC s32 DrawItemRange(struct ItemData *, s32, s32, s32, s32, u32);
+EC char * GetItemKindName(s32);
 EC void func_02039854(struct ItemData *, s32, s32, s32, s32, s32);
 EC void ExpandTextVars(char *, char *);
 EC char * GetText(char *);

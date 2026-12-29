@@ -14,7 +14,7 @@
 
 extern struct UnkStruct_02196f0c * data_02196f0c;
 
-char * data_020d48dc[] = {
+char * gItemKindMsgKeys[] = {
     "MIK_SW", // "Sword"
     "MIK_LA", // "Lance"
     "MIK_AX", // "Axe"
@@ -928,7 +928,7 @@ EC s32 func_02039400(s32 x, s32 y)
 }
 
 /* NONMATCHING */
-EC s32 func_0203944c(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, u32 pal)
+EC s32 DrawItemRange(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, u32 pal)
 {
     data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
     // "Rng"
@@ -1010,9 +1010,9 @@ EC s32 func_0203944c(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, u32 pal
     return tileNum;
 }
 
-EC char * func_0203983c(s32 type)
+EC char * GetItemKindName(s32 type)
 {
-    return GetText(data_020d48dc[type]);
+    return GetText(gItemKindMsgKeys[type]);
 }
 
 /* NONMATCHING */
@@ -1026,7 +1026,7 @@ EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 pa
     {
         data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
         tileNum += func_0202972c(
-            data_021970c4, func_0203983c(item->type), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x,
+            data_021970c4, GetItemKindName(item->type), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x,
             y, tileNum, pal, 24, 0, 0);
 
         data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
@@ -1082,7 +1082,7 @@ EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 pa
                 data_021970c4, item->critical, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 20, y,
                 tileNum, pal, 0);
 
-            tileNum = func_0203944c(item, bg, x + 22, y, tileNum, pal);
+            tileNum = DrawItemRange(item, bg, x + 22, y, tileNum, pal);
 
             data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
             // "Wt"
@@ -1099,7 +1099,7 @@ EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 pa
         }
         else
         {
-            tileNum = func_0203944c(item, bg, x + 5, y, tileNum, pal);
+            tileNum = DrawItemRange(item, bg, x + 5, y, tileNum, pal);
             y += 2;
         }
     }
