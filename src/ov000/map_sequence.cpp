@@ -2637,7 +2637,7 @@ EC void func_ov000_021ab768(void)
             (func_020015b4(gMapStateManager->unk_08, x, y, 0) != 0) ||
             (func_020015b4(gMapStateManager->unk_08, x, y, 1) != 0))
         {
-            Proc_Goto(gPlayerPhaseProc, L_PLAYERPHASE_TALK, 0);
+            Proc_Goto(gPlayerPhaseProc, L_PLAYERPHASE_TARGET_SELECT, 0);
 
             data_ov000_021e3340->unk_02 = 2;
             data_ov000_021e3340->unk_03 = gMapStateManager->unk_08->unk_0048;
@@ -3990,7 +3990,7 @@ PROC_LABEL(L_PLAYERPHASE_SAVE_POINT),
 PROC_LABEL(L_PLAYERPHASE_19),
     PROC_CALL(func_ov000_021ad00c),
 
-PROC_LABEL(L_PLAYERPHASE_TALK),
+PROC_LABEL(L_PLAYERPHASE_TARGET_SELECT),
     PROC_REPEAT(func_ov000_021ad048),
 
 PROC_LABEL(L_PLAYERPHASE_18),

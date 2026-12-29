@@ -332,7 +332,7 @@ public:
     u8 unk_93; // imitate duration
     u8 belong;
     u8 unk_95;
-    u8 genericId;
+    u8 replacementId;
     u8 unk_97;
     /* 98 */ s32 attributes;
     /* 9C */ s32 state2;

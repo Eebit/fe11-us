@@ -642,7 +642,7 @@ public:
                     return MENU_ACTION_x100;
                 }
 
-                PlayerPhase_GotoLabel(L_PLAYERPHASE_TALK, sMode, slot);
+                PlayerPhase_GotoLabel(L_PLAYERPHASE_TARGET_SELECT, sMode, slot);
                 return MENU_ACTION_x40 | MENU_ACTION_x8;
 
             case ITEM_MENU_MODE_1:
@@ -655,7 +655,7 @@ public:
 
                 if (GetItem(slot)->GetData()->GetMaxRange(unit) != 0)
                 {
-                    PlayerPhase_GotoLabel(L_PLAYERPHASE_TALK, sMode, slot);
+                    PlayerPhase_GotoLabel(L_PLAYERPHASE_TARGET_SELECT, sMode, slot);
                 }
                 else
                 {
@@ -1061,7 +1061,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(L_PLAYERPHASE_TALK, 8, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_TARGET_SELECT, 8, 0);
         return MENU_ACTION_x40 | MENU_ACTION_x4;
     }
 };

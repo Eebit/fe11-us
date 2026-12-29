@@ -206,7 +206,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(L_PLAYERPHASE_TALK, 9, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_TARGET_SELECT, 9, 0);
         return MENU_ACTION_x40 | MENU_ACTION_x8;
     }
 };
@@ -524,7 +524,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(L_PLAYERPHASE_TALK, 7, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_TARGET_SELECT, 7, 0);
         return MENU_ACTION_x40 | MENU_ACTION_x8;
     }
 };
@@ -1483,7 +1483,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        PlayerPhase_GotoLabel(L_PLAYERPHASE_TALK, 10, 0);
+        PlayerPhase_GotoLabel(L_PLAYERPHASE_TARGET_SELECT, 10, 0);
         return MENU_ACTION_x40 | MENU_ACTION_x8;
     }
 };

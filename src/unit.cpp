@@ -399,7 +399,7 @@ void Unit::Init(void)
     this->unk_93 = 0;
     this->belong = 0;
     this->unk_95 = 0;
-    this->genericId = 0;
+    this->replacementId = 0;
 
     this->attributes = 0;
     this->state2 = US_NONE;
@@ -466,7 +466,7 @@ Unit * Unit::Copy(Unit * src)
     this->unk_93 = src->unk_93;
     this->belong = src->belong;
     this->unk_95 = src->unk_95;
-    this->genericId = src->genericId;
+    this->replacementId = src->replacementId;
 
     this->attributes = src->attributes;
     this->state2 = src->state2;
@@ -551,7 +551,7 @@ void Unit::Save(struct SaveBuffer * buf)
     buf->WriteByte(this->unk_92);
     buf->WriteByte(this->unk_93);
     buf->WriteByte(this->belong);
-    buf->WriteByte(this->genericId);
+    buf->WriteByte(this->replacementId);
     buf->WriteWord(this->attributes);
     buf->WriteWord(this->state2);
 
@@ -658,7 +658,7 @@ void Unit::Load(struct SaveBuffer * buf, s32 param_3)
 
     if (param_3 >= 2)
     {
-        this->genericId = buf->ReadByte();
+        this->replacementId = buf->ReadByte();
     }
 
     this->attributes = buf->ReadWord();
@@ -1173,7 +1173,7 @@ char * Unit::GetName(void)
 
     if (unit->state2 & US_REPLACEMENT)
     {
-        return GetGenericName(unit->genericId);
+        return GetReplacementName(unit->replacementId);
     }
 
     return GetPersonName(unit->pPersonData);
