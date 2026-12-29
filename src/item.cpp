@@ -15,7 +15,15 @@
 extern struct UnkStruct_02196f0c * data_02196f0c;
 
 char * data_020d48dc[] = {
-    "MIK_SW", "MIK_LA", "MIK_AX", "MIK_BW", "MIK_MG", "MIK_RD", "MIK_ST", "MIK_SH", "MIK_ITM",
+    "MIK_SW", // "Sword"
+    "MIK_LA", // "Lance"
+    "MIK_AX", // "Axe"
+    "MIK_BW", // "Bow"
+    "MIK_MG", // "Tome"
+    "MIK_RD", // "Staff"
+    "MIK_ST", // "Stone"
+    "MIK_SH", // "Bllst"
+    "MIK_ITM", // "Item"
 };
 
 BOOL ItemData::IsMagical(void)
@@ -923,6 +931,7 @@ EC s32 func_02039400(s32 x, s32 y)
 EC s32 func_0203944c(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, u32 pal)
 {
     data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
+    // "Rng"
     tileNum += func_020295ec(
         data_021970c4, GetText("MP_RNG"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x, y, tileNum,
         pal, 0, 0);
@@ -939,6 +948,7 @@ EC s32 func_0203944c(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, u32 pal
             tileNum += func_020295ec(
                 data_021970c4, "－", gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 1, y, tileNum,
                 pal, 0, 0);
+            // "∞"
             tileNum += func_020295ec(
                 data_021970c4, GetText("MP_RNG_INF"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
                 x + 2, y, tileNum, pal, 0, 0);
@@ -952,6 +962,7 @@ EC s32 func_0203944c(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, u32 pal
     }
     else if (item->minRange == 3 && item->maxRange == 10)
     {
+        // "3-10"
         tileNum += func_020295ec(
             data_021970c4, GetText("MP_RNG_3_10"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x, y,
             tileNum, pal, 0, 0);
@@ -975,12 +986,14 @@ EC s32 func_0203944c(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, u32 pal
 
             if (item->maxRange == ITEM_RANGE_INFINITE)
             {
+                // "∞"
                 tileNum += func_020295ec(
                     data_021970c4, GetText("MP_RNG_INF"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
                     x + 2, y, tileNum, pal, 0, 0);
             }
             else if (item->maxRange == ITEM_RANGE_HALF_MAG)
             {
+                // "Mg/2"
                 tileNum += func_020295ec(
                     data_021970c4, GetText("MP_MPOW_HF"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
                     x + 2, y, tileNum, pal, 0, 0);
@@ -1037,6 +1050,7 @@ EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 pa
         if (item->type != ITYPE_STAFF)
         {
             data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
+            // "Mt"
             tileNum += func_020295ec(
                 data_021970c4, GetText("MP_POW"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 5,
                 y, tileNum, pal, 0, 0);
@@ -1047,6 +1061,7 @@ EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 pa
                 tileNum, pal, 0);
 
             data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
+            // "Hit"
             tileNum += func_020295ec(
                 data_021970c4, GetText("MP_HIT"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 10,
                 y, tileNum, pal, 0, 0);
@@ -1057,6 +1072,7 @@ EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 pa
                 tileNum, pal, 0);
 
             data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
+            // "Crit"
             tileNum += func_020295ec(
                 data_021970c4, GetText("MP_CRIT"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 16,
                 y, tileNum, pal, 0, 0);
@@ -1069,6 +1085,7 @@ EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 pa
             tileNum = func_0203944c(item, bg, x + 22, y, tileNum, pal);
 
             data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
+            // "Wt"
             tileNum += func_020295ec(
                 data_021970c4, GetText("MP_WEI"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 28,
                 y, tileNum, pal, 0, 0);
