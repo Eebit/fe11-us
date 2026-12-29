@@ -257,14 +257,14 @@ void TargetSelectState::_021b4430(void)
     s32 xDiff;
     s32 yDiff;
     s32 dist;
-    s32 r5;
+    s32 isStaff;
 
     if (this->unk_000[this->selected][1] & 0x80)
     {
         return;
     }
 
-    r5 = (this->unk_000[this->selected][0] & 0x80) ? 1 : 0;
+    isStaff = (this->unk_000[this->selected][0] & 0x80) ? 1 : 0;
 
     this->_021b4358();
 
@@ -274,12 +274,13 @@ void TargetSelectState::_021b4430(void)
     dist = xDiff + yDiff;
 
     this->itemSlot = func_02039088(
-        gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !r5, r5,
-        data_ov000_021e3350[r5][MIN(dist, 3)]);
+        gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !isStaff, isStaff,
+        data_ov000_021e3350[isStaff][MIN(dist, 3)]);
 
     if (this->itemSlot == -1)
     {
-        this->itemSlot = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !r5, r5, -1);
+        this->itemSlot =
+            func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !isStaff, isStaff, -1);
     }
 
     this->_021b4224();
@@ -289,7 +290,7 @@ void TargetSelectState::_021b4430(void)
 
 s32 TargetSelectState::Previous(void)
 {
-    s32 uVar6;
+    s32 newSlot;
     s32 flag;
     s32 range;
     s32 dist;
@@ -315,7 +316,7 @@ s32 TargetSelectState::Previous(void)
 
     this->_021b4358();
 
-    uVar6 = -1;
+    newSlot = -1;
 
     yDiff = ABS(this->GetY() - this->yOrigin);
     xDiff = ABS(this->GetX() - this->xOrigin);
@@ -331,37 +332,37 @@ s32 TargetSelectState::Previous(void)
 
     for (i = range - 1; i >= 0; i--)
     {
-        uVar6 = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
+        newSlot = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
 
-        if (uVar6 != -1)
+        if (newSlot != -1)
         {
             break;
         }
     }
 
-    if (uVar6 == -1)
+    if (newSlot == -1)
     {
         for (i = 4; i >= range; i--)
         {
-            uVar6 = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
+            newSlot = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
 
-            if (uVar6 != -1)
+            if (newSlot != -1)
             {
                 break;
             }
         }
     }
 
-    if (this->itemSlot != uVar6)
+    if (this->itemSlot != newSlot)
     {
         // clang-format off
-        for (j = MIN(dist, 3); j <= MIN(gMapStateManager->unk_04->pUnit->items[uVar6].GetData()->GetMaxRange(gMapStateManager->unk_04->pUnit), 3); j++)
+        for (j = MIN(dist, 3); j <= MIN(gMapStateManager->unk_04->pUnit->items[newSlot].GetData()->GetMaxRange(gMapStateManager->unk_04->pUnit), 3); j++)
         // clang-format on
         {
-            data_ov000_021e3350[flag][j] = uVar6;
+            data_ov000_021e3350[flag][j] = newSlot;
         }
 
-        this->itemSlot = uVar6;
+        this->itemSlot = newSlot;
 
         result = 1;
     }
@@ -383,7 +384,7 @@ s32 TargetSelectState::Next(void)
     s32 yDiff;
     s32 range;
     s32 dist;
-    s32 uVar6;
+    s32 newSlot;
     s32 i;
     s32 j;
 
@@ -403,7 +404,7 @@ s32 TargetSelectState::Next(void)
 
     this->_021b4358();
 
-    uVar6 = -1;
+    newSlot = -1;
 
     yDiff = ABS(this->GetY() - this->yOrigin);
     xDiff = ABS(this->GetX() - this->xOrigin);
@@ -419,37 +420,37 @@ s32 TargetSelectState::Next(void)
 
     for (i = range + 1; i < 5; i++)
     {
-        uVar6 = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
+        newSlot = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
 
-        if (uVar6 != -1)
+        if (newSlot != -1)
         {
             break;
         }
     }
 
-    if (uVar6 == -1)
+    if (newSlot == -1)
     {
         for (i = 0; i <= range; i++)
         {
-            uVar6 = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
+            newSlot = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
 
-            if (uVar6 != -1)
+            if (newSlot != -1)
             {
                 break;
             }
         }
     }
 
-    if (this->itemSlot != uVar6)
+    if (this->itemSlot != newSlot)
     {
         // clang-format off
-        for (j = MIN(dist, 3); j <= MIN(gMapStateManager->unk_04->pUnit->items[uVar6].GetData()->GetMaxRange(gMapStateManager->unk_04->pUnit), 3); j++)
+        for (j = MIN(dist, 3); j <= MIN(gMapStateManager->unk_04->pUnit->items[newSlot].GetData()->GetMaxRange(gMapStateManager->unk_04->pUnit), 3); j++)
         // clang-format on
         {
-            data_ov000_021e3350[flag][j] = uVar6;
+            data_ov000_021e3350[flag][j] = newSlot;
         }
 
-        this->itemSlot = uVar6;
+        this->itemSlot = newSlot;
 
         result = 1;
     }
