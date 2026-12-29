@@ -49,7 +49,7 @@ public:
     u8 unk_34; // target unit ID?
     u8 unk_35;
     u8 unk_36;
-    u8 unk_37; // item slot?
+    u8 selectedSlot;
 
     void func_ov000_021b0eb4(struct Unit *);
     void func_ov000_021b0ee8(struct Unit *);

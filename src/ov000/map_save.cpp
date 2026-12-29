@@ -11,6 +11,7 @@
 #include "map.hpp"
 #include "map_menu_base.hpp"
 #include "map_object.hpp"
+#include "map_sequence.hpp"
 #include "menu.hpp"
 #include "proc_ex.hpp"
 #include "sound_manager.hpp"
@@ -30,7 +31,6 @@ EC void func_020512f8(s32, s32, s32);
 EC void * __func_0201177c(char *, u32);
 
 EC void StartChoice_SaveHere(ProcPtr parent);
-EC void PlayerPhase_GotoLabel(s32 label, s32 arg_1, s32 arg_2);
 
 class SaveMenuItem : public MenuItem
 {
@@ -85,19 +85,21 @@ public:
 
     /* 000 */ virtual void vfunc_00(void)
     {
-        VmMap_Common * iVar1;
-        s32 iVar3;
-        u32 * uVar4;
-        s32 iVar5;
+        u32 dst;
+        VmMap_Common * vmMap;
+        s32 tilemap;
+        u32 * size;
+        s32 chr;
+        s32 pal;
 
-        iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenu"));
-        this->unk_2c = iVar1->unk_07;
-        this->unk_14 = iVar1->unk_04;
-        this->unk_18 = iVar1->unk_06;
+        vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenu"));
+        this->unk_2c = vmMap->bg;
+        this->unk_14 = vmMap->tile;
+        this->unk_18 = vmMap->pal;
 
-        iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_OBJFree"));
-        this->unk_24 = iVar1->unk_04 + 0x80;
-        this->unk_28 = iVar1->unk_06;
+        vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_OBJFree"));
+        this->unk_24 = vmMap->tile + 0x80;
+        this->unk_28 = vmMap->pal;
 
         func_0202b4b0((void *)gpActiveScreenSt->objVram, this->unk_24);
         func_020512f8(0, this->unk_24 + 0x10, this->unk_28 + 1);
@@ -112,50 +114,47 @@ public:
 
         func_020a8f40("/mm");
 
-        iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuSub"));
-        func_0201177c("gradefont.cg", (u32)((u16 *)(gpActiveScreenSt->bgTiles[iVar1->unk_07]) + iVar1->unk_04 * 0x20));
+        vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuSub"));
+        dst = (u32)gpActiveScreenSt->bgTiles[vmMap->bg];
+        dst += vmMap->tile * 0x20;
+        func_0201177c("gradefont.cg", (void *)dst);
 
-        iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Window"));
-        func_02011a70("gradefont.cl", (iVar1->unk_06 + 7) * 0x20, 0, 0);
+        vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Window"));
+        func_02011a70("gradefont.cl", (vmMap->pal + 7) * 0x20, 0, 0);
 
-        iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Window"));
-        this->unk_20 = iVar1->unk_06;
+        vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Window"));
+        this->unk_20 = vmMap->pal;
 
-        iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_BG2Free"));
-        this->unk_30 = iVar1->unk_07;
-        this->unk_1c = iVar1->unk_04;
+        vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_BG2Free"));
+        this->unk_30 = vmMap->bg;
+        this->unk_1c = vmMap->tile;
 
-        func_0201177c("savemenu.cg", (u32)((u16 *)(gpActiveScreenSt->bgTiles[iVar1->unk_07]) + iVar1->unk_04 * 0x20));
+        dst = (u32)gpActiveScreenSt->bgTiles[vmMap->bg];
+        dst += vmMap->tile * 0x20;
+        func_0201177c("savemenu.cg", (void *)dst);
 
-        iVar3 = this->vfunc_138();
+        tilemap = this->vfunc_138();
 
         // FIXME
-        uVar4 = (u32 *)__func_0201177c("savemenu_point.sc", iVar3);
+        size = (u32 *)__func_0201177c("savemenu_point.sc", tilemap);
 
-        func_0201177c("savemenu_time.sc", (u32)iVar3 + ((u32)uVar4 & ~1));
+        func_0201177c("savemenu_time.sc", (void *)((u32)tilemap + ((u32)size & ~1)));
         func_02011a70("savemenu.cl", this->unk_20 << 5, 0, 0);
-        func_02010d98((u16 *)iVar3, 0x600, this->unk_1c, this->unk_20);
+        func_02010d98((u16 *)tilemap, 0x600, this->unk_1c, this->unk_20);
 
-        iVar3 = this->unk_28;
-        iVar5 = this->unk_24 + 0x30;
+        chr = this->unk_24 + 0x30;
+        pal = this->unk_28 + 2;
 
-        func_0201177c("playtime.cg", gpActiveScreenSt->objVram + iVar5 * 0x20);
-        func_02011a70("playtime.cl", (iVar3 + 0x12) * 0x20, 0, 0);
+        func_0201177c("playtime.cg", (void *)(gpActiveScreenSt->objVram + chr * 0x20));
+        func_02011a70("playtime.cl", (pal + 0x10) * 0x20, 0, 0);
 
         this->unk_50 = StartAnimByName(
             "playtime.anm", 0, 0x80, 0x60,
-            iVar3 + 2 | (this->unk_41 << 0xc) | (iVar5 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14 & 0x3ff),
-            this->unk_42, NULL);
+            pal | (this->unk_41 << 0xc) | (chr >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14 & 0x3ff), this->unk_42,
+            NULL);
 
-        if (this->unk_50->interpreter != NULL)
-        {
-            this->unk_50->interpreter->SetVisible(1);
-        }
-
-        if (this->unk_50->interpreter != NULL)
-        {
-            this->unk_50->interpreter->SetLoopingEnabled(1);
-        }
+        this->unk_50->SetVisible(TRUE);
+        this->unk_50->SetLoopingEnabled(TRUE);
 
         this->unk_35 = 8;
 
@@ -193,7 +192,7 @@ public:
     {
         if (!(((arg0 & 0x3f) == 0) ? TRUE : FALSE))
         {
-            PlayerPhase_GotoLabel(11, -1, 0);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_11, -1, 0);
             gMapStateManager->unk_14->unk_25 = 0;
             return 0x88;
         }
@@ -211,7 +210,7 @@ public:
         }
 
         iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Window"));
-        func_0202a6a8(iVar1->unk_06, data_ov000_021e3324->unk_01);
+        func_0202a6a8(iVar1->pal, data_ov000_021e3324->unk_01);
     }
 };
 
@@ -225,8 +224,8 @@ public:
         {
             func_ov000_021b0de8(
                 gMapStateManager->unk_04->pUnit->xPos, gMapStateManager->unk_04->pUnit->yPos, ACTION_SAVE_POINT,
-                gActionSt->unk_37);
-            PlayerPhase_GotoLabel(0x28, 0, 0);
+                gActionSt->selectedSlot);
+            PlayerPhase_GotoLabel(L_PLAYERPHASE_40, 0, 0);
 
             return 0x60;
         }
@@ -246,26 +245,26 @@ public:
     /* DC */ virtual s32 vfunc_dc(void)
     {
         VmMap_Common * iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuSub"));
-        return iVar1->unk_04;
+        return iVar1->tile;
     }
 
     /* E0 */ virtual s32 vfunc_e0(void)
     {
         VmMap_Common * iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Window"));
-        return iVar1->unk_06 + 7;
+        return iVar1->pal + 7;
     }
 
     /* 74 */ virtual void vfunc_74(MenuItemState * menuItemState)
     {
         VmMap_Common * iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuHelp"));
-        this->vfunc_e8(menuItemState, iVar1->unk_07, iVar1->unk_04, iVar1->unk_06);
+        this->vfunc_e8(menuItemState, iVar1->bg, iVar1->tile, iVar1->pal);
         return;
     }
 
     /* 80 */ virtual void vfunc_80(MenuItemState * menuItemState)
     {
         VmMap_Common * iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_FontMenuHelp"));
-        this->vfunc_ec(iVar1->unk_07);
+        this->vfunc_ec(iVar1->bg);
 
         return;
     }
@@ -274,7 +273,7 @@ public:
     {
         if (func_0201f680())
         {
-            gActionSt->unk_37 = menuItemState->unk_08;
+            gActionSt->selectedSlot = menuItemState->unk_08;
             StartChoice_SaveHere(menu->unk_10);
 
             return 0x40;
@@ -286,13 +285,13 @@ public:
     /* F0 */ virtual s32 vfunc_f0(void)
     {
         VmMap_Common * iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_BG2Free"));
-        return iVar1->unk_07;
+        return iVar1->bg;
     }
 
     /* F4 */ virtual s32 vfunc_f4(void)
     {
         VmMap_Common * iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Window"));
-        return iVar1->unk_06;
+        return iVar1->pal;
     }
 };
 
@@ -313,12 +312,12 @@ void mapsave::MapSave::_021d59d0(void)
         VmMap_Common * iVar3 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Font"));
 
         func_020295ec(
-            data_021970c4, GetText("MNT_SAVE"), gpActiveScreenSt->bgTiles[iVar3->unk_07],
-            gpActiveScreenSt->tilemap[iVar3->unk_07],
+            data_021970c4, GetText("MNT_SAVE"), gpActiveScreenSt->bgTiles[iVar3->bg],
+            gpActiveScreenSt->tilemap[iVar3->bg],
             0x100 - ALIGN_UP(func_02028e7c(data_021970c4, GetText("MNT_SAVE"), 0), 8) >> 4,
-            0xc - func_020290f4(data_021970c4, GetText("MNT_SAVE")), iVar3->unk_04, iVar3->unk_06, 0, 0);
+            0xc - func_020290f4(data_021970c4, GetText("MNT_SAVE")), iVar3->tile, iVar3->pal, 0, 0);
 
-        gpActiveScreenSt->unk_3e |= 1 << iVar3->unk_07;
+        gpActiveScreenSt->unk_3e |= 1 << iVar3->bg;
 
         gpActiveScreenSt->dispIo->bldcnt.effect = 1;
 
@@ -382,7 +381,7 @@ void mapsave::MapSave::_021d5dd4(void)
     switch (this->unk_38)
     {
         case 0x1c:
-            iVar2 = gActionSt->unk_37 + 16;
+            iVar2 = gActionSt->selectedSlot + 16;
             break;
 
         case 0x1b:
@@ -402,7 +401,7 @@ void mapsave::MapSave::_021d5dd4(void)
 
     if (this->unk_38 == 0x1c)
     {
-        data_02196f1c->unk_0a = gActionSt->unk_37;
+        data_02196f1c->unk_0a = gActionSt->selectedSlot;
         data_02196f1c->unk_0b = 0;
     }
 
@@ -415,8 +414,8 @@ void mapsave::MapSave::_021d5e94(void)
 {
     VmMap_Common * iVar1 = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_Font"));
 
-    func_01ff9948(iVar1->unk_07);
-    gpActiveScreenSt->unk_3e |= (1 << iVar1->unk_07);
+    func_01ff9948(iVar1->bg);
+    gpActiveScreenSt->unk_3e |= (1 << iVar1->bg);
 
     gSoundManager->unk_b0->vfunc_28(0x1000e, 0, 0);
 

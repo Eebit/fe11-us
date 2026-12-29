@@ -170,15 +170,15 @@ public:
 
         func_020a8f40("/jobslide");
 
-        func_0201177c("jobslide.cg", (u32)gpActiveScreenSt->bgTiles[2]);
-        func_0201177c("jobslide.sc", (u32)gpActiveScreenSt->tilemap[2]);
+        func_0201177c("jobslide.cg", gpActiveScreenSt->bgTiles[2]);
+        func_0201177c("jobslide.sc", gpActiveScreenSt->tilemap[2]);
         func_02011a70("jobslide.cl", 0x20, 0, 0);
 
         func_02010d98(gpActiveScreenSt->tilemap[2], 0x600, 0, 1);
 
         gpActiveScreenSt->unk_3e |= 4;
 
-        func_0201177c("arrow.cg", (u32)((u8 *)gpActiveScreenSt->bgTiles[4] + 0x6800));
+        func_0201177c("arrow.cg", (u8 *)gpActiveScreenSt->bgTiles[4] + 0x6800);
         func_02011a70("arrow.cl", 0x2A0, 0, 0);
 
         temp_r0_7 = StartAnimByName(
@@ -221,7 +221,7 @@ public:
 
         func_020a8f40("/window");
 
-        func_0201177c("levelupobjex4.cg", (u32)((u8 *)gpActiveScreenSt->bgTiles[4] + 0xB580));
+        func_0201177c("levelupobjex4.cg", (u8 *)gpActiveScreenSt->bgTiles[4] + 0xB580);
         func_02011a70("levelupobj.cl", 0x340, 0, 0);
 
         gpActiveScreenSt = temp_r4_3;

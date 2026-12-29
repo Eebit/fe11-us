@@ -9,6 +9,8 @@ EC void func_020a58b8(void *, void *, s32);
 
 extern Item * gConvoy;
 
+/* NONMATCHING */
+// TODO: new Item[200] needs Item's constructor
 EC void InitConvoy(void)
 {
     if (gConvoy == NULL)

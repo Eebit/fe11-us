@@ -8,6 +8,12 @@
 
 #define BG_COUNT 4
 
+// Some functions only match with one of the macros.
+#define TILEMAP_INDEX(x, y) (0x20 * (y) + (x))
+#define TILEMAP_INDEX2(x, y) (((y) << 5) + (x))
+
+#define TILEMAP_LOCATED(map, x, y) (TILEMAP_INDEX((x), (y)) + (map))
+
 enum
 {
     OVERLAY_ID_0, // Battle Map
@@ -236,7 +242,7 @@ public:
     /* 00 */ struct DispIo * volatile dispIo;
     void * unk_04;
     STRUCT_PAD(0x08, 0x0C);
-    /* 0C */ void * bgTiles[4];
+    /* 0C */ u8 * bgTiles[4];
     /* 1C */ s32 objVram;
     /* 20 */ u16 * tilemap[4];
     void * unk_30;
