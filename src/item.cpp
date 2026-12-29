@@ -920,12 +920,12 @@ EC s32 func_02039400(s32 x, s32 y)
 }
 
 /* NONMATCHING */
-EC s32 func_0203944c(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, u32 param)
+EC s32 func_0203944c(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, u32 pal)
 {
     data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
     tileNum += func_020295ec(
         data_021970c4, GetText("MP_RNG"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x, y, tileNum,
-        param, 0, 0);
+        pal, 0, 0);
 
     data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
     x += 2;
@@ -935,27 +935,26 @@ EC s32 func_0203944c(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, u32 par
         if (item->attributes & IA_FORTIFY)
         {
             tileNum += func_02029850(
-                data_021970c4, 1, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x, y, tileNum, param,
-                0);
+                data_021970c4, 1, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x, y, tileNum, pal, 0);
             tileNum += func_020295ec(
                 data_021970c4, "－", gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 1, y, tileNum,
-                param, 0, 0);
+                pal, 0, 0);
             tileNum += func_020295ec(
                 data_021970c4, GetText("MP_RNG_INF"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
-                x + 2, y, tileNum, param, 0, 0);
+                x + 2, y, tileNum, pal, 0, 0);
         }
         else
         {
             tileNum += func_020295ec(
                 data_021970c4, "－", gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 1, y, tileNum,
-                param, 0, 0);
+                pal, 0, 0);
         }
     }
     else if (item->minRange == 3 && item->maxRange == 10)
     {
         tileNum += func_020295ec(
             data_021970c4, GetText("MP_RNG_3_10"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x, y,
-            tileNum, param, 0, 0);
+            tileNum, pal, 0, 0);
     }
     else
     {
@@ -966,31 +965,31 @@ EC s32 func_0203944c(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, u32 par
 
         tileNum += func_02029850(
             data_021970c4, item->minRange, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x, y, tileNum,
-            param, 0);
+            pal, 0);
 
         if (item->minRange != item->maxRange)
         {
             tileNum += func_020295ec(
                 data_021970c4, "－", gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 1, y, tileNum,
-                param, 0, 0);
+                pal, 0, 0);
 
             if (item->maxRange == 0xff)
             {
                 tileNum += func_020295ec(
                     data_021970c4, GetText("MP_RNG_INF"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
-                    x + 2, y, tileNum, param, 0, 0);
+                    x + 2, y, tileNum, pal, 0, 0);
             }
             else if (item->maxRange == 0xfe)
             {
                 tileNum += func_020295ec(
                     data_021970c4, GetText("MP_MPOW_HF"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
-                    x + 2, y, tileNum, param, 0, 0);
+                    x + 2, y, tileNum, pal, 0, 0);
             }
             else
             {
                 tileNum += func_02029850(
                     data_021970c4, item->maxRange, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 2,
-                    y, tileNum, param, 0);
+                    y, tileNum, pal, 0);
             }
         }
     }
@@ -1004,7 +1003,7 @@ EC char * func_0203983c(s32 type)
 }
 
 /* NONMATCHING */
-EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 param)
+EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 pal)
 {
     u8 * levels;
     s32 wlvl;
@@ -1015,7 +1014,7 @@ EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 pa
         data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
         tileNum += func_0202972c(
             data_021970c4, func_0203983c(item->type), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x,
-            y, tileNum, param, 0x18, 0, 0);
+            y, tileNum, pal, 24, 0, 0);
 
         data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
         tileNum += 6;
@@ -1033,57 +1032,57 @@ EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 pa
 
         tileNum += func_0202972c(
             data_021970c4, func_02038310(rank), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 3, y,
-            tileNum, param, 0x10, 0, 0);
+            tileNum, pal, 16, 0, 0);
 
         if (item->type != ITYPE_STAFF)
         {
             data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
             tileNum += func_020295ec(
                 data_021970c4, GetText("MP_POW"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 5,
-                y, tileNum, param, 0, 0);
+                y, tileNum, pal, 0, 0);
 
             data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
             tileNum += func_02029850(
                 data_021970c4, item->might, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 8, y,
-                tileNum, param, 0);
+                tileNum, pal, 0);
 
             data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
             tileNum += func_020295ec(
                 data_021970c4, GetText("MP_HIT"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 10,
-                y, tileNum, param, 0, 0);
+                y, tileNum, pal, 0, 0);
 
             data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
             tileNum += func_02029850(
                 data_021970c4, item->hit, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 14, y,
-                tileNum, param, 0);
+                tileNum, pal, 0);
 
             data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
             tileNum += func_020295ec(
                 data_021970c4, GetText("MP_CRIT"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 16,
-                y, tileNum, param, 0, 0);
+                y, tileNum, pal, 0, 0);
 
             data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
             tileNum += func_02029850(
                 data_021970c4, item->critical, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 20, y,
-                tileNum, param, 0);
+                tileNum, pal, 0);
 
-            tileNum = func_0203944c(item, bg, x + 22, y, tileNum, param);
+            tileNum = func_0203944c(item, bg, x + 22, y, tileNum, pal);
 
             data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
             tileNum += func_020295ec(
                 data_021970c4, GetText("MP_WEI"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 28,
-                y, tileNum, param, 0, 0);
+                y, tileNum, pal, 0, 0);
 
             data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
             tileNum += func_02029850(
                 data_021970c4, item->weight, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 31, y,
-                tileNum, param, 0);
+                tileNum, pal, 0);
 
             y += 2;
         }
         else
         {
-            tileNum = func_0203944c(item, bg, x + 5, y, tileNum, param);
+            tileNum = func_0203944c(item, bg, x + 5, y, tileNum, pal);
             y += 2;
         }
     }
@@ -1092,7 +1091,7 @@ EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 pa
     {
         func_020295ec(
             data_021970c4, func_02038060(item), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 1, y,
-            tileNum, param, 0, 0);
+            tileNum, pal, 0, 0);
     }
 
     gpActiveScreenSt->unk_3e |= 1 << bg;
