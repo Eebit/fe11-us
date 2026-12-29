@@ -9,6 +9,7 @@
 #include "hardware.hpp"
 #include "item.hpp"
 #include "map.hpp"
+#include "menu.hpp"
 #include "unit.hpp"
 
 extern struct UnkStruct_02196f0c * data_02196f0c;
@@ -921,12 +922,12 @@ EC s32 func_02039400(s32 x, s32 y)
 /* NONMATCHING */
 EC s32 func_0203944c(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, u32 param)
 {
-    data_021970c4->colorTable = data_021970cc[4];
+    data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
     tileNum += func_020295ec(
         data_021970c4, GetText("MP_RNG"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x, y, tileNum,
         param, 0, 0);
 
-    data_021970c4->colorTable = data_021970cc[1];
+    data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
     x += 2;
 
     if (item->minRange == 0)
@@ -1011,12 +1012,12 @@ EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 pa
 
     if (item->type != ITYPE_ITEM)
     {
-        data_021970c4->colorTable = data_021970cc[4];
+        data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
         tileNum += func_0202972c(
             data_021970c4, func_0203983c(item->type), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x,
             y, tileNum, param, 0x18, 0, 0);
 
-        data_021970c4->colorTable = data_021970cc[1];
+        data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
         tileNum += 6;
 
         levels = gFE11Database->pWeaponLevel;
@@ -1036,44 +1037,44 @@ EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 pa
 
         if (item->type != ITYPE_STAFF)
         {
-            data_021970c4->colorTable = data_021970cc[4];
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
             tileNum += func_020295ec(
                 data_021970c4, GetText("MP_POW"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 5,
                 y, tileNum, param, 0, 0);
 
-            data_021970c4->colorTable = data_021970cc[1];
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
             tileNum += func_02029850(
                 data_021970c4, item->might, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 8, y,
                 tileNum, param, 0);
 
-            data_021970c4->colorTable = data_021970cc[4];
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
             tileNum += func_020295ec(
                 data_021970c4, GetText("MP_HIT"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 10,
                 y, tileNum, param, 0, 0);
 
-            data_021970c4->colorTable = data_021970cc[1];
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
             tileNum += func_02029850(
                 data_021970c4, item->hit, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 14, y,
                 tileNum, param, 0);
 
-            data_021970c4->colorTable = data_021970cc[4];
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
             tileNum += func_020295ec(
                 data_021970c4, GetText("MP_CRIT"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 16,
                 y, tileNum, param, 0, 0);
 
-            data_021970c4->colorTable = data_021970cc[1];
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
             tileNum += func_02029850(
                 data_021970c4, item->critical, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 20, y,
                 tileNum, param, 0);
 
             tileNum = func_0203944c(item, bg, x + 22, y, tileNum, param);
 
-            data_021970c4->colorTable = data_021970cc[4];
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
             tileNum += func_020295ec(
                 data_021970c4, GetText("MP_WEI"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 28,
                 y, tileNum, param, 0, 0);
 
-            data_021970c4->colorTable = data_021970cc[1];
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
             tileNum += func_02029850(
                 data_021970c4, item->weight, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 31, y,
                 tileNum, param, 0);
