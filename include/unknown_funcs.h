@@ -1750,7 +1750,7 @@ EC char * GetFidFor(struct PersonData *, struct Unit *);
 EC s32 GetJobMaxLevel(struct JobData *);
 EC s32 GetItemDBIndex(struct ItemData *);
 EC char * func_0203802c(struct ItemData *);
-// EC ??? func_02038060
+EC char * func_02038060(struct ItemData *);
 // EC ??? func_0203807c
 // EC ??? GetMapDBIndex
 // EC ??? func_0203812c
@@ -1763,7 +1763,7 @@ EC s32 func_0203826c(void *, u8);
 // EC ??? func_020382a4
 // EC ??? func_020382e0
 // EC ??? func_020382f8
-// EC ??? func_02038310
+EC char * func_02038310(s32);
 // EC ??? func_02038328
 // EC ??? func_02038338
 EC BOOL _ZN8ItemData9IsMagicalEv(struct ItemData *);
@@ -1780,12 +1780,12 @@ EC BOOL _ZN8ItemData12UnlocksChestEP4Unit(struct ItemData *, struct Unit *);
 // EC ??? _ZN4Item12IsRepairableEv
 EC struct JobData * _ZN8ItemData15GetEffectiveJobEP4Unit(struct ItemData *, struct Unit *);
 EC s32 func_02039088(struct Unit * unit, int b, int c, int d, int e, u8 f, int g);
-// EC ??? func_020391e0
-// EC ??? func_0203935c
-// EC ??? func_02039400
-// EC ??? func_0203944c
-// EC ??? func_0203983c
-// EC ??? func_02039854
+EC s32 func_020391e0(struct Unit *, struct Unit *, s32, u8, u8, s32);
+EC s32 func_0203935c(struct Unit *, s32);
+EC s32 func_02039400(s32, s32);
+EC s32 func_0203944c(struct ItemData *, s32, s32, s32, s32, u32);
+EC char * func_0203983c(s32);
+EC void func_02039854(struct ItemData *, s32, s32, s32, s32, s32);
 EC void ExpandTextVars(char *, char *);
 EC char * GetText(char *);
 EC char * GetMessageFileName(char *);
