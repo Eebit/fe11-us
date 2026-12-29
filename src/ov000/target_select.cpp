@@ -274,13 +274,12 @@ void TargetSelectState::_021b4430(void)
     dist = xDiff + yDiff;
 
     this->itemSlot = func_02039088(
-        gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !r5 ? TRUE : FALSE, r5,
+        gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !r5, r5,
         data_ov000_021e3350[r5][MIN(dist, 3)]);
 
     if (this->itemSlot == -1)
     {
-        this->itemSlot = func_02039088(
-            gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !r5 ? TRUE : FALSE, r5, -1);
+        this->itemSlot = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !r5, r5, -1);
     }
 
     this->_021b4224();
@@ -332,8 +331,7 @@ s32 TargetSelectState::Previous(void)
 
     for (i = range - 1; i >= 0; i--)
     {
-        uVar6 = func_02039088(
-            gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag ? TRUE : FALSE, flag, i);
+        uVar6 = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
 
         if (uVar6 != -1)
         {
@@ -345,8 +343,7 @@ s32 TargetSelectState::Previous(void)
     {
         for (i = 4; i >= range; i--)
         {
-            uVar6 = func_02039088(
-                gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag ? TRUE : FALSE, flag, i);
+            uVar6 = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
 
             if (uVar6 != -1)
             {
@@ -422,8 +419,7 @@ s32 TargetSelectState::Next(void)
 
     for (i = range + 1; i < 5; i++)
     {
-        uVar6 = func_02039088(
-            gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag ? TRUE : FALSE, flag, i);
+        uVar6 = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
 
         if (uVar6 != -1)
         {
@@ -435,8 +431,7 @@ s32 TargetSelectState::Next(void)
     {
         for (i = 0; i <= range; i++)
         {
-            uVar6 = func_02039088(
-                gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag ? TRUE : FALSE, flag, i);
+            uVar6 = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
 
             if (uVar6 != -1)
             {
@@ -504,9 +499,8 @@ s32 TargetSelectState::_021b4ab4(void)
             continue;
         }
 
-        if (func_02039088(
-                gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), xDiff + yDiff, !flag ? TRUE : FALSE, flag,
-                i) != -1)
+        if (func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), xDiff + yDiff, !flag, flag, i) !=
+            -1)
         {
             return 1;
         }

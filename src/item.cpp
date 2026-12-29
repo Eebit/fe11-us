@@ -779,8 +779,7 @@ struct JobData * ItemData::GetEffectiveJob(Unit * unit)
     }
 }
 
-/* NONMATCHING */
-EC s32 func_02039088(Unit * unit, int x, int y, int dist, int useWeapons, u8 useStaves, int slot)
+EC s32 func_02039088(Unit * unit, int x, int y, int dist, u8 useWeapons, u8 useStaves, int slot)
 {
     Unit * target;
     ItemData * data;

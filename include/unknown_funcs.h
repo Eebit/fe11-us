@@ -1779,7 +1779,7 @@ EC BOOL _ZN8ItemData13UnlocksBridgeEP4Unit(struct ItemData *, struct Unit *);
 EC BOOL _ZN8ItemData12UnlocksChestEP4Unit(struct ItemData *, struct Unit *);
 // EC ??? _ZN4Item12IsRepairableEv
 EC struct JobData * _ZN8ItemData15GetEffectiveJobEP4Unit(struct ItemData *, struct Unit *);
-EC s32 func_02039088(struct Unit * unit, int b, int c, int d, int e, u8 f, int g);
+EC s32 func_02039088(struct Unit * unit, int b, int c, int d, u8 e, u8 f, int g);
 EC s32 func_020391e0(struct Unit *, struct Unit *, s32, u8, u8, s32);
 EC s32 func_0203935c(struct Unit *, s32);
 EC s32 func_02039400(s32, s32);
