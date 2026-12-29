@@ -880,7 +880,7 @@ void sally::SallyMenu::vfunc_124(void)
 
 void sally::SallyMenu::vfunc_120(void)
 {
-    this->unk_0c[this->unk_38].unk_00->vfunc_b4(this, &this->unk_0c[this->unk_38]);
+    this->unk_0c[this->cursor].unk_00->vfunc_b4(this, &this->unk_0c[this->cursor]);
     Proc_Break(this->unk_10, 1);
     return;
 }

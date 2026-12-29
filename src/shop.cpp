@@ -68,7 +68,6 @@ EC void func_020113d0(u16 * dst, u32 tile, u32 pal);
 EC BOOL func_020514dc(void);
 EC void StartShopHowMenu(shop::Shop * proc);
 EC void func_020518e4(shop::Shop * proc, char * label, s32 flag);
-EC void func_020b6e08(char *, char *);
 EC s32 func_020529b4(s16 * entry);
 EC void func_020529e4(s16 * list, s32 count, s32 (*getKey)(s16 *));
 EC void func_020529fc(s16 * list, s32 left, s32 right, s32 (*getKey)(s16 *));
@@ -99,7 +98,6 @@ EC void func_020535a4(shop::Shop * proc);
 EC void func_02053a58(shop::Shop * proc);
 EC void func_02053aac(shop::Shop * proc);
 EC void func_02069d74(shop::Shop *, char *, Button *);
-EC void func_0201122c(u16 * src, u16 * dst, s32 w, s32 h, s32 sx, s32 sy, u8 flipX, u8 flipY);
 EC void func_01ff9948(u8);
 EC void func_02051858(s32);
 EC void StartShopProcItemHelpBrightOBJ(ProcPtr parent, s32 chr, s32 pal, s32 coeff);
@@ -276,9 +274,9 @@ public:
         if (func_020514a4())
         {
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_BG2Free"));
-            bg = vmMap->unk_07;
-            chr = vmMap->unk_04;
-            pal = vmMap->unk_06;
+            bg = vmMap->bg;
+            chr = vmMap->tile;
+            pal = vmMap->pal;
         }
         else
         {
@@ -288,7 +286,7 @@ public:
         }
 
         func_020a8f40("/shop");
-        func_0201177c("money.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + chr * 0x20);
+        func_0201177c("money.cg", gpActiveScreenSt->bgTiles[bg] + chr * 0x20);
         func_02011a70("money.cl", pal * 0x20, 0, 0);
         func_02011a30("money.rect", gpActiveScreenSt->tilemap[bg] + 0x10, chr, pal);
         gpActiveScreenSt->unk_3e |= 1 << bg;
@@ -346,7 +344,7 @@ public:
         {
             gpActiveScreenSt->dispIo->bldcnt.effect = 0;
             gMapStateManager->inputHandler->HideButton(1);
-            bg = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Window"))->unk_07;
+            bg = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Window"))->bg;
         }
         else
         {
@@ -359,8 +357,8 @@ public:
         if (func_020514a4())
         {
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Window"));
-            func_0202a68c(gpActiveScreenSt->bgTiles[vmMap->unk_07], vmMap->unk_04);
-            func_0202a6a8(vmMap->unk_06, data_ov000_021e3324->phase);
+            func_0202a68c(gpActiveScreenSt->bgTiles[vmMap->bg], vmMap->tile);
+            func_0202a6a8(vmMap->pal, data_ov000_021e3324->phase);
         }
 
         if (!func_020514a4())
@@ -381,7 +379,7 @@ inline s32 GetFontBg(void)
         return 1;
     }
 
-    return static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Font"))->unk_07;
+    return static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Font"))->bg;
 }
 
 inline s32 GetWindowBg(void)
@@ -391,7 +389,7 @@ inline s32 GetWindowBg(void)
         return 2;
     }
 
-    return static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Window"))->unk_07;
+    return static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Window"))->bg;
 }
 
 inline void LoadShopWindow(void)
@@ -424,9 +422,9 @@ inline void LoadShopWindow(void)
         gMapStateManager->inputHandler->ShowButton(1);
 
         vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Window"));
-        bg = vmMap->unk_07;
-        chr = vmMap->unk_04;
-        pal = vmMap->unk_06;
+        bg = vmMap->bg;
+        chr = vmMap->tile;
+        pal = vmMap->pal;
     }
     else
     {
@@ -436,7 +434,7 @@ inline void LoadShopWindow(void)
     }
 
     func_020a8f40("/shop");
-    func_0201177c("shop.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + chr * 0x20);
+    func_0201177c("shop.cg", gpActiveScreenSt->bgTiles[bg] + chr * 0x20);
     func_02011a70("shop.cl", pal * 0x20, 0, 0);
     func_020356c8(gpActiveScreenSt->objVram + 0x900);
     func_020356dc(0x16);
@@ -593,8 +591,8 @@ inline void DrawShopGoldTo(s32 bg)
     else
     {
         vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Font"));
-        chr = vmMap->unk_04 + 1;
-        pal = vmMap->unk_06;
+        chr = vmMap->tile + 1;
+        pal = vmMap->pal;
     }
 
     func_02010f98(gpActiveScreenSt->tilemap[bg] + 20 + 2 * 0x20, 11, 2);
@@ -605,7 +603,7 @@ inline void DrawShopGoldTo(s32 bg)
     // "G"
     chr += func_020295ec(data_021970c4, GetText("MD_GOLD"), gpActiveScreenSt->bgTiles[bg],
                          gpActiveScreenSt->tilemap[bg], 30, 2, chr, pal, 0, 0);
-    func_02029850(data_021970c4, data_02196f20->unk_190, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
+    func_02029850(data_021970c4, data_02196f20->gold, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
                   29, 2, chr, pal, 0);
 
     gpActiveScreenSt->unk_3e |= 1 << bg;
@@ -759,7 +757,7 @@ inline void DrawRefinePrice(void)
 
     cost = (total + basePrice) >> 1;
 
-    if (data_02196f20->unk_190 < cost)
+    if (data_02196f20->gold < cost)
     {
         data_021970c4->colorTable = data_021970cc[MENU_COLOR_GRAY];
     }
@@ -791,8 +789,8 @@ inline void DrawShopItemHelp(ItemData * data)
     else
     {
         vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Font"));
-        chr = vmMap->unk_04 + 0x2a0;
-        pal = vmMap->unk_06;
+        chr = vmMap->tile + 0x2a0;
+        pal = vmMap->pal;
     }
 
     if (data_021975a0 & 1)
@@ -865,18 +863,18 @@ public:
         struct VmMap_Common * vmMap;
 
         vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Font"));
-        this->unk_2c = vmMap->unk_07;
-        this->unk_14 = vmMap->unk_04 + 0xc0;
-        this->unk_18 = vmMap->unk_06;
+        this->unk_2c = vmMap->bg;
+        this->unk_14 = vmMap->tile + 0xc0;
+        this->unk_18 = vmMap->pal;
 
         vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Window"));
-        this->unk_30 = vmMap->unk_07;
-        this->unk_1c = vmMap->unk_04;
-        this->unk_20 = vmMap->unk_06;
+        this->unk_30 = vmMap->bg;
+        this->unk_1c = vmMap->tile;
+        this->unk_20 = vmMap->pal;
 
         vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_MenuCursor"));
-        this->unk_24 = vmMap->unk_04;
-        this->unk_28 = vmMap->unk_06;
+        this->unk_24 = vmMap->tile;
+        this->unk_28 = vmMap->pal;
 
         this->unk_41 = 1;
         this->unk_42 = 2;
@@ -1031,8 +1029,8 @@ public:
 
         tilemap = gpActiveScreenSt->tilemap[2];
         tilemap += 0x400;
-        this->vfunc_f8(tilemap, this->unk_0c[this->unk_38].unk_04, this->unk_0c[this->unk_38].unk_05, this->unk_36 - 2,
-                       this->unk_0c[this->unk_38].unk_07);
+        this->vfunc_f8(tilemap, this->unk_0c[this->cursor].unk_04, this->unk_0c[this->cursor].unk_05, this->unk_36 - 2,
+                       this->unk_0c[this->cursor].unk_07);
 
         func_0201122c(
             src + 11 + (y << 5), gpActiveScreenSt->tilemap[this->unk_30] + 11 + (y << 5), 10, (u16)h, scale, 0x100, 0,
@@ -1040,8 +1038,8 @@ public:
 
         tilemap = gpActiveScreenSt->tilemap[2];
         tilemap += 0x400;
-        this->vfunc_104(tilemap, this->unk_0c[this->unk_38].unk_04, this->unk_0c[this->unk_38].unk_05, this->unk_36 - 2,
-                        this->unk_0c[this->unk_38].unk_07);
+        this->vfunc_104(tilemap, this->unk_0c[this->cursor].unk_04, this->unk_0c[this->cursor].unk_05, this->unk_36 - 2,
+                        this->unk_0c[this->cursor].unk_07);
 
         gpActiveScreenSt->unk_3e |= 1 << this->unk_30;
 
@@ -1107,7 +1105,7 @@ public:
         tilemap = gpActiveScreenSt->tilemap[2];
 
         func_020a8f40("/shop");
-        func_0201177c("refine.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[this->unk_30]) + this->unk_1c * 0x20);
+        func_0201177c("refine.cg", gpActiveScreenSt->bgTiles[this->unk_30] + this->unk_1c * 0x20);
         func_0201177c("refine.sc", tilemap + 0x400);
         func_02011a70("refine.cl", this->unk_20 * 0x20, 0, 0);
         func_02010d98(tilemap + 0x400, 0x800, this->unk_1c, this->unk_20);
@@ -1121,7 +1119,7 @@ public:
 
     /* 058 */ virtual s32 vfunc_58(s32 unused)
     {
-        if (this->unk_39 == this->unk_38 && this->unk_38 != 4)
+        if (this->prevCursor == this->cursor && this->cursor != 4)
         {
             this->vfunc_bc();
         }
@@ -1176,7 +1174,7 @@ public:
 
         if (data->weaponIcon != 0)
         {
-            func_0203565c(static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + 0x150 * 0x20, data->weaponIcon, 1);
+            func_0203565c(gpActiveScreenSt->bgTiles[bg] + 0x150 * 0x20, data->weaponIcon, 1);
             func_020113d0(gpActiveScreenSt->tilemap[bg] + 2 + 4 * 0x20, 0x150, 4);
         }
 
@@ -1225,13 +1223,13 @@ public:
 
         tilemap = gpActiveScreenSt->tilemap[2];
         tilemap += 0x400;
-        item = &this->unk_0c[this->unk_38];
+        item = &this->unk_0c[this->cursor];
         this->vfunc_f8(tilemap, item->unk_04, item->unk_05, this->unk_36 - 2, item->unk_07);
 
         func_0201122c(src + 1 + 7 * 0x20, gpActiveScreenSt->tilemap[this->unk_30] + 1 + 7 * 0x20, 22, 16, scale, 0x100, 0,
                       0);
 
-        item = &this->unk_0c[this->unk_38];
+        item = &this->unk_0c[this->cursor];
         tilemap = gpActiveScreenSt->tilemap[2];
         this->vfunc_104(tilemap + 0x400, item->unk_04, item->unk_05, this->unk_36 - 2, item->unk_07);
 
@@ -1301,12 +1299,12 @@ public:
 
         tilemap = gpActiveScreenSt->tilemap[2] + 0x400;
         tilemap = tilemap + 9 + 12 * 0x20;
-        item = &this->unk_0c[this->unk_38];
+        item = &this->unk_0c[this->cursor];
         this->vfunc_f8(tilemap, item->unk_04, item->unk_05, this->unk_36 - 2, item->unk_07);
 
         func_0201122c(src + 0x700, gpActiveScreenSt->tilemap[this->unk_30] + 23 + 11 * 0x20, 9, 8, scale, 0x100, 0, 0);
 
-        item = &this->unk_0c[this->unk_38];
+        item = &this->unk_0c[this->cursor];
         tilemap = gpActiveScreenSt->tilemap[2] + 0x400;
         tilemap = tilemap + 9 + 12 * 0x20;
         this->vfunc_104(tilemap, item->unk_04, item->unk_05, this->unk_36 - 2, item->unk_07);
@@ -1339,19 +1337,19 @@ public:
         if (func_020514a4())
         {
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_DialogFont"));
-            this->unk_14 = vmMap->unk_04;
-            this->unk_18 = vmMap->unk_06;
+            this->unk_14 = vmMap->tile;
+            this->unk_18 = vmMap->pal;
 
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Dialog"));
-            this->unk_30 = vmMap->unk_07;
+            this->unk_30 = vmMap->bg;
 
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Window"));
-            this->unk_1c = vmMap->unk_04;
-            this->unk_20 = vmMap->unk_06;
+            this->unk_1c = vmMap->tile;
+            this->unk_20 = vmMap->pal;
 
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_MenuCursor"));
-            this->unk_24 = vmMap->unk_04;
-            this->unk_28 = vmMap->unk_06;
+            this->unk_24 = vmMap->tile;
+            this->unk_28 = vmMap->pal;
 
             if (data_02196f24->controlSettings == CONTROL_SETTINGS_BUTTONS)
             {
@@ -1369,7 +1367,7 @@ public:
             }
             else
             {
-                this->unk_30 = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Dialog"))->unk_07;
+                this->unk_30 = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Dialog"))->bg;
             }
 
             this->unk_1c = 0x40;
@@ -1554,7 +1552,7 @@ public:
         return MENU_ACTION_x40;
     }
 
-    /* AC */ virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tileNum, s32 param_5, s32 unused)
+    /* AC */ virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tileNum, u32 pal, s32 unused)
     {
         ScreenState * screenSt;
         s32 width;
@@ -1563,7 +1561,7 @@ public:
         screenSt = gpActiveScreenSt;
 
         width += func_0202972c(data_021970c4, this->vfunc_00(), screenSt->bgTiles[bg], screenSt->tilemap[bg],
-                               menuItemState->unk_04 + 8, menuItemState->unk_05, tileNum, param_5, 32, 0, 0);
+                               menuItemState->unk_04 + 8, menuItemState->unk_05, tileNum, pal, 32, 0, 0);
 
         return width;
     }
@@ -1721,7 +1719,7 @@ public:
         return;
     }
 
-    /* AC */ virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tileNum, s32 pal, s32 unused)
+    /* AC */ virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tileNum, u32 pal, s32 unused)
     {
         ScreenState * screenSt;
         char * text;
@@ -2115,10 +2113,10 @@ public:
             else
             {
                 vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_IconItem"));
-                iconPal = vmMap->unk_06;
+                iconPal = vmMap->pal;
             }
 
-            func_0203565c(static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + chr * 0x20, data->weaponIcon, 1);
+            func_0203565c(gpActiveScreenSt->bgTiles[bg] + chr * 0x20, data->weaponIcon, 1);
             func_020113d0(tilemap + (x + 1) + y * 0x20, (u16)chr, (u16)iconPal);
         }
 
@@ -2251,7 +2249,7 @@ public:
             price >>= 1;
         }
 
-        return price > data_02196f20->unk_190 ? 1 : 0;
+        return price > data_02196f20->gold ? 1 : 0;
     }
 };
 
@@ -2281,10 +2279,10 @@ public:
             else
             {
                 vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_IconItem"));
-                iconPal = vmMap->unk_06;
+                iconPal = vmMap->pal;
             }
 
-            func_0203565c(static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + chr * 0x20, data->weaponIcon, 1);
+            func_0203565c(gpActiveScreenSt->bgTiles[bg] + chr * 0x20, data->weaponIcon, 1);
             func_020113d0(tilemap + (x + 1) + y * 0x20, (u16)chr, (u16)iconPal);
         }
 
@@ -2423,10 +2421,10 @@ public:
             else
             {
                 vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_IconItem"));
-                iconPal = vmMap->unk_06;
+                iconPal = vmMap->pal;
             }
 
-            func_0203565c(static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + chr * 0x20, data->weaponIcon, 1);
+            func_0203565c(gpActiveScreenSt->bgTiles[bg] + chr * 0x20, data->weaponIcon, 1);
             func_020113d0(tilemap + (x + 1) + y * 0x20, (u16)chr, (u16)iconPal);
         }
 
@@ -2559,7 +2557,7 @@ public:
 
         if (unit != NULL)
         {
-            name = unit->_0203c284();
+            name = unit->GetName();
         }
         else
         {
@@ -2617,7 +2615,7 @@ public:
 
         if (unit != NULL)
         {
-            name = unit->_0203c284();
+            name = unit->GetName();
         }
         else
         {
@@ -2657,7 +2655,7 @@ public:
 
             if (data->weaponIcon != 0)
             {
-                func_0203565c(static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + chr * 0x20, data->weaponIcon, 1);
+                func_0203565c(gpActiveScreenSt->bgTiles[bg] + chr * 0x20, data->weaponIcon, 1);
                 func_020113d0(gpActiveScreenSt->tilemap[bg] + 2 + (y << 5), (u16)chr, 4);
             }
 
@@ -2778,22 +2776,22 @@ public:
         if (func_020514a4())
         {
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Font"));
-            this->unk_44 = vmMap->unk_07;
-            this->unk_24 = vmMap->unk_04 + 0xC0;
-            this->unk_28 = vmMap->unk_06;
+            this->unk_44 = vmMap->bg;
+            this->unk_24 = vmMap->tile + 0xC0;
+            this->unk_28 = vmMap->pal;
 
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Window"));
-            this->unk_48 = vmMap->unk_07;
-            this->unk_2c = vmMap->unk_04;
-            this->unk_30 = vmMap->unk_06;
+            this->unk_48 = vmMap->bg;
+            this->unk_2c = vmMap->tile;
+            this->unk_30 = vmMap->pal;
 
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_MenuCursor"));
-            this->unk_34 = vmMap->unk_04;
-            this->unk_38 = vmMap->unk_06;
+            this->unk_34 = vmMap->tile;
+            this->unk_38 = vmMap->pal;
 
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_OBJFree2"));
-            this->unk_3c = vmMap->unk_04;
-            this->unk_40 = vmMap->unk_06;
+            this->unk_3c = vmMap->tile;
+            this->unk_40 = vmMap->pal;
 
             this->unk_56 = 1;
             this->unk_57 = 2;
@@ -2930,8 +2928,8 @@ public:
         if (func_020514a4())
         {
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Font"));
-            chr = vmMap->unk_04 + 0x80;
-            pal = vmMap->unk_06;
+            chr = vmMap->tile + 0x80;
+            pal = vmMap->pal;
         }
         else
         {
@@ -3040,8 +3038,8 @@ public:
         else
         {
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_IconEquip"));
-            chr = vmMap->unk_04;
-            pal = vmMap->unk_06;
+            chr = vmMap->tile;
+            pal = vmMap->pal;
         }
 
         func_01ffc404(OAM1_X(x), OAM0_Y(y),
@@ -3115,7 +3113,7 @@ public:
         bg = GetWindowBg();
 
         func_020a8f40("/shop");
-        func_0201177c("unitselect.cg", static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + 0x800);
+        func_0201177c("unitselect.cg", gpActiveScreenSt->bgTiles[bg] + 0x800);
         func_02011a70("unitselect.cl", 0xa0, 0, 0);
 
         func_020a8f40("/shop");
@@ -3809,7 +3807,7 @@ EC void func_02051ec4(shop::Shop * proc)
         price >>= 1;
     }
 
-    if (price > data_02196f20->unk_190)
+    if (price > data_02196f20->gold)
     {
         Proc_Goto(proc, L_SHOP_BUY_NO_MONEY, 0);
     }
@@ -4166,7 +4164,7 @@ EC void func_02053054(shop::Shop * proc)
         return;
     }
 
-    if (data_02196f20->unk_190 < GetRefinePrice())
+    if (data_02196f20->gold < GetRefinePrice())
     {
         Proc_Goto(proc, L_SHOP_REFINE_NO_MONEY, 0);
     }

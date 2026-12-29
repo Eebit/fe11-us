@@ -198,8 +198,8 @@ EC void func_020049b4(void *, u32, u32, u32, u32, u32);
 // EC ??? func_02005020
 // EC ??? func_02005034
 // EC ??? func_02005054
-// EC ??? func_02005084
-// EC ??? func_02005088
+// EC ??? _ZN6ProcEx4InitEv
+// EC ??? _ZN6ProcEx4LoopEv
 // EC ??? func_0200508c
 // EC ??? func_020050c0
 // EC ??? func_020050f4
@@ -404,7 +404,7 @@ EC void func_02010f98(u16 *, u16, u16);
 // EC ??? func_02011078
 // EC ??? func_020110a8
 EC void func_020111a4(u16 * dst, s32 w, s32 h, s32 scaleX, s32 scaleY);
-// EC ??? func_0201122c
+EC void func_0201122c(u16 *, u16 *, s32, s32, s32, s32, u8, u8);
 // EC ??? func_020113d0
 // EC ??? func_02011408
 
@@ -434,7 +434,7 @@ EC void func_020120f4(void);
 // EC ??? func_02012108
 // EC ??? func_02012114
 EC void func_02012124(void);
-// EC ??? func_02012138
+EC BOOL func_02012138(char *);
 // EC ??? func_02012144
 // EC ??? func_02012154
 EC void * func_02012164(char *);
@@ -1217,7 +1217,7 @@ EC s32 func_020247d4(void);
 // EC ??? func_02026c48
 // EC ??? func_02026c6c
 // EC ??? func_02026e14
-// EC ??? func_02026ec0
+// EC ??? _ZN8MenuItem8vfunc_a8EP4MenuP13MenuItemState
 // EC ??? func_02026ed8
 // EC ??? func_02026eec
 // EC ??? func_02026f1c
@@ -1309,7 +1309,7 @@ EC s32 func_020247d4(void);
 // EC ??? func_02027ff4
 // EC ??? func_02028024
 // EC ??? func_02028038
-// EC ??? func_02028068
+// EC ??? _ZN4Menu9vfunc_114Ev
 // EC ??? func_0202806c
 // EC ??? func_02028070
 // EC ??? func_020280c8
@@ -1515,13 +1515,13 @@ EC void _ZN6DialogC2Ev(void *);
 // EC ??? _ZN6Dialog9vfunc_128Ev
 // EC ??? func_0203038c
 // EC void func_020303bc(void *, char *, void *, ProcPtr, s32, s32);
-// EC ??? func_020303e0
-// EC ??? func_02030488
-// EC ??? func_02030574
-// EC ??? func_02030590
+// EC ??? _ZN6Dialog8vfunc_08Ev
+// EC ??? _ZN6Dialog8vfunc_10Ev
+// EC ??? _ZN6Dialog8vfunc_14Ev
+// EC ??? _ZN6Dialog8vfunc_18Ev
 // EC ??? func_020306a4
-// EC ??? func_02030748
-// EC ??? func_02030878
+// EC ??? _ZN6Dialog8vfunc_d8Ev
+// EC ??? _ZN10DialogBase8vfunc_dcEv
 // EC ??? func_0203087c
 // EC ??? func_02030954
 // EC ??? func_02030998
@@ -1530,9 +1530,9 @@ EC void _ZN6DialogC2Ev(void *);
 // EC ??? func_02030b00
 // EC ??? func_02030b44
 // EC ??? func_02030b88
-// EC ??? func_02030bcc
-// EC ??? func_02030cdc
-// EC ??? func_02030e04
+// EC ??? _ZN10DialogItem8vfunc_acEP13MenuItemStatellml
+// EC ??? _ZN10DialogItem8vfunc_a8EP4MenuP13MenuItemState
+// EC ??? _ZN10DialogItem8vfunc_c8EP13MenuItemState
 // EC ??? _ZN6DialogD0Ev
 // EC ??? _ZN6DialogD1Ev
 // EC ??? _ZN10DialogBaseD0Ev
@@ -1743,7 +1743,7 @@ EC void * func_02037c9c(char * str);
 // EC ??? func_02037dfc
 // EC ??? func_02037e44
 // EC ??? GetPersonDBIndex
-EC char * func_02037eb8(struct PersonData *);
+EC char * GetPersonName(struct PersonData *);
 EC char * GetFidFor(struct PersonData *, struct Unit *);
 EC void * func_02037f88(struct PersonData * pPerson, struct Unit * pUnit);
 /* database.hpp */
@@ -1751,7 +1751,7 @@ EC void * func_02037f88(struct PersonData * pPerson, struct Unit * pUnit);
 EC s32 GetJobMaxLevel(struct JobData *);
 EC s32 GetItemDBIndex(struct ItemData *);
 EC char * func_0203802c(struct ItemData *);
-// EC ??? func_02038060
+EC char * GetItemHelpText(struct ItemData *);
 // EC ??? func_0203807c
 // EC ??? GetMapDBIndex
 // EC ??? func_0203812c
@@ -1787,16 +1787,16 @@ EC s32 func_02039088(struct Unit * unit, int b, int c, int d, int e, u8 f, int g
 // EC ??? func_0203944c
 // EC ??? func_0203983c
 EC void func_02039854(struct ItemData *, s32, s32, s32, s32, s32);
-// EC ??? func_02039d4c
+EC void ExpandTextVars(char *, char *);
 EC char * GetText(char *);
-// EC ??? func_02039e4c
+EC char * GetMessageFileName(char *);
 EC BOOL func_02039e7c(char *);
 EC void func_02039eac(char *);
 EC void func_02039f00(char *, s32);
-// EC ??? func_02039f24
-EC void func_02039f40(char *, s32);
-// EC ??? func_02039f88
-// EC ??? func_02039fb8
+EC u8 IsMessageFileLoaded(char *);
+EC void func_02039f40(s32, s32);
+EC void SetTextVar(s32, char *);
+EC char * GetTextVar(s32);
 // EC ??? _ZN4Unit4InitEl
 // EC ??? _ZN4Unit13InitFromSpawnEP5Spawn
 // EC ??? _ZN4Unit17InitFromPersonJobEP10PersonDataP7JobDatal
@@ -1815,7 +1815,7 @@ EC void _ZN4Unit11MoveToForceEll(struct Unit *, s32, s32);
 EC void _ZN4Unit9_0203bf68Ev(struct Unit * unit);
 // EC ??? _ZN4Unit9_0203c068EPS_
 EC void _ZN4Unit9_0203c19cEv(struct Unit *);
-// EC ??? _ZN4Unit9_0203c284Ev
+// EC ??? _ZN4Unit7GetNameEv
 // EC ??? func_0203c378
 EC s32 _ZN4Unit8GetMaxHpEv(struct Unit * unit);
 EC s32 _ZN4Unit6GetStrEP8ItemDatal(struct Unit * unit, struct ItemData * item, BOOL unused);
@@ -2001,7 +2001,7 @@ EC s32 func_02041928(void);
 // EC ??? func_02041d7c
 // EC ??? func_02042110
 EC void func_020421c4(struct Unit *, s32);
-EC char * func_020423e4(s32);
+EC char * GetReplacementName(s32);
 EC void func_020423fc(void);
 EC void func_02042420(const char *);
 EC void func_02042460(char *);
@@ -4508,7 +4508,7 @@ EC void func_020a27ac(s32);
 // EC ??? func_020a2bc8
 // EC ??? func_020a2bf8
 // EC ??? func_020a2c20
-// EC ??? func_020a2c38
+EC s32 func_020a2c38(char *, s32, const char *, ...);
 // EC ??? func_020a2c60
 // EC ??? func_020a2c6c
 // EC ??? func_020a2c84
@@ -5147,7 +5147,7 @@ EC void func_020b6c98(char *, char *); // strcpy?
 EC char * func_020b6d18(char *, char *, s32);
 // EC ??? func_020b6d78
 EC s32 func_020b6de0(char *); // strlen?
-// EC ??? func_020b6e08
+EC void func_020b6e08(char *, char *);
 EC s32 func_020b6e2c(char *, char *);
 // EC ??? func_020b6e58
 // EC ??? func_020b6e98
@@ -5745,7 +5745,7 @@ EC BOOL func_ov000_021abf30(void);
 // EC ??? func_ov000_021ae0a8
 // EC ??? func_ov000_021ae104
 // EC ??? StartPlayerPhase
-// EC ??? PlayerPhase_GotoLabel
+/* map_sequence.hpp */
 // EC ??? GetPlayerPhaseProc
 // EC ??? func_ov000_021ae1d0
 // EC ??? func_ov000_021ae1fc
@@ -5943,7 +5943,7 @@ EC void func_ov000_021b9978(void *);
 // EC ??? func_ov000_021ba63c
 // EC ??? func_ov000_021ba724
 /* move_unit.hpp */
-EC void func_ov000_021bc994(void *, s32, s32, s32);
+EC void func_ov000_021bc994(void *, s32, u8, s32);
 EC void func_ov000_021bc9e4(void *);
 // EC ??? func_ov000_021bca00
 // EC ??? func_ov000_021bccd8
@@ -6131,84 +6131,7 @@ EC void StartUnitMenu(ProcPtr);
 // EC ??? _ZN3map8UnitMenu8vfunc_00Ev
 // EC ??? _ZN3map8UnitMenuD1Ev
 // EC ??? _ZN3map8UnitMenuD0Ev
-// EC ??? func_ov000_021c1e18
-// EC ??? func_ov000_021c1ea8
-// EC ??? func_ov000_021c213c
-// EC ??? func_ov000_021c2174
-// EC ??? func_ov000_021c21e0
-// EC ??? func_ov000_021c25e0
-// EC ??? func_ov000_021c25f8
-EC void func_ov000_021c266c(ProcPtr, s32, struct Unit *);
-// EC ??? func_ov000_021c27a8
-// EC ??? func_ov000_021c28d0
-// EC ??? func_ov000_021c2960
-// EC ??? func_ov000_021c2a24
-// EC ??? func_ov000_021c2ab0
-EC void func_ov000_021c2c38(struct Unit *, s32, struct Event *);
-// EC ??? func_ov000_021c2c60
-EC void func_ov000_021c2ca0(struct Unit *, s32);
-EC void func_ov000_021c2cc8(s32 a0, struct Event * a1);
-// EC ??? StartWeaponBrokePopupMaybe
-// EC ??? func_ov000_021c2e6c
-// EC ??? func_ov000_021c2eb8
-// EC ??? func_ov000_021c2f90
-// EC ??? func_ov000_021c3060
-// EC ??? func_ov000_021c3118
-// EC ??? func_ov000_021c319c
-// EC ??? func_ov000_021c3204
-// EC ??? func_ov000_021c3264
-// EC ??? func_ov000_021c32b8
-// EC ??? func_ov000_021c32e0
-// EC ??? func_ov000_021c32f4
-// EC ??? func_ov000_021c331c
-// EC ??? func_ov000_021c336c
-// EC ??? func_ov000_021c3380
-// EC ??? func_ov000_021c339c
-// EC ??? func_ov000_021c3508
-// EC ??? func_ov000_021c351c
-// EC ??? func_ov000_021c3578
-// EC ??? func_ov000_021c35e4
-// EC ??? func_ov000_021c35f8
-// EC ??? func_ov000_021c363c
-// EC ??? func_ov000_021c3674
-// EC ??? func_ov000_021c3688
-// EC ??? func_ov000_021c36e4
-// EC ??? func_ov000_021c3740
-// EC ??? func_ov000_021c3754
-// EC ??? func_ov000_021c375c
-// EC ??? func_ov000_021c3764
-// EC ??? func_ov000_021c37c0
-// EC ??? func_ov000_021c382c
-// EC ??? func_ov000_021c38d0
-// EC ??? func_ov000_021c38dc
-// EC ??? func_ov000_021c3910
-// EC ??? func_ov000_021c391c
-// EC ??? func_ov000_021c3ae8
-// EC ??? func_ov000_021c3b14
-// EC ??? func_ov000_021c3e0c
-// EC ??? func_ov000_021c3e38
-// EC ??? func_ov000_021c3e60
-// EC ??? func_ov000_021c463c
-// EC ??? func_ov000_021c4704
-// EC ??? func_ov000_021c470c
-// EC ??? func_ov000_021c4744
-// EC ??? func_ov000_021c4760
-// EC ??? func_ov000_021c4840
-// EC ??? func_ov000_021c4918
-// EC ??? func_ov000_021c4990
-// EC ??? func_ov000_021c4adc
-// EC ??? func_ov000_021c4b58
-// EC ??? func_ov000_021c4bf8
-// EC ??? func_ov000_021c4d10
-// EC ??? func_ov000_021c4eb4
-// EC ??? func_ov000_021c4ebc
-// EC ??? func_ov000_021c4ef4
-// EC ??? func_ov000_021c4f1c
-// EC ??? func_ov000_021c5080
-// EC ??? func_ov000_021c50ec
-// EC ??? func_ov000_021c5150
-// EC ??? func_ov000_021c51bc
-// EC ??? func_ov000_021c51f8
+/* map_item_menu.hpp */
 // EC ??? func_ov000_021c523c
 // EC ??? func_ov000_021c52a8
 EC void StartTradeMenu(ProcPtr, struct Unit *);
@@ -6543,8 +6466,8 @@ EC void StartMapItem(ProcPtr);
 // EC ??? func_ov000_021d32d4
 // EC ??? func_ov000_021d3350
 // EC ??? func_ov000_021d339c
-// EC ??? func_ov000_021d33f4
-// EC ??? func_ov000_021d3444
+// EC ??? StartMapEffect
+// EC ??? StartMapEffectExt
 // EC ??? func_ov000_021d3534
 // EC ??? func_ov000_021d3584
 EC ProcPtr func_ov000_021d3674(char *, struct Unit *, s32, s32, ProcPtr, BOOL);

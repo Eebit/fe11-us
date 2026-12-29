@@ -1230,9 +1230,9 @@ void anime::EffectBGBlend::Tick()
 struct VmMap_Common
 {
     STRUCT_PAD(0x00, 0x04);
-    u16 unk_04;
-    u8 unk_06;
-    u8 unk_07;
+    u16 tile;
+    u8 pal;
+    u8 bg;
     void * unk_08;
 };
 
@@ -1261,7 +1261,7 @@ EC void func_0201b9b4(char * dirName, char * fileName)
         func_020b6c98(buf + length, ".cl");
         func_0206e724(iVar1, buf, 0);
 
-        gpActiveScreenSt->unk_3e |= (1 << iVar1->unk_07);
+        gpActiveScreenSt->unk_3e |= (1 << iVar1->bg);
     }
 
     return;
@@ -1272,9 +1272,9 @@ EC void func_0201ba90(void)
     struct VmMap_Common * iVar1;
 
     iVar1 = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_BG2Free"));
-    func_01ff9948(iVar1->unk_07);
+    func_01ff9948(iVar1->bg);
 
-    gpActiveScreenSt->unk_3e |= (1 << iVar1->unk_07);
+    gpActiveScreenSt->unk_3e |= (1 << iVar1->bg);
 
     return;
 }
