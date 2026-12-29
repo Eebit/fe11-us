@@ -636,7 +636,7 @@ void ItemData::ApplyEffect(Unit * self, Unit * target)
 
 s32 ItemData::GetMaxRange(Unit * unit)
 {
-    if (this->maxRange != 0xfe)
+    if (this->maxRange != ITEM_RANGE_HALF_MAG)
     {
         return this->maxRange;
     }
@@ -973,13 +973,13 @@ EC s32 func_0203944c(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, u32 pal
                 data_021970c4, "－", gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 1, y, tileNum,
                 pal, 0, 0);
 
-            if (item->maxRange == 0xff)
+            if (item->maxRange == ITEM_RANGE_INFINITE)
             {
                 tileNum += func_020295ec(
                     data_021970c4, GetText("MP_RNG_INF"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
                     x + 2, y, tileNum, pal, 0, 0);
             }
-            else if (item->maxRange == 0xfe)
+            else if (item->maxRange == ITEM_RANGE_HALF_MAG)
             {
                 tileNum += func_020295ec(
                     data_021970c4, GetText("MP_MPOW_HF"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],

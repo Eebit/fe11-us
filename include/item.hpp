@@ -35,6 +35,12 @@ enum
     ITEM_EFFECT_DIVINESTONE    = 14,
 };
 
+enum
+{
+    ITEM_RANGE_HALF_MAG = 0xfe,
+    ITEM_RANGE_INFINITE = 0xff,
+};
+
 #pragma enumsalwaysint off
 #pragma longlong_enums on
 
