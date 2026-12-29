@@ -883,7 +883,7 @@ EC s32 func_020391e0(Unit * unit, Unit * target, s32 dist, u8 useWeapons, u8 use
                 continue;
             }
 
-            if (data->IsUsableOn(target->xPos, target->yPos))
+            if (data->IsUsableOn(target->GetX(), target->GetY()))
             {
                 return i;
             }
