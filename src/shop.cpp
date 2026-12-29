@@ -603,8 +603,9 @@ inline void DrawShopGoldTo(s32 bg)
     // "G"
     chr += func_020295ec(data_021970c4, GetText("MD_GOLD"), gpActiveScreenSt->bgTiles[bg],
                          gpActiveScreenSt->tilemap[bg], 30, 2, chr, pal, 0, 0);
-    func_02029850(data_021970c4, data_02196f20->gold, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
-                  29, 2, chr, pal, 0);
+    func_02029850(
+        data_021970c4, data_02196f20->gold, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 29, 2, chr,
+        pal, 0);
 
     gpActiveScreenSt->unk_3e |= 1 << bg;
 }
@@ -1029,8 +1030,9 @@ public:
 
         tilemap = gpActiveScreenSt->tilemap[2];
         tilemap += TILEMAP_INDEX(0, 32);
-        this->vfunc_f8(tilemap, this->unk_0c[this->cursor].unk_04, this->unk_0c[this->cursor].unk_05, this->unk_36 - 2,
-                       this->unk_0c[this->cursor].unk_07);
+        this->vfunc_f8(
+            tilemap, this->unk_0c[this->cursor].unk_04, this->unk_0c[this->cursor].unk_05, this->unk_36 - 2,
+            this->unk_0c[this->cursor].unk_07);
 
         func_0201122c(
             src + 11 + (y << 5), gpActiveScreenSt->tilemap[this->unk_30] + 11 + (y << 5), 10, (u16)h, scale, 0x100, 0,
@@ -1038,8 +1040,9 @@ public:
 
         tilemap = gpActiveScreenSt->tilemap[2];
         tilemap += TILEMAP_INDEX(0, 32);
-        this->vfunc_104(tilemap, this->unk_0c[this->cursor].unk_04, this->unk_0c[this->cursor].unk_05, this->unk_36 - 2,
-                        this->unk_0c[this->cursor].unk_07);
+        this->vfunc_104(
+            tilemap, this->unk_0c[this->cursor].unk_04, this->unk_0c[this->cursor].unk_05, this->unk_36 - 2,
+            this->unk_0c[this->cursor].unk_07);
 
         gpActiveScreenSt->unk_3e |= 1 << this->unk_30;
 
@@ -1563,8 +1566,9 @@ public:
         width = 0;
         screenSt = gpActiveScreenSt;
 
-        width += func_0202972c(data_021970c4, this->vfunc_00(), screenSt->bgTiles[bg], screenSt->tilemap[bg],
-                               menuItemState->unk_04 + 8, menuItemState->unk_05, tileNum, pal, 32, 0, 0);
+        width += func_0202972c(
+            data_021970c4, this->vfunc_00(), screenSt->bgTiles[bg], screenSt->tilemap[bg], menuItemState->unk_04 + 8,
+            menuItemState->unk_05, tileNum, pal, 32, 0, 0);
 
         return width;
     }
