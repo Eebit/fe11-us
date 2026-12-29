@@ -411,12 +411,6 @@ public:
     void ChangeJob(struct JobData * job, BOOL);
     void _0203d874(void);
     BOOL _0203dad4(Unit * other);
-
-    inline u8 IsSameForce(Unit * other)
-    {
-        return this->force->id == other->force->id ? TRUE : FALSE;
-    }
-
     s32 GetSpawnX(void);
     s32 GetSpawnY(void);
     void _0203db78(void);
@@ -559,6 +553,11 @@ public:
     inline s32 GetForceId(void)
     {
         return this->force->id;
+    }
+
+    inline u8 IsSameForce(Unit * other)
+    {
+        return this->GetForceId() == other->GetForceId() ? TRUE : FALSE;
     }
 };
 
