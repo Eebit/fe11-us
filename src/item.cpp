@@ -1103,11 +1103,11 @@ EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 pa
         }
     }
 
-    if (func_02038060(item) != NULL)
+    if (GetItemHelpText(item) != NULL)
     {
         func_020295ec(
-            data_021970c4, func_02038060(item), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 1, y,
-            tileNum, pal, 0, 0);
+            data_021970c4, GetItemHelpText(item), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 1,
+            y, tileNum, pal, 0, 0);
     }
 
     gpActiveScreenSt->unk_3e |= 1 << bg;

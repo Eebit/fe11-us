@@ -491,7 +491,7 @@ EC void func_0203eb60(s32 jid, s32 unused, s32 arg2, s32 arg3)
         SetSpriteDirectoryForJob(jid, TRUE);
     }
 
-    func_0201177c("idle", arg2);
+    func_0201177c("idle", (void *)arg2);
 
     return;
 }
