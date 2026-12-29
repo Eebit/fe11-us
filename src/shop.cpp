@@ -1480,7 +1480,7 @@ public:
             return 0;
         }
 
-        if (static_cast<u8>(GetShopProc()->pUnit->items[0].id ? TRUE : FALSE))
+        if (GetShopProc()->pUnit->items[0].IsValid())
         {
             return 0;
         }
@@ -3670,7 +3670,7 @@ EC void func_02051a60(shop::Shop * proc)
                 return;
             }
 
-            if (static_cast<u8>(proc->pUnit->items[0].id ? TRUE : FALSE))
+            if (proc->pUnit->items[0].IsValid())
             {
                 Proc_Goto(proc, L_SHOP_SELL, 0);
                 return;
@@ -3740,7 +3740,7 @@ EC void func_02051cd8(shop::Shop * proc)
             }
             else
             {
-                if ((proc->pUnit->items[0].id != 0 ? TRUE : FALSE) & 0xFF)
+                if (proc->pUnit->items[0].IsValid())
                 {
                     Proc_Goto(proc, L_SHOP_SELL, 0);
                 }
@@ -3765,7 +3765,7 @@ EC void func_02051cd8(shop::Shop * proc)
             }
             else
             {
-                if ((proc->pUnit->items[0].id != 0 ? TRUE : FALSE) & 0xFF)
+                if (proc->pUnit->items[0].IsValid())
                 {
                     Proc_Goto(proc, L_SHOP_REFINE_MATERIAL, 0);
                 }
@@ -4011,7 +4011,7 @@ EC void func_02052ae8(shop::Shop * proc)
     }
     else
     {
-        if (!((proc->pUnit->items[0].id != 0 ? TRUE : FALSE) & 0xFF))
+        if (!proc->pUnit->items[0].IsValid())
         {
             hasItem = FALSE;
         }
@@ -4529,7 +4529,7 @@ EC void Shop_020540e0(shop::Shop * proc)
 
     if (unit != NULL)
     {
-        if (!((unit->items[0].id != 0 ? TRUE : FALSE) & 0xFF))
+        if (!unit->items[0].IsValid())
         {
             isLast = TRUE;
         }
