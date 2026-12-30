@@ -793,7 +793,7 @@ inline void shop::Shop::DrawRefinePrice(void)
 
     if (data_02196f20->gold < cost)
     {
-        data_021970c4->colorTable = data_021970cc[MENU_COLOR_GRAY];
+        data_021970c4->SetColor(MENU_COLOR_GRAY);
     }
 
     // "G"
@@ -801,7 +801,7 @@ inline void shop::Shop::DrawRefinePrice(void)
                          gpActiveScreenSt->tilemap[bg], 30, 4, chr, 0, 0, 0);
     func_02029850(data_021970c4, cost, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 29, 4, chr, 0, 0);
 
-    data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
+    data_021970c4->SetColor(MENU_COLOR_WHITE);
     gpActiveScreenSt->unk_3e |= 1 << bg;
 }
 
@@ -1775,14 +1775,14 @@ public:
 
         if (!this->vfunc_e0())
         {
-            data_021970c4->colorTable = data_021970cc[MENU_COLOR_BLUE];
+            data_021970c4->SetColor(MENU_COLOR_BLUE);
         }
 
         screenSt = gpActiveScreenSt;
         num = this->vfunc_d8();
         func_02029850(data_021970c4, num, screenSt->bgTiles[bg], screenSt->tilemap[bg], x + 11, y, tileNum + width, pal, 0);
 
-        data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
+        data_021970c4->SetColor(MENU_COLOR_WHITE);
 
         width += 6;
         return width;
@@ -2178,17 +2178,17 @@ public:
 
         if (data->attributes & IA_UNK_63)
         {
-            data_021970c4->colorTable = data_021970cc[MENU_COLOR_BLUE];
+            data_021970c4->SetColor(MENU_COLOR_BLUE);
         }
         else
         {
-            data_021970c4->colorTable = data_021970cc[color];
+            data_021970c4->SetColor(color);
         }
 
         func_020295ec(data_021970c4, func_0203802c(data), gpActiveScreenSt->bgTiles[bg], tilemap, x + 3, y, chr + 4, pal, 0,
                       0);
 
-        data_021970c4->colorTable = data_021970cc[color];
+        data_021970c4->SetColor(color);
 
         if (data->uses != 0)
         {
@@ -2202,7 +2202,7 @@ public:
             color = MENU_COLOR_BLUE;
         }
 
-        data_021970c4->colorTable = data_021970cc[color];
+        data_021970c4->SetColor(color);
 
         data = data_02197564[index].pItemData;
         price = data->uses != 0 ? data->price * data->uses : data->price;
@@ -2347,17 +2347,17 @@ public:
 
         if (data->attributes & IA_UNK_63)
         {
-            data_021970c4->colorTable = data_021970cc[MENU_COLOR_BLUE];
+            data_021970c4->SetColor(MENU_COLOR_BLUE);
         }
         else
         {
-            data_021970c4->colorTable = data_021970cc[color];
+            data_021970c4->SetColor(color);
         }
 
         func_020295ec(data_021970c4, func_0203802c(data), gpActiveScreenSt->bgTiles[bg], tilemap, x + 3, y, chr + 4, pal, 0,
                       0);
 
-        data_021970c4->colorTable = data_021970cc[color];
+        data_021970c4->SetColor(color);
 
         if (data->uses != 0)
         {
@@ -2372,7 +2372,7 @@ public:
             return;
         }
 
-        data_021970c4->colorTable = data_021970cc[this->vfunc_4c(index, menu->unk_20[index])];
+        data_021970c4->SetColor(this->vfunc_4c(index, menu->unk_20[index]));
 
         item = Shop::Get()->GetItem(index);
         uses = item->uses;
@@ -2494,17 +2494,17 @@ public:
 
         if (data->attributes & IA_UNK_63)
         {
-            data_021970c4->colorTable = data_021970cc[MENU_COLOR_BLUE];
+            data_021970c4->SetColor(MENU_COLOR_BLUE);
         }
         else
         {
-            data_021970c4->colorTable = data_021970cc[color];
+            data_021970c4->SetColor(color);
         }
 
         func_020295ec(data_021970c4, func_0203802c(data), gpActiveScreenSt->bgTiles[bg], tilemap, x + 3, y, chr + 4, pal, 0,
                       0);
 
-        data_021970c4->colorTable = data_021970cc[color];
+        data_021970c4->SetColor(color);
 
         if (data->uses != 0)
         {
@@ -2514,7 +2514,7 @@ public:
             func_02029850(data_021970c4, data->uses, gpActiveScreenSt->bgTiles[bg], tilemap, x + 17, y, chr + 24, pal, 0);
         }
 
-        data_021970c4->colorTable = data_021970cc[this->vfunc_4c(index, menu->unk_20[index])];
+        data_021970c4->SetColor(this->vfunc_4c(index, menu->unk_20[index]));
 
         if (menu->unk_20[index] != MENU_DISABLED)
         {
@@ -2603,7 +2603,7 @@ public:
 
         unit = data_02197544[index];
 
-        data_021970c4->colorTable = data_021970cc[this->vfunc_4c(index, menu->unk_20[index])];
+        data_021970c4->SetColor(this->vfunc_4c(index, menu->unk_20[index]));
 
         if (unit != NULL)
         {
@@ -2721,17 +2721,17 @@ public:
 
             if (data->attributes & IA_UNK_63)
             {
-                data_021970c4->colorTable = data_021970cc[MENU_COLOR_BLUE];
+                data_021970c4->SetColor(MENU_COLOR_BLUE);
             }
             else
             {
-                data_021970c4->colorTable = data_021970cc[color];
+                data_021970c4->SetColor(color);
             }
 
             func_020295ec(data_021970c4, func_0203802c(data), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
                           4, y, chr + 4, 0, 0, 0);
 
-            data_021970c4->colorTable = data_021970cc[color];
+            data_021970c4->SetColor(color);
 
             if (data->uses != 0)
             {
@@ -2747,7 +2747,7 @@ public:
             y += 2;
         }
 
-        data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
+        data_021970c4->SetColor(MENU_COLOR_WHITE);
         gpActiveScreenSt->unk_3e |= 1 << bg;
 
         proc = Shop::Get();
