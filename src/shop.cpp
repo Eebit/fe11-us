@@ -706,18 +706,8 @@ inline void LoadShopObjGraphics(void)
 
 inline void shop::Shop::DrawRefinePrice(void)
 {
-    s32 basePrice;
-    s32 rest;
-    s32 step;
-    s32 count;
-    ItemData * data;
-    s32 diff;
-    s32 i;
-    s32 price;
     u32 chr;
     s32 bg;
-    shop::Shop * proc;
-    s32 total;
     s32 cost;
 
     bg = GetFontBg();
@@ -728,62 +718,7 @@ inline void shop::Shop::DrawRefinePrice(void)
     chr += func_020295ec(data_021970c4, GetText("MD_PRICE2"), gpActiveScreenSt->bgTiles[bg],
                          gpActiveScreenSt->tilemap[bg], 20, 4, chr, 0, 0, 0);
 
-    proc = shop::Shop::Get();
-    data = shop::Shop::Get()->GetItemData(shop::Shop::Get()->unk_5b);
-    total = 0;
-
-    if (data->uses != 0)
-    {
-        basePrice = data->price;
-        basePrice *= data->uses;
-    }
-    else
-    {
-        basePrice = data->price;
-    }
-
-    for (i = 0; i < REFINE_PARAM_COUNT; i++)
-    {
-        diff = proc->unk_5c[i] - data->GetRefineBaseParam(i);
-        diff = ABS(diff);
-
-        switch (i)
-        {
-            case REFINE_PARAM_MIGHT:
-                step = 1;
-                break;
-
-            case REFINE_PARAM_HIT:
-                step = 5;
-                break;
-
-            case REFINE_PARAM_CRITICAL:
-                step = 3;
-                break;
-
-            case REFINE_PARAM_WEIGHT:
-                step = 1;
-                break;
-
-            default:
-                step = 0;
-                break;
-        }
-
-        func_020208b0(diff, step, &count, &rest);
-
-        price = basePrice * (count * (count + 1) >> 1);
-
-        if (rest != 0)
-        {
-            count++;
-            price += IntSys_Div(rest * (basePrice * (count * (count + 1) >> 1) - price), step);
-        }
-
-        total += price;
-    }
-
-    cost = (total + basePrice) >> 1;
+    cost = shop::Shop::Get()->GetRefinePrice();
 
     if (data_02196f20->gold < cost)
     {
