@@ -1376,8 +1376,6 @@ void Menu::vfunc_120(void)
     return;
 }
 
-EC void func_0202fc30(Menu * param_1, s32 param_2, s32 param_3);
-
 void Menu::_0202f674(void)
 {
     this->unk_0c[this->cursor].unk_00->vfunc_b0(this, &this->unk_0c[this->cursor]);
@@ -1540,8 +1538,6 @@ void Menu::_0202f8c4(void)
 
     return;
 }
-
-EC void func_0202a5e0(void *, s32, s32);
 
 void Menu::vfunc_128(void)
 {

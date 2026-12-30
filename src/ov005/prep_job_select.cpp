@@ -58,7 +58,6 @@ EC void func_02035700(s32);
 
 // EC void func_ov005_02204c20(ProcEx *, s32);
 
-EC void func_020512cc(void *, s32, s32, s32);
 
 namespace sally
 {
