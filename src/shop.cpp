@@ -521,7 +521,7 @@ public:
 
         if (func_020514a4())
         {
-            gpActiveScreenSt->dispIo->bldcnt.effect = 0;
+            gpActiveScreenSt->ResetBlendEffect();
             gMapStateManager->inputHandler->HideButton(1);
             bg = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_Window"))->bg;
         }
@@ -580,23 +580,11 @@ inline void LoadShopWindow(void)
 
     if (func_020514a4())
     {
-        gpActiveScreenSt->dispIo->bldcnt.effect = 1;
-        gpActiveScreenSt->dispIo->blend_coeff_a = 14;
-        gpActiveScreenSt->dispIo->blend_coeff_b = 2;
+        ScreenState::SetBlendAlpha(14, 2);
 
-        gpActiveScreenSt->dispIo->bldcnt.target1_bg0_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target1_bg1_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target1_bg2_on = 1;
-        gpActiveScreenSt->dispIo->bldcnt.target1_bg3_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target1_obj_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target1_bd_on = 0;
+        ScreenState::SetBlendTargetA(0, 0, 1, 0, 0, 0);
 
-        gpActiveScreenSt->dispIo->bldcnt.target2_bg0_on = 1;
-        gpActiveScreenSt->dispIo->bldcnt.target2_bg1_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target2_bg2_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target2_bg3_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target2_obj_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target2_bd_on = 1;
+        ScreenState::SetBlendTargetB(1, 0, 0, 0, 0, 1);
 
         gMapStateManager->inputHandler->ShowButton(1);
 
@@ -867,23 +855,11 @@ public:
         func_020a5734(0, static_cast<u8 *>(gpActiveScreenSt->unk_30) + (pal + 16) * 0x20, 0x20);
         gpActiveScreenSt->unk_3e |= 0x10;
 
-        gpActiveScreenSt->dispIo->bldcnt.effect = 1;
-        gpActiveScreenSt->dispIo->blend_coeff_a = coeff;
-        gpActiveScreenSt->dispIo->blend_coeff_b = 16 - coeff;
+        ScreenState::SetBlendAlpha(coeff, 16 - coeff);
 
-        gpActiveScreenSt->dispIo->bldcnt.target1_bg0_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target1_bg1_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target1_bg2_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target1_bg3_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target1_obj_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target1_bd_on = 0;
+        ScreenState::SetBlendTargetA(0, 0, 0, 0, 0, 0);
 
-        gpActiveScreenSt->dispIo->bldcnt.target2_bg0_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target2_bg1_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target2_bg2_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target2_bg3_on = 1;
-        gpActiveScreenSt->dispIo->bldcnt.target2_obj_on = 0;
-        gpActiveScreenSt->dispIo->bldcnt.target2_bd_on = 0;
+        ScreenState::SetBlendTargetB(0, 0, 0, 1, 0, 0);
     }
 
     /* 0C */ virtual void Init(void);
@@ -3474,9 +3450,7 @@ EC void func_02051858(s32 coeff)
         return;
     }
 
-    gpActiveScreenSt->dispIo->bldcnt.effect = 1;
-    gpActiveScreenSt->dispIo->blend_coeff_a = coeff;
-    gpActiveScreenSt->dispIo->blend_coeff_b = 16 - coeff;
+    ScreenState::SetBlendAlpha(coeff, 16 - coeff);
 
     return;
 }
