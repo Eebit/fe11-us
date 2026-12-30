@@ -33,6 +33,11 @@ EC void StartChildMenu(Menu * menu, MenuItem ** menuItems, ProcPtr parent, u32, 
 EC void func_020113d0(u16 *, u16, s32);
 EC void func_0202b31c(s32, s32, u16, s32, s32, s32);
 
+enum
+{
+    L_PREP_ILIST = 14,
+};
+
 namespace sally
 {
 
@@ -67,7 +72,7 @@ public:
         this->pLeftUnit = leftUnit;
         this->pRightUnit = rightUnit;
 
-        if (data_ov005_02217560->unk_0c == 14)
+        if (data_ov005_02217560->unk_0c == L_PREP_ILIST)
         {
             this->selectedSlot = data_ov005_02217560->unk_1c + UNIT_ITEM_COUNT;
         }
@@ -110,7 +115,7 @@ public:
             this->pButton = StartButton(this, BUTTON_KIND_B_CANCEL, 12, 2, 2);
         }
 
-        this->pButton->SetPosition(0x70, 0);
+        this->pButton->SetPosition(112, 0);
         this->pButton->func_020354bc(0);
 
         func_020512cc(this, 9, 0x38, 5);
@@ -497,7 +502,7 @@ s32 sally::TradeMenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 ti
             x + 11, y, tile + 18, pal, 0);
     }
 
-    return 0x16;
+    return 22;
 }
 
 u32 sally::TradeMenuItem::vfunc_c4(void)
@@ -509,7 +514,7 @@ s32 sally::TradeMenuItem::vfunc_18(s32 slot)
 {
     s32 availability = MENU_ENABLED;
 
-    if (data_ov005_02217560->unk_0c == 14 && slot < UNIT_ITEM_COUNT)
+    if (data_ov005_02217560->unk_0c == L_PREP_ILIST && slot < UNIT_ITEM_COUNT)
     {
         if (slot == Trade::Get()->pLeftUnit->GetItemCount())
         {
@@ -522,7 +527,7 @@ s32 sally::TradeMenuItem::vfunc_18(s32 slot)
 
 u32 sally::TradeMenuItem::vfunc_d4(void)
 {
-    return 10;
+    return UNIT_ITEM_COUNT * 2;
 }
 
 s32 sally::TradeMenu::vfunc_28(s32 arg0)
@@ -536,9 +541,9 @@ s32 sally::TradeMenu::vfunc_28(s32 arg0)
     {
         Proc_Release((Proc *)Trade::Get());
 
-        if (data_ov005_02217560->unk_0c == 14)
+        if (data_ov005_02217560->unk_0c == L_PREP_ILIST)
         {
-            func_ov005_022054b0(14);
+            func_ov005_022054b0(L_PREP_ILIST);
         }
     }
     else
@@ -601,12 +606,12 @@ void sally::TradeMenu::vfunc_d8(void)
     unit = Trade::Get()->pLeftUnit;
     func_0202972c(
         data_021970c4, unit->GetName(), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 1, 5, 0xDD, 0,
-        0x28, 0, 0);
+        40, 0, 0);
 
     unit = Trade::Get()->pRightUnit;
     func_0202972c(
         data_021970c4, unit->GetName(), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 26, 5, 0xE7, 0,
-        0x28, 0, 0);
+        40, 0, 0);
 
     return;
 }
