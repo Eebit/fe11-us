@@ -454,8 +454,7 @@ s32 sally::TradeMenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 ti
 
     if (slot < UNIT_ITEM_COUNT)
     {
-        if (Trade::Get()->pLeftUnit->CanEquip(slot, 1) ||
-            Trade::Get()->pLeftUnit->CanUseItem(slot))
+        if (Trade::Get()->pLeftUnit->CanEquip(slot, 1) || Trade::Get()->pLeftUnit->CanUseItem(slot))
         {
             color = MENU_COLOR_WHITE;
         }
@@ -605,8 +604,8 @@ void sally::TradeMenu::vfunc_d8(void)
 
     unit = Trade::Get()->pLeftUnit;
     func_0202972c(
-        data_021970c4, unit->GetName(), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 1, 5, 0xDD, 0,
-        40, 0, 0);
+        data_021970c4, unit->GetName(), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 1, 5, 0xDD, 0, 40,
+        0, 0);
 
     unit = Trade::Get()->pRightUnit;
     func_0202972c(
