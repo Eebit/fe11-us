@@ -1,14 +1,30 @@
 #include "global.h"
 
+#include "unknown_data.h"
 #include "unknown_funcs.h"
 #include "unknown_types.hpp"
 
 #include "database.hpp"
+#include "font.hpp"
+#include "hardware.hpp"
 #include "item.hpp"
 #include "map.hpp"
+#include "menu.hpp"
 #include "unit.hpp"
 
 extern struct UnkStruct_02196f0c * data_02196f0c;
+
+char * gItemKindMsgKeys[] = {
+    "MIK_SW", // "Sword"
+    "MIK_LA", // "Lance"
+    "MIK_AX", // "Axe"
+    "MIK_BW", // "Bow"
+    "MIK_MG", // "Tome"
+    "MIK_RD", // "Staff"
+    "MIK_ST", // "Stone"
+    "MIK_SH", // "Bllst"
+    "MIK_ITM", // "Item"
+};
 
 BOOL ItemData::IsMagical(void)
 {
@@ -628,7 +644,7 @@ void ItemData::ApplyEffect(Unit * self, Unit * target)
 
 s32 ItemData::GetMaxRange(Unit * unit)
 {
-    if (this->maxRange != 0xfe)
+    if (this->maxRange != ITEM_RANGE_HALF_MAG)
     {
         return this->maxRange;
     }
@@ -761,4 +777,340 @@ struct JobData * ItemData::GetEffectiveJob(Unit * unit)
         default:
             return unit->pJobData;
     }
+}
+
+EC s32 func_02039088(Unit * unit, int x, int y, int dist, u8 useWeapons, u8 useStaves, int slot)
+{
+    Unit * target;
+    ItemData * data;
+    s32 minRange;
+    s32 maxRange;
+    s32 i;
+
+    target = GetUnit(gMapStateManager->unk_028[x | y << 5]);
+
+    if (target != NULL)
+    {
+        return func_020391e0(unit, target, dist, useWeapons, useStaves, slot);
+    }
+
+    for (i = slot == -1 ? 0 : slot; i < (slot == -1 ? UNIT_ITEM_COUNT : slot + 1); i++)
+    {
+        if (!unit->CanEquip(i, 1))
+        {
+            continue;
+        }
+
+        data = unit->items[i].GetData();
+        minRange = data->minRange;
+        maxRange = data->GetMaxRange(unit);
+
+        if (dist != 0 && (dist < minRange || dist > maxRange))
+        {
+            continue;
+        }
+
+        if (data->type != ITYPE_STAFF)
+        {
+            continue;
+        }
+
+        if (!useStaves)
+        {
+            continue;
+        }
+
+        if (data->IsUsableOn(x, y))
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+EC s32 func_020391e0(Unit * unit, Unit * target, s32 dist, u8 useWeapons, u8 useStaves, s32 slot)
+{
+    ItemData * data;
+    s32 minRange;
+    s32 maxRange;
+    s32 i;
+
+    for (i = slot == -1 ? 0 : slot; i < (slot == -1 ? UNIT_ITEM_COUNT : slot + 1); i++)
+    {
+        if (!unit->CanEquip(i, 1))
+        {
+            continue;
+        }
+
+        data = unit->items[i].GetData();
+        minRange = data->minRange;
+        maxRange = data->GetMaxRange(unit);
+
+        if (dist != 0 && (dist < minRange || dist > maxRange))
+        {
+            continue;
+        }
+
+        if (data->type != ITYPE_STAFF)
+        {
+            if (!useWeapons)
+            {
+                continue;
+            }
+
+            if (unit->IsSameForce(target))
+            {
+                continue;
+            }
+
+            if (unit->_0203dad4(target))
+            {
+                continue;
+            }
+
+            return i;
+        }
+        else
+        {
+            if (!useStaves)
+            {
+                continue;
+            }
+
+            if (!unit->IsSameForce(target) && unit->_0203dad4(target))
+            {
+                continue;
+            }
+
+            if (data->IsUsableOn(target->GetX(), target->GetY()))
+            {
+                return i;
+            }
+        }
+    }
+
+    return -1;
+}
+
+EC s32 func_0203935c(Unit * unit, s32 slot)
+{
+    ItemData * data;
+    s32 i;
+
+    for (i = slot == -1 ? 0 : slot; i < (slot == -1 ? UNIT_ITEM_COUNT : slot + 1); i++)
+    {
+        if (!unit->CanEquip(i, 1))
+        {
+            continue;
+        }
+
+        data = unit->items[i].GetData();
+
+        if (data->type != ITYPE_STAFF || data->maxRange != 0)
+        {
+            continue;
+        }
+
+        if (data->IsUsableOn(-1, -1))
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+EC s32 func_02039400(s32 x, s32 y)
+{
+    return GetUnit(gMapStateManager->unk_028[x | y << 5]) != NULL;
+}
+
+/* NONMATCHING */
+EC s32 DrawItemRange(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, u32 pal)
+{
+    data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
+    // "Rng"
+    tileNum += func_020295ec(
+        data_021970c4, GetText("MP_RNG"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x, y, tileNum,
+        pal, 0, 0);
+
+    data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
+    x += 2;
+
+    if (item->minRange == 0)
+    {
+        if (item->attributes & IA_FORTIFY)
+        {
+            tileNum += func_02029850(
+                data_021970c4, 1, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x, y, tileNum, pal, 0);
+            tileNum += func_020295ec(
+                data_021970c4, "－", gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 1, y, tileNum,
+                pal, 0, 0);
+            // "∞"
+            tileNum += func_020295ec(
+                data_021970c4, GetText("MP_RNG_INF"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
+                x + 2, y, tileNum, pal, 0, 0);
+        }
+        else
+        {
+            tileNum += func_020295ec(
+                data_021970c4, "－", gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 1, y, tileNum,
+                pal, 0, 0);
+        }
+    }
+    else if (item->minRange == 3 && item->maxRange == 10)
+    {
+        // "3-10"
+        tileNum += func_020295ec(
+            data_021970c4, GetText("MP_RNG_3_10"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x, y,
+            tileNum, pal, 0, 0);
+    }
+    else
+    {
+        if (item->minRange == item->maxRange)
+        {
+            x++;
+        }
+
+        tileNum += func_02029850(
+            data_021970c4, item->minRange, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x, y, tileNum,
+            pal, 0);
+
+        if (item->minRange != item->maxRange)
+        {
+            tileNum += func_020295ec(
+                data_021970c4, "－", gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 1, y, tileNum,
+                pal, 0, 0);
+
+            if (item->maxRange == ITEM_RANGE_INFINITE)
+            {
+                // "∞"
+                tileNum += func_020295ec(
+                    data_021970c4, GetText("MP_RNG_INF"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
+                    x + 2, y, tileNum, pal, 0, 0);
+            }
+            else if (item->maxRange == ITEM_RANGE_HALF_MAG)
+            {
+                // "Mg/2"
+                tileNum += func_020295ec(
+                    data_021970c4, GetText("MP_MPOW_HF"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
+                    x + 2, y, tileNum, pal, 0, 0);
+            }
+            else
+            {
+                tileNum += func_02029850(
+                    data_021970c4, item->maxRange, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 2,
+                    y, tileNum, pal, 0);
+            }
+        }
+    }
+
+    return tileNum;
+}
+
+EC char * GetItemKindName(s32 type)
+{
+    return GetText(gItemKindMsgKeys[type]);
+}
+
+/* NONMATCHING */
+EC void func_02039854(ItemData * item, s32 bg, s32 x, s32 y, s32 tileNum, s32 pal)
+{
+    u8 * levels;
+    s32 wlvl;
+    s32 rank;
+
+    if (item->type != ITYPE_ITEM)
+    {
+        data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
+        tileNum += func_0202972c(
+            data_021970c4, GetItemKindName(item->type), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x,
+            y, tileNum, pal, 24, 0, 0);
+
+        data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
+        tileNum += 6;
+
+        levels = gFE11Database->pWeaponLevel;
+        wlvl = item->wpnLevel;
+
+        for (rank = 0; rank < 5; rank++)
+        {
+            if (wlvl >= levels[rank])
+            {
+                break;
+            }
+        }
+
+        tileNum += func_0202972c(
+            data_021970c4, func_02038310(rank), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 3, y,
+            tileNum, pal, 16, 0, 0);
+
+        if (item->type != ITYPE_STAFF)
+        {
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
+            // "Mt"
+            tileNum += func_020295ec(
+                data_021970c4, GetText("MP_POW"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 5,
+                y, tileNum, pal, 0, 0);
+
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
+            tileNum += func_02029850(
+                data_021970c4, item->might, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 8, y,
+                tileNum, pal, 0);
+
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
+            // "Hit"
+            tileNum += func_020295ec(
+                data_021970c4, GetText("MP_HIT"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 10,
+                y, tileNum, pal, 0, 0);
+
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
+            tileNum += func_02029850(
+                data_021970c4, item->hit, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 14, y,
+                tileNum, pal, 0);
+
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
+            // "Crit"
+            tileNum += func_020295ec(
+                data_021970c4, GetText("MP_CRIT"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 16,
+                y, tileNum, pal, 0, 0);
+
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
+            tileNum += func_02029850(
+                data_021970c4, item->critical, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 20, y,
+                tileNum, pal, 0);
+
+            tileNum = DrawItemRange(item, bg, x + 22, y, tileNum, pal);
+
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_GOLD];
+            // "Wt"
+            tileNum += func_020295ec(
+                data_021970c4, GetText("MP_WEI"), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 28,
+                y, tileNum, pal, 0, 0);
+
+            data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
+            tileNum += func_02029850(
+                data_021970c4, item->weight, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 31, y,
+                tileNum, pal, 0);
+
+            y += 2;
+        }
+        else
+        {
+            tileNum = DrawItemRange(item, bg, x + 5, y, tileNum, pal);
+            y += 2;
+        }
+    }
+
+    if (GetItemHelpText(item) != NULL)
+    {
+        func_020295ec(
+            data_021970c4, GetItemHelpText(item), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], x + 1,
+            y, tileNum, pal, 0, 0);
+    }
+
+    gpActiveScreenSt->unk_3e |= 1 << bg;
+
+    return;
 }

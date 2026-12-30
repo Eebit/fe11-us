@@ -94,8 +94,8 @@ src/database.cpp:
     .data       start:0x020d463c end:0x020d4894
 
 src/item.cpp:
-    .text       start:0x02038348 end:0x02039088
-    .data       start:0x020d4900 end:0x020d4958
+    .text       start:0x02038348 end:0x02039d4c
+    .data       start:0x020d4894 end:0x020d49a8
 
 src/message.cpp:
     .text       start:0x02039d4c end:0x02039fdc

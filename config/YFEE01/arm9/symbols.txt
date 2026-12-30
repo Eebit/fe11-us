@@ -1930,8 +1930,8 @@ func_02039088 kind:function(arm,size=0x158) addr:0x02039088
 func_020391e0 kind:function(arm,size=0x17c) addr:0x020391e0
 func_0203935c kind:function(arm,size=0xa4) addr:0x0203935c
 func_02039400 kind:function(arm,size=0x4c) addr:0x02039400
-func_0203944c kind:function(arm,size=0x3f0) addr:0x0203944c
-func_0203983c kind:function(arm,size=0x18) addr:0x0203983c
+DrawItemRange kind:function(arm,size=0x3f0) addr:0x0203944c
+GetItemKindName kind:function(arm,size=0x18) addr:0x0203983c
 func_02039854 kind:function(arm,size=0x4f8) addr:0x02039854
 ExpandTextVars kind:function(arm,size=0xc4) addr:0x02039d4c
 GetText kind:function(arm,size=0x3c) addr:0x02039e10
@@ -7002,7 +7002,7 @@ data_020d48bc kind:data(any) addr:0x020d48bc
 data_020d48c4 kind:data(any) addr:0x020d48c4
 data_020d48cc kind:data(any) addr:0x020d48cc
 data_020d48d4 kind:data(any) addr:0x020d48d4
-data_020d48dc kind:data(any) addr:0x020d48dc
+gItemKindMsgKeys kind:data(any) addr:0x020d48dc
 data_020d4900 kind:data(any) addr:0x020d4900
 data_020d4914 kind:data(any) addr:0x020d4914
 data_020d4924 kind:data(any) addr:0x020d4924

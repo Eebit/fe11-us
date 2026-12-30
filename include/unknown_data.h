@@ -1282,7 +1282,7 @@ extern struct ProcCmd ProcScr_020cec14[];
 // extern ??? data_020d48c4
 // extern ??? data_020d48cc
 // extern ??? data_020d48d4
-// extern ??? data_020d48dc
+// extern ??? gItemKindMsgKeys
 // extern ??? data_020d4900
 // extern ??? data_020d4914
 // extern ??? data_020d4924

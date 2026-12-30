@@ -620,6 +620,11 @@ public:
     {
         return this->force->id;
     }
+
+    inline u8 IsSameForce(Unit * other)
+    {
+        return this->GetForceId() == other->GetForceId() ? TRUE : FALSE;
+    }
 };
 
 inline BOOL func_0203b714(struct Unit * unit, s32 state)
