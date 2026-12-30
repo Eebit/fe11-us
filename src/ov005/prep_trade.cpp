@@ -160,7 +160,7 @@ public:
         }
     }
 
-    void _0220d22c(void);
+    void StartMenu(void);
     void _0220d2ac(void);
     void _0220d2d4(void);
 };
@@ -183,7 +183,7 @@ public:
 } // namespace sally
 
 /* NONMATCHING */
-void sally::Trade::_0220d22c(void)
+void sally::Trade::StartMenu(void)
 {
     static sally::TradeMenuItem sTradeMenuItem;
 
@@ -219,21 +219,21 @@ void sally::Trade::_0220d2d4(void)
     return;
 }
 
-EC void func_ov005_0220d2f0(sally::Trade * proc)
+EC void SallyTrade_0220d2f0(sally::Trade * proc)
 {
     proc->_0220d2d4();
     return;
 }
 
-EC void func_ov005_0220d2fc(sally::Trade * proc)
+EC void SallyTrade_0220d2fc(sally::Trade * proc)
 {
     proc->_0220d2ac();
     return;
 }
 
-EC void func_ov005_0220d308(sally::Trade * proc)
+EC void SallyTrade_StartMenu(sally::Trade * proc)
 {
-    proc->_0220d22c();
+    proc->StartMenu();
     return;
 }
 
@@ -243,10 +243,10 @@ struct ProcCmd ProcScr_Sally_Trade[] =
 {
     PROC_NAME,
     PROC_SLEEP(0),
-    PROC_CALL(func_ov005_0220d308),
+    PROC_CALL(SallyTrade_StartMenu),
     PROC_FADE_FROM_BLACK(8, 0, TRUE),
-    PROC_CALL(func_ov005_0220d2fc),
-    PROC_CALL(func_ov005_0220d2f0),
+    PROC_CALL(SallyTrade_0220d2fc),
+    PROC_CALL(SallyTrade_0220d2f0),
     PROC_FADE_TO_BLACK(8, 0, TRUE),
     PROC_END,
 };
