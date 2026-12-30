@@ -2077,7 +2077,7 @@ public:
 
     /* C4 */ virtual u32 vfunc_c4(void)
     {
-        return MENU_COLOR_GREEN;
+        return 5;
     }
 };
 
@@ -2098,7 +2098,7 @@ public:
 
     /* C4 */ virtual u32 vfunc_c4(void)
     {
-        return MENU_COLOR_GREEN;
+        return 5;
     }
 };
 
