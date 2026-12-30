@@ -1498,10 +1498,15 @@ public:
     {
         if (!func_020514a4())
         {
-            return 0;
+            return MENU_ENABLED;
         }
 
-        return IsBuyListSoldOut() ? TRUE : FALSE;
+        if (IsBuyListSoldOut())
+        {
+            return MENU_DISABLED;
+        }
+
+        return MENU_ENABLED;
     }
 
     /* 1C */ virtual s32 vfunc_1c(void)
@@ -1525,17 +1530,15 @@ public:
     {
         if (!func_020514a4())
         {
-            return 0;
+            return MENU_ENABLED;
         }
 
         if (Shop::Get()->pUnit->items[0].IsValid())
         {
-            return 0;
+            return MENU_ENABLED;
         }
-        else
-        {
-            return 1;
-        }
+
+        return MENU_DISABLED;
     }
 
     /* 1C */ virtual s32 vfunc_1c(void)
@@ -1559,15 +1562,20 @@ public:
     {
         if (!func_020514dc())
         {
-            return 2;
+            return MENU_NOTSHOWN;
         }
 
         if (!func_0204151c())
         {
-            return 1;
+            return MENU_DISABLED;
         }
 
-        return data_02196f0c->state & GAME_STATE_UNK_12 ? TRUE : FALSE;
+        if (data_02196f0c->state & GAME_STATE_UNK_12)
+        {
+            return MENU_DISABLED;
+        }
+
+        return MENU_ENABLED;
     }
 
     /* 1C */ virtual s32 vfunc_1c(void)
@@ -2284,12 +2292,12 @@ public:
 
         if (entry->IsEmpty())
         {
-            return 2;
+            return MENU_NOTSHOWN;
         }
 
         if (entry->IsSoldOut())
         {
-            return 2;
+            return MENU_NOTSHOWN;
         }
 
         data = data_02197564[index].pItemData;
@@ -2300,7 +2308,12 @@ public:
             price >>= 1;
         }
 
-        return price > data_02196f20->gold ? 1 : 0;
+        if (price > data_02196f20->gold)
+        {
+            return MENU_DISABLED;
+        }
+
+        return MENU_ENABLED;
     }
 };
 
@@ -2378,7 +2391,7 @@ public:
             func_02029850(data_021970c4, data->uses, gpActiveScreenSt->bgTiles[bg], tilemap, x + 17, y, chr + 24, pal, 0);
         }
 
-        if (menu->unk_20[index] == 1)
+        if (menu->unk_20[index] == MENU_DISABLED)
         {
             return;
         }
@@ -2441,10 +2454,15 @@ public:
 
         if (data == NULL || GetItemDBIndex(data) == 0)
         {
-            return 2;
+            return MENU_NOTSHOWN;
         }
 
-        return (data->attributes & (IA_UNSELLABLE | IA_FIRE_EMBLEM)) != 0;
+        if (data->attributes & (IA_UNSELLABLE | IA_FIRE_EMBLEM))
+        {
+            return MENU_DISABLED;
+        }
+
+        return MENU_ENABLED;
     }
 };
 
@@ -2522,7 +2540,7 @@ public:
 
         data_021970c4->colorTable = data_021970cc[this->vfunc_4c(index, menu->unk_20[index])];
 
-        if (menu->unk_20[index] != 1)
+        if (menu->unk_20[index] != MENU_DISABLED)
         {
             // "Yes"
             func_0202972c(data_021970c4, GetText("MSHOP_可"), gpActiveScreenSt->bgTiles[bg], tilemap, x + 22, y, chr + 28, pal,
@@ -2571,10 +2589,15 @@ public:
 
         if (data == NULL || GetItemDBIndex(data) == 0)
         {
-            return 2;
+            return MENU_NOTSHOWN;
         }
 
-        return !data->IsRefinableItem() ? 1 : 0;
+        if (!data->IsRefinableItem())
+        {
+            return MENU_DISABLED;
+        }
+
+        return MENU_ENABLED;
     }
 };
 
@@ -2623,7 +2646,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
     {
-        if (menu->unk_20[index] == 1)
+        if (menu->unk_20[index] == MENU_DISABLED)
         {
             return MENU_ACTION_x100;
         }
@@ -2791,7 +2814,7 @@ public:
 
     /* 48 */ virtual s32 vfunc_48(s32 unused)
     {
-        return 0;
+        return MENU_ENABLED;
     }
 };
 
