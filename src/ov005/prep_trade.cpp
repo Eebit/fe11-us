@@ -438,7 +438,6 @@ s32 sally::TradeMenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 ti
     s32 x = menuItemState->unk_04;
     s32 y = menuItemState->unk_05;
     u16 icon;
-    Unit * unit;
 
     icon = Trade::GetItemData(slot)->weaponIcon;
 
@@ -451,7 +450,7 @@ s32 sally::TradeMenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 ti
     if (slot < UNIT_ITEM_COUNT)
     {
         if (Trade::Get()->pLeftUnit->CanEquip(slot, 1) ||
-            (unit = Trade::Get()->pLeftUnit, unit->items[slot].GetData()->IsUsableBy(unit)))
+            Trade::Get()->pLeftUnit->CanUseItem(slot))
         {
             color = MENU_COLOR_WHITE;
         }
@@ -463,7 +462,7 @@ s32 sally::TradeMenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 ti
     else
     {
         if (Trade::Get()->pRightUnit->CanEquip(slot - UNIT_ITEM_COUNT, 1) ||
-            (unit = Trade::Get()->pRightUnit, unit->items[slot - UNIT_ITEM_COUNT].GetData()->IsUsableBy(unit)))
+            Trade::Get()->pRightUnit->CanUseItem(slot - UNIT_ITEM_COUNT))
         {
             color = MENU_COLOR_WHITE;
         }

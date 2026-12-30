@@ -572,6 +572,11 @@ public:
     {
         return this->GetForceId() == other->GetForceId() ? TRUE : FALSE;
     }
+
+    inline BOOL CanUseItem(s32 slot)
+    {
+        return this->items[slot].GetData()->IsUsableBy(this);
+    }
 };
 
 inline BOOL func_0203b714(struct Unit * unit, s32 state)
