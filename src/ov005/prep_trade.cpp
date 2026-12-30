@@ -266,7 +266,6 @@ EC void StartSally_Trade(ProcPtr parent)
     return;
 }
 
-/* NONMATCHING */
 s32 sally::TradeMenuItem::vfunc_24(Menu * menu, MenuItemState * menuItemState)
 {
     Item swap;
@@ -283,7 +282,7 @@ s32 sally::TradeMenuItem::vfunc_24(Menu * menu, MenuItemState * menuItemState)
     {
         GetTradeProc()->selectedSlot = slot;
 
-        if (this->GetItem(slot)->id != 0)
+        if (!this->GetItem(slot)->IsEmpty())
         {
             if (slot < UNIT_ITEM_COUNT)
             {
@@ -416,7 +415,6 @@ void sally::TradeMenuItem::vfunc_80(MenuItemState * menuItemState)
     return;
 }
 
-/* NONMATCHING */
 void sally::TradeMenuItem::vfunc_74(MenuItemState * menuItemState)
 {
     static s32 sToggle;
