@@ -160,7 +160,6 @@ inline s32 GetFontBg(void);
 inline s32 GetWindowBg(void);
 inline void LoadShopWindow(void);
 static inline BOOL IsBuyListSoldOut(void);
-static inline s32 GetRefineStat(u8 value);
 static inline u8 IsSameParam(s32 base, s32 value);
 static inline void LoadShopWindowOutsideMap(void);
 inline void DrawShopGoldTo(s32 bg);
@@ -620,11 +619,6 @@ static inline BOOL IsBuyListSoldOut(void)
     }
 
     return TRUE;
-}
-
-static inline s32 GetRefineStat(u8 value)
-{
-    return value;
 }
 
 static inline u8 IsSameParam(s32 base, s32 value)
@@ -4255,11 +4249,10 @@ EC void func_02053aac(shop::Shop * unused)
     data = shop::Shop::Get()->GetItemData(shop::Shop::Get()->unk_5b);
 
     id = func_02041294(
-        GetItemDBIndex(data), func_02068ae4(),
-        shop::Shop::GetRefineParam(REFINE_PARAM_MIGHT) - GetRefineStat(data->might),
-        shop::Shop::GetRefineParam(REFINE_PARAM_HIT) - GetRefineStat(data->hit),
-        shop::Shop::GetRefineParam(REFINE_PARAM_CRITICAL) - GetRefineStat(data->critical),
-        shop::Shop::GetRefineParam(REFINE_PARAM_WEIGHT) - GetRefineStat(data->weight), 0, 1);
+        GetItemDBIndex(data), func_02068ae4(), shop::Shop::GetRefineParam(REFINE_PARAM_MIGHT) - data->GetMight(),
+        shop::Shop::GetRefineParam(REFINE_PARAM_HIT) - data->GetHit(),
+        shop::Shop::GetRefineParam(REFINE_PARAM_CRITICAL) - data->GetCritical(),
+        shop::Shop::GetRefineParam(REFINE_PARAM_WEIGHT) - data->GetWeight(), 0, 1);
 
     shop::Shop::Get()->GetItem(shop::Shop::Get()->unk_5b)->id = id;
     data_02196f0c->state |= GAME_STATE_UNK_12;

@@ -231,6 +231,26 @@ public:
         return TRUE;
     }
 
+    inline s32 GetMight(void)
+    {
+        return this->might;
+    }
+
+    inline s32 GetHit(void)
+    {
+        return this->hit;
+    }
+
+    inline s32 GetCritical(void)
+    {
+        return this->critical;
+    }
+
+    inline s32 GetWeight(void)
+    {
+        return this->weight;
+    }
+
     inline s32 GetRefineBaseParam(s32 param)
     {
         switch (param)
