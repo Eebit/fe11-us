@@ -9903,7 +9903,7 @@ EC void StartSally_IList(ProcPtr); // Starts "sally::IList" proc
 // EC ??? func_ov005_0220d2f0
 // EC ??? func_ov005_0220d2fc
 // EC ??? func_ov005_0220d308
-// EC ??? GetTradeProc
+// EC ??? _ZN5sally5Trade3GetEv
 EC void StartSally_Trade(ProcPtr); // Starts "sally::Trade" proc
 // EC ??? _ZN5sally13TradeMenuItem8vfunc_24EP4MenuP13MenuItemState
 // EC ??? _ZN5sally13TradeMenuItem8vfunc_b4EP4MenuP13MenuItemState

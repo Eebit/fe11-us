@@ -129,17 +129,36 @@ public:
         }
     }
 
+    static Trade * Get(void);
+
+    static inline Item * GetItem(s32 slot)
+    {
+        if (slot < UNIT_ITEM_COUNT)
+        {
+            return &Trade::Get()->pLeftUnit->items[slot];
+        }
+        else
+        {
+            return &Trade::Get()->pRightUnit->items[slot - UNIT_ITEM_COUNT];
+        }
+    }
+
+    static inline ItemData * GetItemData(s32 slot)
+    {
+        if (slot < UNIT_ITEM_COUNT)
+        {
+            return Trade::Get()->pLeftUnit->items[slot].GetData();
+        }
+        else
+        {
+            return Trade::Get()->pRightUnit->items[slot - UNIT_ITEM_COUNT].GetData();
+        }
+    }
+
     void _0220d22c(void);
     void _0220d2ac(void);
     void _0220d2d4(void);
 };
-
-} // namespace sally
-
-EC sally::Trade * GetTradeProc(void);
-
-namespace sally
-{
 
 class TradeMenuItem : public MenuItem
 {
@@ -154,30 +173,6 @@ public:
     /* B4 */ virtual void vfunc_b4(Menu * menu, MenuItemState * menuItemState);
     /* C4 */ virtual u32 vfunc_c4(void);
     /* D4 */ virtual u32 vfunc_d4(void);
-
-    inline Item * GetItem(s32 slot)
-    {
-        if (slot < UNIT_ITEM_COUNT)
-        {
-            return &GetTradeProc()->pLeftUnit->items[slot];
-        }
-        else
-        {
-            return &GetTradeProc()->pRightUnit->items[slot - UNIT_ITEM_COUNT];
-        }
-    }
-
-    inline ItemData * GetItemData(s32 slot)
-    {
-        if (slot < UNIT_ITEM_COUNT)
-        {
-            return GetTradeProc()->pLeftUnit->items[slot].GetData();
-        }
-        else
-        {
-            return GetTradeProc()->pRightUnit->items[slot - UNIT_ITEM_COUNT].GetData();
-        }
-    }
 };
 
 } // namespace sally
@@ -253,7 +248,7 @@ struct ProcCmd ProcScr_Sally_Trade[] =
 
 // clang-format on
 
-EC sally::Trade * GetTradeProc(void)
+sally::Trade * sally::Trade::Get(void)
 {
     return static_cast<sally::Trade *>(Proc_Find(ProcScr_Sally_Trade));
 }
@@ -270,40 +265,40 @@ s32 sally::TradeMenuItem::vfunc_24(Menu * menu, MenuItemState * menuItemState)
 {
     Item swap;
     s32 slot = menuItemState->unk_08;
-    s32 selected = GetTradeProc()->selectedSlot;
+    s32 selected = Trade::Get()->selectedSlot;
     s32 target;
 
-    if (this->GetItemData(slot)->attributes & IA_FIRE_EMBLEM)
+    if (Trade::GetItemData(slot)->attributes & IA_FIRE_EMBLEM)
     {
         return MENU_ACTION_x100;
     }
 
     if (selected == -1)
     {
-        GetTradeProc()->selectedSlot = slot;
+        Trade::Get()->selectedSlot = slot;
 
-        if (!this->GetItem(slot)->IsEmpty())
+        if (!Trade::GetItem(slot)->IsEmpty())
         {
             if (slot < UNIT_ITEM_COUNT)
             {
-                if (GetTradeProc()->pRightUnit->items[UNIT_ITEM_COUNT - 1].IsValid())
+                if (Trade::Get()->pRightUnit->items[UNIT_ITEM_COUNT - 1].IsValid())
                 {
                     target = slot + UNIT_ITEM_COUNT;
                 }
                 else
                 {
-                    target = GetTradeProc()->pRightUnit->GetItemCount() + UNIT_ITEM_COUNT;
+                    target = Trade::Get()->pRightUnit->GetItemCount() + UNIT_ITEM_COUNT;
                 }
             }
             else
             {
-                if (GetTradeProc()->pLeftUnit->items[UNIT_ITEM_COUNT - 1].IsValid())
+                if (Trade::Get()->pLeftUnit->items[UNIT_ITEM_COUNT - 1].IsValid())
                 {
                     target = slot - UNIT_ITEM_COUNT;
                 }
                 else
                 {
-                    target = GetTradeProc()->pLeftUnit->GetItemCount();
+                    target = Trade::Get()->pLeftUnit->GetItemCount();
                 }
             }
         }
@@ -326,30 +321,30 @@ s32 sally::TradeMenuItem::vfunc_24(Menu * menu, MenuItemState * menuItemState)
             return MENU_ACTION_x100;
         }
 
-        func_0202fd1c(menu, GetTradeProc()->selectedSlot, 0);
-        GetTradeProc()->selectedSlot = -1;
+        func_0202fd1c(menu, Trade::Get()->selectedSlot, 0);
+        Trade::Get()->selectedSlot = -1;
         func_02034930(5, 12, -1);
 
         return MENU_ACTION_x80;
     }
     else
     {
-        if (GetItemDBIndex(this->GetItemData(slot)) == 0 && GetItemDBIndex(this->GetItemData(selected)) == 0)
+        if (GetItemDBIndex(Trade::GetItemData(slot)) == 0 && GetItemDBIndex(Trade::GetItemData(selected)) == 0)
         {
             return MENU_ACTION_x100;
         }
 
-        this->GetItem(slot)->flags &= ~ITEM_FLAG_EQUIPPED;
-        swap = this->GetItem(slot);
-        this->GetItem(selected)->flags &= ~ITEM_FLAG_EQUIPPED;
-        *this->GetItem(slot) = this->GetItem(selected);
-        *this->GetItem(selected) = &swap;
+        Trade::GetItem(slot)->flags &= ~ITEM_FLAG_EQUIPPED;
+        swap = Trade::GetItem(slot);
+        Trade::GetItem(selected)->flags &= ~ITEM_FLAG_EQUIPPED;
+        *Trade::GetItem(slot) = Trade::GetItem(selected);
+        *Trade::GetItem(selected) = &swap;
 
-        GetTradeProc()->pLeftUnit->CompactItems();
-        GetTradeProc()->pRightUnit->CompactItems();
+        Trade::Get()->pLeftUnit->CompactItems();
+        Trade::Get()->pRightUnit->CompactItems();
 
-        GetTradeProc()->itemsChanged = 1;
-        GetTradeProc()->selectedSlot = -1;
+        Trade::Get()->itemsChanged = 1;
+        Trade::Get()->selectedSlot = -1;
 
         func_0202fc30(menu, 0, 1);
         func_0202fd1c(menu, selected, 0);
@@ -362,7 +357,7 @@ s32 sally::TradeMenuItem::vfunc_24(Menu * menu, MenuItemState * menuItemState)
 void sally::TradeMenuItem::vfunc_b4(Menu * menu, MenuItemState * menuItemState)
 {
     MenuItemState * selectedState;
-    s32 selected = GetTradeProc()->selectedSlot;
+    s32 selected = Trade::Get()->selectedSlot;
 
     this->MenuItem::vfunc_b4(menu, menuItemState);
 
@@ -380,7 +375,7 @@ void sally::TradeMenuItem::vfunc_b4(Menu * menu, MenuItemState * menuItemState)
 void sally::TradeMenuItem::vfunc_b0(Menu * menu, MenuItemState * menuItemState)
 {
     MenuItemState * selectedState;
-    s32 selected = GetTradeProc()->selectedSlot;
+    s32 selected = Trade::Get()->selectedSlot;
 
     if (selected == -1)
     {
@@ -395,7 +390,7 @@ void sally::TradeMenuItem::vfunc_b0(Menu * menu, MenuItemState * menuItemState)
 
 void sally::TradeMenuItem::vfunc_a4(MenuItemState * menuItemState)
 {
-    if (!(this->GetItem(menuItemState->unk_08)->flags & ITEM_FLAG_EQUIPPED))
+    if (!(Trade::GetItem(menuItemState->unk_08)->flags & ITEM_FLAG_EQUIPPED))
     {
         return;
     }
@@ -419,7 +414,7 @@ void sally::TradeMenuItem::vfunc_74(MenuItemState * menuItemState)
 {
     static s32 sToggle;
 
-    ItemData * item = this->GetItemData(menuItemState->unk_08);
+    ItemData * item = Trade::GetItemData(menuItemState->unk_08);
     s32 tile = 0xF1;
 
     if (sToggle & 1)
@@ -445,7 +440,7 @@ s32 sally::TradeMenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 ti
     u16 icon;
     Unit * unit;
 
-    icon = this->GetItemData(slot)->weaponIcon;
+    icon = Trade::GetItemData(slot)->weaponIcon;
 
     if (icon != 0)
     {
@@ -455,8 +450,8 @@ s32 sally::TradeMenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 ti
 
     if (slot < UNIT_ITEM_COUNT)
     {
-        if (GetTradeProc()->pLeftUnit->CanEquip(slot, 1) ||
-            (unit = GetTradeProc()->pLeftUnit, unit->items[slot].GetData()->IsUsableBy(unit)))
+        if (Trade::Get()->pLeftUnit->CanEquip(slot, 1) ||
+            (unit = Trade::Get()->pLeftUnit, unit->items[slot].GetData()->IsUsableBy(unit)))
         {
             color = MENU_COLOR_WHITE;
         }
@@ -467,8 +462,8 @@ s32 sally::TradeMenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 ti
     }
     else
     {
-        if (GetTradeProc()->pRightUnit->CanEquip(slot - UNIT_ITEM_COUNT, 1) ||
-            (unit = GetTradeProc()->pRightUnit, unit->items[slot - UNIT_ITEM_COUNT].GetData()->IsUsableBy(unit)))
+        if (Trade::Get()->pRightUnit->CanEquip(slot - UNIT_ITEM_COUNT, 1) ||
+            (unit = Trade::Get()->pRightUnit, unit->items[slot - UNIT_ITEM_COUNT].GetData()->IsUsableBy(unit)))
         {
             color = MENU_COLOR_WHITE;
         }
@@ -478,9 +473,9 @@ s32 sally::TradeMenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 ti
         }
     }
 
-    if (GetItemDBIndex(this->GetItemData(slot)) != 0)
+    if (GetItemDBIndex(Trade::GetItemData(slot)) != 0)
     {
-        if (this->GetItemData(slot)->attributes & IA_UNK_63)
+        if (Trade::GetItemData(slot)->attributes & IA_UNK_63)
         {
             data_021970c4->colorTable = data_021970cc[MENU_COLOR_BLUE];
         }
@@ -490,16 +485,16 @@ s32 sally::TradeMenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 ti
         }
 
         func_020295ec(
-            data_021970c4, func_0203802c(this->GetItemData(slot)), gpActiveScreenSt->bgTiles[bg],
+            data_021970c4, func_0203802c(Trade::GetItemData(slot)), gpActiveScreenSt->bgTiles[bg],
             gpActiveScreenSt->tilemap[bg], x + 2, y, tile + 4, pal, 0, 0);
     }
 
     data_021970c4->colorTable = data_021970cc[color];
 
-    if (this->GetItemData(slot)->uses != 0)
+    if (Trade::GetItemData(slot)->uses != 0)
     {
         func_02029850(
-            data_021970c4, this->GetItem(slot)->uses, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
+            data_021970c4, Trade::GetItem(slot)->uses, gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg],
             x + 11, y, tile + 18, pal, 0);
     }
 
@@ -517,7 +512,7 @@ s32 sally::TradeMenuItem::vfunc_18(s32 slot)
 
     if (data_ov005_02217560->unk_0c == 14 && slot < UNIT_ITEM_COUNT)
     {
-        if (slot == GetTradeProc()->pLeftUnit->GetItemCount())
+        if (slot == Trade::Get()->pLeftUnit->GetItemCount())
         {
             availability |= MENU_ACTIVE;
         }
@@ -538,9 +533,9 @@ s32 sally::TradeMenu::vfunc_28(s32 arg0)
         return arg0;
     }
 
-    if (GetTradeProc()->selectedSlot == -1)
+    if (Trade::Get()->selectedSlot == -1)
     {
-        Proc_Release((Proc *)GetTradeProc());
+        Proc_Release((Proc *)Trade::Get());
 
         if (data_ov005_02217560->unk_0c == 14)
         {
@@ -549,8 +544,8 @@ s32 sally::TradeMenu::vfunc_28(s32 arg0)
     }
     else
     {
-        func_0202fd1c(this, GetTradeProc()->selectedSlot, 0);
-        GetTradeProc()->selectedSlot = -1;
+        func_0202fd1c(this, Trade::Get()->selectedSlot, 0);
+        Trade::Get()->selectedSlot = -1;
         func_02034930(5, 12, -1);
     }
 
@@ -559,7 +554,7 @@ s32 sally::TradeMenu::vfunc_28(s32 arg0)
 
 BOOL sally::TradeMenu::vfunc_a0(void)
 {
-    return GetTradeProc()->pButton->func_02035450();
+    return Trade::Get()->pButton->func_02035450();
 }
 
 void sally::TradeMenu::vfunc_114(void)
@@ -577,7 +572,7 @@ void sally::TradeMenu::vfunc_114(void)
 void sally::TradeMenu::vfunc_110(void)
 {
     MenuItemState * selectedState;
-    s32 selected = GetTradeProc()->selectedSlot;
+    s32 selected = Trade::Get()->selectedSlot;
 
     if (selected != -1)
     {
@@ -604,12 +599,12 @@ void sally::TradeMenu::vfunc_d8(void)
 
     bg = this->unk_2c;
 
-    unit = GetTradeProc()->pLeftUnit;
+    unit = Trade::Get()->pLeftUnit;
     func_0202972c(
         data_021970c4, unit->GetName(), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 1, 5, 0xDD, 0,
         0x28, 0, 0);
 
-    unit = GetTradeProc()->pRightUnit;
+    unit = Trade::Get()->pRightUnit;
     func_0202972c(
         data_021970c4, unit->GetName(), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 26, 5, 0xE7, 0,
         0x28, 0, 0);
