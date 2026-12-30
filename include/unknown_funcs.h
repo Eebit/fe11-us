@@ -2575,7 +2575,7 @@ EC void func_02051410(ProcPtr, u32, u32, u32);
 // EC ??? Shop_02054498
 // EC ??? Shop_020544b8
 EC void StartShop(struct Unit *, ProcPtr); // Start "shop::Shop" proc
-// EC ??? func_020550f8
+// EC ??? _ZN8ShopItem10GetSortKeyEPS_
 // EC ??? func_02055110
 // EC ??? func_02055128
 // EC ??? SwapShopItems

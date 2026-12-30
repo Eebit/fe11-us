@@ -109,6 +109,14 @@ public:
     /* 00 */ ItemData * pItemData;
     /* 04 */ char * limitKey;
 
+    static s32 GetSortKey(ShopItem * entry);
+
+    inline void Init(void)
+    {
+        this->pItemData = NULL;
+        this->limitKey = NULL;
+    }
+
     inline BOOL IsEmpty(void)
     {
         return this->pItemData == NULL;
@@ -139,7 +147,6 @@ enum
     SHOP_KIND_SECRET_SHOP = 2,
 };
 
-EC s32 func_020550f8(ShopItem * entry);
 EC void func_02055110(ShopItem * list, s32 count, s32 (*getKey)(ShopItem *));
 EC void func_02055128(ShopItem * list, s32 left, s32 right, s32 (*getKey)(ShopItem *));
 EC void SwapShopItems(ShopItem * a, ShopItem * b);
@@ -188,6 +195,31 @@ public:
 
     static Shop * Get(void);
     void StartTalk(char * label, s32 flag);
+
+    inline void SetUnit(Unit * unit)
+    {
+        this->pUnit = unit;
+    }
+
+    inline void SetChoice(s32 choice)
+    {
+        this->unk_3c = choice;
+    }
+
+    inline void SetMode(s32 mode)
+    {
+        this->unk_48 = mode;
+    }
+
+    inline void SetWhoMenuRow(s32 row)
+    {
+        this->unk_50 = row;
+    }
+
+    inline void SetWhoMenuCursor(s32 cursor)
+    {
+        this->unk_54 = cursor;
+    }
 
     inline BOOL HasSilverCard(void)
     {
@@ -363,7 +395,7 @@ public:
         s32 chr;
         struct VmMap_Common * vmMap;
 
-        func_02055110(data_02197564, SHOP_ITEM_COUNT, func_020550f8);
+        func_02055110(data_02197564, SHOP_ITEM_COUNT, ShopItem::GetSortKey);
         data_02197560 = FALSE;
         func_02039eac("shop");
 
@@ -962,7 +994,7 @@ class ShopMenu : public _ShopMenu
 public:
     /* 028 */ virtual s32 vfunc_28(s32 param_1)
     {
-        Shop::Get()->unk_3c = 0;
+        Shop::Get()->SetChoice(0);
         return param_1;
     }
 };
@@ -1474,8 +1506,8 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        Shop::Get()->unk_3c = 3;
-        Shop::Get()->unk_48 = 3;
+        Shop::Get()->SetChoice(3);
+        Shop::Get()->SetMode(3);
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
 };
@@ -1508,8 +1540,8 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        Shop::Get()->unk_3c = 4;
-        Shop::Get()->unk_48 = 4;
+        Shop::Get()->SetChoice(4);
+        Shop::Get()->SetMode(4);
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
 };
@@ -1540,8 +1572,8 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        Shop::Get()->unk_3c = 5;
-        Shop::Get()->unk_48 = 5;
+        Shop::Get()->SetChoice(5);
+        Shop::Get()->SetMode(5);
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
 };
@@ -1559,7 +1591,7 @@ public:
     {
         s32 i;
 
-        Shop::Get()->unk_3c = 1;
+        Shop::Get()->SetChoice(1);
         LockMenu(menu);
 
         for (i = 0; i < REFINE_PARAM_COUNT; i++)
@@ -1599,7 +1631,7 @@ public:
             return 0;
         }
 
-        Shop::Get()->unk_3c = 1;
+        Shop::Get()->SetChoice(1);
         LockMenu(menu);
 
         for (i = 0; i < REFINE_PARAM_COUNT; i++)
@@ -2030,7 +2062,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        Shop::Get()->unk_3c = 1;
+        Shop::Get()->SetChoice(1);
         UnlockMenu(func_0202ffd8(NULL));
         return MENU_ACTION_x40 | MENU_ACTION_x4;
     }
@@ -2052,7 +2084,7 @@ public:
 
     /* 24 */ virtual s32 vfunc_24(Menu * unused, MenuItemState * unused2)
     {
-        Shop::Get()->unk_3c = 2;
+        Shop::Get()->SetChoice(2);
         return MENU_ACTION_x80 | MENU_ACTION_x1;
     }
 
@@ -2073,7 +2105,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(void)
     {
-        Shop::Get()->unk_3c = 1;
+        Shop::Get()->SetChoice(1);
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
 };
@@ -2089,7 +2121,7 @@ public:
 
     /* 24 */ virtual s32 vfunc_24(Menu * unused, MenuItemState * unused2)
     {
-        Shop::Get()->unk_3c = 2;
+        Shop::Get()->SetChoice(2);
         return MENU_ACTION_x80 | MENU_ACTION_x1;
     }
 };
@@ -2218,7 +2250,7 @@ public:
         }
 
         func_02039f40(0, price);
-        Shop::Get()->unk_3c = index + 6;
+        Shop::Get()->SetChoice(index + 6);
         func_02033fd8(menu);
 
         return 0x40;
@@ -2378,7 +2410,7 @@ public:
         data = item->GetData();
         price = data->uses != 0 ? data->price * uses : data->price;
         func_02039f40(0, price >> 1);
-        Shop::Get()->unk_3c = index + 6;
+        Shop::Get()->SetChoice(index + 6);
         func_02033fd8(menu);
         return 0x40;
     }
@@ -2508,7 +2540,7 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
     {
-        Shop::Get()->unk_3c = index + 6;
+        Shop::Get()->SetChoice(index + 6);
         func_02033fd8(menu);
         return 0x40;
     }
@@ -2591,22 +2623,15 @@ public:
 
     /* 1C */ virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
     {
-        s32 x;
-        s32 y;
-        Unit * unit;
-
         if (menu->unk_20[index] == 1)
         {
             return MENU_ACTION_x100;
         }
 
-        x = menu->unk_52;
-        Shop::Get()->unk_50 = x;
-        y = menu->unk_54;
-        Shop::Get()->unk_54 = y;
-        unit = data_02197544[index];
-        Shop::Get()->pUnit = unit;
-        Shop::Get()->unk_3c = 1;
+        Shop::Get()->SetWhoMenuRow(menu->unk_52);
+        Shop::Get()->SetWhoMenuCursor(menu->unk_54);
+        Shop::Get()->SetUnit(data_02197544[index]);
+        Shop::Get()->SetChoice(1);
 
         return MENU_ACTION_x40 | MENU_ACTION_x1;
     }
@@ -2914,7 +2939,7 @@ public:
 
     /* 7C */ virtual s32 vfunc_7c(s32 action)
     {
-        Shop::Get()->unk_3c = 0;
+        Shop::Get()->SetChoice(0);
         return action;
     }
 
@@ -3229,9 +3254,9 @@ public:
 
     /* 7C */ virtual s32 vfunc_7c(s32 action)
     {
-        Shop::Get()->unk_50 = 0;
-        Shop::Get()->unk_54 = 0;
-        Shop::Get()->unk_3c = 0;
+        Shop::Get()->SetWhoMenuRow(0);
+        Shop::Get()->SetWhoMenuCursor(0);
+        Shop::Get()->SetChoice(0);
         return action;
     }
 
@@ -4749,7 +4774,7 @@ EC void StartShop(Unit * unit, ProcPtr parent)
     new (Proc_StartBlocking(ProcScr_Shop, parent)) shop::Shop(unit, SHOP_KIND_ARMORY);
 }
 
-EC s32 func_020550f8(ShopItem * entry)
+s32 ShopItem::GetSortKey(ShopItem * entry)
 {
     return entry->pItemData != NULL ? entry->pItemData->unk_38 : 0xFFFF;
 }
@@ -4818,7 +4843,6 @@ EC void SwapShopItems(ShopItem * a, ShopItem * b)
 EC void InitShopItems(void)
 {
     s32 i;
-    ShopItem * entry;
 
     if (data_02197564 == NULL)
     {
@@ -4827,9 +4851,7 @@ EC void InitShopItems(void)
 
     for (i = 0; i < SHOP_ITEM_COUNT; i++)
     {
-        entry = &data_02197564[i];
-        entry->pItemData = NULL;
-        entry->limitKey = NULL;
+        data_02197564[i].Init();
     }
 
     data_02197560 = FALSE;
