@@ -396,7 +396,7 @@ void sally::TradeMenuItem::vfunc_a4(MenuItemState * menuItemState)
     }
 
     func_01ffc404(
-        (menuItemState->unk_04 * 8 + 4) & 0x1FF, (menuItemState->unk_05 * 8 + 4) & 0xFF,
+        OAM1_X(menuItemState->unk_04 * 8 + 4), OAM0_Y(menuItemState->unk_05 * 8 + 4),
         OAM2_PAL(1) | OAM2_CHR(8 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14), Sprite_16x16, 0);
 
     return;
@@ -404,7 +404,7 @@ void sally::TradeMenuItem::vfunc_a4(MenuItemState * menuItemState)
 
 void sally::TradeMenuItem::vfunc_80(MenuItemState * menuItemState)
 {
-    func_02010f98(gpActiveScreenSt->tilemap[1] + 0x280, 32, 4);
+    func_02010f98(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[1], 0, 20), 32, 4);
     gpActiveScreenSt->unk_3e |= 2;
 
     return;
@@ -579,8 +579,8 @@ void sally::TradeMenu::vfunc_110(void)
 
         func_0202b31c(
             selectedState->unk_04 * 8 - 16, selectedState->unk_05 * 8,
-            OAM2_PAL(this->unk_28) | ((u32)this->unk_41 << 30) >> 20 |
-                ((s32)this->unk_24 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14) & 0x3FF,
+            OAM2_PAL(this->unk_28) | (this->unk_41 & 3) << 10 |
+                OAM2_CHR(static_cast<s32>(this->unk_24) >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14),
             this->unk_42 + 1, 1, 1);
     }
 
