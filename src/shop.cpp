@@ -2687,7 +2687,7 @@ public:
 
         if (unit != NULL)
         {
-            info = static_cast<struct FaceInfo *>(func_02037f88(unit->pPersonData, unit));
+            info = func_02037f88(unit->pPersonData, unit);
         }
         else
         {

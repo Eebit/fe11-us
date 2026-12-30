@@ -37,6 +37,7 @@ struct PersonData;
 struct UnkStruct_02006604;
 struct Menu;
 struct ProcMenu;
+struct FaceInfo;
 
 EXTERN_C
 
@@ -1745,7 +1746,7 @@ EC void * func_02037c9c(char * str);
 // EC ??? GetPersonDBIndex
 EC char * GetPersonName(struct PersonData *);
 EC char * GetFidFor(struct PersonData *, struct Unit *);
-EC void * func_02037f88(struct PersonData * pPerson, struct Unit * pUnit);
+EC struct FaceInfo * func_02037f88(struct PersonData * pPerson, struct Unit * pUnit);
 /* database.hpp */
 // EC ??? func_02037fc8
 EC s32 GetJobMaxLevel(struct JobData *);

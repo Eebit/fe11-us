@@ -248,9 +248,9 @@ EC char * GetFidFor(struct PersonData * pPerson, Unit * pUnit)
     return pPerson->fid;
 }
 
-EC void * func_02037f88(struct PersonData * pPerson, Unit * pUnit)
+EC struct FaceInfo * func_02037f88(struct PersonData * pPerson, Unit * pUnit)
 {
-    return HashTable::Get1(GetFidFor(pPerson, pUnit));
+    return static_cast<struct FaceInfo *>(HashTable::Get1(GetFidFor(pPerson, pUnit)));
 }
 
 EC s32 GetJobDBIndex(struct JobData * pJob)
