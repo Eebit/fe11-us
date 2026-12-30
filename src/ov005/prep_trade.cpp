@@ -149,7 +149,7 @@ public:
     /* 74 */ virtual void vfunc_74(MenuItemState * menuItemState);
     /* 80 */ virtual void vfunc_80(MenuItemState * menuItemState);
     /* A4 */ virtual void vfunc_a4(MenuItemState * menuItemState);
-    /* AC */ virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tile, s32 pal, s32 unused);
+    /* AC */ virtual s32 vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tile, u32 pal, s32 unused);
     /* B0 */ virtual void vfunc_b0(Menu * menu, MenuItemState * menuItemState);
     /* B4 */ virtual void vfunc_b4(Menu * menu, MenuItemState * menuItemState);
     /* C4 */ virtual u32 vfunc_c4(void);
@@ -438,7 +438,7 @@ void sally::TradeMenuItem::vfunc_74(MenuItemState * menuItemState)
 }
 
 /* NONMATCHING */
-s32 sally::TradeMenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tile, s32 pal, s32 unused)
+s32 sally::TradeMenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tile, u32 pal, s32 unused)
 {
     s32 color;
     s32 slot = menuItemState->unk_08;

@@ -9911,7 +9911,7 @@ EC void StartSally_Trade(ProcPtr); // Starts "sally::Trade" proc
 // EC ??? _ZN5sally13TradeMenuItem8vfunc_a4EP13MenuItemState
 // EC ??? _ZN5sally13TradeMenuItem8vfunc_80EP13MenuItemState
 // EC ??? _ZN5sally13TradeMenuItem8vfunc_74EP13MenuItemState
-// EC ??? _ZN5sally13TradeMenuItem8vfunc_acEP13MenuItemStatellll
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_acEP13MenuItemStatellml
 // EC ??? _ZN5sally13TradeMenuItem8vfunc_c4Ev
 // EC ??? _ZN5sally13TradeMenuItem8vfunc_18El
 // EC ??? _ZN5sally13TradeMenuItem8vfunc_d4Ev
