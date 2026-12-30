@@ -2482,8 +2482,8 @@ EC void func_02051410(ProcPtr, u32, u32, u32);
 // EC ??? func_02051528
 // EC ??? StartShopProcItemHelpBrightOBJ
 // EC ??? func_02051858
-// EC ??? GetShopProc
-// EC ??? func_020518e4
+// EC ??? _ZN4shop4Shop3GetEv
+// EC ??? _ZN4shop4Shop9StartTalkEPcl
 // EC ??? StartShopHowMenu
 // EC ??? func_02051a60
 // EC ??? StartShopWhoMenu
