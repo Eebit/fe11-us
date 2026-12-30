@@ -476,11 +476,11 @@ s32 sally::TradeMenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 ti
     {
         if (Trade::GetItemData(slot)->attributes & IA_UNK_63)
         {
-            data_021970c4->colorTable = data_021970cc[MENU_COLOR_BLUE];
+            data_021970c4->SetColor(MENU_COLOR_BLUE);
         }
         else
         {
-            data_021970c4->colorTable = data_021970cc[color];
+            data_021970c4->SetColor(color);
         }
 
         func_020295ec(
@@ -488,7 +488,7 @@ s32 sally::TradeMenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 ti
             gpActiveScreenSt->tilemap[bg], x + 2, y, tile + 4, pal, 0, 0);
     }
 
-    data_021970c4->colorTable = data_021970cc[color];
+    data_021970c4->SetColor(color);
 
     if (Trade::GetItemData(slot)->uses != 0)
     {
