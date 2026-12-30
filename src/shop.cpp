@@ -151,10 +151,10 @@ EC void func_02055110(ShopItem * list, s32 count, s32 (*getKey)(ShopItem *));
 EC void func_02055128(ShopItem * list, s32 left, s32 right, s32 (*getKey)(ShopItem *));
 EC void SwapShopItems(ShopItem * a, ShopItem * b);
 
-extern Unit ** data_02197544;
-extern BOOL data_02197560;
-extern ShopItem * data_02197564;
-extern s16 * data_0219758c;
+Unit ** data_02197544;
+BOOL data_02197560;
+ShopItem * data_02197564;
+s16 * data_0219758c;
 
 inline s32 GetFontBg(void);
 inline s32 GetWindowBg(void);
@@ -3476,8 +3476,6 @@ void shop::Shop::StartTalk(char * label, s32 flag)
     return;
 }
 
-s16 * data_0219758c;
-
 // clang-format off
 
 struct ProcCmd ProcScr_Shop[] =
@@ -3729,8 +3727,6 @@ EC void func_02051a60(shop::Shop * proc)
     }
 }
 
-BOOL data_02197560;
-
 EC void StartShopWhoMenu(shop::Shop * proc)
 {
     static shop::ShopWhoMenuItem sShopWhoMenuItem;
@@ -3889,9 +3885,6 @@ EC void func_020523b0(shop::Shop * proc)
     Proc_Goto(proc, L_SHOP_HOW, 0);
     return;
 }
-
-Unit ** data_02197544;
-ShopItem * data_02197564;
 
 EC void StartShopSellMenu(shop::Shop * proc)
 {
