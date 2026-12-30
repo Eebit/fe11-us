@@ -1871,7 +1871,7 @@ EC void MapBattle_OnEnd(onbat::MapBattle * proc)
 }
 
 EC void MapBattle_021a43e8(/* ? */);
-EC void IsMapEffectUnitAlphaActive(/* ? */);
+EC BOOL IsMapEffectUnitAlphaActive(void);
 EC void func_ov000_021a4694(/* ? */);
 
 EC void func_0204b39c(/* ? */);
