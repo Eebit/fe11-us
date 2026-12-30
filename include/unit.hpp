@@ -206,7 +206,7 @@ public:
         return this->attributes & mask;
     }
 
-    inline BOOL IsRefinableItem(void)
+    inline BOOL IsRefinable(void)
     {
         if (this->type == ITYPE_ITEM)
         {

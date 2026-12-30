@@ -1872,7 +1872,7 @@ extern s32 data_020d6254;
 // extern ??? data_020d6a54
 // extern ??? data_020d6a60
 // extern ??? data_020d6a70
-// extern ??? data_020d6a88
+// extern ??? ProcScr_Shop_ProcItemHelpBrightOBJ
 // extern ??? _ZTIN4shop8RefineNoE
 // extern ??? _ZTIN4shop9RefineYesE
 // extern ??? _ZTIN4shop19ShopRefineYesNoMenuE

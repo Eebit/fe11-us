@@ -248,7 +248,7 @@ EC char * GetFidFor(struct PersonData * pPerson, Unit * pUnit)
     return pPerson->fid;
 }
 
-EC struct FaceInfo * func_02037f88(struct PersonData * pPerson, Unit * pUnit)
+EC struct FaceInfo * GetFaceInfoFor(struct PersonData * pPerson, Unit * pUnit)
 {
     return static_cast<struct FaceInfo *>(HashTable::Get1(GetFidFor(pPerson, pUnit)));
 }

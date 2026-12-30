@@ -1746,7 +1746,7 @@ EC void * func_02037c9c(char * str);
 // EC ??? GetPersonDBIndex
 EC char * GetPersonName(struct PersonData *);
 EC char * GetFidFor(struct PersonData *, struct Unit *);
-EC struct FaceInfo * func_02037f88(struct PersonData * pPerson, struct Unit * pUnit);
+EC struct FaceInfo * GetFaceInfoFor(struct PersonData * pPerson, struct Unit * pUnit);
 /* database.hpp */
 // EC ??? func_02037fc8
 EC s32 GetJobMaxLevel(struct JobData *);
@@ -2489,7 +2489,7 @@ EC void func_02051410(ProcPtr, u32, u32, u32);
 // EC ??? func_02051a60
 // EC ??? StartShopWhoMenu
 // EC ??? func_02051cd8
-// EC ??? func_02051e0c
+// EC ??? StartShopBuyMenu
 // EC ??? func_02051ec4
 // EC ??? func_02051fc0
 // EC ??? func_02051fec
@@ -2504,13 +2504,13 @@ EC void func_02051410(ProcPtr, u32, u32, u32);
 // EC ??? func_02052ad4
 // EC ??? func_02052ae8
 // EC ??? func_02052b70
-// EC ??? func_02052bac
-// EC ??? func_02052c58
+// EC ??? StartShopYesNoMenu
+// EC ??? StartShopRefineMenu
 // EC ??? func_02052d38
 // EC ??? func_02052ef4
-// EC ??? func_02052f14
+// EC ??? StartShopRefineParamMenu
 // EC ??? func_02053054
-// EC ??? func_020534cc
+// EC ??? StartShopRefineYesNoMenu
 // EC ??? func_020535a4
 // EC ??? func_02053a58
 // EC ??? func_02053aac

@@ -74,9 +74,9 @@ EC void StartSoundWaitTo_02017518(SoundHandle *, SoundHandle *, s32, s32, s32);
 EC void func_02051a60(shop::Shop * proc);
 EC void StartShopWhoMenu(shop::Shop * proc);
 EC void func_02051cd8(shop::Shop * proc);
-EC void func_02051e0c(void);
+EC void StartShopBuyMenu(void);
 EC void func_02051ec4(shop::Shop * proc);
-EC void func_02052bac(shop::Shop * proc);
+EC void StartShopYesNoMenu(shop::Shop * proc);
 EC void func_02051fc0(shop::Shop * proc);
 EC void func_02051fec(shop::Shop * proc);
 EC void func_020523b0(shop::Shop * proc);
@@ -86,12 +86,12 @@ EC void func_02052640(shop::Shop * proc);
 EC void func_0205266c(shop::Shop * proc);
 EC void func_02052ae8(shop::Shop * proc);
 EC void func_02052b70(shop::Shop * proc);
-EC void func_02052c58(shop::Shop * proc);
+EC void StartShopRefineMenu(shop::Shop * proc);
 EC void func_02052d38(shop::Shop * proc);
 EC void func_02052ef4(shop::Shop * proc);
-EC void func_02052f14(shop::Shop * proc);
+EC void StartShopRefineParamMenu(shop::Shop * proc);
 EC void func_02053054(shop::Shop * proc);
-EC void func_020534cc(shop::Shop * proc);
+EC void StartShopRefineYesNoMenu(shop::Shop * proc);
 EC void func_020535a4(shop::Shop * proc);
 EC void func_02053a58(shop::Shop * proc);
 EC void func_02053aac(shop::Shop * proc);
@@ -151,10 +151,10 @@ EC void func_02055110(ShopItem * list, s32 count, s32 (*getKey)(ShopItem *));
 EC void func_02055128(ShopItem * list, s32 left, s32 right, s32 (*getKey)(ShopItem *));
 EC void SwapShopItems(ShopItem * a, ShopItem * b);
 
-Unit ** data_02197544;
+Unit ** gShopUnits;
 BOOL data_02197560;
-ShopItem * data_02197564;
-s16 * data_0219758c;
+ShopItem * gShopItems;
+s16 * gShopConvoyList;
 
 inline s32 GetFontBg(void);
 inline s32 GetWindowBg(void);
@@ -177,13 +177,13 @@ class Shop : public ProcEx, public ShopConst
 {
 public:
     /* 38 */ Unit * pUnit;
-    /* 3C */ s32 unk_3c;
+    /* 3C */ s32 choice;
     /* 40 */ s32 kind;
     /* 44 */ s32 unk_44;
-    /* 48 */ s32 unk_48;
+    /* 48 */ s32 mode;
     /* 4C */ Button * pButton;
-    /* 50 */ s32 unk_50;
-    /* 54 */ s32 unk_54;
+    /* 50 */ s32 whoMenuRow;
+    /* 54 */ s32 whoMenuCursor;
     /* 58 */ u8 unk_58;
     /* 59 */ u8 unk_59;
     /* 5A */ u8 unk_5a;
@@ -202,22 +202,22 @@ public:
 
     inline void SetChoice(s32 choice)
     {
-        this->unk_3c = choice;
+        this->choice = choice;
     }
 
     inline void SetMode(s32 mode)
     {
-        this->unk_48 = mode;
+        this->mode = mode;
     }
 
     inline void SetWhoMenuRow(s32 row)
     {
-        this->unk_50 = row;
+        this->whoMenuRow = row;
     }
 
     inline void SetWhoMenuCursor(s32 cursor)
     {
-        this->unk_54 = cursor;
+        this->whoMenuCursor = cursor;
     }
 
     inline BOOL HasSilverCard(void)
@@ -240,12 +240,12 @@ public:
             return &this->pUnit->items[index];
         }
 
-        if (data_0219758c[index] == -1)
+        if (gShopConvoyList[index] == -1)
         {
             return NULL;
         }
 
-        return &gConvoy[data_0219758c[index]];
+        return &gConvoy[gShopConvoyList[index]];
     }
 
     inline ItemData * GetItemData(s32 index)
@@ -259,7 +259,7 @@ public:
 
     inline ShopItem * GetStockItem(s32 index)
     {
-        return &data_02197564[index];
+        return &gShopItems[index];
     }
 
     static inline void RefreshConvoyList(void)
@@ -274,19 +274,19 @@ public:
         {
             if (GetItemDBIndex(gConvoy[i].GetData()) != 0)
             {
-                data_0219758c[shop->unk_59] = i;
+                gShopConvoyList[shop->unk_59] = i;
                 shop->unk_59++;
             }
         }
 
         for (i = shop->unk_59; i < CONVOY_ITEM_COUNT; i++)
         {
-            data_0219758c[i] = -1;
+            gShopConvoyList[i] = -1;
         }
 
         if (shop->unk_59 >= 2)
         {
-            func_020529e4(data_0219758c, shop->unk_59, func_020529b4);
+            func_020529e4(gShopConvoyList, shop->unk_59, func_020529b4);
         }
     }
 
@@ -394,32 +394,32 @@ public:
         s32 chr;
         struct VmMap_Common * vmMap;
 
-        func_02055110(data_02197564, SHOP_ITEM_COUNT, ShopItem::GetSortKey);
+        func_02055110(gShopItems, SHOP_ITEM_COUNT, ShopItem::GetSortKey);
         data_02197560 = FALSE;
         func_02039eac("shop");
 
         if (!func_020514a4())
         {
-            data_02197544 = static_cast<Unit **>(gHeap.Alloc(UNIT_LIST_COUNT * sizeof(Unit *)));
+            gShopUnits = static_cast<Unit **>(gHeap.Alloc(UNIT_LIST_COUNT * sizeof(Unit *)));
             this->unk_58 = 0;
             Force::Get(0);
 
             for (it = GetLeaderUnitForFaction(5); it != NULL; it = it->_0203bdd0(5))
             {
-                data_02197544[this->unk_58] = it;
+                gShopUnits[this->unk_58] = it;
                 this->unk_58++;
             }
 
-            data_02197544[this->unk_58] = NULL;
+            gShopUnits[this->unk_58] = NULL;
             this->unk_58++;
 
-            data_0219758c = static_cast<s16 *>(gHeap.Alloc(CONVOY_ITEM_COUNT * sizeof(s16)));
+            gShopConvoyList = static_cast<s16 *>(gHeap.Alloc(CONVOY_ITEM_COUNT * sizeof(s16)));
         }
 
         this->pUnit = unit;
         this->kind = kind;
-        this->unk_50 = 0;
-        this->unk_54 = 0;
+        this->whoMenuRow = 0;
+        this->whoMenuCursor = 0;
         this->unk_5a = 0;
 
         if (!func_020514a4())
@@ -541,8 +541,8 @@ public:
 
         if (!func_020514a4())
         {
-            gHeap.Free(data_02197544);
-            gHeap.Free(data_0219758c);
+            gHeap.Free(gShopUnits);
+            gHeap.Free(gShopConvoyList);
         }
 
         func_02039f00("shop", 0);
@@ -612,7 +612,7 @@ static inline BOOL IsBuyListSoldOut(void)
 
     for (i = 0; i < SHOP_ITEM_COUNT; i++)
     {
-        if (!(data_02197564[i].IsEmpty() || data_02197564[i].IsSoldOut()))
+        if (!(gShopItems[i].IsEmpty() || gShopItems[i].IsSoldOut()))
         {
             return FALSE;
         }
@@ -772,13 +772,13 @@ namespace shop
 class ProcItemHelpBrightOBJ : public ProcEx
 {
 public:
-    /* 38 */ s32 unk_38;
-    /* 3C */ s32 unk_3c;
+    /* 38 */ s32 chr;
+    /* 3C */ s32 pal;
 
     ProcItemHelpBrightOBJ(s32 chr, s32 pal, s32 coeff)
     {
-        this->unk_38 = chr;
-        this->unk_3c = pal;
+        this->chr = chr;
+        this->pal = pal;
 
         func_020a5734(-1, (void *)(gpActiveScreenSt->objVram + chr * 0x20), 0x400);
         func_020a5734(0, static_cast<u8 *>(gpActiveScreenSt->unk_30) + (pal + 16) * 0x20, 0x20);
@@ -2067,7 +2067,7 @@ public:
         shop::Shop * proc;
         s32 price;
 
-        data = data_02197564[index].pItemData;
+        data = gShopItems[index].pItemData;
 
         if (data->weaponIcon != 0)
         {
@@ -2133,7 +2133,7 @@ public:
 
         data_021970c4->SetColor(color);
 
-        data = data_02197564[index].pItemData;
+        data = gShopItems[index].pItemData;
         price = data->uses != 0 ? data->price * data->uses : data->price;
 
         if (Shop::Get()->HasSilverCard())
@@ -2154,7 +2154,7 @@ public:
         ItemData * data;
         s32 price;
 
-        data = data_02197564[index].pItemData;
+        data = gShopItems[index].pItemData;
         price = data->uses != 0 ? data->price * data->uses : data->price;
 
         if (Shop::Get()->HasSilverCard())
@@ -2171,7 +2171,7 @@ public:
 
     /* 34 */ virtual void vfunc_34(s32 index)
     {
-        DrawShopItemHelp(data_02197564[index].pItemData);
+        DrawShopItemHelp(gShopItems[index].pItemData);
         return;
     }
 
@@ -2205,7 +2205,7 @@ public:
             return MENU_NOTSHOWN;
         }
 
-        data = data_02197564[index].pItemData;
+        data = gShopItems[index].pItemData;
         price = data->uses != 0 ? data->price * data->uses : data->price;
 
         if (Shop::Get()->HasSilverCard())
@@ -2497,7 +2497,7 @@ public:
             return MENU_NOTSHOWN;
         }
 
-        if (!data->IsRefinableItem())
+        if (!data->IsRefinable())
         {
             return MENU_DISABLED;
         }
@@ -2530,7 +2530,7 @@ public:
         Unit * unit;
         char * name;
 
-        unit = data_02197544[index];
+        unit = gShopUnits[index];
 
         data_021970c4->SetColor(this->vfunc_4c(index, menu->unk_20[index]));
 
@@ -2558,7 +2558,7 @@ public:
 
         Shop::Get()->SetWhoMenuRow(menu->unk_52);
         Shop::Get()->SetWhoMenuCursor(menu->unk_54);
-        Shop::Get()->SetUnit(data_02197544[index]);
+        Shop::Get()->SetUnit(gShopUnits[index]);
         Shop::Get()->SetChoice(1);
 
         return MENU_ACTION_x40 | MENU_ACTION_x1;
@@ -2581,7 +2581,7 @@ public:
         Item * item;
         Unit * unit;
 
-        unit = data_02197544[index];
+        unit = gShopUnits[index];
         bg = GetFontBg();
         chr = 0x150;
 
@@ -2604,13 +2604,13 @@ public:
             {
                 item = &unit->items[i];
             }
-            else if (data_0219758c[i] == -1)
+            else if (gShopConvoyList[i] == -1)
             {
                 item = NULL;
             }
             else
             {
-                item = &gConvoy[data_0219758c[i]];
+                item = &gConvoy[gShopConvoyList[i]];
             }
 
             if (item == NULL)
@@ -2687,7 +2687,7 @@ public:
 
         if (unit != NULL)
         {
-            info = func_02037f88(unit->pPersonData, unit);
+            info = GetFaceInfoFor(unit->pPersonData, unit);
         }
         else
         {
@@ -2919,7 +2919,7 @@ public:
         chr += func_020295ec(data_021970c4, GetText("MD_TIMES"), gpActiveScreenSt->bgTiles[bg],
                              gpActiveScreenSt->tilemap[bg], 17, 6, chr, pal, 0, 0);
 
-        if (Shop::Get()->unk_48 != 5)
+        if (Shop::Get()->mode != 5)
         {
             // "Price"
             func_020295ec(data_021970c4, GetText("MD_PRICE"), gpActiveScreenSt->bgTiles[bg],
@@ -3080,8 +3080,8 @@ public:
         this->unk_40 = 1;
         this->unk_4c = 19;
         this->unk_4d = 6;
-        this->unk_52 = Shop::Get()->unk_50;
-        this->unk_54 = Shop::Get()->unk_54;
+        this->unk_52 = Shop::Get()->whoMenuRow;
+        this->unk_54 = Shop::Get()->whoMenuCursor;
 
         tilemap = gpActiveScreenSt->tilemap[2];
 
@@ -3222,7 +3222,7 @@ public:
 
     /* F4 */ virtual Unit * vfunc_f4(s32 index)
     {
-        return data_02197544[index];
+        return gShopUnits[index];
     }
 };
 } // namespace shop
@@ -3259,10 +3259,11 @@ void shop::ProcItemHelpBrightOBJ::Init(void)
 
     for (i = 0; i < 4; i++)
     {
-        func_01ffc404(OAM1_X(i * 64), OAM0_Y(160) | OAM0_BLEND,
-                      (u16)(OAM2_PAL(this->unk_3c) | OAM2_LAYER(3) |
-                            OAM2_CHR(this->unk_38 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14)),
-                      Sprite_64x32, 128);
+        func_01ffc404(
+            OAM1_X(i * 64), OAM0_Y(160) | OAM0_BLEND,
+            (u16)(OAM2_PAL(this->pal) | OAM2_LAYER(3) |
+                  OAM2_CHR(this->chr >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14)),
+            Sprite_64x32, 128);
     }
 
     return;
@@ -3364,17 +3365,17 @@ enum
     L_SHOP_END = 31,
 };
 
-extern struct ProcCmd data_020d6a88[];
+extern struct ProcCmd ProcScr_Shop_ProcItemHelpBrightOBJ[];
 extern struct ProcCmd ProcScr_Shop[];
 
 EC void StartShopProcItemHelpBrightOBJ(ProcPtr parent, s32 chr, s32 pal, s32 coeff)
 {
-    new (Proc_Start(data_020d6a88, parent)) shop::ProcItemHelpBrightOBJ(chr, pal, coeff);
+    new (Proc_Start(ProcScr_Shop_ProcItemHelpBrightOBJ, parent)) shop::ProcItemHelpBrightOBJ(chr, pal, coeff);
 }
 
 EC void func_02051858(s32 coeff)
 {
-    if (Proc_Find(data_020d6a88) == NULL)
+    if (Proc_Find(ProcScr_Shop_ProcItemHelpBrightOBJ) == NULL)
     {
         return;
     }
@@ -3606,7 +3607,7 @@ EC void StartShopHowMenu(shop::Shop * proc)
 
 EC void func_02051a60(shop::Shop * proc)
 {
-    switch (proc->unk_3c)
+    switch (proc->choice)
     {
         case 0:
             Proc_Goto(proc, L_SHOP_END, 0);
@@ -3677,13 +3678,13 @@ EC void StartShopWhoMenu(shop::Shop * proc)
 
 EC void func_02051cd8(shop::Shop * proc)
 {
-    if (proc->unk_3c == 0)
+    if (proc->choice == 0)
     {
         Proc_Goto(proc, L_SHOP_HOW, 0);
         return;
     }
 
-    switch (proc->unk_48)
+    switch (proc->mode)
     {
         case 3:
             Proc_Goto(proc, L_SHOP_BUY, 0);
@@ -3743,7 +3744,7 @@ EC void func_02051cd8(shop::Shop * proc)
     return;
 }
 
-EC void func_02051e0c(void)
+EC void StartShopBuyMenu(void)
 {
     static shop::BuyItem sBuyItem;
 
@@ -3757,7 +3758,7 @@ EC void func_02051ec4(shop::Shop * proc)
     s32 price;
     ItemData * data;
 
-    if (proc->unk_3c == 0)
+    if (proc->choice == 0)
     {
         if (func_020514a4())
         {
@@ -3771,10 +3772,10 @@ EC void func_02051ec4(shop::Shop * proc)
         return;
     }
 
-    index = proc->unk_3c - 6;
+    index = proc->choice - 6;
     shop::Shop::Get()->unk_44 = index;
 
-    data = data_02197564[index].pItemData;
+    data = gShopItems[index].pItemData;
     price = data->uses != 0 ? data->price * data->uses : data->price;
 
     if (shop::Shop::Get()->HasSilverCard())
@@ -3796,7 +3797,7 @@ EC void func_02051ec4(shop::Shop * proc)
 
 EC void func_02051fc0(shop::Shop * proc)
 {
-    if (proc->unk_3c == 1)
+    if (proc->choice == 1)
     {
         Proc_Goto(proc, L_SHOP_BUY_YES, 0);
     }
@@ -3844,7 +3845,7 @@ EC void func_02052558(shop::Shop * proc)
     s32 index;
     ItemData * data;
 
-    if (proc->unk_3c == 0)
+    if (proc->choice == 0)
     {
         if (func_020514a4())
         {
@@ -3858,7 +3859,7 @@ EC void func_02052558(shop::Shop * proc)
         return;
     }
 
-    index = proc->unk_3c - 6;
+    index = proc->choice - 6;
     shop::Shop::Get()->unk_44 = index;
 
     data = shop::Shop::Get()->GetItemData(index);
@@ -3877,7 +3878,7 @@ EC void func_02052558(shop::Shop * proc)
 
 EC void func_02052640(shop::Shop * proc)
 {
-    if (proc->unk_3c == 1)
+    if (proc->choice == 1)
     {
         Proc_Goto(proc, L_SHOP_SELL_YES, 0);
     }
@@ -4011,7 +4012,7 @@ EC void func_02052b70(shop::Shop * proc)
     return;
 }
 
-EC void func_02052bac(shop::Shop * proc)
+EC void StartShopYesNoMenu(shop::Shop * proc)
 {
     static shop::ShopYes sShopYes;
     static shop::ShopNo sShopNo;
@@ -4027,7 +4028,7 @@ EC void func_02052bac(shop::Shop * proc)
 }
 
 // clang-format off
-struct ProcCmd data_020d6a88[] =
+struct ProcCmd ProcScr_Shop_ProcItemHelpBrightOBJ[] =
 {
     PROC_NAME,
     PROC_06(0, Shop_ProcItemHelpBrightOBJ_02051514),
@@ -4036,7 +4037,7 @@ struct ProcCmd data_020d6a88[] =
 };
 // clang-format on
 
-EC void func_02052c58(shop::Shop * proc)
+EC void StartShopRefineMenu(shop::Shop * proc)
 {
     static shop::RefineItem sRefineItem;
     shop::SellMenu * menu;
@@ -4059,18 +4060,18 @@ EC void func_02052d38(shop::Shop * proc)
     s32 i;
     ItemData * data;
 
-    if (proc->unk_3c == 0)
+    if (proc->choice == 0)
     {
         Proc_Goto(proc, L_SHOP_WHO, 0);
         return;
     }
 
-    i = proc->unk_3c - 6;
+    i = proc->choice - 6;
     shop::Shop::Get()->unk_44 = i;
 
     data = shop::Shop::Get()->GetItemData(i);
 
-    if (!data->IsRefinableItem())
+    if (!data->IsRefinable())
     {
         Proc_Goto(proc, L_SHOP_REFINE_DISABLE, 0);
         return;
@@ -4093,7 +4094,7 @@ EC void func_02052ef4(shop::Shop * proc)
     return;
 }
 
-EC void func_02052f14(shop::Shop * proc)
+EC void StartShopRefineParamMenu(shop::Shop * proc)
 {
     static shop::RefinePower sRefinePower;
     static shop::RefineHit sRefineHit;
@@ -4112,7 +4113,7 @@ EC void func_02053054(shop::Shop * proc)
 {
     s32 bg;
 
-    if (proc->unk_3c == 0)
+    if (proc->choice == 0)
     {
         bg = GetWindowBg();
         func_02010f98(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[bg], 16, 0), 16, 7);
@@ -4139,7 +4140,7 @@ EC void func_02053054(shop::Shop * proc)
     return;
 }
 
-EC void func_020534cc(shop::Shop * proc)
+EC void StartShopRefineYesNoMenu(shop::Shop * proc)
 {
     static shop::RefineYes sRefineYes;
     static shop::RefineNo sRefineNo;
@@ -4297,7 +4298,7 @@ EC void Shop_TalkWho_02053e28(shop::Shop * proc)
 {
     char * label;
 
-    switch (proc->unk_48)
+    switch (proc->mode)
     {
         case 3:
             label = "WHO_BUY";
@@ -4340,7 +4341,7 @@ EC void Shop_TalkBuy_02053e98(shop::Shop * proc)
 
 EC void Shop_02053eb0(shop::Shop * unused)
 {
-    func_02051e0c();
+    StartShopBuyMenu();
     return;
 }
 
@@ -4358,7 +4359,7 @@ EC void Shop_TalkBuyPrice_02053ec8(shop::Shop * proc)
 
 EC void Shop_02053ee0(shop::Shop * proc)
 {
-    func_02052bac(proc);
+    StartShopYesNoMenu(proc);
     return;
 }
 
@@ -4451,7 +4452,7 @@ EC void Shop_TalkSellPrice_02054098(shop::Shop * proc)
 
 EC void Shop_020540b0(shop::Shop * proc)
 {
-    func_02052bac(proc);
+    StartShopYesNoMenu(proc);
     return;
 }
 
@@ -4536,7 +4537,7 @@ EC void Shop_TalkRefineMaterial_020541a0(shop::Shop * proc)
 
 EC void Shop_020541b8(shop::Shop * proc)
 {
-    func_02052c58(proc);
+    StartShopRefineMenu(proc);
     return;
 }
 
@@ -4560,7 +4561,7 @@ EC void Shop_TalkRefineParameter_020541dc(shop::Shop * proc)
 
 EC void Shop_020541f4(shop::Shop * proc)
 {
-    func_02052f14(proc);
+    StartShopRefineParamMenu(proc);
     return;
 }
 
@@ -4578,7 +4579,7 @@ EC void Shop_TalkRefinePrice_0205420c(shop::Shop * proc)
 
 EC void Shop_02054224(shop::Shop * proc)
 {
-    func_020534cc(proc);
+    StartShopRefineYesNoMenu(proc);
     return;
 }
 
@@ -4762,14 +4763,14 @@ EC void InitShopItems(void)
 {
     s32 i;
 
-    if (data_02197564 == NULL)
+    if (gShopItems == NULL)
     {
-        data_02197564 = static_cast<ShopItem *>(gHeap.Alloc(SHOP_ITEM_COUNT * sizeof(ShopItem)));
+        gShopItems = static_cast<ShopItem *>(gHeap.Alloc(SHOP_ITEM_COUNT * sizeof(ShopItem)));
     }
 
     for (i = 0; i < SHOP_ITEM_COUNT; i++)
     {
-        data_02197564[i].Init();
+        gShopItems[i].Init();
     }
 
     data_02197560 = FALSE;
@@ -4779,7 +4780,7 @@ EC void InitShopItems(void)
 EC void AddShopItem(ItemData * item, char * limitKey)
 {
     s32 i;
-    ShopItem * entries = data_02197564;
+    ShopItem * entries = gShopItems;
 
     for (i = 0; i < SHOP_ITEM_COUNT; i++)
     {
