@@ -217,23 +217,6 @@ void Cursor::_021a6c38(void)
     return;
 }
 
-struct UnkStruct_02196f20
-{
-    STRUCT_PAD(0x000, 0x184);
-    s32 unk_184;
-    u32 unk_188;
-    u32 unk_18c;
-    s32 unk_190;
-    u32 unk_194;
-    u8 unk_198;
-    u8 unk_199;
-    u8 unk_19a;
-    u8 unk_19b;
-    s8 unk_19c;
-    STRUCT_PAD(0x19D, 0x1A4);
-};
-extern struct UnkStruct_02196f20 * data_02196f20;
-
 void Cursor::_021a6d48(void)
 {
     if (this->lerpDuration != 0)

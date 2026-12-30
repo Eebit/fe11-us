@@ -12,7 +12,9 @@
 #include "gamectrl.hpp"
 #include "hardware.hpp"
 #include "map.hpp"
+#include "map_item_menu.hpp"
 #include "map_object.hpp"
+#include "map_sequence.hpp"
 #include "menu.hpp"
 #include "proc_ex.hpp"
 #include "sound_manager.hpp"
@@ -30,41 +32,6 @@ enum
     L_SEQUENCE_COMPLETE = 8,
     L_SEQUENCE_GAME_OVER = 9,
     L_SEQUENCE_10 = 10,
-};
-
-enum
-{
-    L_PLAYERPHASE_1 = 1,
-
-    L_PLAYERPHASE_END_PREP = 3,
-    L_PLAYERPHASE_4 = 4,
-
-    L_PLAYERPHASE_WARP = 7,
-
-    L_PLAYERPHASE_ACT = 12, // 0 attack, 1 staff, 4 item, 7 trade, 10 imitate
-    L_PLAYERPHASE_TRADE = 13,
-    L_PLAYERPHASE_SAVE_POINT = 14,
-
-    L_PLAYERPHASE_TALK = 17,
-
-    L_PLAYERPHASE_SHOP = 21,
-    L_PLAYERPHASE_ARENA = 22,
-    L_PLAYERPHASE_END_TURN = 23,
-    L_PLAYERPHASE_24 = 24,
-    L_PLAYERPHASE_END = 25,
-    L_PLAYERPHASE_EXIT = 26,
-    L_PLAYERPHASE_SUSPEND = 27,
-
-    L_PLAYERPHASE_UNIT_LIST = 31,
-    L_PLAYERPHASE_GUIDE = 32,
-    L_PLAYERPHASE_CONFIG = 33,
-    L_PLAYERPHASE_CONVOY = 34,
-    L_PLAYERPHASE_35 = 35,
-    L_PLAYERPHASE_36 = 36,
-
-    L_PLAYERPHASE_SURRENDER = 38,
-
-    L_PLAYERPHASE_40 = 40,
 };
 
 enum
@@ -88,8 +55,6 @@ struct UnkStruct_021e332c
 {
     STRUCT_PAD(0x00, 0x04);
 };
-
-EC void func_ov000_021bb2c0(void *);
 
 class CpSkip : public Skip
 {
@@ -140,7 +105,7 @@ public:
     {
         Proc_EndEachMarked(0xb);
         gMapStateManager->camera->StopScroll();
-        func_ov000_021bb2c0(gMapStateManager->unk_14->unk_00);
+        gMapStateManager->unk_14->pMapSpriteMgr->FinishAll();
         return;
     }
 };
@@ -667,7 +632,6 @@ EC void func_ov000_021a8650(void)
 
 EC void func_ov000_021a48b0(u32 arg_0);
 EC void func_ov000_021b9660(MapStateManager_14 *, u32);
-EC void func_ov000_021baafc(MapStateManager_14_00 *, Unit *, BOOL);
 
 EC void func_ov000_021a8868(void)
 {
@@ -697,7 +661,7 @@ EC void func_ov000_021a8868(void)
         if ((pUnit->state2 & US_UNK_15) && (pUnit->unk_93 == 0))
         {
             pUnit->_0203bf68();
-            func_ov000_021baafc(gMapStateManager->unk_14->unk_00, pUnit, FALSE);
+            gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(pUnit, FALSE);
         }
     }
 
@@ -997,19 +961,21 @@ EC void func_ov000_021a8ff4(void)
 
 EC void func_ov000_021a9044(ProcSeq * proc)
 {
-    s32 cVar1;
+    s32 weight;
 
     proc->unk_38++;
 
-    cVar1 = Interpolate(0, 0x10, 0, proc->unk_38, 4);
+    weight = Interpolate(0, 0x10, 0, proc->unk_38, 4);
 
-    gMapStateManager->unk_14->unk_00->unk_08 = func_0202025c(0x2108, 0x7fff, cVar1, 0x10 - cVar1);
-    gMapStateManager->unk_14->unk_00->unk_0a = func_0202025c(0x84c, 0x211f, cVar1, 0x10 - cVar1);
+    gMapStateManager->unk_14->pMapSpriteMgr->unk_08 =
+        func_0202025c(RGB(8, 8, 8), RGB(31, 31, 31), weight, 0x10 - weight);
+    gMapStateManager->unk_14->pMapSpriteMgr->unk_0a =
+        func_0202025c(RGB(12, 2, 2), RGB(31, 8, 8), weight, 0x10 - weight);
 
     if (proc->unk_38 == 4)
     {
-        gMapStateManager->unk_14->unk_00->unk_08 = 0x2108;
-        gMapStateManager->unk_14->unk_00->unk_0a = 0x84c;
+        gMapStateManager->unk_14->pMapSpriteMgr->unk_08 = RGB(8, 8, 8);
+        gMapStateManager->unk_14->pMapSpriteMgr->unk_0a = RGB(12, 2, 2);
 
         proc->unk_38 = 0;
 
@@ -1061,22 +1027,24 @@ EC void func_ov000_021a9138(void)
 
 EC void func_ov000_021a9230(ProcSeq * proc)
 {
-    s32 cVar1;
+    s32 weight;
 
     proc->unk_38++;
 
     if (proc->unk_38 <= 8)
     {
-        cVar1 = Interpolate(0, 0x10, 0, proc->unk_38, 8);
+        weight = Interpolate(0, 0x10, 0, proc->unk_38, 8);
 
-        gMapStateManager->unk_14->unk_00->unk_08 = func_0202025c(0x2108, 0x7fff, cVar1, 0x10 - cVar1);
-        gMapStateManager->unk_14->unk_00->unk_0a = func_0202025c(0x84c, 0x7fff, cVar1, 0x10 - cVar1);
+        gMapStateManager->unk_14->pMapSpriteMgr->unk_08 =
+            func_0202025c(RGB(8, 8, 8), RGB(31, 31, 31), weight, 0x10 - weight);
+        gMapStateManager->unk_14->pMapSpriteMgr->unk_0a =
+            func_0202025c(RGB(12, 2, 2), RGB(31, 31, 31), weight, 0x10 - weight);
         gMapStateManager->unk_14->unk_04->unk_1a = Interpolate(0, 0x1f, 0, proc->unk_38, 8);
     }
     if (proc->unk_38 == 0x10)
     {
-        gMapStateManager->unk_14->unk_00->unk_08 = 0x2108;
-        gMapStateManager->unk_14->unk_00->unk_0a = 0x84c;
+        gMapStateManager->unk_14->pMapSpriteMgr->unk_08 = RGB(8, 8, 8);
+        gMapStateManager->unk_14->pMapSpriteMgr->unk_0a = RGB(12, 2, 2);
         gMapStateManager->unk_14->unk_04->unk_1a = 0x1f;
 
         proc->unk_38 = 0;
@@ -1137,7 +1105,7 @@ EC void func_ov000_021a93d0(ProcPtr proc)
             for (it = Force::Get(i)->head; it != NULL; it = it->next)
             {
                 it->_0203bcf4();
-                func_ov000_021baafc(gMapStateManager->unk_14->unk_00, it, 0);
+                gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(it, 0);
                 it->_0203d874();
             }
         }
@@ -1568,7 +1536,7 @@ EC struct Unit * func_ov000_021a995c(struct Unit * unit, s32 forceId)
         }
         else
         {
-            if (cur->unk_68 == gMapStateManager->unk_028[cur->xPos | cur->yPos << 5])
+            if (cur->id == gMapStateManager->unk_028[cur->xPos | cur->yPos << 5])
             {
                 return cur;
             }
@@ -1755,7 +1723,7 @@ EC void func_ov000_021a9d98(Unit * unit)
     gActionSt->unk_2c = unit->xPos;
     gActionSt->unk_2d = unit->yPos;
     gActionSt->unk_2e = func_ov000_021a4854(unit);
-    gActionSt->unitId = unit->unk_68;
+    gActionSt->unitId = unit->id;
 
     if (IsWirelessBattle())
     {
@@ -1917,7 +1885,6 @@ EC void func_ov000_021aa210(void)
 EC BOOL func_ov000_021a475c(void);
 EC BOOL func_ov000_021a47ac(void);
 EC void StartMotionDispDelay(Unit *);
-EC void PlayerPhase_GotoLabel(s32 label, s32 arg_1, s32 arg_2);
 EC void StartChoice_EndPreparations(ProcPtr);
 EC BOOL func_ov000_021aaad8(s32, s32, s32);
 EC BOOL func_ov000_021aad64(s32, s32, s32);
@@ -1964,7 +1931,7 @@ EC void func_ov000_021aa278(s32 param)
                     func_01ff8db8(gMapStateManager->unk_08, pUnit, -1, 6, 1, 1);
                     func_ov000_021a3ee4(pUnit, 1);
 
-                    func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag & 0xff, 0);
+                    func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag, 0);
 
                     gMapStateManager->unk_14->unk_04->SetUnk14Unk16(4, 0);
 
@@ -1982,7 +1949,7 @@ EC void func_ov000_021aa278(s32 param)
 
                 func_020a5734(0, gMapStateManager->unk_e30, 0x80);
 
-                func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag & 0xff, 0);
+                func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag, 0);
 
                 gMapStateManager->unk_14->unk_04->SetUnk14Unk16(4, 0);
             }
@@ -2149,7 +2116,7 @@ EC void func_ov000_021aa278(s32 param)
         func_020a5734(0, gMapStateManager->unk_e30, 0x80);
     }
 
-    func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag & 0xff, 0);
+    func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 1, flag, 0);
 
     gMapStateManager->unk_14->unk_04->SetUnk14Unk16(4, 0);
 
@@ -2511,7 +2478,7 @@ EC BOOL func_ov000_021ab4f0(s32 x, s32 y, s32 arg2, s32 arg3)
 
         if (pUnit != NULL)
         {
-            if ((pUnit->items[0].id != 0 ? TRUE : FALSE) & 0xff)
+            if (pUnit->items[0].IsValid())
             {
                 func_ov000_021aa1d0();
 
@@ -2670,7 +2637,7 @@ EC void func_ov000_021ab768(void)
             (func_020015b4(gMapStateManager->unk_08, x, y, 0) != 0) ||
             (func_020015b4(gMapStateManager->unk_08, x, y, 1) != 0))
         {
-            Proc_Goto(gPlayerPhaseProc, L_PLAYERPHASE_TALK, 0);
+            Proc_Goto(gPlayerPhaseProc, L_PLAYERPHASE_TARGET_SELECT, 0);
 
             data_ov000_021e3340->unk_02 = 2;
             data_ov000_021e3340->unk_03 = gMapStateManager->unk_08->unk_0048;
@@ -2879,11 +2846,11 @@ EC BOOL func_ov000_021ac0c0(void)
         int r8;
         struct MapStateManager_08 * r9;
         int sp_00;
-        u32 uVar7;
+        u32 kind;
 
         r5 = gMapStateManager->unk_04->pUnit;
-        r4 = gMapStateManager->unk_04->pUnit->items[gActionSt->unk_37].GetData();
-        r6_ = gMapStateManager->unk_04->pUnit->items[gActionSt->unk_37].GetData();
+        r4 = gMapStateManager->unk_04->pUnit->items[gActionSt->selectedSlot].GetData();
+        r6_ = gMapStateManager->unk_04->pUnit->items[gActionSt->selectedSlot].GetData();
         r6 = r6_->minRange;
         r7 = gActionSt->yDecision;
         r8 = gActionSt->xDecision;
@@ -2894,14 +2861,14 @@ EC BOOL func_ov000_021ac0c0(void)
 
         if (gMapStateManager->unk_14->unk_04->unk_10 != 0)
         {
-            uVar7 = 2;
+            kind = 2;
         }
         else
         {
-            uVar7 = 1;
+            kind = 1;
         }
 
-        func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 0, uVar7 & 0xff, 2);
+        func_ov000_021bc994(gMapStateManager->unk_14->unk_04, 0, kind, 2);
     }
 
     gMapStateManager->unk_04->unk_08 = 1;
@@ -3306,7 +3273,7 @@ EC void func_ov000_021acbd4(void)
 
 EC void func_ov000_021acc08(ProcPtr proc)
 {
-    if (gMapStateManager->unk_04->pMu->CheckFlag1())
+    if (gMapStateManager->unk_04->pMu->IsStopped())
     {
         Proc_Break(proc, 1);
     }
@@ -3362,7 +3329,7 @@ EC void func_ov000_021acd8c(void)
 
     data_ov000_021e3340->unk_09 = 1;
 
-    func_ov000_021bc540(gMapStateManager->unk_04->pMu);
+    gMapStateManager->unk_04->pMu->ResetPos();
     func_01ff8d88(gMapStateManager->unk_08, pUnit, -1, 6, 1, 1);
     func_ov000_021a3ee4(pUnit, 1);
 
@@ -3388,7 +3355,7 @@ EC void func_ov000_021acd8c(void)
 
 EC void func_ov000_021acef4(ProcPtr proc)
 {
-    func_ov000_021c266c(proc, (s8)data_ov000_021e3340->unk_02, GetUnit(data_ov000_021e3340->unk_03));
+    StartUnitItemMenu(proc, (s8)data_ov000_021e3340->unk_02, GetUnit(data_ov000_021e3340->unk_03));
 
     Proc_Goto(gPlayerPhaseProc, 39, 0);
     data_ov000_021e3340->unk_02 = 0;
@@ -3443,7 +3410,7 @@ EC void func_ov000_021ad048(void)
 
 EC void func_ov000_021ad098(void)
 {
-    StartTargetSelect(data_ov000_021e3340->unk_07, gActionSt->unk_37, gActionSt->unk_34);
+    StartTargetSelect(data_ov000_021e3340->unk_07, gActionSt->selectedSlot, gActionSt->unk_34);
 
     Proc_Goto(gPlayerPhaseProc, 39, 0);
     data_ov000_021e3340->unk_02 = 0;
@@ -3486,7 +3453,7 @@ EC void func_ov000_021ad388(void)
 
 EC void func_ov000_021ad3c0(ProcPtr proc)
 {
-    gMapStateManager->unk_04->pMu->SetFacingDirection(0);
+    gMapStateManager->unk_04->pMu->SetAnim(MAP_SPRITE_ANIM_IDLE);
 
     func_0205633c();
 
@@ -3528,7 +3495,7 @@ EC void func_ov000_021ad49c(void)
         return;
     }
 
-    func_ov000_021bc5a8(gMapStateManager->unk_04->pMu);
+    gMapStateManager->unk_04->pMu->ResetFacing();
 
     Proc_Goto(gPlayerPhaseProc, 11, 0);
     data_ov000_021e3340->unk_02 = 0;
@@ -3539,7 +3506,7 @@ EC void func_ov000_021ad49c(void)
 
 EC void func_ov000_021ad580(ProcPtr proc)
 {
-    gMapStateManager->unk_04->pMu->SetFacingDirection(0);
+    gMapStateManager->unk_04->pMu->SetAnim(MAP_SPRITE_ANIM_IDLE);
     StartArena(proc);
     return;
 }
@@ -3556,7 +3523,7 @@ EC void func_ov000_021ad5bc(void)
     }
     else
     {
-        func_ov000_021bc5a8(gMapStateManager->unk_04->pMu);
+        gMapStateManager->unk_04->pMu->ResetFacing();
         Proc_Goto(gPlayerPhaseProc, 11, 0);
 
         data_ov000_021e3340->unk_02 = 0;
@@ -3987,7 +3954,7 @@ PROC_LABEL(4),
 PROC_LABEL(5),
     PROC_CALL(func_ov000_021acb78),
 
-PROC_LABEL(6),
+PROC_LABEL(L_PLAYERPHASE_6),
     PROC_REPEAT(func_ov000_021acb88),
 
 PROC_LABEL(L_PLAYERPHASE_WARP),
@@ -4007,7 +3974,7 @@ PROC_LABEL(10),
     PROC_CALL(func_ov000_021acc7c),
     PROC_CALL(func_ov000_021aa210),
 
-PROC_LABEL(11),
+PROC_LABEL(L_PLAYERPHASE_11),
     PROC_CALL(func_ov000_021accfc),
     PROC_CALL(func_ov000_021acd8c),
 
@@ -4020,16 +3987,16 @@ PROC_LABEL(L_PLAYERPHASE_TRADE),
 PROC_LABEL(L_PLAYERPHASE_SAVE_POINT),
     PROC_CALL(PlayerPhase_StartSavePointMenu),
 
-PROC_LABEL(19),
+PROC_LABEL(L_PLAYERPHASE_19),
     PROC_CALL(func_ov000_021ad00c),
 
-PROC_LABEL(L_PLAYERPHASE_TALK),
+PROC_LABEL(L_PLAYERPHASE_TARGET_SELECT),
     PROC_REPEAT(func_ov000_021ad048),
 
-PROC_LABEL(18),
+PROC_LABEL(L_PLAYERPHASE_18),
     PROC_REPEAT(func_ov000_021ad098),
 
-PROC_LABEL(20),
+PROC_LABEL(L_PLAYERPHASE_20),
     PROC_REPEAT(func_ov000_021acc08),
     PROC_CALL(func_ov000_021ad0f4),
     PROC_CALL(MapBattle_021a43e8),
@@ -4099,7 +4066,7 @@ PROC_LABEL(L_PLAYERPHASE_END_TURN),
 PROC_LABEL(L_PLAYERPHASE_SURRENDER),
     PROC_CALL(PlayerPhase_Surrender),
 
-PROC_LABEL(39),
+PROC_LABEL(L_PLAYERPHASE_39),
     PROC_02,
 
 PROC_LABEL(24),
@@ -5123,7 +5090,7 @@ EC void ProcMind_ov000_021af79c(ProcEx * proc)
 
 EC void ProcMind_ov000_021af944(ProcEx * param_1)
 {
-    if (!gMapStateManager->unk_04->pMu->CheckFlag1())
+    if (!gMapStateManager->unk_04->pMu->IsStopped())
     {
         return;
     }
@@ -5227,7 +5194,7 @@ EC void ProcMind_ov000_021af9bc(ProcEx * proc)
 
             if (EventCaller::func_020479b0() != 0)
             {
-                gMapStateManager->unk_04->pMu->SetFacingDirection(0);
+                gMapStateManager->unk_04->pMu->SetAnim(MAP_SPRITE_ANIM_IDLE);
             }
 
             Proc_Goto(proc, 0, 0);
@@ -5308,7 +5275,7 @@ EC void ProcMind_ov000_021af9bc(ProcEx * proc)
 
             if (EventCaller::func_020479b0() != 0)
             {
-                gMapStateManager->unk_04->pMu->SetFacingDirection(0);
+                gMapStateManager->unk_04->pMu->SetAnim(MAP_SPRITE_ANIM_IDLE);
             }
 
             Proc_Goto(proc, 1, 0);
@@ -5353,7 +5320,7 @@ EC void ProcMind_ov000_021af9bc(ProcEx * proc)
 
             if (EventCaller::func_020479b0() != 0)
             {
-                gMapStateManager->unk_04->pMu->SetFacingDirection(0);
+                gMapStateManager->unk_04->pMu->SetAnim(MAP_SPRITE_ANIM_IDLE);
             }
 
             Proc_Goto(proc, 1, 0);
@@ -5382,7 +5349,7 @@ EC void ProcMind_ov000_021af9bc(ProcEx * proc)
 
             if (EventCaller::func_020479b0() != 0)
             {
-                gMapStateManager->unk_04->pMu->SetFacingDirection(0);
+                gMapStateManager->unk_04->pMu->SetAnim(MAP_SPRITE_ANIM_IDLE);
             }
 
             Proc_Goto(proc, 1, 0);
@@ -5470,7 +5437,7 @@ EC void ProcMind_ov000_021b0538(ProcPtr proc)
 
     if (EventCaller::func_020479b0() != 0)
     {
-        gMapStateManager->unk_04->pMu->SetFacingDirection(0);
+        gMapStateManager->unk_04->pMu->SetAnim(MAP_SPRITE_ANIM_IDLE);
     }
 
     if (sound == data_ov000_021e24c0)

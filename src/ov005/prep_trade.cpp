@@ -90,7 +90,7 @@ public:
 
         func_020a8f40("/shop");
 
-        func_0201177c("title.cg", (u32)gpActiveScreenSt->bgTiles[2] + 0x1000);
+        func_0201177c("title.cg", gpActiveScreenSt->bgTiles[2] + 0x1000);
         func_02011a70("title.cl", 0xE0, 0, 0);
         func_02011a30("title.rect", gpActiveScreenSt->tilemap[2], 0x80, 7);
 
@@ -98,7 +98,7 @@ public:
 
         func_020a8f40("/window");
 
-        func_0201177c("nameplate.cg", gpActiveScreenSt->objVram + 0x300);
+        func_0201177c("nameplate.cg", (void *)(gpActiveScreenSt->objVram + 0x300));
         func_02011a70("nameplate.cl", 0x280, 0, 0);
 
         if (this->selectedSlot == -1)
@@ -451,7 +451,7 @@ s32 sally::TradeMenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 ti
 
     if (icon != 0)
     {
-        func_0203565c(static_cast<u8 *>(gpActiveScreenSt->bgTiles[bg]) + tile * 0x20, icon, 1);
+        func_0203565c(gpActiveScreenSt->bgTiles[bg] + tile * 0x20, icon, 1);
         func_020113d0(gpActiveScreenSt->tilemap[bg] + x + y * 0x20, tile, 3);
     }
 
@@ -608,12 +608,12 @@ void sally::TradeMenu::vfunc_d8(void)
 
     unit = GetTradeProc()->pLeftUnit;
     func_0202972c(
-        data_021970c4, unit->_0203c284(), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 1, 5, 0xDD, 0,
+        data_021970c4, unit->GetName(), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 1, 5, 0xDD, 0,
         0x28, 0, 0);
 
     unit = GetTradeProc()->pRightUnit;
     func_0202972c(
-        data_021970c4, unit->_0203c284(), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 26, 5, 0xE7, 0,
+        data_021970c4, unit->GetName(), gpActiveScreenSt->bgTiles[bg], gpActiveScreenSt->tilemap[bg], 26, 5, 0xE7, 0,
         0x28, 0, 0);
 
     return;

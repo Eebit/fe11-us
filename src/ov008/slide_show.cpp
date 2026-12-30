@@ -5,6 +5,7 @@
 #include "unknown_types.h"
 #include "unknown_funcs.h"
 
+#include "gfx_ctrl.hpp"
 #include "hardware.hpp"
 #include "proc_ex.hpp"
 #include "sound_manager.hpp"
@@ -55,14 +56,6 @@ EC void SlideShow_ov008_022052d4(SlideShow * proc)
 
 extern u32 data_020eea30;
 
-struct UnkStruct_02197798
-{
-    ScreenState * unk_00;
-    DispIo * unk_04;
-    BGCtrl unk_08[4];
-    ObjCtrl unk_68;
-};
-
 static inline int max(int a, int b)
 {
     return a < b ? a : b;
@@ -76,8 +69,8 @@ void SlideShow::Loop()
     {
         this->unk_38 = 0;
 
-        this->unk_3c = func_0206eca4()->unk_00->dispIo->unk_50;
-        this->unk_3d = func_0206ecb0()->unk_00->dispIo->unk_50;
+        this->unk_3c = GetGfxEngineA()->pScreenSt->dispIo->unk_50;
+        this->unk_3d = GetGfxEngineB()->pScreenSt->dispIo->unk_50;
 
         gSoundManager->unk_ac->vfunc_64(0, 0x40);
         data_ov002_021faf40.unk_26 = 0;
@@ -87,8 +80,8 @@ void SlideShow::Loop()
     {
         this->unk_38++;
 
-        func_02070148(func_0206eca4(), Interpolate(0, this->unk_3c, -16, max(this->unk_38, 0x20), 0x20));
-        func_02070148(func_0206ecb0(), Interpolate(0, this->unk_3d, -16, max(this->unk_38, 0x20), 0x20));
+        GetGfxEngineA()->SetBrightness(Interpolate(0, this->unk_3c, -16, max(this->unk_38, 0x20), 0x20));
+        GetGfxEngineB()->SetBrightness(Interpolate(0, this->unk_3d, -16, max(this->unk_38, 0x20), 0x20));
 
         if (this->unk_38 < 0x20)
         {

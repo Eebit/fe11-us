@@ -1,12 +1,20 @@
 #ifndef UNIT_HPP
 #define UNIT_HPP
 
+#include "database.hpp"
 #include "global.h"
+
+#include "database.hpp"
+#include "disposition.hpp"
+#include "item.hpp"
 #include "save.hpp"
+#include "util.h"
 
 EXTERN_C
 
 #define UNIT_ITEM_COUNT 5
+#define UNIT_WEAPON_LEVEL_COUNT 6
+#define UNIT_SUPPORT_COUNT 5
 #define MAX_MOV 32
 
 enum
@@ -78,7 +86,7 @@ enum
     US_UNK_16 = (1 << 16),
     US_HOVERED = (1 << 17), // this might be "active"
     US_UNK_18 = (1 << 18), // disguised, but different?
-    US_UNK_19 = (1 << 19), // Clear (move to faction 4) after death?
+    US_REPLACEMENT = (1 << 19), // Clear (move to faction 4) after death?
 
     US_EVENT_DEAD = (1 << 29), // Died as a "decoy" for Marth
     US_UNK_30 = (1 << 30),
@@ -106,7 +114,7 @@ struct PersonData
     /* 14 */ s8 growths[UNIT_STAT_COUNT];
     /* 1C */ u8 weaponLevels[8];
     /* 24 */ u32 attributes;
-    /* 28 */ struct SupportData supports[5];
+    /* 28 */ struct SupportData supports[UNIT_SUPPORT_COUNT];
 };
 
 struct JobData
@@ -115,7 +123,7 @@ struct JobData
     /* 04 */ char * mjid; // "Message JID" - string for class name
     /* 08 */ s8 bases[UNIT_STAT_COUNT];
     /* 10 */ s8 growths[UNIT_STAT_COUNT];
-    /* 18 */ u8 unk_18[UNIT_STAT_COUNT]; // enemy growths
+    /* 18 */ s8 unk_18[UNIT_STAT_COUNT]; // enemy growths
     /* 20 */ s8 caps[UNIT_STAT_COUNT];
     /* 28 */ u8 unk_28;
     /* 29 */ u8 mov;
@@ -131,7 +139,10 @@ struct JobData
     /* 44 */ char * msji; // "Message String Job Intro" - string for description on class reel
     /* 48 */ char * unk_48; // "FID_P" -> generic portrait?
     /* 4C */ u8 unk_4c; // moving map sprite speed?
-    STRUCT_PAD(0x4D, 0x54);
+    /* 4D */ u8 moveFramesPerTile;
+    /* 4E */ STRUCT_PAD(0x4E, 0x4F);
+    /* 4F */ u8 moveSoundType;
+    /* 50 */ STRUCT_PAD(0x50, 0x54);
     /* 54 */ s8 unk_54; // moving map sprite base Y position?
     STRUCT_PAD(0x55, 0x5C);
 };
@@ -198,14 +209,14 @@ enum
     ITEM_FLAG_DROPPABLE = (1 << 5),
 };
 
+extern char ** gWeaponUpgradeLut[];
+
 class Item
 {
 public:
     /* 00 */ u16 id;
     /* 02 */ u8 uses;
     /* 03 */ u8 flags;
-
-    Item() {};
 
     BOOL IsRepairable(void);
 
@@ -215,6 +226,20 @@ public:
     void InitFromIidStr(char *);
     void InitFromIid(s32);
     void Clear(void);
+    inline ItemData * Upgrade(s32 type, s32 level)
+    {
+        ItemData * item;
+
+        item = GetItemByIidStr(gWeaponUpgradeLut[type][level > 3 ? 3 : level]);
+        this->InitFromItemData(item);
+
+        return item;
+    }
+
+    inline u8 IsEmpty(void)
+    {
+        return this->id == 0 ? TRUE : FALSE;
+    }
 
     Item * operator=(Item *);
     BOOL operator==(Item *);
@@ -285,11 +310,11 @@ public:
     /* 3C */ struct Unit * next;
     /* 40 */ struct PersonData * pPersonData;
     /* 44 */ struct JobData * pJobData;
-    STRUCT_PAD(0x48, 0x4C);
+    /* 48 */ struct JobData * unk_48;
     /* 4C */ Force * force;
     s8 unk_50[8];
     s16 unk_58[8];
-    u8 unk_68;
+    /* 68 */ u8 id;
     u8 unk_69;
     /* 6A */ u8 level;
     /* 6B */ u8 exp;
@@ -298,8 +323,8 @@ public:
     /* 6E */ s8 xPos;
     /* 6F */ s8 yPos;
     /* 70 */ struct Item items[UNIT_ITEM_COUNT];
-    u8 unk_84[6];
-    /* 8A */ u8 unk_8a[5]; // Support points?
+    /* 84 */ u8 unk_84[UNIT_WEAPON_LEVEL_COUNT];
+    /* 8A */ u8 unk_8a[UNIT_SUPPORT_COUNT]; // Support points?
     /* 8F */ u8 alpha;
     u8 unk_90;
     u8 unk_91; // pure water duration
@@ -307,15 +332,19 @@ public:
     u8 unk_93; // imitate duration
     u8 belong;
     u8 unk_95;
-    u8 unk_96;
+    u8 replacementId;
     u8 unk_97;
-    /* 98 */ s32 state1;
+    /* 98 */ s32 attributes;
     /* 9C */ s32 state2;
     /* A0 */ struct Unit * unk_a0;
     struct Unit_unk_a4 * unk_a4;
 
     Unit() {};
 
+    void Init(s32 id);
+    void InitFromSpawn(Spawn * spawn);
+    void InitFromPersonJob(struct PersonData * person, JobData * job, s32 level);
+    void InitFromPersonJob(struct PersonData * person, JobData * job);
     void Init(void);
     Unit * Copy(Unit *);
     void Save(struct SaveBuffer *);
@@ -329,7 +358,7 @@ public:
     void _0203bf68(void);
     void _0203c068(Unit *);
     void _0203c19c(void);
-    char * _0203c284(void);
+    char * GetName(void);
     // func_0203c378
     s32 GetMaxHp(void);
     s32 GetStr(ItemData * item, BOOL);
@@ -389,7 +418,7 @@ public:
     s32 GetSpawnY(void);
     void _0203db78(void);
     void _0203db94(s32);
-    static s32 _0203dbc0(void);
+    s32 _0203dbc0(void);
     s32 _0203dbd4(BOOL useMag, BOOL useRes);
     void _0203dd48(void);
     void _0203de10(void);
@@ -412,10 +441,95 @@ public:
         return;
     }
 
+    inline void RaiseWeaponLevelTo(u32 type, ItemData * item)
+    {
+        s32 diff;
+        s32 level;
+
+        if (this->GetWeaponLevel(type) != 0)
+        {
+            level = item->wpnLevel;
+
+            if (level > this->GetWeaponLevel(type))
+            {
+                diff = item->wpnLevel;
+                diff -= this->GetWeaponLevel(type);
+
+                if (diff + this->unk_84[type] <= 0xff)
+                {
+                    this->unk_84[type] += diff;
+                }
+                else
+                {
+                    this->unk_84[type] = 0xff;
+                }
+            }
+        }
+    }
+
+    inline void AddGrowthPoints(u32 stat, s16 points)
+    {
+        s8 gain;
+
+        this->unk_58[stat] += points;
+        gain = IntSys_Div(this->unk_58[stat], 100);
+        this->unk_50[stat] += gain;
+    }
+
+    inline void InitItemFromSpawn(Item * it, Spawn * spawn, s32 idx)
+    {
+        ItemData * item;
+        s32 type;
+
+        it->InitFromIid(spawn->unk_10[idx]);
+
+        if (spawn->unk_10[idx + 1] & 1)
+        {
+            it->flags |= ITEM_FLAG_DROPPABLE;
+        }
+        else if (spawn->flags & SPAWN_FLAG_UNK_4)
+        {
+            item = it->GetData();
+            type = item->type;
+
+            if (type < ITYPE_DRAGONSTONE)
+            {
+                this->RaiseWeaponLevelTo(item->type, item);
+            }
+        }
+    }
+
+    inline void RaiseWeaponLevel(s32 type, s32 level)
+    {
+        if (this->GetWeaponLevel(type) != 0 && level > this->GetWeaponLevel(type))
+        {
+            s32 diff = level - this->GetWeaponLevel(type);
+
+            if (diff + this->unk_84[type] <= 0xff)
+            {
+                this->unk_84[type] += diff;
+            }
+            else
+            {
+                this->unk_84[type] = 0xff;
+            }
+        }
+    }
+
     inline void SetPos(s32 x, s32 y)
     {
         this->xPos = x;
         this->yPos = y;
+    }
+
+    inline s32 GetX(void)
+    {
+        return this->xPos;
+    }
+
+    inline s32 GetY(void)
+    {
+        return this->yPos;
     }
 
     inline struct PersonData * GetPersonData(void)
@@ -442,6 +556,21 @@ public:
     {
         this->pJobData = job;
         this->state2 &= ~US_UNK_30;
+    }
+
+    inline s32 GetJid(void)
+    {
+        return GetJobDBIndex(this->pJobData);
+    }
+
+    inline s32 GetForceId(void)
+    {
+        return this->force->id;
+    }
+
+    inline u8 IsSameForce(Unit * other)
+    {
+        return this->GetForceId() == other->GetForceId() ? TRUE : FALSE;
     }
 };
 

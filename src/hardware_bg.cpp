@@ -36,9 +36,6 @@ static inline BOOL IsMainScreenActive(void)
     return gpActiveScreenSt == gpMainScreenSt ? TRUE : FALSE;
 }
 
-#define VRAM_MAIN ((u8 *)0x06000000)
-#define VRAM_SUB ((u8 *)0x06200000)
-
 EC void func_01ff9948(u8);
 
 // clang-format off
@@ -213,7 +210,7 @@ EC void func_02010d18(const struct BgConfig * config)
     return;
 }
 
-EC void func_02010d98(u16 * dst, s32 count, u32 tile, u32 pal)
+EC void func_02010d98(u16 * dst, s32 count, u16 tile, u16 pal)
 {
     s32 i;
 

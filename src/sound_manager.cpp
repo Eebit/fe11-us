@@ -675,11 +675,15 @@ EC void func_02016200(u32 param_1)
     return;
 }
 
-EC BOOL func_02016250(s16 param_1)
+EC BOOL func_02016250(s32 handle)
 {
-    if (param_1 != 0x7fff)
+    BOOL special = (handle >> 16) == 0x7fff;
+    s32 player = handle >> 16;
+    u16 id;
+
+    if (special)
     {
-        if ((func_0209b56c(&gSoundManager->unk_ac->unk_04) != 0) && (param_1 == gSoundManager->unk_ac->unk_08))
+        if ((func_0209b56c(&gSoundManager->unk_ac->unk_04) != 0) && (handle == gSoundManager->unk_ac->unk_08))
         {
             return 1;
         }
@@ -687,20 +691,23 @@ EC BOOL func_02016250(s16 param_1)
         return 0;
     }
 
-    if ((param_1 & 0xff) != 0)
+    player = (player & 0xff) - 1;
+    id = handle;
+
+    if (player != -1)
     {
-        return func_020162ec(param_1, -1);
+        return func_020162ec(player, id);
     }
 
-    return func_02016304(param_1);
+    return func_02016304(id);
 }
 
-EC BOOL func_020162ec(s16 arg_0, s32 arg_1)
+EC BOOL func_020162ec(s32 arg_0, u16 arg_1)
 {
     return func_020983d4(arg_0, arg_1) != 0;
 }
 
-EC BOOL func_02016304(s16 arg_0)
+EC BOOL func_02016304(u16 arg_0)
 {
     return func_02098380(arg_0) != 0;
 }

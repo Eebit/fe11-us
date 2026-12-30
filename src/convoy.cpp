@@ -9,6 +9,8 @@ EC void func_020a58b8(void *, void *, s32);
 
 extern Item * gConvoy;
 
+/* NONMATCHING */
+// TODO: new Item[200] needs Item's constructor
 EC void InitConvoy(void)
 {
     if (gConvoy == NULL)
@@ -41,7 +43,7 @@ EC void AddItemToConvoy(Item * item)
 
     for (i = 0, it = gConvoy; i < 200; i++, it++)
     {
-        if (!((it->id == 0 ? TRUE : FALSE) & 0xFF))
+        if (!it->IsEmpty())
         {
             continue;
         }
@@ -132,7 +134,7 @@ EC s32 CountConvoyItems(void)
 
     for (i = 0, item = gConvoy; i < 200; i++, item++)
     {
-        if (((item->id == 0 ? TRUE : FALSE) & 0xFF))
+        if (item->IsEmpty())
         {
             continue;
         }
