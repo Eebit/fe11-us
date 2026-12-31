@@ -3117,7 +3117,7 @@ public:
                       (u16)(OAM2_PAL(11) | OAM2_LAYER(2) | OAM2_CHR(0x1d8 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14)),
                       Sprite_64x32, 0);
 
-        unit = this->vfunc_f4(this->unk_1c[this->unk_52 * this->unk_5d + this->unk_54]);
+        unit = this->vfunc_f4(this->GetSelectedIndex());
 
         if (unit == NULL)
         {

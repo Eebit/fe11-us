@@ -869,6 +869,11 @@ public:
 
     ScrollMenu();
     void func_02031944();
+
+    inline s32 GetSelectedIndex(void)
+    {
+        return this->unk_1c[this->unk_52 * this->unk_5d + this->unk_54];
+    }
 };
 
 class ScrollMenuItem : public MenuResult, public MenuState

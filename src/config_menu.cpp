@@ -224,7 +224,7 @@ public:
         s32 x;
         ScreenState * saved;
 
-        if (menu->unk_1c[menu->unk_52 * menu->unk_5d + menu->unk_54] != 0 || this->value != 2)
+        if (menu->GetSelectedIndex() != 0 || this->value != 2)
         {
             return;
         }
@@ -1265,7 +1265,7 @@ void config::ConfigMenu::vfunc_44(void)
     s32 layer;
 
     locked = this->unk_18->proc_lockCnt;
-    item = sConfigMenuItem.items[this->unk_1c[this->unk_52 * this->unk_5d + this->unk_54]];
+    item = sConfigMenuItem.items[this->GetSelectedIndex()];
 
     if (item->IsSlider())
     {
