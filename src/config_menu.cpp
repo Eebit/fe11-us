@@ -100,26 +100,26 @@ public:
 
         count = this->GetCount();
         x += 10;
-        tilemap += y * 32;
+        tilemap += TILEMAP_INDEX(0, y);
         value = this->value;
 
         tilemap[x] = TILEREF(0x3BD, 1);
         dst = tilemap + x;
-        dst[32] = TILEREF(0x3BD, 1) | TILE_VFLIP;
+        dst[TILEMAP_INDEX(0, 1)] = TILEREF(0x3BD, 1) | TILE_VFLIP;
         dst[count] = TILEREF(0x3BD, 1) | TILE_HFLIP;
-        dst[count + 32] = TILEREF(0x3BD, 1) | TILE_HFLIP | TILE_VFLIP;
+        dst[TILEMAP_INDEX(count, 1)] = TILEREF(0x3BD, 1) | TILE_HFLIP | TILE_VFLIP;
 
         for (i = 0; i < count - 1; i++)
         {
             if (value <= i)
             {
                 dst[i + 1] = TILEREF(0x3BF, 1);
-                dst[i + 33] = TILEREF(0x3BF, 1) | TILE_VFLIP;
+                dst[TILEMAP_INDEX(i + 1, 1)] = TILEREF(0x3BF, 1) | TILE_VFLIP;
             }
             else
             {
                 dst[i + 1] = TILEREF(0x3BE, 1);
-                dst[i + 33] = TILEREF(0x3BE, 1) | TILE_VFLIP;
+                dst[TILEMAP_INDEX(i + 1, 1)] = TILEREF(0x3BE, 1) | TILE_VFLIP;
             }
         }
     }
@@ -985,7 +985,7 @@ public:
         }
 
         UnkStruct_02006604 loader("/bw/slider", gBg0Ctrl_EngineA);
-        func_02006694(&loader, 0x77A0);
+        func_02006694(&loader, 0x3BD * 0x20);
         func_020066ec(&loader, 32);
         func_02006638(&loader, gObjCtrl_EngineA);
         func_02006694(&loader, 0x2000);
