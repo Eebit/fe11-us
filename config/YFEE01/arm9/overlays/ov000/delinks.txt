@@ -27,6 +27,10 @@ src/ov000/map_sequence.cpp:
 src/ov000/target_select.cpp:
     .text       start:0x021b4224 end:0x021b7abc
 
+src/ov000/move_unit.cpp:
+    .text       start:0x021ba9a8 end:0x021bc994
+    .rodata     start:0x021db65c end:0x021db674
+
 src/ov000/map_menu_base.cpp:
     .text       start:0x021be21c end:0x021beaf4
     .data       start:0x021dcd30 end:0x021dd19c
@@ -37,6 +41,11 @@ src/ov000/map_menu.cpp:
 src/ov000/map_unit_menu.cpp:
     .text       start:0x021bfa60 end:0x021c1e18
     .data       start:0x021de3a8 end:0x021dfc20
+
+src/ov000/map_item_menu.cpp:
+    .text       start:0x021c1e18 end:0x021c523c
+    .data       start:0x021dfc30 end:0x021e0d74
+    .bss        start:0x021e3460 end:0x021e34bc
 
 src/ov000/guide_menu.cpp:
     .text       start:0x021c669c end:0x021c6a9c

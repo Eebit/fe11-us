@@ -1,5 +1,6 @@
 #include "global.h"
 
+#include "game_init.hpp"
 #include "map.hpp"
 #include "unknown_funcs.h"
 
@@ -395,7 +396,7 @@ void Camera::_021a5030(BOOL boostSpeed)
 
     this->timer++;
 
-    if (boostSpeed && this->timer < this->duration && func_020252fc())
+    if (boostSpeed && this->timer < this->duration && IsAccelerated())
     {
         this->timer++;
     }

@@ -2,9 +2,12 @@
 
 #include "action.hpp"
 #include "event.hpp"
+#include "game_init.hpp"
 #include "hardware.hpp"
 #include "map.hpp"
+#include "map_item_menu.hpp"
 #include "map_object.hpp"
+#include "map_sprite.hpp"
 #include "sound_manager.hpp"
 #include "unit.hpp"
 #include "unknown_data.h"
@@ -15,28 +18,10 @@
 
 EC void StartSoundWaitTo_02017518(void *, void *, s32, s32, s32);
 EC void StartSoundWaitTo_02017b40(SoundHandle *, SoundHandle *, s32);
-EC void func_ov000_021baafc(void *, Unit *, BOOL);
 EC struct Proc * func_ov000_021ccaf8(Unit *, struct JobData *, ProcPtr);
 EC struct Proc * StartMapEffectQuake(s32, ProcPtr, s32);
 EC struct Proc * func_ov000_021d3b00(Unit *, ProcPtr, s32, s32);
 EC void func_ov000_021d4004(s32, s32);
-
-struct MovingMapSprite
-{
-    /* 00 */ void * frames[6];
-    /* 18 */ u32 imgAddr;
-    /* 1C */ u32 palAddr;
-    /* 20 */ u16 jid;
-    /* 22 */ u8 unk_22;
-    /* 23 */ u8 unk_23;
-    /* 24 */ s8 animId;
-    /* 25 */ s8 frame;
-    /* 26 */ s8 prevAnimId;
-    /* 27 */ s8 prevFrame;
-    /* 28 */ u32 timer;
-
-    void func_0203f8a0(s32 arg1);
-};
 
 EC s16 func_020424f4(EventEngine * self, s32 index)
 {
@@ -357,10 +342,9 @@ EC BOOL FadeOutWhiteDual(EventEngine * unused, u32 frames)
     return FALSE;
 }
 
-EC void IsFade(void)
+EC BOOL IsFade(EventEngine * unused)
 {
-    IsFadeActive();
-    return;
+    return IsFadeActive();
 }
 
 EC s32 SoundIsAsync(void)
@@ -774,10 +758,9 @@ EC BOOL IsScroll(void)
     return gMapStateManager->camera->IsMoving();
 }
 
-EC void IsAccel(void)
+EC BOOL IsAccel(EventEngine * unused)
 {
-    func_020252fc();
-    return;
+    return IsAccelerated();
 }
 
 EC u16 MapGetW(void)
@@ -796,7 +779,7 @@ EC u8 UnitGetByPID(EventEngine * unused, char * pid)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return 0;
@@ -808,7 +791,7 @@ EC u8 UnitSafetyGetByPID(EventEngine * unused, char * pid)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return 0;
@@ -826,7 +809,7 @@ EC s32 UnitGetByPos(EventEngine * unused, s32 x, s32 y)
         return 0;
     }
 
-    return unit->unk_68;
+    return unit->id;
 }
 
 EC s32 UnitSafetyGetByPos(EventEngine * unused, s32 x, s32 y)
@@ -841,7 +824,7 @@ EC s32 UnitSafetyGetByPos(EventEngine * unused, s32 x, s32 y)
         return 0;
     }
 
-    return unit->unk_68;
+    return unit->id;
 }
 
 EC s32 UnitGetHero(void)
@@ -858,7 +841,7 @@ EC s32 UnitGetHero(void)
         return 0;
     }
 
-    return unit->unk_68;
+    return unit->id;
 }
 
 EC s32 UnitGetNext(EventEngine * unused, s32 id)
@@ -876,7 +859,7 @@ EC s32 UnitGetNext(EventEngine * unused, s32 id)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return 0;
@@ -1111,10 +1094,10 @@ EC BOOL UnitMovePosEx(EventEngine * unused, s32 id, s32 x, s32 y, s32 flags)
         return 0;
     }
 
-    mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
     if (mu != NULL)
     {
-        func_ov000_021bb8ac(mu, 1);
+        mu->Finish(1);
     }
 
     prev = gMapStateManager->unk_08->unk_0874;
@@ -1127,7 +1110,7 @@ EC BOOL UnitMovePosEx(EventEngine * unused, s32 id, s32 x, s32 y, s32 flags)
         return 0;
     }
 
-    if (gMapStateManager->unk_428[x | y << 5] != 0 || func_ov000_021bb5d4(gMapStateManager->unk_14->unk_00, x, y) != 0)
+    if (gMapStateManager->unk_428[x | y << 5] != 0 || gMapStateManager->unk_14->pMapSpriteMgr->IsMoveUnitAt(x, y))
     {
         s32 dist = 100;
         s32 best;
@@ -1149,7 +1132,7 @@ EC BOOL UnitMovePosEx(EventEngine * unused, s32 id, s32 x, s32 y, s32 flags)
 
                 if (v >= 0 && (v = gMapStateManager->unk_08->unk_0c78[ix | iy << 5]) >= 0 && v < best &&
                     gMapStateManager->unk_428[ix | iy << 5] == 0 &&
-                    func_ov000_021bb5d4(gMapStateManager->unk_14->unk_00, ix, iy) == 0)
+                    !gMapStateManager->unk_14->pMapSpriteMgr->IsMoveUnitAt(ix, iy))
                 {
                     x = ix;
                     by = iy;
@@ -1163,30 +1146,30 @@ EC BOOL UnitMovePosEx(EventEngine * unused, s32 id, s32 x, s32 y, s32 flags)
 
     func_02001ca0(gMapStateManager->unk_08, unit->xPos, unit->yPos, x, y);
 
-    flags |= 0x40;
-    mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    flags |= MOVE_UNIT_FLAG_UNK_6;
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
     if (mu == NULL)
     {
-        mu = func_ov000_021bb4c8(gMapStateManager->unk_14->unk_00);
+        mu = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
         if (mu == NULL)
         {
             return 0;
         }
-        func_ov000_021bb734(mu, unit, 1);
+        mu->Init(unit, 1);
         unit->state2 |= US_NOT_PRESENT;
         mu->unk_68 = 0x1000;
-        flags |= 0x8;
+        flags |= MOVE_UNIT_FLAG_END_ON_FINISH;
         func_ov000_021a354c(unit, -1, -1);
     }
 
     if (EventSkip::IsSkipState4())
     {
-        func_ov000_021bc42c(mu, gMapStateManager->unk_08, flags);
+        mu->StartMoveInstant(gMapStateManager->unk_08, flags);
         func_ov000_021a36e0();
     }
     else
     {
-        func_ov000_021bc2b8(mu, gMapStateManager->unk_08, flags);
+        mu->StartMove(gMapStateManager->unk_08, flags);
     }
 
     return 1;
@@ -1204,37 +1187,37 @@ EC BOOL UnitMoveRouteEx(EventEngine * unused, s32 id, s32 arg, s32 flags)
         return 0;
     }
 
-    mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
     if (mu != NULL)
     {
-        func_ov000_021bb8ac(mu, 1);
+        mu->Finish(1);
     }
 
     func_02001cd0(gMapStateManager->unk_08, unit->xPos, unit->yPos, arg);
 
-    flags |= 0x40;
-    mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    flags |= MOVE_UNIT_FLAG_UNK_6;
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
     if (mu == NULL)
     {
-        mu = func_ov000_021bb4c8(gMapStateManager->unk_14->unk_00);
+        mu = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
         if (mu == NULL)
         {
             return 0;
         }
-        func_ov000_021bb734(mu, unit, 1);
+        mu->Init(unit, 1);
         unit->state2 |= US_NOT_PRESENT;
         mu->unk_68 = 0x1000;
-        flags |= 0x8;
+        flags |= MOVE_UNIT_FLAG_END_ON_FINISH;
     }
 
     if (EventSkip::IsSkipState4())
     {
-        func_ov000_021bc42c(mu, gMapStateManager->unk_08, flags);
+        mu->StartMoveInstant(gMapStateManager->unk_08, flags);
         func_ov000_021a36e0();
     }
     else
     {
-        func_ov000_021bc2b8(mu, gMapStateManager->unk_08, flags);
+        mu->StartMove(gMapStateManager->unk_08, flags);
     }
 
     return 1;
@@ -1242,7 +1225,7 @@ EC BOOL UnitMoveRouteEx(EventEngine * unused, s32 id, s32 arg, s32 flags)
 
 EC s32 UnitIsMove(void)
 {
-    return func_ov000_021bb248(gMapStateManager->unk_14->unk_00);
+    return gMapStateManager->unk_14->pMapSpriteMgr->IsAnyMoving();
 }
 
 EC BOOL UnitIsMoveID(EventEngine * unused, s32 id)
@@ -1257,14 +1240,14 @@ EC BOOL UnitIsMoveID(EventEngine * unused, s32 id)
         return 0;
     }
 
-    mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
 
     if (mu->HasUnit() == FALSE)
     {
         return 0;
     }
 
-    switch (mu->CheckFlag1())
+    switch (mu->IsStopped())
     {
         case FALSE:
             break;
@@ -1277,7 +1260,7 @@ EC BOOL UnitIsMoveID(EventEngine * unused, s32 id)
 
 EC BOOL UnitMoveDelete(EventEngine * unused)
 {
-    func_ov000_021bb318(gMapStateManager->unk_14->unk_00);
+    gMapStateManager->unk_14->pMapSpriteMgr->_021bb318();
     return TRUE;
 }
 
@@ -1293,10 +1276,10 @@ EC BOOL UnitMoveDeleteID(EventEngine * unused, s32 id)
         return FALSE;
     }
 
-    mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
     if (mu)
     {
-        func_ov000_021bb944(mu);
+        mu->End();
     }
 
     return TRUE;
@@ -1321,15 +1304,15 @@ EC BOOL UnitTransfer(EventEngine * unused, s32 id, s32 forceId)
 
     if (gMapStateManager != NULL && prevForce < 2)
     {
-        func_ov000_021bab40(gMapStateManager->unk_14->unk_00, unit);
+        gMapStateManager->unk_14->pMapSpriteMgr->UnloadUnitSprite(unit);
     }
 
     if (forceId >= 2)
     {
-        mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+        mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
         if (mu)
         {
-            func_ov000_021bb944(mu);
+            mu->End();
         }
         func_ov000_021a354c(unit, -1, -1);
     }
@@ -1348,7 +1331,7 @@ EC BOOL UnitTransfer(EventEngine * unused, s32 id, s32 forceId)
         if (gMapStateManager != NULL)
         {
             BOOL skip = EventSkip::IsSkipState4() ? TRUE : FALSE;
-            func_ov000_021baafc(gMapStateManager->unk_14->unk_00, unit, (u8)skip);
+            gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(unit, (u8)skip);
         }
     }
     else
@@ -1375,15 +1358,15 @@ EC BOOL UnitTransfer(EventEngine * unused, s32 id, s32 forceId)
 
 EC void func_0204453c(struct Unit * unit, s32 forceId)
 {
-    MoveUnit * mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    MoveUnit * mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
     if (mu)
     {
-        func_ov000_021bb944(mu);
+        mu->End();
     }
 
     if (gMapStateManager != NULL && unit->force->id < 2)
     {
-        func_ov000_021bab40(gMapStateManager->unk_14->unk_00, unit);
+        gMapStateManager->unk_14->pMapSpriteMgr->UnloadUnitSprite(unit);
     }
 
     if (unit->force->id < 2)
@@ -1480,11 +1463,11 @@ EC BOOL UnitSetDontMove(EventEngine * unused, s32 id, s32 flag)
 
     if (flag)
     {
-        unit->state1 |= CA_UNK_27;
+        unit->attributes |= CA_UNK_27;
     }
     else
     {
-        unit->state1 &= ~CA_UNK_27;
+        unit->attributes &= ~CA_UNK_27;
     }
 
     return TRUE;
@@ -1518,11 +1501,11 @@ EC BOOL UnitSetFaceChange(EventEngine * unused, s32 id, s32 flag)
 
     if (flag)
     {
-        unit->state1 |= CA_UNK_26;
+        unit->attributes |= CA_UNK_26;
     }
     else
     {
-        unit->state1 &= ~CA_UNK_26;
+        unit->attributes &= ~CA_UNK_26;
     }
 
     return TRUE;
@@ -1636,10 +1619,9 @@ EC BOOL UnitEffectDead(EventEngine * unused, s32 unitId)
     return TRUE;
 }
 
-EC void UnitIsEffectDead(void)
+EC BOOL UnitIsEffectDead(EventEngine * unused)
 {
-    IsMapEffectUnitAlphaActive();
-    return;
+    return IsMapEffectUnitAlphaActive();
 }
 
 EC BOOL UnitEffectWarpEscape(EventEngine * unused, s32 id)
@@ -1701,10 +1683,10 @@ EC BOOL UnitDragonTransform(EventEngine * self, s32 unitId, char * jid)
 
     if (EventSkip::IsSkipState4())
     {
-        func_ov000_021bab40(gMapStateManager->unk_14->unk_00, unit);
+        gMapStateManager->unk_14->pMapSpriteMgr->UnloadUnitSprite(unit);
         unit->pJobData = job;
         unit->state2 &= ~US_UNK_30;
-        func_ov000_021baafc(gMapStateManager->unk_14->unk_00, unit, 0);
+        gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(unit, 0);
         return FALSE;
     }
 
@@ -1725,12 +1707,12 @@ EC BOOL MotionBegin(EventEngine * unused, s32 id)
         return FALSE;
     }
 
-    if (func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit) != NULL)
+    if (gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit) != NULL)
     {
         return TRUE;
     }
 
-    mu = func_ov000_021bb4c8(gMapStateManager->unk_14->unk_00);
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetFreeMoveUnit();
     if (mu == NULL)
     {
         return FALSE;
@@ -1741,12 +1723,12 @@ EC BOOL MotionBegin(EventEngine * unused, s32 id)
         return FALSE;
     }
 
-    func_ov000_021bb734(mu, unit, TRUE);
+    mu->Init(unit, TRUE);
 
-    mu->flags |= 0x2000;
+    mu->flags |= MOVE_UNIT_FLAG_UNK_13;
     unit->state2 |= US_NOT_PRESENT;
     mu->unk_68 = 0x1000;
-    mu->SetFacingDirection(0);
+    mu->SetAnim(MAP_SPRITE_ANIM_IDLE);
 
     func_ov000_021a354c(unit, -1, -1);
 
@@ -1765,13 +1747,13 @@ EC BOOL MotionSetAction(EventEngine * unused, s32 id, s32 action)
         return FALSE;
     }
 
-    mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
     if (!mu)
     {
         return FALSE;
     }
 
-    mu->SetFacingDirection(action);
+    mu->SetAnim(action);
 
     switch (action)
     {
@@ -1789,7 +1771,7 @@ EC BOOL MotionSetAction(EventEngine * unused, s32 id, s32 action)
     return TRUE;
 }
 
-EC BOOL MotionSetActionOnce(EventEngine * unused, s32 id, s32 dir)
+EC BOOL MotionSetActionOnce(EventEngine * unused, s32 id, s32 anim)
 {
     struct Unit * unit;
     MoveUnit * mu;
@@ -1801,7 +1783,7 @@ EC BOOL MotionSetActionOnce(EventEngine * unused, s32 id, s32 dir)
         return FALSE;
     }
 
-    mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
     if (mu == NULL)
     {
         return FALSE;
@@ -1812,10 +1794,10 @@ EC BOOL MotionSetActionOnce(EventEngine * unused, s32 id, s32 dir)
         return TRUE;
     }
 
-    mu->prevFacing = mu->facing;
-    mu->facing = dir;
+    mu->prevAnim = mu->anim;
+    mu->anim = anim;
     mu->pMovingMapSprite->timer = 0;
-    mu->flags |= 0x200;
+    mu->flags |= MOVE_UNIT_FLAG_RESTORE_FACING;
 
     return TRUE;
 }
@@ -1832,14 +1814,14 @@ EC BOOL MotionIsActionOnce(EventEngine * unused, s32 id)
         return 0;
     }
 
-    mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
 
     if (mu == NULL)
     {
         return 0;
     }
 
-    return mu->CheckFlag(0x200);
+    return mu->CheckFlag(MOVE_UNIT_FLAG_RESTORE_FACING);
 }
 
 EC BOOL MotionSetLoopOut(EventEngine * unused, s32 id, s32 dir)
@@ -1854,7 +1836,7 @@ EC BOOL MotionSetLoopOut(EventEngine * unused, s32 id, s32 dir)
         return 0;
     }
 
-    mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
 
     if (mu == NULL)
     {
@@ -1863,7 +1845,7 @@ EC BOOL MotionSetLoopOut(EventEngine * unused, s32 id, s32 dir)
 
     if (EventSkip::IsSkipState4())
     {
-        mu->facing = 0;
+        mu->anim = MAP_SPRITE_ANIM_IDLE;
 
         if (mu->unk_61 != 0)
         {
@@ -1875,7 +1857,7 @@ EC BOOL MotionSetLoopOut(EventEngine * unused, s32 id, s32 dir)
     }
 
     mu->unk_61 = gFE11Database->pJob[GetJobDBIndex(mu->pUnit->pJobData)].unk_4c;
-    mu->unk_60 = GetAnimFrameCount(mu->facing) - 1;
+    mu->unk_60 = GetAnimFrameCount(mu->anim) - 1;
 
     return 1;
 }
@@ -1892,7 +1874,7 @@ EC BOOL MotionSetStasis(EventEngine * unused, s32 id, s32 on)
         return 0;
     }
 
-    mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
 
     if (mu == NULL)
     {
@@ -1901,12 +1883,12 @@ EC BOOL MotionSetStasis(EventEngine * unused, s32 id, s32 on)
 
     if (on != 0)
     {
-        mu->flags |= 2;
+        mu->flags |= MOVE_UNIT_FLAG_STASIS;
         mu->pMovingMapSprite->timer = 0;
     }
     else
     {
-        mu->flags &= ~2;
+        mu->flags &= ~MOVE_UNIT_FLAG_STASIS;
     }
 
     return 1;
@@ -1924,13 +1906,13 @@ EC BOOL MotionSetMoveSpeed(EventEngine * unused, s32 id, s32 speed)
         return FALSE;
     }
 
-    mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
     if (!mu)
     {
         return EventSkip::IsSkipState4() ? TRUE : FALSE;
     }
 
-    if (!(mu->flags & 1) || mu->unk_5d == 0)
+    if (!(mu->flags & MOVE_UNIT_FLAG_MOVING) || mu->unk_5d == 0)
     {
         mu->unk_64 = speed;
     }
@@ -1950,7 +1932,7 @@ EC BOOL MotionSetMotionSpeed(EventEngine * unused, s32 id, s32 speed)
         return FALSE;
     }
 
-    mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
     if (!mu)
     {
         return EventSkip::IsSkipState4() ? TRUE : FALSE;
@@ -1972,7 +1954,7 @@ EC BOOL MotionSetFootStepRate(EventEngine * unused, s32 id, s32 rate)
         return FALSE;
     }
 
-    mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
     if (!mu)
     {
         return EventSkip::IsSkipState4() ? TRUE : FALSE;
@@ -1994,13 +1976,13 @@ EC BOOL MotionEnd(EventEngine * unused, s32 id)
         return FALSE;
     }
 
-    mu = func_ov000_021bb210(gMapStateManager->unk_14->unk_00, unit);
+    mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
     if (mu == NULL)
     {
         return EventSkip::IsSkipState4() ? TRUE : FALSE;
     }
 
-    func_ov000_021bb944(mu);
+    mu->End();
     return TRUE;
 }
 
@@ -2022,7 +2004,7 @@ EC BOOL ForceUnitGetByPID(EventEngine * unused, s32 force, char * pid)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return FALSE;
@@ -2034,7 +2016,7 @@ EC BOOL ForceUnitSafetyGetByPID(EventEngine * unused, s32 force, char * pid)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return FALSE;
@@ -2046,7 +2028,7 @@ EC u8 ForceUnitGetFirst(EventEngine * unused, s32 force)
 
     if (unit != NULL)
     {
-        return unit->unk_68;
+        return unit->id;
     }
 
     return 0;
@@ -2103,7 +2085,7 @@ EC BOOL _ItemGet(EventEngine * self, s32 unitId, char * iidStr)
     else
     {
         s32 idx = GetItemDBIndex(GetItemByIidStr(iidStr));
-        func_ov000_021c2c38(unit, idx, Event::GetRunningEvent());
+        StartProcItemGetByIid(unit, idx, Event::GetRunningEvent());
         self->unk_1c = 1;
     }
 
@@ -2112,33 +2094,33 @@ EC BOOL _ItemGet(EventEngine * self, s32 unitId, char * iidStr)
 
 EC s32 _MoneyGet(EventEngine * self, s32 amount)
 {
-    func_ov000_021c2cc8(amount, Event::GetRunningEvent());
+    StartProcMoneyGet(amount, Event::GetRunningEvent());
     self->unk_1c = 1;
     return 0;
 }
 
 EC s32 MoneyGetSilent(EventEngine * unused, s32 amount)
 {
-    if (data_02196f20->unk_190 + amount > 999999)
+    if (data_02196f20->gold + amount > 999999)
     {
-        data_02196f20->unk_190 = 999999;
+        data_02196f20->gold = 999999;
     }
     else
     {
-        data_02196f20->unk_190 += amount;
+        data_02196f20->gold += amount;
     }
     return 0;
 }
 
 EC BOOL Goods_02045418(EventEngine * unused, char * iid)
 {
-    func_020563a8(GetItemByIidStr(iid), 0);
+    AddShopItem(GetItemByIidStr(iid), NULL);
     return 0;
 }
 
-EC s32 GoodsLimit(EventEngine * unused, char * iidStr, s32 count)
+EC s32 GoodsLimit(EventEngine * unused, char * iidStr, char * limitKey)
 {
-    func_020563a8(GetItemByIidStr(iidStr), count);
+    AddShopItem(GetItemByIidStr(iidStr), limitKey);
     return 0;
 }
 
@@ -2524,10 +2506,9 @@ EC BOOL BattleIsKiribat(void)
     return func_ov002_021ef17c() != 0;
 }
 
-EC void BattleIsTriangle(void)
+EC BOOL BattleIsTriangle(EventEngine * unused)
 {
-    func_ov000_021ccc0c();
-    return;
+    return func_ov000_021ccc0c();
 }
 
 EC BOOL Quake_02045b24(EventEngine * unused, s32 arg)
@@ -2841,9 +2822,9 @@ EC BOOL _Dialog_02046168(EventEngine * self, char * arg)
     return FALSE;
 }
 
-EC BOOL IncRound(EventEngine * self)
+EC BOOL IncRound(EventEngine * unused)
 {
-    func_0202518c(self);
+    IncRoundCount();
     return FALSE;
 }
 

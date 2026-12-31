@@ -201,7 +201,7 @@ EC s32 GetPersonDBIndex(struct PersonData * pPerson)
     return ((s32)pPerson - (s32)gFE11Database->pPerson) / (s32)sizeof(struct PersonData);
 }
 
-EC char * func_02037eb8(struct PersonData * pPerson)
+EC char * GetPersonName(struct PersonData * pPerson)
 {
     if (pPerson->mpid != NULL)
     {
@@ -248,9 +248,9 @@ EC char * GetFidFor(struct PersonData * pPerson, Unit * pUnit)
     return pPerson->fid;
 }
 
-EC void * func_02037f88(struct PersonData * pPerson, Unit * pUnit)
+EC struct FaceInfo * GetFaceInfoFor(struct PersonData * pPerson, Unit * pUnit)
 {
-    return HashTable::Get1(GetFidFor(pPerson, pUnit));
+    return static_cast<struct FaceInfo *>(HashTable::Get1(GetFidFor(pPerson, pUnit)));
 }
 
 EC s32 GetJobDBIndex(struct JobData * pJob)
@@ -295,7 +295,7 @@ EC char * func_0203802c(struct ItemData * pItem)
     return GetText(pItem->miid);
 }
 
-EC char * func_02038060(struct ItemData * pItem)
+EC char * GetItemHelpText(struct ItemData * pItem)
 {
     if (pItem->mih != NULL)
     {

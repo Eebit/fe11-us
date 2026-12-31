@@ -5,6 +5,7 @@
 #include "button.hpp"
 #include "config_menu.hpp"
 #include "font.hpp"
+#include "game_init.hpp"
 #include "gfx_ctrl.hpp"
 #include "hardware.hpp"
 #include "heap.hpp"
@@ -610,11 +611,11 @@ public:
         switch (this->value)
         {
             case 0:
-                func_02025268(SOUND_OUTPUT_STEREO);
+                SetSoundOutput(SOUND_OUTPUT_STEREO);
                 break;
 
             case 1:
-                func_02025268(SOUND_OUTPUT_MONO);
+                SetSoundOutput(SOUND_OUTPUT_MONO);
                 break;
         }
     }
@@ -645,7 +646,7 @@ public:
 
     /* 38 */ virtual void Apply(void)
     {
-        func_020251cc(!this->value);
+        SetBgmEnabled(!this->value);
     }
 };
 
@@ -674,7 +675,7 @@ public:
 
     /* 38 */ virtual void Apply(void)
     {
-        func_02025254(!this->value);
+        SetSoundEffectsEnabled(!this->value);
     }
 };
 

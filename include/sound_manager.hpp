@@ -97,6 +97,7 @@ public:
 
 extern SoundManager * gSoundManager;
 
+EC void func_0201631c(u32);
 EC void func_02016490(void);
 EC void func_020181d8(void);
 EC s32 func_0209a474(void *);

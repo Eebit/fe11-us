@@ -12,6 +12,8 @@ struct Glyph
     /* 04 */ u8 bitmap[32];
 };
 
+extern u16 ** data_021970cc;
+
 struct Font
 {
     /* 00 */ Glyph ** glyphs;
@@ -19,6 +21,11 @@ struct Font
     /* 08 */ u16 * colorTable;
 
     Font(s32 index);
+
+    inline void SetColor(s32 color)
+    {
+        this->colorTable = data_021970cc[color];
+    }
 };
 
 extern char * data_020d39e0;
@@ -36,7 +43,6 @@ extern char data_020d3b08[];
 // extern ??? data_021970bc
 // extern ??? data_021970c0
 extern struct Font * data_021970c4;
-extern u16 ** data_021970cc;
 
 EC void func_02028c68(void);
 // EC ??? func_02028d00

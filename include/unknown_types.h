@@ -69,10 +69,12 @@ struct Unknown_func_01ffb934_ret
 
 struct TerrainData
 {
-    char * unk_00;
-    s8 * unk_04;
-    s8 * unk_08;
-    s8 * unk_10;
+    /* 00 */ char * unk_00;
+    /* 04 */ s8 * unk_04;
+    /* 08 */ s8 * unk_08;
+    /* 0C */ u8 unk_0c;
+    /* 0D */ u8 unk_0d;
+    /* 0E */ STRUCT_PAD(0x0E, 0x10);
 };
 
 struct UnkStruct_021e3528
@@ -114,18 +116,27 @@ struct Unknown_020efcc8
     struct Unknown_020efcc8_unk_a8 * unk_b0;
 };
 
+struct UnkStruct_Func_0201f6dc_Ret
+{
+    /* 00 */ STRUCT_PAD(0x00, 0x10);
+    /* 10 */ u8 unk_10;
+};
+
 struct UnkStruct_Func_02021410_Ret
 {
-    STRUCT_PAD(0x000, 0x756);
-    u8 unk_756;
+    /* 000 */ STRUCT_PAD(0x000, 0x730);
+    /* 730 */ char unk_730[0x24];
+    /* 754 */ STRUCT_PAD(0x754, 0x756);
+    /* 756 */ u8 unk_756;
 };
 
 struct VmMap_Common
 {
     STRUCT_PAD(0x00, 0x04);
-    u16 unk_04;
-    u8 unk_06;
-    u8 unk_07;
+    /* 04 */ u16 tile;
+    /* 06 */ u8 pal;
+    /* 07 */ u8 bg;
+    /* 08 */ u16 * sprite;
 };
 
 struct MapLayer_10

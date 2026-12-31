@@ -34,7 +34,7 @@ EXTERN_C
 // extern ??? data_020c47b4
 // extern ??? data_020c47dc
 // extern ??? data_020c47f0
-// extern ??? data_020c515c
+extern const u8 gMapSpriteFrameLut[6];
 // extern ??? data_020c5164
 // extern ??? data_020c5168
 // extern ??? data_020c5178
@@ -1282,7 +1282,7 @@ extern struct ProcCmd ProcScr_020cec14[];
 // extern ??? data_020d48c4
 // extern ??? data_020d48cc
 // extern ??? data_020d48d4
-// extern ??? data_020d48dc
+// extern ??? gItemKindMsgKeys
 // extern ??? data_020d4900
 // extern ??? data_020d4914
 // extern ??? data_020d4924
@@ -1872,7 +1872,7 @@ extern s32 data_020d6254;
 // extern ??? data_020d6a54
 // extern ??? data_020d6a60
 // extern ??? data_020d6a70
-// extern ??? data_020d6a88
+// extern ??? ProcScr_Shop_ProcItemHelpBrightOBJ
 // extern ??? _ZTIN4shop8RefineNoE
 // extern ??? _ZTIN4shop9RefineYesE
 // extern ??? _ZTIN4shop19ShopRefineYesNoMenuE
@@ -2835,9 +2835,9 @@ extern u8 data_020eaa00[];
 // extern ??? gRandomSt
 // extern ??? data_02196e0c
 extern struct UnkStruct_02196f0c * data_02196f0c;
-// extern ??? gWirelessSettings
+extern struct WirelessSettings * gWirelessSettings;
 // extern ??? data_02196f14
-// extern ??? data_02196f18
+extern struct UnkStruct_02196f18 * data_02196f18;
 extern struct UnkStruct_02196f1c * data_02196f1c;
 extern struct UnkStruct_02196f20 * data_02196f20;
 extern struct UnkStruct_02196f24 * data_02196f24;
@@ -2895,7 +2895,7 @@ extern struct UnkStruct_02196f24 * data_02196f24;
 // extern ??? data_021970ac
 /* font.hpp */
 // extern ??? data_021970d0
-// extern ??? data_021970d4
+// extern ??? gDialogItemNo
 // extern ??? data_021970d8
 // extern ??? data_02197120
 // extern ??? data_02197168
@@ -2905,8 +2905,8 @@ extern struct UnkStruct_02196f24 * data_02196f24;
 // extern ??? data_02197234
 // extern ??? _ZN9HashTable10gHashTableE
 // extern ??? gFE11Database
-// extern ??? data_02197258
-// extern ??? data_021972d8
+// extern ??? gTextVars
+// extern ??? gTextBuffer
 // extern ??? gUnitList
 // extern ??? gForces
 extern struct Item * gConvoy;
@@ -3672,91 +3672,7 @@ extern void * data_027e16f4;
 // extern ??? __vt__N3map8UnitMenuE
 // extern ??? data_ov000_021dfc20
 // extern ??? data_ov000_021dfc28
-// extern ??? data_ov000_021dfc30
-// extern ??? data_ov000_021dfc38
-// extern ??? data_ov000_021dfc44
-// extern ??? data_ov000_021dfc50
-// extern ??? data_ov000_021dfc5c
-// extern ??? data_ov000_021dfc74
-// extern ??? data_ov000_021dfc94
-// extern ??? data_ov000_021dfc9c
-// extern ??? data_ov000_021dfca8
-// extern ??? data_ov000_021dfcb4
-// extern ??? data_ov000_021dfcc0
-// extern ??? data_ov000_021dfccc
-// extern ??? data_ov000_021dfcd8
-// extern ??? data_ov000_021dfce4
-// extern ??? data_ov000_021dfcf0
-// extern ??? __typeinfo__N3map10MIIS_EquipE
-// extern ??? __typeinfo__N3map11ItemSubMenuE
-// extern ??? __typeinfo__N3map12MII_UnitItemE
-// extern ??? __typeinfo__N3map8ItemMenuE
-// extern ??? __typeinfo__N3map13DI_ReserveYesE
-// extern ??? __typeinfo__11ProcItemGet
-// extern ??? __typeinfo__N3map23DI_ItemToTransporterYesE
-// extern ??? __typeinfo__N3map16DI_ItemPutOffYesE
-// extern ??? __typeinfo__N3map29ItemOverflowPutOffDialogYesNoE
-// extern ??? __typeinfo__N3map11MIIS_PutOffE
-// extern ??? __typeinfo__N3map21ItemPutOffDialogYesNoE
-// extern ??? data_ov000_021dfd80
-// extern ??? __typeinfo__N3map10MIIS_TradeE
-// extern ??? __typeinfo__N3map8MIIS_UseE
-// extern ??? __typeinfo__N3map12MIIS_TakeOffE
-// extern ??? data_ov000_021dfdb0
-// extern ??? data_ov000_021dfdc0
-// extern ??? data_ov000_021dfdd0
-// extern ??? data_ov000_021dfde0
-// extern ??? data_ov000_021dfdf0
-// extern ??? __typestr__11ProcItemGet
-// extern ??? data_ov000_021dfe10
-// extern ??? data_ov000_021dfe20
-// extern ??? data_ov000_021dfe30
-// extern ??? data_ov000_021dfe40
-// extern ??? __typestr__N3map8ItemMenuE
-// extern ??? data_ov000_021dfe60
-// extern ??? __typestr__N3map8MIIS_UseE
-// extern ??? data_ov000_021dfe80
-// extern ??? data_ov000_021dfe94
-// extern ??? __typestr__N3map10MIIS_TradeE
-// extern ??? __typestr__N3map10MIIS_EquipE
-// extern ??? __typestr__N3map11ItemSubMenuE
-// extern ??? __typestr__N3map11MIIS_PutOffE
-// extern ??? __typestr__N3map12MII_UnitItemE
-// extern ??? __typestr__N3map12MIIS_TakeOffE
-// extern ??? __typestr__N3map13DI_ReserveYesE
-// extern ??? __vt__11ProcItemGet
-// extern ??? __typestr__N3map16DI_ItemPutOffYesE
-// extern ??? __typestr__N3map21ItemPutOffDialogYesNoE
-// extern ??? __typestr__N3map23DI_ItemToTransporterYesE
-// extern ??? __typestr__N3map29ItemOverflowPutOffDialogYesNoE
-// extern ??? __vt__N3map12MII_UnitItemE
-// extern ??? __vt__N3map13DI_ReserveYesE
-// extern ??? __vt__N3map23DI_ItemToTransporterYesE
-// extern ??? __vt__N3map16DI_ItemPutOffYesE
-// extern ??? __vt__N3map11MIIS_PutOffE
-// extern ??? __vt__N3map10MIIS_TradeE
-// extern ??? __vt__N3map8MIIS_UseE
-// extern ??? __vt__N3map12MIIS_TakeOffE
-// extern ??? __vt__N3map10MIIS_EquipE
-// extern ??? __vt__N3map11ItemSubMenuE
-// extern ??? __vt__N3map8ItemMenuE
-// extern ??? __vt__N3map29ItemOverflowPutOffDialogYesNoE
-// extern ??? __vt__N3map21ItemPutOffDialogYesNoE
-// extern ??? data_ov000_021e0cbc
-// extern ??? data_ov000_021e0cc8
-// extern ??? data_ov000_021e0cd8
-// extern ??? data_ov000_021e0cec
-// extern ??? data_ov000_021e0cfc
-// extern ??? data_ov000_021e0d0c
-// extern ??? data_ov000_021e0d14
-// extern ??? data_ov000_021e0d1c
-// extern ??? data_ov000_021e0d24
-// extern ??? data_ov000_021e0d2c
-// extern ??? data_ov000_021e0d3c
-// extern ??? data_ov000_021e0d44
-// extern ??? data_ov000_021e0d50
-// extern ??? data_ov000_021e0d5c
-// extern ??? data_ov000_021e0d68
+/* map_item_menu.hpp */
 // extern ??? data_ov000_021e0d74
 // extern ??? data_ov000_021e0d7c
 // extern ??? __typeinfo__N3map13MII_TradeItemE
@@ -4116,16 +4032,7 @@ extern struct UnkStruct_021e3340 * data_ov000_021e3340;
 // extern ??? data_ov000_021e3448
 // extern ??? data_ov000_021e344c
 // extern ??? data_ov000_021e3454
-// extern ??? data_ov000_021e3460
-// extern ??? data_ov000_021e3464
-// extern ??? data_ov000_021e347c
-// extern ??? data_ov000_021e348c
-// extern ??? data_ov000_021e3490
-// extern ??? data_ov000_021e349c
-// extern ??? data_ov000_021e34a0
-// extern ??? data_ov000_021e34a4
-// extern ??? data_ov000_021e34ac
-// extern ??? data_ov000_021e34b8
+/* map_item_menu.hpp */
 // extern ??? data_ov000_021e34bc
 // extern ??? data_ov000_021e34cc
 // extern ??? data_ov000_021e34d0

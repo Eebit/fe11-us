@@ -34,8 +34,6 @@ EC void func_ov000_021a3364(void);
 
 extern u8 data_ov000_021e3320[];
 
-EC void func_ov000_021baafc(void *, struct Unit *, BOOL);
-
 EC void func_ov000_021a3364(void);
 EC void func_ov000_021a340c(void);
 EC void func_ov000_021a35a0(void);
@@ -45,7 +43,6 @@ EC void func_ov000_021d4004(s8, s8);
 EC void func_02040094(struct MapStateManager_1C *, s32);
 EC void func_020401d8(struct MapStateManager_1C *, u8);
 EC void func_ov000_021a37c4(void);
-EC void func_ov000_021babf4(void *);
 
 EC void func_ov000_021a36f8(struct Unit *, BOOL, BOOL);
 
@@ -442,7 +439,7 @@ void MapStateManager::func_ov000_021a29f4(void)
 
         for (it = force->head; it != NULL; it = it->next)
         {
-            func_ov000_021baafc(gMapStateManager->unk_14->unk_00, it, 1);
+            gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(it, 1);
         }
     }
 
@@ -674,7 +671,7 @@ EC void func_ov000_021a32c8(void)
 
     func_ov000_021a37c4();
     func_ov000_021a340c();
-    func_ov000_021babf4(gMapStateManager->unk_14->unk_00);
+    gMapStateManager->unk_14->pMapSpriteMgr->LoadAllUnitSprites();
 
     return;
 }
@@ -738,11 +735,11 @@ EC void func_ov000_021a3498(struct Unit * unit, BOOL arg_1, u32 x, u32 y)
         if (((gMapStateManager->unk_d30[pos >> 3] & (1 << (pos & 7))) & 0xFF) || (unit->state2 & US_UNK_14) ||
             (((unit->force->id == data_ov000_021e3324->unk_01) & 0xFF) != 0))
         {
-            gMapStateManager->unk_028[x | y << 5] = unit->unk_68;
+            gMapStateManager->unk_028[x | y << 5] = unit->id;
         }
     }
 
-    gMapStateManager->unk_428[x | y << 5] = unit->unk_68;
+    gMapStateManager->unk_428[x | y << 5] = unit->id;
 
     return;
 }
@@ -760,7 +757,7 @@ EC void func_ov000_021a354c(struct Unit * unit, s32 x, s32 y)
         y = unit->yPos;
     }
 
-    if (gMapStateManager->unk_428[x | y << 5] == unit->unk_68)
+    if (gMapStateManager->unk_428[x | y << 5] == unit->id)
     {
         gMapStateManager->unk_028[x | y << 5] = 0;
         gMapStateManager->unk_428[x | y << 5] = 0;

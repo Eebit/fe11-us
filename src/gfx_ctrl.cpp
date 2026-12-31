@@ -135,7 +135,7 @@ void BGCtrl::_0206ef9c(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBa
     this->unk_0c->areaOverflowMode = overflowMode;
     this->unk_0c->mosaic = 0;
 
-    this->pScreenSt->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
+    this->pScreenSt->bgTiles[this->unk_10] = (u8 *)this->_0206ef60(charBase);
 
     switch (screenSize)
     {
@@ -165,7 +165,7 @@ void BGCtrl::_0206f0fc(s32 screenSize, s32 colorMode, s32 screenBase, s32 charBa
     this->unk_0c->areaOverflowMode = 0;
     this->unk_0c->mosaic = 0;
 
-    this->pScreenSt->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
+    this->pScreenSt->bgTiles[this->unk_10] = (u8 *)this->_0206ef60(charBase);
 
     switch (screenSize)
     {
@@ -195,7 +195,7 @@ void BGCtrl::_0206f218(s32 screenSize, s32 unused, s32 screenBase, s32 charBase)
     this->unk_0c->areaOverflowMode = 0;
     this->unk_0c->mosaic = 0;
 
-    this->pScreenSt->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
+    this->pScreenSt->bgTiles[this->unk_10] = (u8 *)this->_0206ef60(charBase);
 
     switch (screenSize)
     {
@@ -231,7 +231,7 @@ void BGCtrl::_0206f33c(s32 screenSize, s32 overflowMode, s32 screenBase, s32 cha
     this->unk_0c->areaOverflowMode = overflowMode;
     this->unk_0c->mosaic = 0;
 
-    this->pScreenSt->bgTiles[this->unk_10] = (void *)this->_0206ef60(charBase);
+    this->pScreenSt->bgTiles[this->unk_10] = (u8 *)this->_0206ef60(charBase);
 
     switch (screenSize)
     {
@@ -268,7 +268,7 @@ void BGCtrl::_0206f470(s32 colorMode)
 void BGCtrl::_0206f4a0(s32 block)
 {
     this->unk_0c->charBaseBlock = block;
-    this->pScreenSt->bgTiles[this->unk_10] = (void *)this->_0206ef60(block);
+    this->pScreenSt->bgTiles[this->unk_10] = (u8 *)this->_0206ef60(block);
 
     return;
 }

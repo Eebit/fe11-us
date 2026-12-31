@@ -1,6 +1,7 @@
 #ifndef UNIT_HPP
 #define UNIT_HPP
 
+#include "database.hpp"
 #include "global.h"
 
 #include "database.hpp"
@@ -14,6 +15,7 @@ EXTERN_C
 #define UNIT_ITEM_COUNT 5
 #define UNIT_WEAPON_LEVEL_COUNT 6
 #define UNIT_SUPPORT_COUNT 5
+#define CONVOY_ITEM_COUNT 200
 #define MAX_MOV 32
 
 enum
@@ -85,7 +87,7 @@ enum
     US_UNK_16 = (1 << 16),
     US_HOVERED = (1 << 17), // this might be "active"
     US_UNK_18 = (1 << 18), // disguised, but different?
-    US_UNK_19 = (1 << 19), // Clear (move to faction 4) after death?
+    US_REPLACEMENT = (1 << 19), // Clear (move to faction 4) after death?
 
     US_EVENT_DEAD = (1 << 29), // Died as a "decoy" for Marth
     US_UNK_30 = (1 << 30),
@@ -138,9 +140,21 @@ struct JobData
     /* 44 */ char * msji; // "Message String Job Intro" - string for description on class reel
     /* 48 */ char * unk_48; // "FID_P" -> generic portrait?
     /* 4C */ u8 unk_4c; // moving map sprite speed?
-    STRUCT_PAD(0x4D, 0x54);
+    /* 4D */ u8 moveFramesPerTile;
+    /* 4E */ STRUCT_PAD(0x4E, 0x4F);
+    /* 4F */ u8 moveSoundType;
+    /* 50 */ STRUCT_PAD(0x50, 0x54);
     /* 54 */ s8 unk_54; // moving map sprite base Y position?
     STRUCT_PAD(0x55, 0x5C);
+};
+
+enum
+{
+    REFINE_PARAM_MIGHT = 0,
+    REFINE_PARAM_HIT = 1,
+    REFINE_PARAM_CRITICAL = 2,
+    REFINE_PARAM_WEIGHT = 3,
+    REFINE_PARAM_COUNT = 4,
 };
 
 class ItemData
@@ -191,6 +205,68 @@ public:
     {
         return this->attributes & mask;
     }
+
+    inline BOOL IsRefinable(void)
+    {
+        if (this->type == ITYPE_ITEM)
+        {
+            return FALSE;
+        }
+
+        if (this->type == ITYPE_STAFF)
+        {
+            return FALSE;
+        }
+
+        if (this->attributes & IA_UNK_62)
+        {
+            return FALSE;
+        }
+
+        if (this->attributes & IA_UNK_63)
+        {
+            return FALSE;
+        }
+
+        return TRUE;
+    }
+
+    inline s32 GetMight(void)
+    {
+        return this->might;
+    }
+
+    inline s32 GetHit(void)
+    {
+        return this->hit;
+    }
+
+    inline s32 GetCritical(void)
+    {
+        return this->critical;
+    }
+
+    inline s32 GetWeight(void)
+    {
+        return this->weight;
+    }
+
+    inline s32 GetRefineBaseParam(s32 param)
+    {
+        switch (param)
+        {
+            case REFINE_PARAM_MIGHT:
+                return this->might;
+            case REFINE_PARAM_HIT:
+                return this->hit;
+            case REFINE_PARAM_CRITICAL:
+                return this->critical;
+            case REFINE_PARAM_WEIGHT:
+                return this->weight;
+        }
+
+        return 0;
+    }
 };
 
 struct Unit_unk_30
@@ -214,8 +290,6 @@ public:
     /* 00 */ u16 id;
     /* 02 */ u8 uses;
     /* 03 */ u8 flags;
-
-    Item() {};
 
     BOOL IsRepairable(void);
 
@@ -242,6 +316,11 @@ public:
 
     Item * operator=(Item *);
     BOOL operator==(Item *);
+
+    inline u8 IsValid(void)
+    {
+        return this->id != 0 ? TRUE : FALSE;
+    }
 
     BOOL CanReduceUses(Unit *);
 
@@ -304,11 +383,11 @@ public:
     /* 3C */ struct Unit * next;
     /* 40 */ struct PersonData * pPersonData;
     /* 44 */ struct JobData * pJobData;
-    STRUCT_PAD(0x48, 0x4C);
+    /* 48 */ struct JobData * unk_48;
     /* 4C */ Force * force;
     s8 unk_50[8];
     s16 unk_58[8];
-    u8 unk_68;
+    /* 68 */ u8 id;
     u8 unk_69;
     /* 6A */ u8 level;
     /* 6B */ u8 exp;
@@ -326,9 +405,9 @@ public:
     u8 unk_93; // imitate duration
     u8 belong;
     u8 unk_95;
-    u8 unk_96;
+    u8 replacementId;
     u8 unk_97;
-    /* 98 */ s32 state1;
+    /* 98 */ s32 attributes;
     /* 9C */ s32 state2;
     /* A0 */ struct Unit * unk_a0;
     struct Unit_unk_a4 * unk_a4;
@@ -352,7 +431,7 @@ public:
     void _0203bf68(void);
     void _0203c068(Unit *);
     void _0203c19c(void);
-    char * _0203c284(void);
+    char * GetName(void);
     // func_0203c378
     s32 GetMaxHp(void);
     s32 GetStr(ItemData * item, BOOL);
@@ -516,6 +595,16 @@ public:
         this->yPos = y;
     }
 
+    inline s32 GetX(void)
+    {
+        return this->xPos;
+    }
+
+    inline s32 GetY(void)
+    {
+        return this->yPos;
+    }
+
     inline struct PersonData * GetPersonData(void)
     {
         return this->pPersonData;
@@ -541,6 +630,21 @@ public:
         this->pJobData = job;
         this->state2 &= ~US_UNK_30;
     }
+
+    inline s32 GetJid(void)
+    {
+        return GetJobDBIndex(this->pJobData);
+    }
+
+    inline s32 GetForceId(void)
+    {
+        return this->force->id;
+    }
+
+    inline u8 IsSameForce(Unit * other)
+    {
+        return this->GetForceId() == other->GetForceId() ? TRUE : FALSE;
+    }
 };
 
 inline BOOL func_0203b714(struct Unit * unit, s32 state)
@@ -554,6 +658,8 @@ inline struct Unit * func_0203c378(struct Unit * unit)
 
     return m ? func_0203c378(unit->unk_a0) : unit;
 }
+
+#define UNIT_LIST_COUNT 140
 
 extern Unit * gUnitList;
 
