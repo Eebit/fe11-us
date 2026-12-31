@@ -1112,8 +1112,8 @@ public:
 };
 } // namespace config
 
-EC void UIConfig_02065ed0(config::UIConfig * proc);
-EC void UIConfig_02065f7c(config::UIConfig * proc);
+EC void UIConfig_StartUnitList(config::UIConfig * proc);
+EC void UIConfig_Setup(config::UIConfig * proc);
 EC void ProcConfig_StartUIConfig(config::ProcConfig * proc);
 
 // clang-format off
@@ -1134,8 +1134,8 @@ PROC_LABEL(L_UICONFIG_0),
     PROC_GOTO(L_UICONFIG_END),
 
 PROC_LABEL(L_UICONFIG_UNIT_LIST),
-    PROC_CALL(UIConfig_02065ed0),
-    PROC_CALL(UIConfig_02065f7c),
+    PROC_CALL(UIConfig_StartUnitList),
+    PROC_CALL(UIConfig_Setup),
 
     PROC_GOTO(L_UICONFIG_0),
 
@@ -1145,7 +1145,7 @@ PROC_LABEL(L_UICONFIG_END),
 
 // clang-format on
 
-EC s32 func_02065e84(char * str)
+EC s32 CountChars(char * str)
 {
     s32 count;
 
@@ -1160,13 +1160,13 @@ EC s32 func_02065e84(char * str)
     return count;
 }
 
-EC void UIConfig_02065ed0(config::UIConfig * proc)
+EC void UIConfig_StartUnitList(config::UIConfig * proc)
 {
     proc->Teardown();
     func_020615a4(proc);
 }
 
-EC void UIConfig_02065f7c(config::UIConfig * proc)
+EC void UIConfig_Setup(config::UIConfig * proc)
 {
     proc->Setup();
 }
@@ -1397,7 +1397,7 @@ s32 config::CnfItem::GetValueAt(s32 x)
 
     for (i = 0; i < this->GetCount(); i++)
     {
-        if (x - 112 > this->GetLabelX(i) * 8 && x - 112 < (this->GetLabelX(i) + func_02065e84(this->GetLabel(i))) * 8)
+        if (x - 112 > this->GetLabelX(i) * 8 && x - 112 < (this->GetLabelX(i) + CountChars(this->GetLabel(i))) * 8)
         {
             return i;
         }
