@@ -65,7 +65,12 @@ public:
 
     inline s32 GetLabelX(s32 index)
     {
-        return this->IsSlider() ? 0 : this->labelX[index];
+        if (this->IsSlider())
+        {
+            return 0;
+        }
+
+        return this->labelX[index];
     }
 };
 
@@ -1217,6 +1222,7 @@ void config::ConfigMenu::vfunc_44(void)
     s32 i;
     u8 locked;
     CnfItem * item;
+    s32 layer;
 
     locked = this->unk_18->proc_lockCnt;
     item = sConfigMenuItem.items[this->unk_1c[this->unk_52 * this->unk_5d + this->unk_54]];
@@ -1239,11 +1245,20 @@ void config::ConfigMenu::vfunc_44(void)
         this->cursorX = (this->cursorX + this->cursorTargetX) / 2;
     }
 
+    if (locked)
+    {
+        layer = this->unk_57 + 1;
+    }
+    else
+    {
+        layer = this->unk_57;
+    }
+
     func_0202b31c(
         this->cursorX, this->unk_70,
         (this->unk_56 & 3) << 10 | OAM2_PAL(this->unk_38) |
             OAM2_CHR(this->unk_34 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14),
-        locked ? this->unk_57 + 1 : this->unk_57, locked, 0);
+        layer, locked, 0);
 
     for (i = 0; i < CONFIG_ITEM_COUNT; i++)
     {
