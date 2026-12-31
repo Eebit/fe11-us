@@ -27,7 +27,7 @@ class Arena;
 EC void StartTalk(char *, ProcPtr, s32);
 EC void StartSoundWaitTo_02017518(void *, void *, s32, s32, s32);
 EC void func_01ff9948(u8);
-EC void func_02011a30(char *, u16 *, u32, u32);
+EC void func_02011a30(char *, u16 *, u16, u16);
 
 EC void func_020303bc(DialogYesNo *, char *, void *, ProcPtr, s32, s32);
 
