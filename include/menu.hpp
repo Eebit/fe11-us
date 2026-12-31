@@ -806,66 +806,66 @@ public:
     /* 7E */ u8 unk_7e;
     /* 7F */ u8 unk_7f;
 
-    virtual void vfunc_00(/* ? */); // func_020336d4
-    virtual void vfunc_04(/* ? */); // func_020337c8
-    virtual void vfunc_08(/* ? */); // func_020338fc
-    virtual void vfunc_0c(/* ? */); // func_02033990
-    virtual void vfunc_10(void); // func_02003f84
-    virtual void vfunc_14(/* ? */); // func_020316a4
-    virtual void vfunc_18(/* ? */); // func_02032f14
-    virtual s32 vfunc_1c(void); // func_02033b84
-    virtual void vfunc_20(/* ? */); // func_02033b8c
-    virtual void vfunc_24(/* ? */); // func_02033bd8
-    virtual void vfunc_28(/* ? */); // func_02033d0c
-    virtual void vfunc_2c(void *, s32, s32, s32, s32); // func_02033df0
-    virtual void vfunc_30(/* ? */); // func_02033dac
-    virtual void vfunc_34(/* ? */); // func_02033e38
-    virtual void vfunc_38(void *, s32, s32, s32, s32); // func_02033ec0
-    virtual void vfunc_3c(/* ? */); // func_02033e7c
-    virtual s32 vfunc_40(void); // func_02032ff8
-    virtual void vfunc_44(/* ? */); // func_02033004
-    virtual void vfunc_48(void); // func_02032ff4
-    virtual void vfunc_4c(s32); // func_02003f80
-    virtual s32 vfunc_50(void); // func_02032fc4
-    virtual void vfunc_54(void); // func_02033c20
-    virtual void vfunc_58(void); // func_02033d38
-    virtual void vfunc_5c(/* ? */); // func_02031c6c
-    virtual void vfunc_60(/* ? */); // func_02031ccc
-    virtual void vfunc_64(/* ? */); // func_02031d74
-    virtual void vfunc_68(/* ? */); // func_02031d2c
-    virtual void vfunc_6c(s32); // func_02031dd4
-    virtual void vfunc_70(/* ? */); // func_02031dec
-    virtual void vfunc_74(/* ? */); // func_02003f60
-    virtual void vfunc_78(/* ? */); // func_02003f68
-    virtual s32 vfunc_7c(s32); // func_02003f40
-    virtual void vfunc_80(/* ? */); // func_02003f48
-    virtual void vfunc_84(/* ? */); // func_02003f20
-    virtual void vfunc_88(/* ? */); // func_02003f28
-    virtual void vfunc_8c(/* ? */); // func_02003f18
-    virtual void vfunc_90(/* ? */); // func_02003ef8
-    virtual void vfunc_94(s32, s32); // func_02003f00
-    virtual void vfunc_98(/* ? */); // func_02003ed8
-    virtual void vfunc_9c(/* ? */); // func_02003ee0
-    virtual s32 vfunc_a0(s32); // func_02003ed0
-    virtual void vfunc_a4(/* ? */); // func_02003ea0
-    virtual void vfunc_a8(/* ? */); // func_02003e98
-    virtual BOOL vfunc_ac(void); // func_02003e90
-    virtual void vfunc_b0(/* ? */); // func_02003e88
-    virtual void vfunc_b4(/* ? */); // func_02003e80
-    virtual void vfunc_b8(/* ? */); // func_02003e78
-    virtual s32 vfunc_bc(void); // func_02003e70
-    virtual void vfunc_c0(/* ? */); // func_02032800
-    virtual void vfunc_c4(/* ? */); // func_0203288c
-    virtual void vfunc_c8(/* ? */); // func_02032918
-    virtual void vfunc_cc(/* ? */); // func_020329a4
-    virtual void vfunc_d0(void); // func_02033aa4
-    virtual void vfunc_d4(void); // func_02033b14
-    virtual void vfunc_d8(/* ? */); // func_02032c00
-    virtual void vfunc_dc(/* ? */); // func_02003e6c
-    virtual void vfunc_e0(/* ? */); // func_02032e98
-    virtual void vfunc_e4(/* ? */); // func_02031040
-    virtual void vfunc_e8(void); // func_02033efc
-    virtual ~ScrollMenu(); // D1 func_02030fb4, D0 func_02031044
+    /* 00 */ virtual void vfunc_00(/* ? */); // func_020336d4
+    /* 04 */ virtual void vfunc_04(/* ? */); // func_020337c8
+    /* 08 */ virtual void vfunc_08(/* ? */); // func_020338fc
+    /* 0C */ virtual void vfunc_0c(/* ? */); // func_02033990
+    /* 10 */ virtual void vfunc_10(void); // func_02003f84
+    /* 14 */ virtual void vfunc_14(/* ? */); // func_020316a4
+    /* 18 */ virtual void vfunc_18(/* ? */); // func_02032f14
+    /* 1C */ virtual s32 vfunc_1c(void); // func_02033b84
+    /* 20 */ virtual void vfunc_20(/* ? */); // func_02033b8c
+    /* 24 */ virtual void vfunc_24(/* ? */); // func_02033bd8
+    /* 28 */ virtual void vfunc_28(/* ? */); // func_02033d0c
+    /* 2C */ virtual void vfunc_2c(void *, s32, s32, s32, s32); // func_02033df0
+    /* 30 */ virtual void vfunc_30(/* ? */); // func_02033dac
+    /* 34 */ virtual void vfunc_34(/* ? */); // func_02033e38
+    /* 38 */ virtual void vfunc_38(void *, s32, s32, s32, s32); // func_02033ec0
+    /* 3C */ virtual void vfunc_3c(/* ? */); // func_02033e7c
+    /* 40 */ virtual s32 vfunc_40(void); // func_02032ff8
+    /* 44 */ virtual void vfunc_44(/* ? */); // func_02033004
+    /* 48 */ virtual void vfunc_48(void); // func_02032ff4
+    /* 4C */ virtual void vfunc_4c(s32); // func_02003f80
+    /* 50 */ virtual s32 vfunc_50(void); // func_02032fc4
+    /* 54 */ virtual void vfunc_54(void); // func_02033c20
+    /* 58 */ virtual void vfunc_58(void); // func_02033d38
+    /* 5C */ virtual void vfunc_5c(/* ? */); // func_02031c6c
+    /* 60 */ virtual void vfunc_60(/* ? */); // func_02031ccc
+    /* 64 */ virtual void vfunc_64(/* ? */); // func_02031d74
+    /* 68 */ virtual void vfunc_68(/* ? */); // func_02031d2c
+    /* 6C */ virtual void vfunc_6c(s32); // func_02031dd4
+    /* 70 */ virtual void vfunc_70(/* ? */); // func_02031dec
+    /* 74 */ virtual void vfunc_74(/* ? */); // func_02003f60
+    /* 78 */ virtual void vfunc_78(/* ? */); // func_02003f68
+    /* 7C */ virtual s32 vfunc_7c(s32); // func_02003f40
+    /* 80 */ virtual void vfunc_80(/* ? */); // func_02003f48
+    /* 84 */ virtual void vfunc_84(/* ? */); // func_02003f20
+    /* 88 */ virtual void vfunc_88(/* ? */); // func_02003f28
+    /* 8C */ virtual void vfunc_8c(/* ? */); // func_02003f18
+    /* 90 */ virtual void vfunc_90(/* ? */); // func_02003ef8
+    /* 94 */ virtual void vfunc_94(s32, s32); // func_02003f00
+    /* 98 */ virtual void vfunc_98(/* ? */); // func_02003ed8
+    /* 9C */ virtual void vfunc_9c(/* ? */); // func_02003ee0
+    /* A0 */ virtual s32 vfunc_a0(s32); // func_02003ed0
+    /* A4 */ virtual void vfunc_a4(/* ? */); // func_02003ea0
+    /* A8 */ virtual void vfunc_a8(/* ? */); // func_02003e98
+    /* AC */ virtual BOOL vfunc_ac(void); // func_02003e90
+    /* B0 */ virtual void vfunc_b0(/* ? */); // func_02003e88
+    /* B4 */ virtual void vfunc_b4(/* ? */); // func_02003e80
+    /* B8 */ virtual void vfunc_b8(/* ? */); // func_02003e78
+    /* BC */ virtual s32 vfunc_bc(void); // func_02003e70
+    /* C0 */ virtual void vfunc_c0(/* ? */); // func_02032800
+    /* C4 */ virtual void vfunc_c4(/* ? */); // func_0203288c
+    /* C8 */ virtual void vfunc_c8(/* ? */); // func_02032918
+    /* CC */ virtual void vfunc_cc(/* ? */); // func_020329a4
+    /* D0 */ virtual void vfunc_d0(void); // func_02033aa4
+    /* D4 */ virtual void vfunc_d4(void); // func_02033b14
+    /* D8 */ virtual void vfunc_d8(/* ? */); // func_02032c00
+    /* DC */ virtual void vfunc_dc(/* ? */); // func_02003e6c
+    /* E0 */ virtual void vfunc_e0(/* ? */); // func_02032e98
+    /* E4 */ virtual void vfunc_e4(/* ? */); // func_02031040
+    /* E8 */ virtual void vfunc_e8(void); // func_02033efc
+    /* EC */ virtual ~ScrollMenu(); // D1 func_02030fb4, D0 func_02031044
 
     ScrollMenu();
     void func_02031944();
@@ -879,26 +879,26 @@ public:
 class ScrollMenuItem : public MenuResult, public MenuState
 {
 public:
-    virtual char * vfunc_00(s32); // func_020340d8
-    virtual s32 vfunc_04(void); // func_02032e68
-    virtual s32 vfunc_08(void); // overridden everywhere
-    virtual s32 vfunc_0c(void); // func_0203169c
-    virtual void vfunc_10(s32, s32, u16 *, s32, s32, s32, s32); // func_02034054
-    virtual void vfunc_14(ScrollMenu *, s32, s32, u16 *, s32, u32, s32, s32); // func_02032e20
-    virtual void vfunc_18(/* ? */); // func_02031cc4
-    virtual s32 vfunc_1c(ScrollMenu *, s32); // func_02031cac
-    virtual s32 vfunc_20(s32); // func_02031d24
-    virtual s32 vfunc_24(s32, s32); // func_02031d0c
-    virtual s32 vfunc_28(s32); // func_02031dcc
-    virtual s32 vfunc_2c(s32, s32); // func_02031db4
-    virtual s32 vfunc_30(ScrollMenu *, s32); // func_02031d6c
-    virtual void vfunc_34(s32); // func_02031294
-    virtual void vfunc_38(/* ? */); // func_0203127c
-    virtual void vfunc_3c(/* ? */); // func_02031204
-    virtual void vfunc_40(/* ? */); // func_020311ec
-    virtual void vfunc_44(ScrollMenu *, s32); // func_020327fc
-    virtual s32 vfunc_48(s32); // func_0203158c
-    virtual s32 vfunc_4c(s32, s32); // func_020340e0
+    /* 00 */ virtual char * vfunc_00(s32); // func_020340d8
+    /* 04 */ virtual s32 vfunc_04(void); // func_02032e68
+    /* 08 */ virtual s32 vfunc_08(void); // overridden everywhere
+    /* 0C */ virtual s32 vfunc_0c(void); // func_0203169c
+    /* 10 */ virtual void vfunc_10(s32, s32, u16 *, s32, s32, s32, s32); // func_02034054
+    /* 14 */ virtual void vfunc_14(ScrollMenu *, s32, s32, u16 *, s32, u32, s32, s32); // func_02032e20
+    /* 18 */ virtual void vfunc_18(/* ? */); // func_02031cc4
+    /* 1C */ virtual s32 vfunc_1c(ScrollMenu *, s32); // func_02031cac
+    /* 20 */ virtual s32 vfunc_20(s32); // func_02031d24
+    /* 24 */ virtual s32 vfunc_24(s32, s32); // func_02031d0c
+    /* 28 */ virtual s32 vfunc_28(s32); // func_02031dcc
+    /* 2C */ virtual s32 vfunc_2c(s32, s32); // func_02031db4
+    /* 30 */ virtual s32 vfunc_30(ScrollMenu *, s32); // func_02031d6c
+    /* 34 */ virtual void vfunc_34(s32); // func_02031294
+    /* 38 */ virtual void vfunc_38(/* ? */); // func_0203127c
+    /* 3C */ virtual void vfunc_3c(/* ? */); // func_02031204
+    /* 40 */ virtual void vfunc_40(/* ? */); // func_020311ec
+    /* 44 */ virtual void vfunc_44(ScrollMenu *, s32); // func_020327fc
+    /* 48 */ virtual s32 vfunc_48(s32); // func_0203158c
+    /* 4C */ virtual s32 vfunc_4c(s32, s32); // func_020340e0
 };
 } // namespace menu
 

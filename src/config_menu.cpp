@@ -879,12 +879,12 @@ public:
         func_02034c44(BUTTON_KIND_A_MENU, 4, TRUE);
     }
 
-    /* 010 */ virtual void vfunc_10(void);
-    /* 044 */ virtual void vfunc_44(void);
-    /* 07C */ virtual s32 vfunc_7c(s32 action);
-    /* 0A0 */ virtual s32 vfunc_a0(s32 action);
-    /* 0BC */ virtual s32 vfunc_bc(void);
-    /* 0EC */ virtual ~ConfigMenu();
+    /* 10 */ virtual void vfunc_10(void);
+    /* 44 */ virtual void vfunc_44(void);
+    /* 7C */ virtual s32 vfunc_7c(s32 action);
+    /* A0 */ virtual s32 vfunc_a0(s32 action);
+    /* BC */ virtual s32 vfunc_bc(void);
+    /* EC */ virtual ~ConfigMenu();
 };
 
 class ConfigMenuItem : public menu::ScrollMenuItem
