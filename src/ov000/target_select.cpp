@@ -274,14 +274,14 @@ void TargetSelectState::_021b4430(void)
 
     dist = xDiff + yDiff;
 
-    this->itemSlot = func_02039088(
+    this->itemSlot = GetUsableItemSlotAt(
         gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !isStaff, isStaff,
         data_ov000_021e3350[isStaff][MIN(dist, 3)]);
 
     if (this->itemSlot == -1)
     {
-        this->itemSlot =
-            func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !isStaff, isStaff, -1);
+        this->itemSlot = GetUsableItemSlotAt(
+            gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !isStaff, isStaff, -1);
     }
 
     this->_021b4224();
@@ -333,7 +333,8 @@ s32 TargetSelectState::Previous(void)
 
     for (i = range - 1; i >= 0; i--)
     {
-        newSlot = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
+        newSlot =
+            GetUsableItemSlotAt(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
 
         if (newSlot != -1)
         {
@@ -345,7 +346,8 @@ s32 TargetSelectState::Previous(void)
     {
         for (i = 4; i >= range; i--)
         {
-            newSlot = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
+            newSlot =
+                GetUsableItemSlotAt(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
 
             if (newSlot != -1)
             {
@@ -421,7 +423,8 @@ s32 TargetSelectState::Next(void)
 
     for (i = range + 1; i < 5; i++)
     {
-        newSlot = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
+        newSlot =
+            GetUsableItemSlotAt(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
 
         if (newSlot != -1)
         {
@@ -433,7 +436,8 @@ s32 TargetSelectState::Next(void)
     {
         for (i = 0; i <= range; i++)
         {
-            newSlot = func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
+            newSlot =
+                GetUsableItemSlotAt(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), dist, !flag, flag, i);
 
             if (newSlot != -1)
             {
@@ -501,8 +505,8 @@ s32 TargetSelectState::_021b4ab4(void)
             continue;
         }
 
-        if (func_02039088(gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), xDiff + yDiff, !flag, flag, i) !=
-            -1)
+        if (GetUsableItemSlotAt(
+                gMapStateManager->unk_04->pUnit, this->GetX(), this->GetY(), xDiff + yDiff, !flag, flag, i) != -1)
         {
             return 1;
         }
@@ -511,7 +515,7 @@ s32 TargetSelectState::_021b4ab4(void)
     return 0;
 }
 
-EC s32 func_02039400(s32, s32);
+EC s32 IsUnitAt(s32, s32);
 EC BOOL IsLinkArena(void);
 
 void TargetSelectState::EnlistAttackTargets(void)
@@ -572,7 +576,7 @@ void TargetSelectState::EnlistAttackTargets(void)
                 continue;
             }
 
-            if (func_02039088(gMapStateManager->unk_04->pUnit, ix, iy, dist, 1, 0, this->unk_12a) < 0)
+            if (GetUsableItemSlotAt(gMapStateManager->unk_04->pUnit, ix, iy, dist, 1, 0, this->unk_12a) < 0)
             {
                 continue;
             }
@@ -655,12 +659,12 @@ void TargetSelectState::EnlistStaffTargets(void)
                     continue;
                 }
 
-                if (!func_02039400(ix, iy))
+                if (!IsUnitAt(ix, iy))
                 {
                     continue;
                 }
 
-                if (func_02039088(gMapStateManager->unk_04->pUnit, ix, iy, dist, 0, 1, this->unk_12a) < 0)
+                if (GetUsableItemSlotAt(gMapStateManager->unk_04->pUnit, ix, iy, dist, 0, 1, this->unk_12a) < 0)
                 {
                     continue;
                 }
@@ -725,7 +729,7 @@ void TargetSelectState::EnlistTargets_021b53bc(void)
         {
             unit = GetUnit(gMapStateManager->unk_028[ix | (iy << 5)]);
 
-            if (!func_02039400(ix, iy))
+            if (!IsUnitAt(ix, iy))
             {
                 continue;
             }
@@ -759,7 +763,7 @@ void TargetSelectState::EnlistTargets_021b53bc(void)
                 }
             }
 
-            if (unit != NULL && (func_02039088(gMapStateManager->unk_04->pUnit, ix, iy, dist, 1, 0, -1) >= 0))
+            if (unit != NULL && (GetUsableItemSlotAt(gMapStateManager->unk_04->pUnit, ix, iy, dist, 1, 0, -1) >= 0))
             {
                 yPos = unit->yPos;
                 xPos = unit->xPos;
@@ -778,7 +782,7 @@ void TargetSelectState::EnlistTargets_021b53bc(void)
             }
             else
             {
-                if (func_02039088(gMapStateManager->unk_04->pUnit, ix, iy, dist, 0, 1, -1) >= 0)
+                if (GetUsableItemSlotAt(gMapStateManager->unk_04->pUnit, ix, iy, dist, 0, 1, -1) >= 0)
                 {
                     slot = this->targetCount;
 
