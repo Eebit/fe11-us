@@ -394,8 +394,7 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        // skip enemy actions
-        switch (data_02196f24->unk_05)
+        switch (data_02196f24->skipEnemyActions)
         {
             case SKIP_ENEMY_ACTIONS_NONE:
                 this->value = 0;
@@ -430,7 +429,7 @@ public:
                 break;
         }
 
-        data_02196f24->unk_05 = setting;
+        data_02196f24->skipEnemyActions = setting;
     }
 };
 
@@ -539,13 +538,12 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        // autoend turns
-        this->value = !data_02196f24->unk_03;
+        this->value = !data_02196f24->autoEndTurnsEnabled;
     }
 
     /* 24 */ virtual void Save(void)
     {
-        data_02196f24->unk_03 = !this->value;
+        data_02196f24->autoEndTurnsEnabled = !this->value;
     }
 };
 
@@ -786,13 +784,12 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        // help captions
-        this->value = !data_02196f24->unk_0d;
+        this->value = !data_02196f24->enableHelpCaptions;
     }
 
     /* 24 */ virtual void Save(void)
     {
-        data_02196f24->unk_0d = !this->value;
+        data_02196f24->enableHelpCaptions = !this->value;
     }
 };
 
@@ -811,13 +808,12 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        // HP gauges
-        this->value = !data_02196f24->unk_0e;
+        this->value = !data_02196f24->enableHpGauges;
     }
 
     /* 24 */ virtual void Save(void)
     {
-        data_02196f24->unk_0e = !this->value;
+        data_02196f24->enableHpGauges = !this->value;
     }
 };
 

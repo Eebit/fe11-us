@@ -249,9 +249,9 @@ struct UnkStruct_02196f24
     /* 00 */ u8 gameSpeed;
     /* 01 */ u8 messageSpeed;
     /* 02 */ u8 autoCursorEnabled;
-    /* 03 */ u8 unk_03;
+    /* 03 */ u8 autoEndTurnsEnabled;
     /* 04 */ u8 controlSettings;
-    /* 05 */ u8 unk_05;
+    /* 05 */ u8 skipEnemyActions;
     /* 06 */ u8 animations;
     /* 07 */ u8 enableBgm;
     /* 08 */ u8 enableSoundEffects;
@@ -259,8 +259,8 @@ struct UnkStruct_02196f24
     /* 0A */ s8 mapBrightness;
     /* 0B */ u8 soundChannels;
     /* 0C */ u8 enableTutorials;
-    /* 0D */ u8 unk_0d;
-    /* 0E */ u8 unk_0e;
+    /* 0D */ u8 enableHelpCaptions;
+    /* 0E */ u8 enableHpGauges;
     /* 0F */ u8 unk_0f; // loaded from save version 6 on, always saved as 0
 };
 

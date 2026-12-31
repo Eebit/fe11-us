@@ -96,7 +96,7 @@ public:
 
         iVar1 = this->vfunc_d4(10);
 
-        if (data_02196f24->unk_0d != 0)
+        if (data_02196f24->enableHelpCaptions != 0)
         {
             var_r2 = 0x11;
         }
@@ -129,7 +129,8 @@ public:
         }
 
         func_0202b260(
-            gpActiveScreenSt->tilemap[this->unk_30], (5 - (r3 >> 1)) + r1, data_02196f24->unk_0d ? 0x11 : 0x13, 4, 0);
+            gpActiveScreenSt->tilemap[this->unk_30], (5 - (r3 >> 1)) + r1,
+            data_02196f24->enableHelpCaptions ? 0x11 : 0x13, 4, 0);
 
         return;
     }
@@ -152,7 +153,7 @@ public:
 
         iVar5 = 0;
 
-        if (data_02196f24->unk_0d)
+        if (data_02196f24->enableHelpCaptions)
         {
             iVar7 = 0x11;
         }
@@ -207,7 +208,7 @@ public:
 
         Menu::vfunc_dc();
 
-        if (data_02196f24->unk_0d)
+        if (data_02196f24->enableHelpCaptions)
         {
             iVar1 = 0x11;
         }

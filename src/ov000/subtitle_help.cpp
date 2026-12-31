@@ -238,7 +238,7 @@ EC void StartSubtitleHelp(char * param_1, char * param_2)
     s32 iVar6;
     ProcLineHelp * proc;
 
-    if (data_02196f24->unk_0d == 0)
+    if (data_02196f24->enableHelpCaptions == 0)
     {
         return;
     }
@@ -390,7 +390,7 @@ EC void func_ov000_021d6e30(u32 param_1)
 {
     struct TutHelpData * tutHelp;
 
-    if (data_02196f24->enableTutorials && data_02196f24->unk_0d)
+    if (data_02196f24->enableTutorials && data_02196f24->enableHelpCaptions)
     {
         if (data_ov000_021e3324->unk_18[param_1] != 0)
         {

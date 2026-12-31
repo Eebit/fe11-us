@@ -3703,7 +3703,7 @@ EC BOOL func_ov000_021adabc(struct Unit * arg_0, s32 arg_1)
         return FALSE;
     }
 
-    if (data_02196f24->unk_03 == 0)
+    if (data_02196f24->autoEndTurnsEnabled == 0)
     {
         return FALSE;
     }
@@ -4337,7 +4337,8 @@ EC void func_ov002_021f225c(void);
 
 EC void CpuPhase_021ae6dc(void)
 {
-    if ((gCpSkip->Check06(4)) && (data_02196f24->unk_05 == SKIP_ENEMY_ACTIONS_ALL && gCpSkip->Check06(0) == '\0'))
+    if ((gCpSkip->Check06(4)) &&
+        (data_02196f24->skipEnemyActions == SKIP_ENEMY_ACTIONS_ALL && gCpSkip->Check06(0) == '\0'))
     {
         gCpSkip->unk_06 = 2;
     }
@@ -4397,7 +4398,7 @@ EC void CpuPhase_021ae7b4(ProcPtr proc)
             gMapStateManager->unk_08->unk_0042, gMapStateManager->unk_08->unk_0043, ACTION_ENCOUNTER, 0);
     }
 
-    if (gCpSkip->Check06(4) || (data_02196f24->unk_05 == SKIP_ENEMY_ACTIONS_MOVEMENT))
+    if (gCpSkip->Check06(4) || (data_02196f24->skipEnemyActions == SKIP_ENEMY_ACTIONS_MOVEMENT))
     {
         func_ov000_021a734c(gMapStateManager->unk_04);
     }
