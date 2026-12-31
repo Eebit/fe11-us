@@ -49,7 +49,7 @@ EC BOOL func_02002038(void *, void *);
 EC void func_ov000_021a72a8(void *);
 EC map::Effect * StartMapEffect(char *, s32, s32, s32, u16, s32, s32, u8, u8, u8);
 EC void func_ov000_021d2c58(map::Effect *, s32);
-EC s32 func_02039400(s32, s32);
+EC s32 IsUnitAt(s32, s32);
 
 static Unit * sUnit;
 static u32 sMode;
@@ -459,7 +459,7 @@ public:
                             continue;
                         }
 
-                        if (func_02039088(sUnit, ix, iy, dist, 1, 0, slot) < 0)
+                        if (GetUsableItemSlotAt(sUnit, ix, iy, dist, 1, 0, slot) < 0)
                         {
                             continue;
                         }
@@ -502,12 +502,12 @@ public:
                                 continue;
                             }
 
-                            if (func_02039400(ix, iy) == 0)
+                            if (IsUnitAt(ix, iy) == 0)
                             {
                                 continue;
                             }
 
-                            if (func_02039088(sUnit, ix, iy, dist, 0, 1, slot) < 0)
+                            if (GetUsableItemSlotAt(sUnit, ix, iy, dist, 0, 1, slot) < 0)
                             {
                                 continue;
                             }
@@ -1262,7 +1262,7 @@ public:
         this->unk_49 = 0;
         this->songId = FF_ITEM_GET1;
 
-        func_02039f40(0, amount);
+        SetTextVarNumber(0, amount);
         // "Obtained [0] gold."
         func_ov000_021d67d0(this, "MNT_GETM");
 
