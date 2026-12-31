@@ -126,6 +126,16 @@ public:
 
     static Trade * Get(void);
 
+    inline void SetSelectedSlot(s32 slot)
+    {
+        this->selectedSlot = slot;
+    }
+
+    inline void SetItemsChanged(u8 changed)
+    {
+        this->itemsChanged = changed;
+    }
+
     static inline Item * GetItem(s32 slot)
     {
         if (slot < UNIT_ITEM_COUNT)
@@ -262,7 +272,7 @@ public:
         else
         {
             func_0202fd1c(this, Trade::Get()->selectedSlot, 0);
-            Trade::Get()->selectedSlot = -1;
+            Trade::Get()->SetSelectedSlot(-1);
             func_02034930(5, 12, -1);
         }
 
@@ -457,7 +467,7 @@ public:
 
         if (selected == -1)
         {
-            Trade::Get()->selectedSlot = slot;
+            Trade::Get()->SetSelectedSlot(slot);
 
             if (!Trade::GetItem(slot)->IsEmpty())
             {
@@ -504,7 +514,7 @@ public:
             }
 
             func_0202fd1c(menu, Trade::Get()->selectedSlot, 0);
-            Trade::Get()->selectedSlot = -1;
+            Trade::Get()->SetSelectedSlot(-1);
             func_02034930(5, 12, -1);
 
             return MENU_ACTION_x80;
@@ -525,8 +535,8 @@ public:
             Trade::Get()->pLeftUnit->CompactItems();
             Trade::Get()->pRightUnit->CompactItems();
 
-            Trade::Get()->itemsChanged = 1;
-            Trade::Get()->selectedSlot = -1;
+            Trade::Get()->SetItemsChanged(1);
+            Trade::Get()->SetSelectedSlot(-1);
 
             func_0202fc30(menu, 0, 1);
             func_0202fd1c(menu, selected, 0);
