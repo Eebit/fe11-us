@@ -6485,7 +6485,7 @@ EC ProcPtr func_ov000_021d3674(char *, struct Unit *, s32, s32, ProcPtr, BOOL);
 // EC ??? func_ov000_021d3a2c
 EC struct Proc * StartMapEffectUnitAlpha(struct Unit * unit, s32 a, s32 b, s32 c, ProcPtr d, s32 e);
 // EC ??? func_ov000_021d3b00
-EC void IsMapEffectUnitAlphaActive(void);
+EC BOOL IsMapEffectUnitAlphaActive(void);
 EC struct Proc * func_ov000_021d3bfc(struct Unit *, ProcPtr, s32);
 EC struct Proc * func_ov000_021d3cec(struct Unit *, ProcPtr, s32);
 EC s32 func_ov000_021d3dfc(void);
