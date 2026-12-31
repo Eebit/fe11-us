@@ -24,6 +24,8 @@ EC s32 func_02028e7c(Font * self, char * str, s32 tabbed);
 EC void func_0202b31c(s32, s32, u16, s32, u8, u8);
 
 #define CONFIG_ITEM_COUNT 15
+#define CONFIG_LABEL_COUNT 4
+#define CONFIG_SLIDER_COUNT 15
 
 enum
 {
@@ -38,7 +40,7 @@ class CnfItem
 {
 public:
     /* 00 */ // vtable
-    /* 04 */ s32 labelX[4];
+    /* 04 */ s32 labelX[CONFIG_LABEL_COUNT];
     /* 14 */ s32 value;
 
     /* 00 */ virtual char * GetNameKey(void) = 0;
@@ -698,7 +700,7 @@ public:
 
     /* 08 */ virtual s32 GetCount(void)
     {
-        return 15;
+        return CONFIG_SLIDER_COUNT;
     }
 
     /* 10 */ virtual BOOL IsSlider(void)
@@ -732,7 +734,7 @@ public:
 
     /* 08 */ virtual s32 GetCount(void)
     {
-        return 15;
+        return CONFIG_SLIDER_COUNT;
     }
 
     /* 10 */ virtual BOOL IsSlider(void)
@@ -837,7 +839,7 @@ public:
         this->pButton = StartButton(NULL, BUTTON_KIND_B_END, 128, 4, 2);
         this->pButton->SetPosition(112, 0);
         this->pButton->func_020354a0();
-        func_02034c44(0, 4, 1);
+        func_02034c44(BUTTON_KIND_A_MENU, 4, TRUE);
     }
 
     /* 010 */ virtual void vfunc_10(void);
@@ -1111,7 +1113,7 @@ EC s32 func_02065e84(char * str)
 
     count = 0;
 
-    while (*str != 0)
+    while (*str != '\0')
     {
         count++;
         str += func_0206e768(str) ? 2 : 1;
@@ -1141,9 +1143,9 @@ void config::CnfItem::LayoutLabels(void)
     this->value = 0;
 
     count = this->GetCount();
-    if (count > 4)
+    if (count > CONFIG_LABEL_COUNT)
     {
-        count = 4;
+        count = CONFIG_LABEL_COUNT;
     }
 
     for (i = 0; i < count; i++)
