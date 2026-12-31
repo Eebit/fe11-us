@@ -1023,7 +1023,7 @@ public:
         func_020512cc(this, 7, 272, 15);
         gpActiveScreenSt = saved;
 
-        data_021970c4->colorTable = data_021970cc[MENU_COLOR_WHITE];
+        data_021970c4->SetColor(MENU_COLOR_WHITE);
         func_020295ec(
             data_021970c4, GetText("MC_SC"), (void *)gBg0Ctrl_EngineB->GetVramAddr(),
             gBg0Ctrl_EngineB->GetTilemapAddr(), 3, 21, 1, 2, 0, 0);
@@ -1281,7 +1281,7 @@ void config::CnfItem::DrawLabels(s32 bg, u16 * tilemap, s32 x, s32 y, s32 tile, 
     for (i = 0; i < this->GetCount(); i++)
     {
         font = data_021970c4;
-        font->colorTable = data_021970cc[this->IsSelected(i) ? MENU_COLOR_WHITE : MENU_COLOR_GRAY];
+        font->SetColor(this->IsSelected(i) ? MENU_COLOR_WHITE : MENU_COLOR_GRAY);
         labelX = this->GetLabelX(i);
         func_02029480(
             data_021970c4, this->GetLabel(i),
