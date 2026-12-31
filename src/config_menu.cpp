@@ -1286,7 +1286,7 @@ void config::CnfItem::DrawLabels(s32 bg, u16 * tilemap, s32 x, s32 y, s32 tile, 
         labelX = this->GetLabelX(i);
         func_02029480(
             data_021970c4, this->GetLabel(i),
-            (u32 *)((u32)gpActiveScreenSt->bgTiles[bg] + ((labelX + 11) * 8 / 8 * 64 + tile * 32)),
+            (u32 *)(gpActiveScreenSt->bgTiles[bg] + ((labelX + 11) * 8 / 8 * 64 + tile * 32)),
             ((this->GetLabelX(i) + 11) * 8) & 7, 0);
     }
 }
