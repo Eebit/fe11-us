@@ -1295,9 +1295,9 @@ void config::ConfigMenu::vfunc_44(void)
     }
 
     func_0202b31c(
-        this->cursorX, this->unk_70,
-        (this->unk_56 & 3) << 10 | OAM2_PAL(this->unk_38) |
-            OAM2_CHR(this->unk_34 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14),
+        this->cursorX, this->cursorY,
+        (this->unk_56 & 3) << 10 | OAM2_PAL(this->cursorPal) |
+            OAM2_CHR(this->cursorTile >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14),
         layer, locked, 0);
 
     for (i = 0; i < CONFIG_ITEM_COUNT; i++)

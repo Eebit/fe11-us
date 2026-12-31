@@ -2758,8 +2758,8 @@ public:
             this->unk_30 = vmMap->pal;
 
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_MenuCursor"));
-            this->unk_34 = vmMap->tile;
-            this->unk_38 = vmMap->pal;
+            this->cursorTile = vmMap->tile;
+            this->cursorPal = vmMap->pal;
 
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_OBJFree2"));
             this->unk_3c = vmMap->tile;
@@ -2781,8 +2781,8 @@ public:
             this->unk_48 = GetWindowBg();
             this->unk_2c = 0x40;
             this->unk_30 = 5;
-            this->unk_34 = 0;
-            this->unk_38 = 0;
+            this->cursorTile = 0;
+            this->cursorPal = 0;
             this->unk_3c = 8;
             this->unk_40 = 1;
             this->unk_56 = 1;
@@ -3074,8 +3074,8 @@ public:
         this->unk_48 = GetWindowBg();
         this->unk_2c = 0x40;
         this->unk_30 = 5;
-        this->unk_34 = 0;
-        this->unk_38 = 0;
+        this->cursorTile = 0;
+        this->cursorPal = 0;
         this->unk_3c = 8;
         this->unk_40 = 1;
         this->unk_4c = 19;

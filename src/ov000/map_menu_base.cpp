@@ -235,8 +235,8 @@ void map::BMapScrollMenu::vfunc_10(void)
     this->unk_30 = vmMap->pal;
 
     vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_MenuCursor"));
-    this->unk_34 = vmMap->tile;
-    this->unk_38 = vmMap->pal;
+    this->cursorTile = vmMap->tile;
+    this->cursorPal = vmMap->pal;
 
     vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_OBJFree2"));
     this->unk_3c = vmMap->tile;

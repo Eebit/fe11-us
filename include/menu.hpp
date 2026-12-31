@@ -768,8 +768,8 @@ public:
     /* 28 */ u32 unk_28;
     /* 2C */ u32 unk_2c;
     /* 30 */ u32 unk_30;
-    /* 34 */ s32 unk_34;
-    /* 38 */ u32 unk_38;
+    /* 34 */ s32 cursorTile;
+    /* 38 */ u32 cursorPal;
     /* 3C */ u32 unk_3c;
     /* 40 */ u32 unk_40;
     /* 44 */ u32 unk_44;
@@ -798,7 +798,7 @@ public:
     /* 68 */ s16 unk_68;
     /* 6A */ s16 unk_6a;
     STRUCT_PAD(0x6C, 0x70);
-    /* 70 */ s16 unk_70;
+    /* 70 */ s16 cursorY;
     STRUCT_PAD(0x72, 0x7B);
     /* 7B */ u8 unk_7b;
     /* 7C */ u8 unk_7c;
