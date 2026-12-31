@@ -86,6 +86,7 @@ public:
 
     /* 0C */ virtual char * GetLabel(s32 index)
     {
+        // "On", "Off"
         static char * sLabels[] = { "MCオン", "MCオフ" };
 
         return GetText(sLabels[index]);
@@ -137,11 +138,13 @@ class CI_BattleAnim : public CnfItem
 public:
     /* 00 */ virtual char * GetNameKey(void)
     {
+        // "Animations"
         return "MC_BTAN";
     }
 
     /* 04 */ virtual char * GetHelpKey(void)
     {
+        // "Turn top-screen combat animations on or off."
         return "MCH_BTAN";
     }
 
@@ -209,6 +212,7 @@ public:
 
     /* 0C */ virtual char * GetLabel(s32 index)
     {
+        // "On", "Off", "By Unit"
         static char * sLabels[] = { "MCオン", "MCオフ", "MC個別" };
 
         return GetText(sLabels[index]);
@@ -240,11 +244,13 @@ class CI_GameSpeed : public CnfItem
 public:
     /* 00 */ virtual char * GetNameKey(void)
     {
+        // "Game Speed"
         return "MC_GS";
     }
 
     /* 04 */ virtual char * GetHelpKey(void)
     {
+        // "Adjust how quickly the game progresses."
         return "MCH_GS";
     }
 
@@ -255,6 +261,7 @@ public:
 
     /* 0C */ virtual char * GetLabel(s32 index)
     {
+        // "Norm", "Fast", "Manual"
         static char * sLabels[] = { "MC普通", "MC速い", "MC手動" };
 
         return GetText(sLabels[index]);
@@ -306,11 +313,13 @@ class CI_MessSpeed : public CnfItem
 public:
     /* 00 */ virtual char * GetNameKey(void)
     {
+        // "Message Speed"
         return "MC_MS";
     }
 
     /* 04 */ virtual char * GetHelpKey(void)
     {
+        // "Adjust how quickly text messages display."
         return "MCH_MS";
     }
 
@@ -321,6 +330,7 @@ public:
 
     /* 0C */ virtual char * GetLabel(s32 index)
     {
+        // "Slow", "Norm", "Fast", "Max"
         static char * sLabels[] = { "MC遅い", "MC普通", "MC速い", "MC最速" };
 
         return GetText(sLabels[index]);
@@ -380,11 +390,13 @@ class CI_CPTurn : public CnfItem
 public:
     /* 00 */ virtual char * GetNameKey(void)
     {
+        // "Skip Enemy Act."
         return "MC_CPU";
     }
 
     /* 04 */ virtual char * GetHelpKey(void)
     {
+        // "Select the enemy actions you'd like to skip."
         return "MCH_CPU";
     }
 
@@ -395,6 +407,7 @@ public:
 
     /* 0C */ virtual char * GetLabel(s32 index)
     {
+        // "None", "Movement", "All"
         static char * sLabels[] = { "MCしない", "MC移動のみ", "MCすべて" };
 
         return GetText(sLabels[index]);
@@ -446,11 +459,13 @@ class CI_Control : public CnfItem
 public:
     /* 00 */ virtual char * GetNameKey(void)
     {
+        // "Controls"
         return "MC_CTRL";
     }
 
     /* 04 */ virtual char * GetHelpKey(void)
     {
+        // "Set your preferred control method."
         return "MCH_CTRL";
     }
 
@@ -461,6 +476,7 @@ public:
 
     /* 0C */ virtual char * GetLabel(s32 index)
     {
+        // "Stylus", "Auto", "Buttons"
         static char * sLabels[] = { "MCタッチ", "MC切り替え", "MCキーのみ" };
 
         return GetText(sLabels[index]);
@@ -512,11 +528,13 @@ class CI_AutoCursor : public CnfItemOnOff
 public:
     /* 00 */ virtual char * GetNameKey(void)
     {
+        // "Autocursor"
         return "MC_ACUR";
     }
 
     /* 04 */ virtual char * GetHelpKey(void)
     {
+        // "Set the cursor to start on Marth each turn."
         return "MCH_ACUR";
     }
 
@@ -536,11 +554,13 @@ class CI_AutoTurnend : public CnfItemOnOff
 public:
     /* 00 */ virtual char * GetNameKey(void)
     {
+        // "Autoend Turns"
         return "MC_AEND";
     }
 
     /* 04 */ virtual char * GetHelpKey(void)
     {
+        // "Set turns to end once all units have moved."
         return "MCH_AEND";
     }
 
@@ -560,11 +580,13 @@ class CI_Sound : public CnfItem
 public:
     /* 00 */ virtual char * GetNameKey(void)
     {
+        // "Sound Output"
         return "MC_SOUND";
     }
 
     /* 04 */ virtual char * GetHelpKey(void)
     {
+        // "Adjust sound-output settings."
         return "MCH_SOUND";
     }
 
@@ -575,6 +597,7 @@ public:
 
     /* 0C */ virtual char * GetLabel(s32 index)
     {
+        // "Stereo", "Mono"
         static char * sLabels[] = { "MCステレオ", "MCモノラル" };
 
         return GetText(sLabels[index]);
@@ -632,11 +655,13 @@ class CI_BGM : public CnfItemOnOff
 public:
     /* 00 */ virtual char * GetNameKey(void)
     {
+        // "Music"
         return "MC_BGM";
     }
 
     /* 04 */ virtual char * GetHelpKey(void)
     {
+        // "Turn music on or off."
         return "MCH_BGM";
     }
 
@@ -661,11 +686,13 @@ class CI_SE : public CnfItemOnOff
 public:
     /* 00 */ virtual char * GetNameKey(void)
     {
+        // "Sound Effects"
         return "MC_SE";
     }
 
     /* 04 */ virtual char * GetHelpKey(void)
     {
+        // "Turn sound effects on or off."
         return "MCH_SE";
     }
 
@@ -690,11 +717,13 @@ class CI_Bright : public CnfSliderItem
 public:
     /* 00 */ virtual char * GetNameKey(void)
     {
+        // "Map Brightness"
         return "MC_BRI";
     }
 
     /* 04 */ virtual char * GetHelpKey(void)
     {
+        // "Adjust brightness of maps."
         return "MCH_BRI";
     }
 
@@ -724,11 +753,13 @@ class CI_Grid : public CnfSliderItem
 public:
     /* 00 */ virtual char * GetNameKey(void)
     {
+        // "Grid"
         return "MC_GRID";
     }
 
     /* 04 */ virtual char * GetHelpKey(void)
     {
+        // "Adjust opacity of map grid."
         return "MCH_GRID";
     }
 
@@ -758,11 +789,13 @@ class CI_Tut : public CnfItemOnOff
 public:
     /* 00 */ virtual char * GetNameKey(void)
     {
+        // "Tutorials"
         return "MC_TUT";
     }
 
     /* 04 */ virtual char * GetHelpKey(void)
     {
+        // "Turn in-game tutorials on or off."
         return "MCH_TUT";
     }
 
@@ -782,11 +815,13 @@ class CI_Linehelp : public CnfItemOnOff
 public:
     /* 00 */ virtual char * GetNameKey(void)
     {
+        // "Help Captions"
         return "MC_LINE";
     }
 
     /* 04 */ virtual char * GetHelpKey(void)
     {
+        // "Turn help captions on or off."
         return "MCH_LINE";
     }
 
@@ -806,11 +841,13 @@ class CI_HP : public CnfItemOnOff
 public:
     /* 00 */ virtual char * GetNameKey(void)
     {
+        // "HP Gauges"
         return "MC_HP";
     }
 
     /* 04 */ virtual char * GetHelpKey(void)
     {
+        // "Turn mini HP gauges on or off."
         return "MCH_HP";
     }
 
@@ -1032,6 +1069,7 @@ public:
         gpActiveScreenSt = saved;
 
         data_021970c4->SetColor(MENU_COLOR_WHITE);
+        // "Please adjust your game settings below."
         func_020295ec(
             data_021970c4, GetText("MC_SC"), (void *)gBg0Ctrl_EngineB->GetVramAddr(),
             gBg0Ctrl_EngineB->GetTilemapAddr(), 3, 21, 1, 2, 0, 0);
