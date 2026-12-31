@@ -36,6 +36,8 @@ struct MapStateManager_14;
 struct PersonData;
 struct UnkStruct_02006604;
 struct Menu;
+struct ProcMenu;
+struct FaceInfo;
 
 EXTERN_C
 
@@ -302,7 +304,7 @@ EC void func_02006e38(void *, char *, s32, s32);
 // EC ??? func_02007694
 EC void InitFaceInfo(void);
 // EC ??? GetLocalizedName
-// EC ??? GetSmallFaceSprite
+EC u16 * GetSmallFaceSprite(void);
 // EC ??? _ZN4Face6GetFidEv
 // EC ??? _ZN4Face7GetNameEv
 // EC ??? _ZN4Face9GetSpriteEv
@@ -402,7 +404,7 @@ EC void func_02010f98(u16 *, u16, u16);
 // EC ??? func_02010fdc
 // EC ??? func_02011078
 // EC ??? func_020110a8
-// EC ??? func_020111a4
+EC void func_020111a4(u16 * dst, s32 w, s32 h, s32 scaleX, s32 scaleY);
 EC void func_0201122c(u16 *, u16 *, s32, s32, s32, s32, u8, u8);
 // EC ??? func_020113d0
 // EC ??? func_02011408
@@ -1080,7 +1082,6 @@ EC void func_0202079c(s32, s32, s32, s32, u8);
 // EC ??? func_02020820
 // EC ??? func_02020824
 /* util.h */
-// EC ??? func_020208b0
 // EC ??? func_02020914
 // EC ??? func_02020954
 // EC ??? func_02020994
@@ -1356,10 +1357,10 @@ EC void func_0202a5e0(void *, s32, s32);
 // EC ??? func_0202a5f8
 // EC ??? func_0202a614
 // EC ??? func_0202a66c
-// EC ??? func_0202a68c
-// EC ??? func_0202a6a8
+EC void func_0202a68c(void *, u32);
+EC void func_0202a6a8(s32, s32);
 // EC ??? func_0202a718
-// EC ??? func_0202ab44
+EC void func_0202ab44(u16 * dst, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5, u32 arg6);
 // EC ??? func_0202ad68
 // EC ??? func_0202b014
 // EC ??? func_0202b1e4
@@ -1493,14 +1494,14 @@ EC void func_0202fd1c(struct Menu * menu, s32 param_2, s32 param_3);
 // EC ??? func_0202febc
 // EC ??? func_0202fef8
 // EC ??? func_0202ff08
-// EC ??? LockMenu
-// EC ??? UnlockMenu
+EC void LockMenu(struct Menu * menu);
+EC void UnlockMenu(struct Menu * menu);
 // EC ??? IsMenuLocked
 // EC ??? func_0202ff50
 // EC ??? IsMenuActive
-// EC ??? func_0202ff8c
-// EC ??? func_0202ffb4
-// EC ??? func_0202ffd8
+EC struct Menu * func_0202ff8c(struct ProcMenu * proc);
+EC struct Menu * func_0202ffb4(ProcPtr proc);
+EC struct Menu * func_0202ffd8(ProcPtr proc);
 // EC ??? _ZN9SplitMenu8vfunc_b0EP13MenuItemStatell
 // EC ??? _ZN9SplitMenu8vfunc_08Ev
 // EC ??? _ZN9SplitMenu8vfunc_0cEv
@@ -1559,7 +1560,7 @@ EC void _ZN6DialogC2Ev(void *);
 // EC ??? func_02031594
 // EC ??? func_0203169c
 // EC ??? func_020316a4
-// EC ??? func_020316a8
+EC void func_020316a8(s32, s32, s32, s32, s32);
 // EC ??? func_020317e8
 // EC ??? func_02031944
 // EC ??? func_02031a70
@@ -1630,15 +1631,15 @@ EC void _ZN6DialogC2Ev(void *);
 // EC ??? func_02033f0c
 // EC ??? func_02033f54
 // EC ??? func_02033f74
-// EC ??? func_02033f88
+EC void func_02033f88(s32);
 // EC ??? func_02033f98
 // EC ??? func_02033fb4
 // EC ??? func_02033fc4
-// EC ??? func_02033fd8
-// EC ??? func_02033fe8
+EC void func_02033fd8(void *);
+EC void func_02033fe8(void);
 // EC ??? func_02033ff8
-// EC ??? func_02034008
-// EC ??? func_02034030
+EC s32 func_02034008(s32);
+EC BOOL func_02034030(s32);
 // EC ??? func_02034054
 // EC ??? func_020340d8
 // EC ??? func_020340e0
@@ -1745,7 +1746,7 @@ EC void * func_02037c9c(char * str);
 // EC ??? GetPersonDBIndex
 EC char * GetPersonName(struct PersonData *);
 EC char * GetFidFor(struct PersonData *, struct Unit *);
-// EC ??? func_02037f88
+EC struct FaceInfo * GetFaceInfoFor(struct PersonData * pPerson, struct Unit * pUnit);
 /* database.hpp */
 // EC ??? func_02037fc8
 EC s32 GetJobMaxLevel(struct JobData *);
@@ -1943,7 +1944,7 @@ EC u8 GetAnimFrameCount(s32 animId);
 // EC ??? _ZN9UnitFlash4LoopEv
 EC void InitUnits(void);
 EC void ResetAllForces(void);
-// EC ??? GetLeaderUnitForFaction
+EC struct Unit * GetLeaderUnitForFaction(s32 factionId);
 // EC ??? func_0203fc20
 EC void func_0203fc88(void);
 EC struct Unit * func_0203fcb8(s32);
@@ -1984,7 +1985,7 @@ EC void ClearConvoyItems(void);
 EC void AddItemToConvoy(struct Item *);
 // EC ??? AddNewItemToConvoy
 // EC ??? ConvoyRemoveItemAtIndex
-// EC ??? CountConvoyItems
+EC s32 CountConvoyItems(void);
 // EC ??? SaveConvoy
 // EC ??? LoadConvoy
 EC void func_020411e8(void);
@@ -1992,7 +1993,7 @@ EC void func_02041234(void);
 EC u16 func_02041294(s32, char *, s32, s32, s32, s32, s32, s32);
 EC void func_02041458(void);
 // EC ??? func_020414e0
-// EC ??? func_0204151c
+EC BOOL func_0204151c(void);
 // EC ??? func_02041590
 // EC ??? func_02041644
 // EC ??? func_0204170c
@@ -2478,22 +2479,22 @@ EC void func_02051410(ProcPtr, u32, u32, u32);
 // EC ??? func_02051490
 // EC ??? func_020514a4
 // EC ??? func_020514dc
-// EC ??? func_02051514
+// EC ??? Shop_ProcItemHelpBrightOBJ_02051514
 // EC ??? func_02051528
-EC void func_020515c0(ProcPtr parent, s32 chr, s32 pal, s32 coeff);
+EC void StartShopProcItemHelpBrightOBJ(ProcPtr parent, s32 chr, s32 pal, s32 coeff);
 // EC ??? func_02051858
-// EC ??? func_020518d0
-// EC ??? func_020518e4
-// EC ??? func_02051964
+// EC ??? _ZN4shop4Shop3GetEv
+// EC ??? _ZN4shop4Shop9StartTalkEPcl
+// EC ??? StartShopHowMenu
 // EC ??? func_02051a60
-// EC ??? func_02051c1c
+// EC ??? StartShopWhoMenu
 // EC ??? func_02051cd8
-// EC ??? func_02051e0c
+// EC ??? StartShopBuyMenu
 // EC ??? func_02051ec4
 // EC ??? func_02051fc0
 // EC ??? func_02051fec
 // EC ??? func_020523b0
-// EC ??? func_02052478
+// EC ??? StartShopSellMenu
 // EC ??? func_02052558
 // EC ??? func_02052640
 // EC ??? func_0205266c
@@ -2503,86 +2504,86 @@ EC void func_020515c0(ProcPtr parent, s32 chr, s32 pal, s32 coeff);
 // EC ??? func_02052ad4
 // EC ??? func_02052ae8
 // EC ??? func_02052b70
-// EC ??? func_02052bac
-// EC ??? func_02052c58
+// EC ??? StartShopYesNoMenu
+// EC ??? StartShopRefineMenu
 // EC ??? func_02052d38
 // EC ??? func_02052ef4
-// EC ??? func_02052f14
+// EC ??? StartShopRefineParamMenu
 // EC ??? func_02053054
-// EC ??? func_020534cc
+// EC ??? StartShopRefineYesNoMenu
 // EC ??? func_020535a4
 // EC ??? func_02053a58
 // EC ??? func_02053aac
 // EC ??? func_02053bfc
 // EC ??? func_02053c38
-// EC ??? func_02053c58
-// EC ??? func_02053d20
-// EC ??? func_02053d88
-// EC ??? func_02053dc0
-// EC ??? func_02053df8
-// EC ??? func_02053e10
-// EC ??? func_02053e1c
-// EC ??? func_02053e28
-// EC ??? func_02053e80
-// EC ??? func_02053e8c
-// EC ??? func_02053e98
-// EC ??? func_02053eb0
-// EC ??? func_02053ebc
-// EC ??? func_02053ec8
-// EC ??? func_02053ee0
-// EC ??? func_02053eec
-// EC ??? func_02053ef8
-// EC ??? func_02053f10
-// EC ??? func_02053f1c
-// EC ??? func_02053fe8
-// EC ??? func_02054000
-// EC ??? func_02054018
-// EC ??? func_02054044
-// EC ??? func_02054050
-// EC ??? func_02054068
-// EC ??? func_02054080
-// EC ??? func_0205408c
-// EC ??? func_02054098
-// EC ??? func_020540b0
-// EC ??? func_020540bc
-// EC ??? func_020540c8
-// EC ??? func_020540e0
-// EC ??? func_02054158
-// EC ??? func_02054170
-// EC ??? func_0205417c
-// EC ??? func_02054194
-// EC ??? func_020541a0
-// EC ??? func_020541b8
-// EC ??? func_020541c4
-// EC ??? func_020541d0
-// EC ??? func_020541dc
-// EC ??? func_020541f4
-// EC ??? func_02054200
-// EC ??? func_0205420c
-// EC ??? func_02054224
-// EC ??? func_02054230
-// EC ??? func_0205423c
-// EC ??? func_02054248
-// EC ??? func_02054260
-// EC ??? func_02054278
-// EC ??? func_02054284
-// EC ??? func_0205429c
-// EC ??? func_020542b4
-// EC ??? func_020542cc
-// EC ??? func_0205435c
-// EC ??? func_02054448
-// EC ??? func_02054478
-// EC ??? func_02054498
-// EC ??? func_020544b8
-EC void func_02054870(struct Unit *, ProcPtr); // Start "shop::Shop" proc
-// EC ??? func_020550f8
+// EC ??? Shop_PlayBgm_02053c58
+// EC ??? Shop_02053d20
+// EC ??? Shop_02053d88
+// EC ??? Shop_Welcome_02053dc0
+// EC ??? Shop_TalkHow_02053df8
+// EC ??? Shop_StartHowMenu_02053e10
+// EC ??? Shop_02053e1c
+// EC ??? Shop_TalkWho_02053e28
+// EC ??? Shop_StartWhoMenu_02053e80
+// EC ??? Shop_02053e8c
+// EC ??? Shop_TalkBuy_02053e98
+// EC ??? Shop_02053eb0
+// EC ??? Shop_02053ebc
+// EC ??? Shop_TalkBuyPrice_02053ec8
+// EC ??? Shop_02053ee0
+// EC ??? Shop_02053eec
+// EC ??? Shop_TalkBuyNoMoney_02053ef8
+// EC ??? Shop_02053f10
+// EC ??? Shop_TalkBuyYes_02053f1c
+// EC ??? Shop_TalkBuyNo_02053fe8
+// EC ??? Shop_TalkFull_02054000
+// EC ??? Shop_TalkGoConvoy_02054018
+// EC ??? Shop_02054044
+// EC ??? Shop_TalkBuyNoGoods_02054050
+// EC ??? Shop_TalkSell_02054068
+// EC ??? Shop_StartSellMenu_02054080
+// EC ??? Shop_0205408c
+// EC ??? Shop_TalkSellPrice_02054098
+// EC ??? Shop_020540b0
+// EC ??? Shop_020540bc
+// EC ??? Shop_TalkSellValuable_020540c8
+// EC ??? Shop_020540e0
+// EC ??? Shop_TalkSellNo_02054158
+// EC ??? Shop_02054170
+// EC ??? Shop_TalkSellNoGoods_0205417c
+// EC ??? Shop_02054194
+// EC ??? Shop_TalkRefineMaterial_020541a0
+// EC ??? Shop_020541b8
+// EC ??? Shop_020541c4
+// EC ??? Shop_020541d0
+// EC ??? Shop_TalkRefineParameter_020541dc
+// EC ??? Shop_020541f4
+// EC ??? Shop_02054200
+// EC ??? Shop_TalkRefinePrice_0205420c
+// EC ??? Shop_02054224
+// EC ??? Shop_02054230
+// EC ??? Shop_0205423c
+// EC ??? Shop_TalkRefineNaming_02054248
+// EC ??? Shop_TalkRefineComplete_02054260
+// EC ??? Shop_02054278
+// EC ??? Shop_TalkRefineDisable_02054284
+// EC ??? Shop_TalkRefineNoGoods_0205429c
+// EC ??? Shop_TalkRefineNoMore_020542b4
+// EC ??? Shop_020542cc
+// EC ??? Shop_LoadObjGraphics_0205435c
+// EC ??? Shop_TalkBye_02054448
+// EC ??? Shop_02054478
+// EC ??? Shop_02054498
+// EC ??? Shop_020544b8
+EC void StartShop(struct Unit *, ProcPtr); // Start "shop::Shop" proc
+// EC ??? _ZN8ShopItem10GetSortKeyEPS_
 // EC ??? func_02055110
 // EC ??? func_02055128
-// EC ??? func_02055200
+// EC ??? SwapShopItems
 EC void func_02055224(struct Unit *, ProcPtr);
 EC void func_02055ab0(struct Unit *, ProcPtr);
-EC void func_0205633c(void);
-EC void func_020563a8(struct ItemData *, s32);
+EC void InitShopItems(void);
+EC void AddShopItem(struct ItemData *, char *);
 EC BOOL func_020563fc(void);
 // EC ??? func_02056410
 // EC ??? func_02056428
@@ -2983,7 +2984,7 @@ EC void func_02067510(ProcPtr);
 // EC ??? func_02068978
 // EC ??? func_02068994
 // EC ??? func_02068adc
-// EC ??? func_02068ae4
+EC char * func_02068ae4(void);
 // EC ??? func_02068af4
 // EC ??? func_02068b14
 // EC ??? func_02068b68
@@ -6157,7 +6158,7 @@ EC void StartTradeMenu(ProcPtr, struct Unit *);
 // EC ??? func_ov000_021c6368
 EC void func_ov000_021c63f8(void);
 EC void StartGuideMenu(ProcPtr);
-// EC ??? _ZN15TutListMenuItem8vfunc_1cEll
+// EC ??? _ZN15TutListMenuItem8vfunc_1cEPN4menu10ScrollMenuEl
 // EC ??? _ZN15TutListMenuItem8vfunc_48El
 // EC ??? _ZN15TutListMenuItem8vfunc_10Elllllll
 // EC ??? _ZN15TutListMenuItem8vfunc_00El
@@ -6486,7 +6487,7 @@ EC ProcPtr func_ov000_021d3674(char *, struct Unit *, s32, s32, ProcPtr, BOOL);
 // EC ??? func_ov000_021d3a2c
 EC struct Proc * StartMapEffectUnitAlpha(struct Unit * unit, s32 a, s32 b, s32 c, ProcPtr d, s32 e);
 // EC ??? func_ov000_021d3b00
-EC void IsMapEffectUnitAlphaActive(void);
+EC BOOL IsMapEffectUnitAlphaActive(void);
 EC struct Proc * func_ov000_021d3bfc(struct Unit *, ProcPtr, s32);
 EC struct Proc * func_ov000_021d3cec(struct Unit *, ProcPtr, s32);
 EC s32 func_ov000_021d3dfc(void);

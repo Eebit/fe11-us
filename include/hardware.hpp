@@ -165,6 +165,14 @@ struct WinOutCnt
     u16 : 2;
 };
 
+enum
+{
+    BLEND_EFFECT_NONE = 0,
+    BLEND_EFFECT_ALPHA = 1,
+    BLEND_EFFECT_BRIGHTEN = 2,
+    BLEND_EFFECT_DARKEN = 3,
+};
+
 struct BlendCnt
 {
     u16 target1_bg0_on : 1;
@@ -236,6 +244,9 @@ struct DispIo
     // +54 blend stuff...?
 };
 
+class ScreenState;
+extern ScreenState * gpActiveScreenSt;
+
 class ScreenState
 {
 public:
@@ -258,7 +269,34 @@ public:
 
     void ResetBlendEffect(void)
     {
-        this->dispIo->bldcnt.effect = 0;
+        this->dispIo->bldcnt.effect = BLEND_EFFECT_NONE;
+    }
+
+    static inline void SetBlendAlpha(s32 coeffA, s32 coeffB)
+    {
+        gpActiveScreenSt->dispIo->bldcnt.effect = BLEND_EFFECT_ALPHA;
+        gpActiveScreenSt->dispIo->blend_coeff_a = coeffA;
+        gpActiveScreenSt->dispIo->blend_coeff_b = coeffB;
+    }
+
+    static inline void SetBlendTargetA(s32 bg0, s32 bg1, s32 bg2, s32 bg3, s32 obj, s32 bd)
+    {
+        gpActiveScreenSt->dispIo->bldcnt.target1_bg0_on = bg0;
+        gpActiveScreenSt->dispIo->bldcnt.target1_bg1_on = bg1;
+        gpActiveScreenSt->dispIo->bldcnt.target1_bg2_on = bg2;
+        gpActiveScreenSt->dispIo->bldcnt.target1_bg3_on = bg3;
+        gpActiveScreenSt->dispIo->bldcnt.target1_obj_on = obj;
+        gpActiveScreenSt->dispIo->bldcnt.target1_bd_on = bd;
+    }
+
+    static inline void SetBlendTargetB(s32 bg0, s32 bg1, s32 bg2, s32 bg3, s32 obj, s32 bd)
+    {
+        gpActiveScreenSt->dispIo->bldcnt.target2_bg0_on = bg0;
+        gpActiveScreenSt->dispIo->bldcnt.target2_bg1_on = bg1;
+        gpActiveScreenSt->dispIo->bldcnt.target2_bg2_on = bg2;
+        gpActiveScreenSt->dispIo->bldcnt.target2_bg3_on = bg3;
+        gpActiveScreenSt->dispIo->bldcnt.target2_obj_on = obj;
+        gpActiveScreenSt->dispIo->bldcnt.target2_bd_on = bd;
     }
 };
 
@@ -292,8 +330,6 @@ struct TouchState
 
 extern ScreenState * gpMainScreenSt; // DTCM ptr to gMainScreenSt
 extern ScreenState * gpSubScreenSt; // DTCM ptr to gSubScreenSt
-
-extern ScreenState * gpActiveScreenSt;
 
 extern DispIo * gpMainDispIo;
 extern DispIo * gpSubDispIo;

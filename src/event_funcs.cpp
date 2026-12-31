@@ -342,10 +342,9 @@ EC BOOL FadeOutWhiteDual(EventEngine * unused, u32 frames)
     return FALSE;
 }
 
-EC void IsFade(void)
+EC BOOL IsFade(EventEngine * unused)
 {
-    IsFadeActive();
-    return;
+    return IsFadeActive();
 }
 
 EC s32 SoundIsAsync(void)
@@ -1620,10 +1619,9 @@ EC BOOL UnitEffectDead(EventEngine * unused, s32 unitId)
     return TRUE;
 }
 
-EC void UnitIsEffectDead(void)
+EC BOOL UnitIsEffectDead(EventEngine * unused)
 {
-    IsMapEffectUnitAlphaActive();
-    return;
+    return IsMapEffectUnitAlphaActive();
 }
 
 EC BOOL UnitEffectWarpEscape(EventEngine * unused, s32 id)
@@ -2116,13 +2114,13 @@ EC s32 MoneyGetSilent(EventEngine * unused, s32 amount)
 
 EC BOOL Goods_02045418(EventEngine * unused, char * iid)
 {
-    func_020563a8(GetItemByIidStr(iid), 0);
+    AddShopItem(GetItemByIidStr(iid), NULL);
     return 0;
 }
 
-EC s32 GoodsLimit(EventEngine * unused, char * iidStr, s32 count)
+EC s32 GoodsLimit(EventEngine * unused, char * iidStr, char * limitKey)
 {
-    func_020563a8(GetItemByIidStr(iidStr), count);
+    AddShopItem(GetItemByIidStr(iidStr), limitKey);
     return 0;
 }
 
@@ -2508,10 +2506,9 @@ EC BOOL BattleIsKiribat(void)
     return func_ov002_021ef17c() != 0;
 }
 
-EC void BattleIsTriangle(void)
+EC BOOL BattleIsTriangle(EventEngine * unused)
 {
-    func_ov000_021ccc0c();
-    return;
+    return func_ov000_021ccc0c();
 }
 
 EC BOOL Quake_02045b24(EventEngine * unused, s32 arg)

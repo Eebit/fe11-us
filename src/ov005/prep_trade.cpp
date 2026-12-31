@@ -109,7 +109,7 @@ public:
         this->pButton->func_020354bc(0);
 
         func_020512cc(this, 9, 0x38, 5);
-        func_020515c0(this, 0x50, 6, 8);
+        StartShopProcItemHelpBrightOBJ(this, 0x50, 6, 8);
     }
 
     /* 00 */ virtual ~Trade()

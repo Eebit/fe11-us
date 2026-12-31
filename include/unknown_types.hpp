@@ -54,6 +54,11 @@ struct UnkStruct_02196f0c
     /* 0C */ u32 state;
     /* 10 */ u32 unk_10;
     /* 14 */ u32 unk_14;
+
+    inline u8 IsBattlePrep(void)
+    {
+        return this->state & GAME_STATE_BATTLE_PREP ? TRUE : FALSE;
+    }
 };
 
 struct UnkStruct_021974fc
