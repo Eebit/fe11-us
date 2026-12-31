@@ -10,6 +10,7 @@
 #include "hardware.hpp"
 #include "heap.hpp"
 #include "menu.hpp"
+#include "oam.h"
 #include "proc_ex.hpp"
 #include "sound_manager.hpp"
 
@@ -222,7 +223,7 @@ public:
 
         saved = gpActiveScreenSt;
         gpActiveScreenSt = IsAddressInVramRange(gObjCtrl_EngineA->pScreenSt->objVram) ? gpMainScreenSt : gpSubScreenSt;
-        func_01ffc404(x & 0x1FF, 56, 0x6104 + frame, Sprite_16x16, 0);
+        func_01ffc404(OAM1_X(x), OAM0_Y(56), OAM2_PAL(6) + OAM2_CHR(0x104) + frame, Sprite_16x16, 0);
         gpActiveScreenSt = saved;
     }
 };
@@ -1240,8 +1241,8 @@ void config::ConfigMenu::vfunc_44(void)
 
     func_0202b31c(
         this->cursorX, this->unk_70,
-        (this->unk_56 & 3) << 10 | (this->unk_38 & 0xF) << 12 |
-            (this->unk_34 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14) & 0x3FF,
+        (this->unk_56 & 3) << 10 | OAM2_PAL(this->unk_38) |
+            OAM2_CHR(this->unk_34 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14),
         locked ? this->unk_57 + 1 : this->unk_57, locked, 0);
 
     for (i = 0; i < CONFIG_ITEM_COUNT; i++)
