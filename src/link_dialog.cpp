@@ -12,9 +12,6 @@
 #include "proc_ex.hpp"
 #include "unknown_types.hpp"
 
-EC s32 func_020290f4(struct Font *, s32);
-EC s32 func_02028e7c(struct Font *, s32, s32);
-
 struct VmMap_Common
 {
     STRUCT_PAD(0x00, 0x04);
@@ -472,7 +469,6 @@ void LinkDialogBlink::Loop(void)
     return;
 }
 
-EC void func_0202fef8(Menu *);
 EC void func_020303bc(Dialog *, char *, void *, ProcPtr, s32, s32);
 
 EC Dialog * func_02014834(ProcPtr param_1, char * param_2, s32 param_3, s32 param_4, u8 param_5, s32 param_6)
@@ -570,8 +566,6 @@ EC Dialog * func_02014834(ProcPtr param_1, char * param_2, s32 param_3, s32 para
 
     return data_020efc9c;
 }
-
-EC void func_0202fe9c(Menu *, s32);
 
 EC void func_02014ad0(void)
 {

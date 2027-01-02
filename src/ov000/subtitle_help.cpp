@@ -83,7 +83,6 @@ public:
     virtual void Loop(void);
 };
 
-EC s32 func_02028e7c(struct Font *, void *, s32);
 EC s32 func_02029ae8(struct Font *, void *, void *, s32, s32, s32, s32);
 
 EC char * func_020b6d18(char *, char *, s32);
@@ -238,7 +237,7 @@ EC void StartSubtitleHelp(char * param_1, char * param_2)
     s32 iVar6;
     ProcLineHelp * proc;
 
-    if (data_02196f24->unk_0d == 0)
+    if (!data_02196f24->enableHelpCaptions)
     {
         return;
     }
@@ -390,7 +389,7 @@ EC void func_ov000_021d6e30(u32 param_1)
 {
     struct TutHelpData * tutHelp;
 
-    if (data_02196f24->enableTutorials && data_02196f24->unk_0d)
+    if (data_02196f24->enableTutorials && data_02196f24->enableHelpCaptions)
     {
         if (data_ov000_021e3324->unk_18[param_1] != 0)
         {

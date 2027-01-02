@@ -23,7 +23,6 @@ extern struct WirelessSettings * gWirelessSettings;
 
 EC void func_0202b260(void *, s32, s32, s32, s32);
 EC BOOL func_0201f680(void);
-EC BOOL func_0202dad0(MenuItemState * menuItemState, Menu * menu);
 
 EC void StartChoice_TemporarySave(ProcPtr);
 EC void StartChoice_Surrender(ProcPtr);
@@ -96,7 +95,7 @@ public:
 
         iVar1 = this->vfunc_d4(10);
 
-        if (data_02196f24->unk_0d != 0)
+        if (data_02196f24->enableHelpCaptions)
         {
             var_r2 = 0x11;
         }
@@ -129,7 +128,8 @@ public:
         }
 
         func_0202b260(
-            gpActiveScreenSt->tilemap[this->unk_30], (5 - (r3 >> 1)) + r1, data_02196f24->unk_0d ? 0x11 : 0x13, 4, 0);
+            gpActiveScreenSt->tilemap[this->unk_30], (5 - (r3 >> 1)) + r1,
+            data_02196f24->enableHelpCaptions ? 0x11 : 0x13, 4, 0);
 
         return;
     }
@@ -152,7 +152,7 @@ public:
 
         iVar5 = 0;
 
-        if (data_02196f24->unk_0d)
+        if (data_02196f24->enableHelpCaptions)
         {
             iVar7 = 0x11;
         }
@@ -207,7 +207,7 @@ public:
 
         Menu::vfunc_dc();
 
-        if (data_02196f24->unk_0d)
+        if (data_02196f24->enableHelpCaptions)
         {
             iVar1 = 0x11;
         }
@@ -671,7 +671,6 @@ public:
     }
 };
 
-EC void StartChildMenu(Menu *, void *, ProcPtr, u32, u32);
 EC void func_020303bc(Dialog *, char *, void *, ProcPtr, s32, s32);
 
 EC void StartMapMenu(ProcPtr parent)

@@ -29,7 +29,6 @@ public:
 
 extern UnkStruct_02217560 * data_ov005_02217560;
 
-EC void StartChildMenu(Menu * menu, MenuItem ** menuItems, ProcPtr parent, u32, u8);
 EC void func_020113d0(u16 *, u16, s32);
 EC void func_0202b31c(s32, s32, u16, s32, s32, s32);
 

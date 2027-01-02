@@ -169,8 +169,6 @@ s32 MenuItem::vfunc_ac(MenuItemState * menuItemState, s32 bg, s32 tileNum, u32 p
     return uVar6;
 }
 
-EC u32 func_02028e7c(Font *, char *, s32);
-
 u32 MenuItem::vfunc_c8(MenuItemState * menuItemState)
 {
     u32 uVar1 = this->vfunc_c4();
@@ -322,9 +320,6 @@ s32 Menu::vfunc_90(void)
     return 0;
 }
 
-EC void func_0202fef8(Menu *);
-EC void func_0202ff08(void);
-EC void func_0202fe9c(Menu *, s32);
 EC void func_0202febc(s32);
 
 void Menu::vfunc_64(void)

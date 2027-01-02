@@ -28,6 +28,8 @@ EXTERN_C
 
 #define RGB(r, g, b) ((r) | ((g) << 5) | ((b) << 10))
 #define TILEREF(tile, pal) ((tile) + ((pal) << 12))
+#define TILE_HFLIP (1 << 10)
+#define TILE_VFLIP (1 << 11)
 
 #pragma define_section force_text ".text"
 

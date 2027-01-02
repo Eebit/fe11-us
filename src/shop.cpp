@@ -59,7 +59,6 @@ class SellMenu;
 class ShopWhoMenu;
 } // namespace shop
 
-EC void StartChildMenu(Menu * menu, MenuItem ** menuItems, ProcPtr parent, u32 param_4, u8 param_5);
 EC void func_02053bfc(shop::Shop * proc);
 EC void func_02053c38(shop::Shop * proc);
 EC void func_02031594(menu::ScrollMenu *, menu::ScrollMenuItem *, s32, s32, s32, ProcPtr, s32);
@@ -395,7 +394,7 @@ public:
 
         func_02055110(gShopItems, SHOP_ITEM_COUNT, ShopItem::GetSortKey);
         data_02197560 = FALSE;
-        func_02039eac("shop");
+        LoadMessageFile("shop");
 
         if (!func_020514a4())
         {
@@ -544,7 +543,7 @@ public:
             gHeap.Free(gShopConvoyList);
         }
 
-        func_02039f00("shop", 0);
+        UnloadMessageFile("shop", 0);
     }
 };
 } // namespace shop
@@ -2056,7 +2055,7 @@ class BuyItem : public ShopListItem
 {
 public:
     /* 14 */ virtual void
-    vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
+    vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, s32 pal)
     {
         s32 iconPal;
         struct VmMap_Common * vmMap;
@@ -2161,7 +2160,7 @@ public:
             price >>= 1;
         }
 
-        func_02039f40(0, price);
+        SetTextVarNumber(0, price);
         Shop::Get()->SetChoice(index + 6);
         func_02033fd8(menu);
 
@@ -2225,7 +2224,7 @@ class SellItem : public ShopListItem
 {
 public:
     /* 14 */ virtual void
-    vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
+    vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, s32 pal)
     {
         ItemData * data;
         Item * item;
@@ -2326,7 +2325,7 @@ public:
         uses = item->uses;
         data = item->GetData();
         price = data->uses != 0 ? data->price * uses : data->price;
-        func_02039f40(0, price >> 1);
+        SetTextVarNumber(0, price >> 1);
         Shop::Get()->SetChoice(index + 6);
         func_02033fd8(menu);
         return 0x40;
@@ -2374,7 +2373,7 @@ class RefineItem : public ShopListItem
 {
 public:
     /* 14 */ virtual void
-    vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
+    vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, s32 pal)
     {
         ItemData * data;
         Item * item;
@@ -2524,7 +2523,7 @@ public:
     }
 
     /* 14 */ virtual void
-    vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, u32 pal)
+    vfunc_14(menu::ScrollMenu * menu, s32 index, s32 bg, u16 * tilemap, s32 x, u32 y, s32 chr, s32 pal)
     {
         Unit * unit;
         char * name;
@@ -2757,8 +2756,8 @@ public:
             this->unk_30 = vmMap->pal;
 
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_MenuCursor"));
-            this->unk_34 = vmMap->tile;
-            this->unk_38 = vmMap->pal;
+            this->cursorTile = vmMap->tile;
+            this->cursorPal = vmMap->pal;
 
             vmMap = static_cast<struct VmMap_Common *>(HashTable::Get2("VmMap_OBJFree2"));
             this->unk_3c = vmMap->tile;
@@ -2780,8 +2779,8 @@ public:
             this->unk_48 = GetWindowBg();
             this->unk_2c = 0x40;
             this->unk_30 = 5;
-            this->unk_34 = 0;
-            this->unk_38 = 0;
+            this->cursorTile = 0;
+            this->cursorPal = 0;
             this->unk_3c = 8;
             this->unk_40 = 1;
             this->unk_56 = 1;
@@ -3073,8 +3072,8 @@ public:
         this->unk_48 = GetWindowBg();
         this->unk_2c = 0x40;
         this->unk_30 = 5;
-        this->unk_34 = 0;
-        this->unk_38 = 0;
+        this->cursorTile = 0;
+        this->cursorPal = 0;
         this->unk_3c = 8;
         this->unk_40 = 1;
         this->unk_4c = 19;
@@ -3116,7 +3115,7 @@ public:
                       (u16)(OAM2_PAL(11) | OAM2_LAYER(2) | OAM2_CHR(0x1d8 >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14)),
                       Sprite_64x32, 0);
 
-        unit = this->vfunc_f4(this->unk_1c[this->unk_52 * this->unk_5d + this->unk_54]);
+        unit = this->vfunc_f4(this->GetSelectedIndex());
 
         if (unit == NULL)
         {
@@ -4132,7 +4131,7 @@ EC void func_02053054(shop::Shop * proc)
     }
     else
     {
-        func_02039f40(0, shop::Shop::Get()->GetRefinePrice());
+        SetTextVarNumber(0, shop::Shop::Get()->GetRefinePrice());
         Proc_Goto(proc, L_SHOP_REFINE_PRICE, 0);
     }
 
