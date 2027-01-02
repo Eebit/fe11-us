@@ -172,7 +172,7 @@ void map::BMapMenu::vfunc_1c(void)
 
     Menu::vfunc_14();
 
-    if (data_02196f24->unk_0d != 0)
+    if (data_02196f24->enableHelpCaptions)
     {
         if (this->unk_35 + this->unk_37 > 22)
         {
@@ -235,8 +235,8 @@ void map::BMapScrollMenu::vfunc_10(void)
     this->unk_30 = vmMap->pal;
 
     vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_MenuCursor"));
-    this->unk_34 = vmMap->tile;
-    this->unk_38 = vmMap->pal;
+    this->cursorTile = vmMap->tile;
+    this->cursorPal = vmMap->pal;
 
     vmMap = static_cast<VmMap_Common *>(HashTable::Get2("VmMap_OBJFree2"));
     this->unk_3c = vmMap->tile;

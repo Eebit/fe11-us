@@ -10,6 +10,8 @@
 
 #include "constants/difficulties.h"
 
+class AbstCtrl;
+
 enum
 {
     GAME_STATE_UNK_0 = (1 << 0),
@@ -44,6 +46,26 @@ struct CpuSeqData
 {
     /* 00 */ STRUCT_PAD(0x00, 0x04);
     /* 04 */ u8 unk_04;
+};
+
+class UnkStruct_02006604
+{
+public:
+    STRUCT_PAD(0x00, 0x08);
+
+    UnkStruct_02006604(const char * name, AbstCtrl * ctrl);
+    ~UnkStruct_02006604();
+
+    void _02006638(AbstCtrl *);
+    void _02006670(void);
+    void _02006694(s32);
+    void _020066ec(s32);
+    void _02006714(s32, s32, s32);
+    void _02006808(s32, s32, s32);
+    void _02006a08(s32, s32, s32);
+    s32 _02006b0c(void);
+    u8 * _02006b18(void);
+    void * _02006b24(void);
 };
 
 struct UnkStruct_02196f0c
@@ -238,18 +260,18 @@ struct UnkStruct_02196f24
     /* 00 */ u8 gameSpeed;
     /* 01 */ u8 messageSpeed;
     /* 02 */ u8 autoCursorEnabled;
-    /* 03 */ u8 unk_03;
+    /* 03 */ u8 autoEndTurnsEnabled;
     /* 04 */ u8 controlSettings;
-    /* 05 */ u8 unk_05;
+    /* 05 */ u8 skipEnemyActions;
     /* 06 */ u8 animations;
     /* 07 */ u8 enableBgm;
     /* 08 */ u8 enableSoundEffects;
-    /* 09 */ u8 gridThickness;
+    /* 09 */ u8 gridOpacity;
     /* 0A */ s8 mapBrightness;
     /* 0B */ u8 soundChannels;
     /* 0C */ u8 enableTutorials;
-    /* 0D */ u8 unk_0d;
-    /* 0E */ u8 unk_0e;
+    /* 0D */ u8 enableHelpCaptions;
+    /* 0E */ u8 enableHpGauges;
     /* 0F */ u8 unk_0f; // loaded from save version 6 on, always saved as 0
 };
 

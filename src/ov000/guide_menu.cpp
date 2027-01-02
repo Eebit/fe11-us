@@ -15,8 +15,6 @@ extern struct UnkStruct_02196f20 * data_02196f20;
 EC BOOL _IsProcTutCardActive(void);
 EC BOOL func_02050304(s32);
 
-EC s32 func_020295ec(struct Font *, char *, void *, void *, u32, u32, u32, u32, u32, u32);
-
 class TutListMenu : public map::BMapScrollMenu
 {
 public:
@@ -48,7 +46,7 @@ public:
         return GetText(gFE11Database->unk_3c[param_2].unk_00);
     }
 
-    /* 10 */ virtual void vfunc_10(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
+    /* 10 */ virtual void vfunc_10(s32 arg1, s32 arg2, u16 * arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
     {
         char * str = this->vfunc_00(arg1);
 
@@ -57,8 +55,7 @@ public:
             return;
         }
 
-        func_020295ec(
-            data_021970c4, str, gpActiveScreenSt->bgTiles[arg2], (void *)arg3, arg4 + 1, arg5, arg6, arg7, 0, 0);
+        func_020295ec(data_021970c4, str, gpActiveScreenSt->bgTiles[arg2], arg3, arg4 + 1, arg5, arg6, arg7, 0, 0);
 
         return;
     }
@@ -91,20 +88,11 @@ public:
     }
 };
 
-EC void func_02031594(menu::ScrollMenu *, menu::ScrollMenuItem **, s32, s32, s32, ProcPtr, s32);
-
 EC void StartGuideMenu(ProcPtr parent)
 {
     static TutListMenuItem sTutListMenuItem;
 
-    // clang-format off
-    static menu::ScrollMenuItem * sGuideMenuItems[] =
-    {
-        &sTutListMenuItem,
-    };
-    // clang-format on
-
-    func_02031594(new TutListMenu(), sGuideMenuItems, 0x22, 1, 8, parent, 1);
+    func_02031594(new TutListMenu(), &sTutListMenuItem, 0x22, 1, 8, parent, 1);
 
     return;
 }

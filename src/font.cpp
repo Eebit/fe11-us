@@ -513,7 +513,7 @@ EC void func_02029480(struct Font * self, char * str, u32 * out, s32 x, s32 flag
     return;
 }
 
-EC void func_0202957c(u16 * dst, s32 x, s32 y, u32 tile, u32 pal, s32 count)
+EC void func_0202957c(u16 * dst, s32 x, s32 y, s32 tile, s32 pal, s32 count)
 {
     s32 i;
     s32 row;
@@ -535,8 +535,8 @@ EC void func_0202957c(u16 * dst, s32 x, s32 y, u32 tile, u32 pal, s32 count)
     return;
 }
 
-EC s32 func_020295ec(
-    struct Font * self, char * str, void * out, void * dst, u32 x, u32 y, u32 tile, u32 pal, u32 offset, u32 flag)
+EC s32
+func_020295ec(Font * self, char * str, void * out, void * dst, u32 x, u32 y, s32 tile, s32 pal, u32 offset, u32 flag)
 {
     u32 tx;
     s32 col;

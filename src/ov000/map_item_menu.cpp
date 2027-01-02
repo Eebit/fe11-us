@@ -27,7 +27,6 @@
 extern DialogItemNo gDialogItemNo;
 extern u8 data_ov000_021e3320[];
 
-EC void StartChildMenu(Menu *, void *, ProcPtr, u32, u32);
 EC void func_020303bc(Dialog *, char *, void *, ProcPtr, s32, s32);
 EC void func_ov000_021d67d0(ProcPtr, char *);
 EC void func_ov000_021d67e4(ProcPtr, ItemData *, char *, s32);
@@ -40,7 +39,6 @@ EC void func_0202a30c(Font *, s32, u16 *, s32, s32, u32, u32, s32);
 EC void func_01ff9420(MapStateManager_08 *, Unit *, s32, s32);
 EC void func_01ff95a4(MapStateManager_08 *, Unit *, s32, s32);
 EC void func_ov000_021b9660(MapStateManager_14 *, u32);
-EC BOOL func_0202ff50(Menu *);
 EC void func_0202ab44(u16 *, s32, s32, s32, s32, u32, u32);
 EC void func_0202b260(void *, s32, s32, s32, s32);
 EC void func_0202a718(u16 *, s32, s32, s32, s32, s32, s32, s32);

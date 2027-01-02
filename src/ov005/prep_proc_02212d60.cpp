@@ -1,5 +1,6 @@
 #include "global.h"
 
+#include "config_menu.hpp"
 #include "hardware.hpp"
 #include "map.hpp"
 #include "proc_ex.hpp"

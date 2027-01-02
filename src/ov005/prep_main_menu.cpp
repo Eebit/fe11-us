@@ -386,8 +386,6 @@ EC void func_ov005_022056d8(ProcMenu * proc)
     return;
 }
 
-EC void StartChildMenu(Menu *, void *, ProcPtr, u32, u32);
-
 // TODO: Member function
 EC void func_ov005_022057e4(sally::MMenu * proc)
 {

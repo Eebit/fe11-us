@@ -32,7 +32,6 @@ EC void func_ov000_021bfaf0(ProcPtr);
 
 EC BOOL IsLinkArena(void);
 
-EC BOOL func_0202dad0(MenuItemState * menuItemState, Menu * menu);
 EC void func_ov000_021bfa3c(void);
 EC void StartSubtitleHelp(char *, s32);
 
@@ -1607,7 +1606,6 @@ public:
 
 } // namespace map
 
-EC void StartChildMenu(Menu *, void *, ProcPtr, u32, u32);
 EC void func_020303bc(Dialog *, char *, void *, ProcPtr, s32, s32);
 
 EC void func_ov000_021bfa60(ProcPtr proc)

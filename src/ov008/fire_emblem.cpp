@@ -106,8 +106,8 @@ void FireEmblem::Loop()
 
         if (this->unk_50 < 0)
         {
-            func_02006398(GetGfxEngineB(), -0x10, 0x10, this);
-            func_02006398(GetGfxEngineA(), -0x10, 0x10, this);
+            GetGfxEngineB()->_02006398(-0x10, 0x10, this);
+            GetGfxEngineA()->_02006398(-0x10, 0x10, this);
 
             func_ov008_02204c30(1);
 
@@ -115,8 +115,8 @@ void FireEmblem::Loop()
         }
         else if ((gTouchSt->unk_14 != 0) || (gKeySt->pressed & KEY_FACE_BUTTON_ANY))
         {
-            func_02006398(GetGfxEngineB(), -0x10, 0x3c, this);
-            func_02006398(GetGfxEngineA(), -0x10, 0x3c, this);
+            GetGfxEngineB()->_02006398(-0x10, 0x3c, this);
+            GetGfxEngineA()->_02006398(-0x10, 0x3c, this);
 
             func_ov008_02204c30(0);
 
@@ -149,7 +149,7 @@ void FireEmblem::Loop()
         s32 i;
         s32 j;
 
-        u16 * tile = gBg2Ctrl_EngineB->GetTilemapAddr();
+        u16 * tile = gBg2Ctrl_EngineB->GetTilemap();
 
         for (i = 0; i < 0xc0; i++)
         {

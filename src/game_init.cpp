@@ -29,19 +29,19 @@ EC void ResetOptions(void)
     data_02196f24->gameSpeed = GAME_SPEED_MANUAL;
     data_02196f24->messageSpeed = MESSAGE_SPEED_NORMAL;
     data_02196f24->autoCursorEnabled = TRUE;
-    data_02196f24->unk_03 = 1;
+    data_02196f24->autoEndTurnsEnabled = TRUE;
     data_02196f24->controlSettings = CONTROL_SETTINGS_AUTO;
-    data_02196f24->unk_05 = SKIP_ENEMY_ACTIONS_NONE;
+    data_02196f24->skipEnemyActions = SKIP_ENEMY_ACTIONS_NONE;
     data_02196f24->animations = ANIMATIONS_ON;
     data_02196f24->enableBgm = TRUE;
     data_02196f24->enableSoundEffects = TRUE;
-    data_02196f24->gridThickness = 0;
+    data_02196f24->gridOpacity = 0;
     data_02196f24->mapBrightness = 0;
     data_02196f24->soundChannels = SOUND_OUTPUT_STEREO;
     ApplySoundOutput();
     data_02196f24->enableTutorials = TRUE;
-    data_02196f24->unk_0d = 1;
-    data_02196f24->unk_0e = 1;
+    data_02196f24->enableHelpCaptions = TRUE;
+    data_02196f24->enableHpGauges = TRUE;
     data_02196f24->unk_0f = 0;
     return;
 }
@@ -364,18 +364,18 @@ EC void SaveOptions(SaveBuffer * buf)
     buf->WriteByte(data_02196f24->gameSpeed);
     buf->WriteByte(data_02196f24->messageSpeed);
     buf->WriteByte(data_02196f24->autoCursorEnabled);
-    buf->WriteByte(data_02196f24->unk_03);
+    buf->WriteByte(data_02196f24->autoEndTurnsEnabled);
     buf->WriteByte(data_02196f24->controlSettings);
-    buf->WriteByte(data_02196f24->unk_05);
+    buf->WriteByte(data_02196f24->skipEnemyActions);
     buf->WriteByte(data_02196f24->animations);
     buf->WriteByte(data_02196f24->enableBgm);
     buf->WriteByte(data_02196f24->enableSoundEffects);
-    buf->WriteByte(data_02196f24->gridThickness);
+    buf->WriteByte(data_02196f24->gridOpacity);
     buf->WriteByte(data_02196f24->mapBrightness);
     buf->WriteByte(data_02196f24->soundChannels);
     buf->WriteByte(data_02196f24->enableTutorials);
-    buf->WriteByte(data_02196f24->unk_0d);
-    buf->WriteByte(data_02196f24->unk_0e);
+    buf->WriteByte(data_02196f24->enableHelpCaptions);
+    buf->WriteByte(data_02196f24->enableHpGauges);
     buf->WriteByte(0);
     return;
 }
@@ -386,13 +386,13 @@ EC void LoadOptions(SaveBuffer * buf, s32 version)
     data_02196f24->gameSpeed = buf->ReadByte();
     data_02196f24->messageSpeed = buf->ReadByte();
     data_02196f24->autoCursorEnabled = buf->ReadByte();
-    data_02196f24->unk_03 = buf->ReadByte();
+    data_02196f24->autoEndTurnsEnabled = buf->ReadByte();
     data_02196f24->controlSettings = buf->ReadByte();
-    data_02196f24->unk_05 = buf->ReadByte();
+    data_02196f24->skipEnemyActions = buf->ReadByte();
     data_02196f24->animations = buf->ReadByte();
     data_02196f24->enableBgm = buf->ReadByte();
     data_02196f24->enableSoundEffects = buf->ReadByte();
-    data_02196f24->gridThickness = buf->ReadByte();
+    data_02196f24->gridOpacity = buf->ReadByte();
     data_02196f24->mapBrightness = buf->ReadByte();
     data_02196f24->soundChannels = buf->ReadByte();
     SetSoundOutput(data_02196f24->soundChannels);
@@ -400,8 +400,8 @@ EC void LoadOptions(SaveBuffer * buf, s32 version)
 
     if (version >= 3)
     {
-        data_02196f24->unk_0d = buf->ReadByte();
-        data_02196f24->unk_0e = buf->ReadByte();
+        data_02196f24->enableHelpCaptions = buf->ReadByte();
+        data_02196f24->enableHpGauges = buf->ReadByte();
     }
 
     if (version >= 6)

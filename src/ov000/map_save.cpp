@@ -300,9 +300,6 @@ public:
 EC void func_020303bc(Dialog *, char *, void *, ProcPtr, s32, s32);
 EC void func_01ff9948(s32);
 
-EC u32 func_02028e7c(Font *, char *, s32);
-EC s32 func_020290f4(struct Font *, char *);
-
 void mapsave::MapSave::_021d59d0(void)
 {
     s32 cVar2;
@@ -511,8 +508,6 @@ EC void StartMapSave(s32 param_1, ProcPtr parent)
 
     return;
 }
-
-EC void StartChildMenu(Menu *, void *, ProcPtr, u32, u32);
 
 EC void StartMapSave_PointSaveMenu(ProcPtr parent)
 {

@@ -55,16 +55,16 @@ EC void func_02028d30(struct Font * out, s32 index);
 // EC ??? func_02028e44
 // EC ??? func_02028e58
 // EC ??? func_02028e60
-// EC ??? func_02028e7c
+EC s32 func_02028e7c(Font * self, char * str, s32 tabbed);
 // EC ??? func_02028f48
 // EC ??? func_02029034
-// EC ??? func_020290f4
+EC s32 func_020290f4(Font * self, char * str);
 // EC ??? func_0202915c
 // EC ??? func_02029254
 // EC ??? func_02029418
-// EC ??? func_02029480
-// EC ??? func_0202957c
-EC s32 func_020295ec(struct Font *, char *, void *, void *, u32, u32, u32, u32, u32, u32);
+EC void func_02029480(Font * self, char * str, u32 * out, s32 x, s32 flag);
+EC void func_0202957c(u16 * dst, s32 x, s32 y, s32 tile, s32 pal, s32 count);
+EC s32 func_020295ec(Font *, char *, void *, void *, u32, u32, s32, s32, u32, u32);
 EC s32 func_0202972c(struct Font *, char *, void *, u16 *, u32, u32, u32, u32, u32, u8, u8);
 EC s32 func_02029850(struct Font *, s32, void *, u16 *, u32, u32, u32, u32, u32);
 EC void func_02029a1c(struct Font *, u32, void *, void *, u32, u32, u32, u32);
