@@ -902,6 +902,110 @@ public:
 };
 } // namespace menu
 
+// EC ??? _ZN4MenuC1Ev
+// EC ??? _ZN4MenuD1Ev
+// EC ??? _ZN4MenuD0Ev
+// EC ??? _ZN4MenuD2Ev
+// EC ??? ProcMenu_0202d618
+// EC ??? ProcMenu_0202d630
+// EC ??? ProcMenu_0202d678
+// EC ??? ProcMenu_0202d688
+// EC ??? ProcMenu_0202d6bc
+// EC ??? ProcMenu_0202d6cc
+// EC ??? ProcMenu_0202d6e4
+// EC ??? _ZN4Menu9_0202d6fcEl
+// EC ??? _ZN8MenuItem8vfunc_acEP13MenuItemStatellml
+// EC ??? _ZN8MenuItem8vfunc_c8EP13MenuItemState
+// EC ??? _ZN8MenuItem8vfunc_10EP13MenuItemState
+// EC ??? _ZN8MenuItem8vfunc_b4EP4MenuP13MenuItemState
+// EC ??? _ZN8MenuItem8vfunc_b8EP4MenuP13MenuItemState
+// EC ??? _ZN8MenuItem8vfunc_bcEP4MenuP13MenuItemState
+// EC ??? _ZN8MenuItem8vfunc_c0EP4MenuP13MenuItemState
+EC BOOL func_0202dad0(MenuItemState * menuItemState, Menu * menu);
+// EC ??? _ZN4Menu8vfunc_78Ev
+// EC ??? _ZN4Menu8vfunc_7cEv
+// EC ??? _ZN4Menu8vfunc_80Ev
+// EC ??? _ZN4Menu8vfunc_84Ev
+// EC ??? _ZN4Menu8vfunc_88Ev
+// EC ??? _ZN4Menu8vfunc_8cEv
+// EC ??? _ZN4Menu8vfunc_90Ev
+// EC ??? _ZN4Menu8vfunc_64Ev
+// EC ??? _ZN4Menu8vfunc_bcEv
+// EC ??? _ZN4Menu8vfunc_c0Ev
+// EC ??? _ZN4Menu8vfunc_c4Ev
+// EC ??? _ZN4Menu8vfunc_c8Ev
+// EC ??? _ZN4Menu8vfunc_b0EP13MenuItemStatell
+// EC ??? _ZN4Menu8vfunc_b4Ev
+// EC ??? _ZN4Menu8vfunc_68El
+// EC ??? _ZN4Menu8vfunc_6cEl
+// EC ??? _ZN4Menu8vfunc_70El
+// EC ??? _ZN4Menu8vfunc_74El
+// EC ??? _ZN4Menu8vfunc_d8Ev
+// EC ??? _ZN4Menu8vfunc_dcEv
+// EC ??? _ZN4Menu8vfunc_ccEv
+// EC ??? _ZN4Menu8vfunc_d0El
+// EC ??? _ZN4Menu8vfunc_d4El
+// EC ??? _ZN4Menu8vfunc_f0Ellll
+// EC ??? _ZN4Menu8vfunc_e8Ev
+// EC ??? _ZN4Menu8vfunc_f4Ellll
+// EC ??? _ZN4Menu8vfunc_ecEv
+// EC ??? _ZN4Menu8vfunc_fcEllll
+// EC ??? _ZN4Menu8vfunc_f8EPvllll
+// EC ??? _ZN4Menu9vfunc_100Ellll
+// EC ??? _ZN4Menu9vfunc_108Ellll
+// EC ??? _ZN4Menu9vfunc_104EPvllll
+// EC ??? _ZN4Menu9vfunc_10cEv
+// EC ??? _ZN4Menu9vfunc_110Ev
+// EC ??? _ZN4Menu9_0202f020Ell
+// EC ??? _ZN4Menu9_0202f030Ell
+// EC ??? _ZN4Menu9_0202f040Elll
+// EC ??? _ZN4Menu9vfunc_118Ev
+// EC ??? _ZN4Menu8vfunc_08Ev
+// EC ??? _ZN4Menu8vfunc_0cEv
+// EC ??? _ZN4Menu8vfunc_10Ev
+// EC ??? _ZN4Menu8vfunc_14Ev
+// EC ??? _ZN4Menu8vfunc_18Ev
+// EC ??? _ZN4Menu8vfunc_1cEv
+// EC ??? _ZN4Menu9vfunc_11cEv
+// EC ??? _ZN4Menu9vfunc_120Ev
+// EC ??? _ZN4Menu9_0202f674Ev
+// EC ??? _ZN4Menu9_0202f6d0Ev
+// EC ??? _ZN4Menu9_0202f72cEv
+// EC ??? _ZN4Menu9_0202f7d0Ev
+// EC ??? _ZN4Menu9vfunc_124Ev
+// EC ??? _ZN4Menu9_0202f860Ev
+// EC ??? _ZN4Menu9vfunc_12cEv
+// EC ??? _ZN4Menu9_0202f8c4Ev
+// EC ??? _ZN4Menu9vfunc_128Ev
+// EC ??? StartMenu
+// EC ??? StartChildMenu
+// EC ??? func_0202fc30
+EC void func_0202fd1c(Menu * menu, s32 param_2, s32 param_3);
+// EC ??? func_0202fe14
+// EC ??? func_0202fe4c
+// EC ??? func_0202fe88
+EC void func_0202fe9c(Menu * menu, s32 param_2);
+// EC ??? func_0202febc
+EC void func_0202fef8(Menu * menu);
+EC void func_0202ff08(void);
+EC void LockMenu(Menu * menu);
+EC void UnlockMenu(Menu * menu);
+// EC ??? IsMenuLocked
+EC BOOL func_0202ff50(Menu * menu);
+// EC ??? IsMenuActive
+EC Menu * func_0202ff8c(ProcMenu * proc);
+EC Menu * func_0202ffb4(ProcPtr proc);
+EC Menu * func_0202ffd8(ProcPtr proc);
+// EC ??? _ZN9SplitMenu8vfunc_b0EP13MenuItemStatell
+// EC ??? _ZN9SplitMenu8vfunc_08Ev
+// EC ??? _ZN9SplitMenu8vfunc_0cEv
+// EC ??? _ZN8ProcMenuD0Ev
+// EC ??? _ZN8ProcMenuD1Ev
+// EC ??? _ZN9SplitMenu9vfunc_108Ellll
+// EC ??? _ZN9SplitMenu9vfunc_100Ellll
+// EC ??? _ZN9SplitMenu8vfunc_fcEllll
+// EC ??? _ZN9SplitMenu8vfunc_ecEv
+// EC ??? _ZN9SplitMenu8vfunc_e8Ev
 EC void func_02031594(menu::ScrollMenu *, menu::ScrollMenuItem *, s32, s32, s32, ProcPtr, s32);
 EC void func_02033fb4(menu::ScrollMenu *);
 

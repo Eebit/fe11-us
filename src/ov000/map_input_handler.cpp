@@ -901,8 +901,6 @@ void InputHandler::_021a5d5c(s32 param_2)
     return;
 }
 
-EC Menu * func_0202ffb4(ProcPtr proc);
-
 BOOL InputHandler::_021a63cc(s32 arg1, s32 arg2)
 {
     s32 temp_r2;

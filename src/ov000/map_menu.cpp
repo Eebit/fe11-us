@@ -23,7 +23,6 @@ extern struct WirelessSettings * gWirelessSettings;
 
 EC void func_0202b260(void *, s32, s32, s32, s32);
 EC BOOL func_0201f680(void);
-EC BOOL func_0202dad0(MenuItemState * menuItemState, Menu * menu);
 
 EC void StartChoice_TemporarySave(ProcPtr);
 EC void StartChoice_Surrender(ProcPtr);

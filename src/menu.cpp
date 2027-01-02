@@ -320,9 +320,6 @@ s32 Menu::vfunc_90(void)
     return 0;
 }
 
-EC void func_0202fef8(Menu *);
-EC void func_0202ff08(void);
-EC void func_0202fe9c(Menu *, s32);
 EC void func_0202febc(s32);
 
 void Menu::vfunc_64(void)

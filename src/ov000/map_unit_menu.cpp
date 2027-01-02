@@ -32,7 +32,6 @@ EC void func_ov000_021bfaf0(ProcPtr);
 
 EC BOOL IsLinkArena(void);
 
-EC BOOL func_0202dad0(MenuItemState * menuItemState, Menu * menu);
 EC void func_ov000_021bfa3c(void);
 EC void StartSubtitleHelp(char *, s32);
 

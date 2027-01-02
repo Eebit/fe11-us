@@ -12,6 +12,7 @@
 #include "item.hpp"
 #include "map.hpp"
 #include "map_sequence.hpp"
+#include "menu.hpp"
 #include "proc_ex.hpp"
 #include "sound_manager.hpp"
 #include "unit.hpp"
@@ -1395,7 +1396,6 @@ s32 TargetSelectState::_021b665c(s32 * param_2)
 
 EC TargetInfo * func_ov000_021b4210(void);
 EC void func_ov000_021b3e68(TargetInfo *, Unit *, ItemData *, s32, s32, s32, s32);
-EC void func_0202ff08(void);
 
 void TargetSelectState::Loop(void)
 {
