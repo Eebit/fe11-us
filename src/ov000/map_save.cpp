@@ -509,8 +509,6 @@ EC void StartMapSave(s32 param_1, ProcPtr parent)
     return;
 }
 
-EC void StartChildMenu(Menu *, void *, ProcPtr, u32, u32);
-
 EC void StartMapSave_PointSaveMenu(ProcPtr parent)
 {
     static mapsave::MapPointSaveMenuItem sMapPointSaveMenuItem;

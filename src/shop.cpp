@@ -59,7 +59,6 @@ class SellMenu;
 class ShopWhoMenu;
 } // namespace shop
 
-EC void StartChildMenu(Menu * menu, MenuItem ** menuItems, ProcPtr parent, u32 param_4, u8 param_5);
 EC void func_02053bfc(shop::Shop * proc);
 EC void func_02053c38(shop::Shop * proc);
 EC void func_02031594(menu::ScrollMenu *, menu::ScrollMenuItem *, s32, s32, s32, ProcPtr, s32);

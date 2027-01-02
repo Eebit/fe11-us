@@ -27,7 +27,6 @@
 extern DialogItemNo gDialogItemNo;
 extern u8 data_ov000_021e3320[];
 
-EC void StartChildMenu(Menu *, void *, ProcPtr, u32, u32);
 EC void func_020303bc(Dialog *, char *, void *, ProcPtr, s32, s32);
 EC void func_ov000_021d67d0(ProcPtr, char *);
 EC void func_ov000_021d67e4(ProcPtr, ItemData *, char *, s32);

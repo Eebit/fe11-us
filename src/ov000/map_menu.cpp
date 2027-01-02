@@ -671,7 +671,6 @@ public:
     }
 };
 
-EC void StartChildMenu(Menu *, void *, ProcPtr, u32, u32);
 EC void func_020303bc(Dialog *, char *, void *, ProcPtr, s32, s32);
 
 EC void StartMapMenu(ProcPtr parent)
