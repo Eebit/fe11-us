@@ -201,8 +201,8 @@ public:
                 (static_cast<s32>(gTouchSt->unk_00) >= 160 && static_cast<s32>(gTouchSt->unk_00) <= 192))
             {
                 Proc_Goto(menu->unk_18->proc_parent, L_UICONFIG_UNIT_LIST, 0);
-                func_02006398(GetGfxEngineA(), -16, 8, menu->unk_18);
-                func_02006398(GetGfxEngineB(), -16, 8, menu->unk_18);
+                GetGfxEngineA()->_02006398(-16, 8, menu->unk_18);
+                GetGfxEngineB()->_02006398(-16, 8, menu->unk_18);
                 return MENU_ACTION_x40 | MENU_ACTION_x1;
             }
         }
@@ -1073,8 +1073,8 @@ public:
         gBg0Ctrl_EngineB->pScreenSt->unk_3e |= 1 << gBg0Ctrl_EngineB->unk_10;
 
         GetGfxEngineA()->SetDispEnable(1, 0, 1, 1, 1);
-        func_02006398(GetGfxEngineA(), 0, 8, this);
-        func_02006398(GetGfxEngineB(), 0, 8, this);
+        GetGfxEngineA()->_02006398(0, 8, this);
+        GetGfxEngineB()->_02006398(0, 8, this);
     }
 
     inline void Teardown(void)
@@ -1236,8 +1236,8 @@ s32 config::ConfigMenu::vfunc_bc(void)
 
 s32 config::ConfigMenu::vfunc_7c(s32 action)
 {
-    func_02006398(GetGfxEngineA(), -16, 8, this->unk_18);
-    func_02006398(GetGfxEngineB(), -16, 8, this->unk_18);
+    GetGfxEngineA()->_02006398(-16, 8, this->unk_18);
+    GetGfxEngineB()->_02006398(-16, 8, this->unk_18);
 
     return action | MENU_ACTION_x40 | MENU_ACTION_x1;
 }
@@ -1247,8 +1247,8 @@ s32 config::ConfigMenu::vfunc_a0(s32 action)
     if (this->pButton->func_02035450())
     {
         action |= MENU_ACTION_x40 | MENU_ACTION_x1;
-        func_02006398(GetGfxEngineA(), -16, 8, this->unk_18);
-        func_02006398(GetGfxEngineB(), -16, 8, this->unk_18);
+        GetGfxEngineA()->_02006398(-16, 8, this->unk_18);
+        GetGfxEngineB()->_02006398(-16, 8, this->unk_18);
     }
 
     return action;

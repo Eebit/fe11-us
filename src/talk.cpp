@@ -533,7 +533,7 @@ inline s32 Talk::RunCommand()
                             value = -16;
                             break;
                     }
-                    func_02006398(GetGfxEngineB(), value, this->unk_3c, this);
+                    GetGfxEngineB()->_02006398(value, this->unk_3c, this);
                     return 2;
                 case 'd':
                     switch (this->unk_40[-1])
@@ -1475,10 +1475,10 @@ scanned:
     }
 
     pending = talk->unk_3c;
-    func_02006398(GetGfxEngineB(), 0, pending, talk);
+    GetGfxEngineB()->_02006398(0, pending, talk);
     if ((gTalkFlags & TALK_FLAG_8) || ((gTalkFlags & TALK_FLAG_SKIP) && !(gTalkFlags & TALK_FLAG_12)))
     {
-        func_02006398(GetGfxEngineA(), 0, pending, talk);
+        GetGfxEngineA()->_02006398(0, pending, talk);
     }
 }
 
@@ -1494,11 +1494,11 @@ EC void func_0200a500(Talk * talk)
     }
 
     param = talk->unk_3c;
-    func_02006398(GetGfxEngineB(), -16, param, talk);
+    GetGfxEngineB()->_02006398(-16, param, talk);
 
     if ((gTalkFlags & TALK_FLAG_8) || ((gTalkFlags & TALK_FLAG_SKIP) && !(gTalkFlags & TALK_FLAG_12)))
     {
-        func_02006398(GetGfxEngineA(), -16, param, talk);
+        GetGfxEngineA()->_02006398(-16, param, talk);
     }
 }
 
@@ -1521,11 +1521,11 @@ EC void func_0200a5a4(Talk * talk)
         return;
     }
 
-    func_02006398(GetGfxEngineB(), -16, 8, talk);
+    GetGfxEngineB()->_02006398(-16, 8, talk);
 
     if ((gTalkFlags & TALK_FLAG_8) || ((gTalkFlags & TALK_FLAG_SKIP) && !(gTalkFlags & TALK_FLAG_12)))
     {
-        func_02006398(GetGfxEngineA(), -16, 8, talk);
+        GetGfxEngineA()->_02006398(-16, 8, talk);
     }
 }
 

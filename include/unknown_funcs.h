@@ -242,7 +242,7 @@ EC void func_020049b4(void *, u32, u32, u32, u32, u32);
 // EC ??? func_020061f0
 EC void func_02006204(void *, s32, s32, s32, struct ProcEx *);
 EC void func_020062e8(void *, s32, s32, ProcPtr);
-EC void func_02006398(void *, u32, u32, struct ProcEx *);
+// EC ??? _ZN9GfxEngine9_02006398EllPv
 // EC ??? func_02006440
 // EC ??? func_020064a4
 // EC ??? func_02006518

@@ -166,6 +166,7 @@ public:
         this->pScreenSt->dispIo->blend_coeff_b = b;
     }
 
+    void _02006398(s32, s32, ProcPtr);
     void SetDispEnable(s32 bg0, s32 bg1, s32 bg2, s32 bg3, s32 obj);
     void SetBgPriority(s32 bg0, s32 bg1, s32 bg2, s32 bg3);
     void SetBldTargetA(s32 bg0, s32 bg1, s32 bg2, s32 bg3, s32 obj, s32 bd);
