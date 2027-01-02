@@ -49,9 +49,9 @@ struct Spawn
     /* 0A */ u8 startingLevel;
     /* 0B */ u8 belong;
     /* 0C */ s32 attributes;
-    /* 10 */ u8 unk_10[10];
+    /* 10 */ u8 items[10]; // Item ID in the database, then a flag for whether the item is droppable
     /* 1A */ STRUCT_PAD(0x1A, 0x1C);
-    /* 1C */ s8 unk_1c[8];
+    /* 1C */ s8 statBonuses[8];
     /* 24 */ u16 flags;
     /* 26 */ u16 unk_26;
     /* 28 */ s32 unk_28[4]; // AI pointers

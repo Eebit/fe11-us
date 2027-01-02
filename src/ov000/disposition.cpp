@@ -79,7 +79,7 @@ struct DisposGroupProcessor
         proc->_021d9d7c(this);
         this->unk_1c = 0;
 
-        group = static_cast<DisposGroup *>(gMapStateManager->unk_18);
+        group = gMapStateManager->pDisposGroups;
 
         if (group == NULL)
         {
@@ -288,7 +288,7 @@ void Spawn::_021d9ca8(Unit * unit, s32 x, s32 y)
     unit->xPos = x;
     unit->yPos = y;
 
-    unit->unk_69 = this - static_cast<DisposGroup *>(gMapStateManager->unk_18)->spawns;
+    unit->spawnIndex = this - gMapStateManager->pDisposGroups->spawns;
 
     if (this->flags & SPAWN_FLAG_BOSS)
     {

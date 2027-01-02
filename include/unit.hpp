@@ -388,7 +388,7 @@ public:
     s8 unk_50[8];
     s16 unk_58[8];
     /* 68 */ u8 id;
-    u8 unk_69;
+    /* 69 */ u8 spawnIndex;
     /* 6A */ u8 level;
     /* 6B */ u8 exp;
     /* 6C */ s8 hp;
@@ -554,9 +554,9 @@ public:
         ItemData * item;
         s32 type;
 
-        it->InitFromIid(spawn->unk_10[idx]);
+        it->InitFromIid(spawn->items[idx]);
 
-        if (spawn->unk_10[idx + 1] & 1)
+        if (spawn->items[idx + 1] & 1)
         {
             it->flags |= ITEM_FLAG_DROPPABLE;
         }
