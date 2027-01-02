@@ -71,8 +71,8 @@ EC void func_02029a1c(struct Font *, u32, void *, void *, u32, u32, u32, u32);
 // EC ??? func_02029ae8
 // EC ??? func_02029ee0
 // EC ??? func_0202a1e0
-// EC ??? func_0202a208
-// EC ??? func_0202a30c
+EC void func_0202a208(Font * self, char * str, u16 * dst, s32 x, s32 y, u32 tile, u32 pal);
+EC void func_0202a30c(Font * self, s32 value, u16 * dst, s32 x, s32 y, u32 tile, u32 pal, s32 count);
 // EC ??? func_0202a470
 EC void func_0202a4dc(s32, s32);
 // EC ??? func_0202a504

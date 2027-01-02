@@ -34,8 +34,6 @@ EC void func_0203565c(void *, u32, s32);
 EC void func_02035694(void *, u8, s32);
 EC void func_020113d0(u16 *, u16, s32);
 EC void func_02039854(ItemData *, s32, s32, s32, s32, s32);
-EC void func_0202a208(Font *, char *, u16 *, s32, s32, u32, u32);
-EC void func_0202a30c(Font *, s32, u16 *, s32, s32, u32, u32, s32);
 EC void func_01ff9420(MapStateManager_08 *, Unit *, s32, s32);
 EC void func_01ff95a4(MapStateManager_08 *, Unit *, s32, s32);
 EC void func_ov000_021b9660(MapStateManager_14 *, u32);

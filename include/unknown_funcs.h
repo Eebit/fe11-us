@@ -1359,7 +1359,7 @@ EC void func_0202a68c(void *, u32);
 EC void func_0202a6a8(s32, s32);
 // EC ??? func_0202a718
 EC void func_0202ab44(u16 * dst, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5, u32 arg6);
-// EC ??? func_0202ad68
+EC void func_0202ad68(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 // EC ??? func_0202b014
 // EC ??? func_0202b1e4
 // EC ??? func_0202b260
@@ -1455,10 +1455,10 @@ EC void _ZN6DialogC2Ev(void *);
 /* menu.hpp */
 // EC ??? func_0203169c
 // EC ??? func_020316a4
-EC void func_020316a8(s32, s32, s32, s32, s32);
+// EC ??? _ZN4menu10ScrollMenu9_020316a8Ellll
 // EC ??? func_020317e8
 // EC ??? func_02031944
-// EC ??? func_02031a70
+// EC ??? _ZN4menu10ScrollMenu9_02031a70Ev
 // EC ??? func_02031bdc
 // EC ??? func_02031c6c
 // EC ??? func_02031cac
@@ -1475,30 +1475,30 @@ EC void func_020316a8(s32, s32, s32, s32, s32);
 // EC ??? func_02031dec
 // EC ??? func_02031e04
 // EC ??? func_020327fc
-// EC ??? func_02032800
+// EC ??? _ZN4menu10ScrollMenu8vfunc_c0El
 // EC ??? func_0203288c
-// EC ??? func_02032918
+// EC ??? _ZN4menu10ScrollMenu8vfunc_c8El
 // EC ??? func_020329a4
 // EC ??? func_02032a30
 // EC ??? func_02032af0
-// EC ??? func_02032b64
+// EC ??? _ZN4menu10ScrollMenu9_02032b64Ev
 // EC ??? func_02032b80
-// EC ??? func_02032c00
+// EC ??? _ZN4menu10ScrollMenu8vfunc_d8Ev
 // EC ??? func_02032e20
 // EC ??? func_02032e68
 // EC ??? func_02032e98
 // EC ??? func_02032f14
-// EC ??? func_02032f6c
-// EC ??? func_02032f94
+// EC ??? _ZN4menu10ScrollMenu9_02032f6cEl
+// EC ??? _ZN4menu10ScrollMenu9_02032f94El
 // EC ??? func_02032fc4
 // EC ??? func_02032ff4
-// EC ??? func_02032ff8
-// EC ??? func_02033004
+// EC ??? _ZN4menu10ScrollMenu8vfunc_40Ev
+// EC ??? _ZN4menu10ScrollMenu8vfunc_44Ev
 // EC ??? func_0203309c
 // EC ??? func_020331b4
 // EC ??? func_020332d4
-// EC ??? func_020333d8
-// EC ??? func_0203344c
+// EC ??? _ZN4menu10ScrollMenu9_020333d8Ell
+// EC ??? _ZN4menu10ScrollMenu9_0203344cEl
 // EC ??? func_0203349c
 // EC ??? func_0203355c
 // EC ??? func_02033694
@@ -1526,14 +1526,14 @@ EC void func_020316a8(s32, s32, s32, s32, s32);
 // EC ??? func_02033f0c
 // EC ??? func_02033f54
 // EC ??? func_02033f74
-EC void func_02033f88(s32);
+// EC ??? _ZN4menu10ScrollMenu9_02033f88Ev
 // EC ??? func_02033f98
 /* menu.hpp */
 // EC ??? func_02033fc4
-EC void func_02033fd8(void *);
-EC void func_02033fe8(void);
-// EC ??? func_02033ff8
-EC s32 func_02034008(s32);
+// EC ??? _ZN4menu10ScrollMenu9_02033fd8Ev
+// EC ??? _ZN4menu10ScrollMenu9_02033fe8Ev
+// EC ??? _ZN4menu10ScrollMenu9_02033ff8Ev
+/* menu.hpp */
 EC BOOL func_02034030(s32);
 // EC ??? func_02034054
 // EC ??? func_020340d8

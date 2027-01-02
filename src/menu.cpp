@@ -1024,8 +1024,6 @@ void Menu::vfunc_fc(s32 param_2, s32 param_3, s32 param_4, s32 param_5)
     return;
 }
 
-EC void func_0202ad68(void *, s32, s32, s32, s32, s32, s32, s32, s32);
-
 void Menu::vfunc_f8(void * param_2, s32 param_3, s32 param_4, s32 param_5, s32 param_6)
 {
     func_0202ad68(param_2, param_3, param_4, param_5, param_6, this->unk_1c, this->unk_20, 0, 0);
@@ -1370,8 +1368,6 @@ void Menu::vfunc_120(void)
 
     return;
 }
-
-EC void func_0202fc30(Menu * param_1, s32 param_2, s32 param_3);
 
 void Menu::_0202f674(void)
 {
