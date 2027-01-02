@@ -706,7 +706,7 @@ inline s32 Talk::Advance()
 
 inline s32 Talk::GetDelay()
 {
-    switch (data_02196f24->messageSpeed)
+    switch (gGameOptions->messageSpeed)
     {
         case MESSAGE_SPEED_SLOW:
             return 6;
@@ -1118,7 +1118,7 @@ void Talk::Loop()
     s32 count;
 
     this->unk_38--;
-    count = (data_02196f24->messageSpeed == MESSAGE_SPEED_MAX) ? 0xFFFF : 1;
+    count = (gGameOptions->messageSpeed == MESSAGE_SPEED_MAX) ? 0xFFFF : 1;
     gTalkFlags |= TALK_FLAG_14;
 
     if (EventSkip::IsSkipState4() || (gTalkFlags & (TALK_FLAG_2 | TALK_FLAG_SKIP)))

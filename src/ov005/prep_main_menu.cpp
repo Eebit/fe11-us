@@ -265,7 +265,7 @@ public:
                 return;
             }
 
-            if (data_02196f24->enableTutorials)
+            if (gGameOptions->enableTutorials)
             {
                 StartProcTutCardMaybe(0x17, -1);
                 func_02050494(this, 0, 0);

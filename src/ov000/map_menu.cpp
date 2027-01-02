@@ -15,7 +15,7 @@
 #include "unknown_funcs.h"
 #include "unknown_types.hpp"
 
-extern struct UnkStruct_02196f24 * data_02196f24;
+extern struct GameOptions * gGameOptions;
 
 extern struct UnkStruct_02196f20 * data_02196f20;
 
@@ -95,7 +95,7 @@ public:
 
         iVar1 = this->vfunc_d4(10);
 
-        if (data_02196f24->enableHelpCaptions)
+        if (gGameOptions->enableHelpCaptions)
         {
             var_r2 = 0x11;
         }
@@ -129,7 +129,7 @@ public:
 
         func_0202b260(
             gpActiveScreenSt->tilemap[this->unk_30], (5 - (r3 >> 1)) + r1,
-            data_02196f24->enableHelpCaptions ? 0x11 : 0x13, 4, 0);
+            gGameOptions->enableHelpCaptions ? 0x11 : 0x13, 4, 0);
 
         return;
     }
@@ -152,7 +152,7 @@ public:
 
         iVar5 = 0;
 
-        if (data_02196f24->enableHelpCaptions)
+        if (gGameOptions->enableHelpCaptions)
         {
             iVar7 = 0x11;
         }
@@ -207,7 +207,7 @@ public:
 
         Menu::vfunc_dc();
 
-        if (data_02196f24->enableHelpCaptions)
+        if (gGameOptions->enableHelpCaptions)
         {
             iVar1 = 0x11;
         }

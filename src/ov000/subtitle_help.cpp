@@ -237,7 +237,7 @@ EC void StartSubtitleHelp(char * param_1, char * param_2)
     s32 iVar6;
     ProcLineHelp * proc;
 
-    if (!data_02196f24->enableHelpCaptions)
+    if (!gGameOptions->enableHelpCaptions)
     {
         return;
     }
@@ -389,7 +389,7 @@ EC void func_ov000_021d6e30(u32 param_1)
 {
     struct TutHelpData * tutHelp;
 
-    if (data_02196f24->enableTutorials && data_02196f24->enableHelpCaptions)
+    if (gGameOptions->enableTutorials && gGameOptions->enableHelpCaptions)
     {
         if (data_ov000_021e3324->unk_18[param_1] != 0)
         {
@@ -413,12 +413,12 @@ EC void func_ov000_021d6e30(u32 param_1)
 
 EC BOOL func_ov000_021d6ed4(void)
 {
-    if (data_02196f24->controlSettings == CONTROL_SETTINGS_BUTTONS)
+    if (gGameOptions->controlSettings == CONTROL_SETTINGS_BUTTONS)
     {
         return FALSE;
     }
 
-    if (data_02196f24->controlSettings == CONTROL_SETTINGS_STYLUS)
+    if (gGameOptions->controlSettings == CONTROL_SETTINGS_STYLUS)
     {
         return TRUE;
     }

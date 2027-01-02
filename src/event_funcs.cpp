@@ -2674,7 +2674,7 @@ EC BOOL SubInfoClear(void)
 
 EC BOOL _TutCardSet(EventEngine * self, s32 arg)
 {
-    if (data_02196f24->enableTutorials != 0)
+    if (gGameOptions->enableTutorials != 0)
     {
         if (StartProcTutCardMaybe(arg, 1) != 0 && !EventSkip::IsSkipState4())
         {
@@ -2776,7 +2776,7 @@ EC BOOL TutHelpSetKeyTouch(EventEngine * unused, s32 idx, u8 key, u8 touch)
 
 EC u8 IsTutorial(void)
 {
-    return data_02196f24->enableTutorials;
+    return gGameOptions->enableTutorials;
 }
 
 EC BOOL CursorPut(EventEngine * unused, s32 x, s32 y)

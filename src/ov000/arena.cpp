@@ -1056,7 +1056,7 @@ void arena::Arena::_021d882c(BOOL arg_1)
             }
         }
 
-        if (data_02196f24->enableBgm && uVar6 != -2)
+        if (gGameOptions->enableBgm && uVar6 != -2)
         {
             if (uVar6 != -1)
             {
@@ -1321,7 +1321,7 @@ void arena::Arena::_021d9120(void)
 
 EC void Arena_ov000_021d915c(arena::Arena * proc)
 {
-    if (!data_02196f24->enableBgm)
+    if (!gGameOptions->enableBgm)
     {
         return;
     }
@@ -1333,7 +1333,7 @@ EC void Arena_ov000_021d915c(arena::Arena * proc)
 
 EC void func_ov000_021d91a0(arena::Arena * unused)
 {
-    if (!data_02196f24->enableBgm)
+    if (!gGameOptions->enableBgm)
     {
         return;
     }
@@ -1437,7 +1437,7 @@ EC void Arena_OnVictory(arena::Arena * proc)
     // "ARENA|Nice fightin', mate.[NL]'Ere's yer reward: 0 gold."
     StartTalk("M闘技場_WIN", proc, 0);
 
-    if (!data_02196f24->enableBgm)
+    if (!gGameOptions->enableBgm)
     {
         return;
     }

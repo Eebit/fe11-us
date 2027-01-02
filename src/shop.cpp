@@ -477,8 +477,8 @@ public:
             Shop::Get()->pButton->func_020354bc(0);
         }
 
-        this->enableBgm = data_02196f24->enableBgm;
-        this->enableSoundEffects = data_02196f24->enableSoundEffects;
+        this->enableBgm = gGameOptions->enableBgm;
+        this->enableSoundEffects = gGameOptions->enableSoundEffects;
 
         if (func_020514a4())
         {
@@ -490,8 +490,8 @@ public:
             return;
         }
 
-        data_02196f24->enableBgm = TRUE;
-        data_02196f24->enableSoundEffects = TRUE;
+        gGameOptions->enableBgm = TRUE;
+        gGameOptions->enableSoundEffects = TRUE;
 
         return;
     }
@@ -501,8 +501,8 @@ public:
         s32 bg;
         struct VmMap_Common * vmMap;
 
-        data_02196f24->enableBgm = this->enableBgm;
-        data_02196f24->enableSoundEffects = this->enableSoundEffects;
+        gGameOptions->enableBgm = this->enableBgm;
+        gGameOptions->enableSoundEffects = this->enableSoundEffects;
 
         bg = GetFontBg();
         func_02010f98(TILEMAP_LOCATED(gpActiveScreenSt->tilemap[bg], 20, 2), 11, 2);
@@ -829,7 +829,7 @@ public:
         this->unk_41 = 1;
         this->unk_42 = 2;
 
-        if (data_02196f24->controlSettings == CONTROL_SETTINGS_BUTTONS)
+        if (gGameOptions->controlSettings == CONTROL_SETTINGS_BUTTONS)
         {
             this->unk_44 = 0;
         }
@@ -1306,7 +1306,7 @@ public:
             this->unk_24 = vmMap->tile;
             this->unk_28 = vmMap->pal;
 
-            if (data_02196f24->controlSettings == CONTROL_SETTINGS_BUTTONS)
+            if (gGameOptions->controlSettings == CONTROL_SETTINGS_BUTTONS)
             {
                 this->unk_44 = 0;
             }
@@ -2767,7 +2767,7 @@ public:
             this->unk_56 = 1;
             this->unk_57 = 2;
 
-            if (data_02196f24->controlSettings == CONTROL_SETTINGS_BUTTONS)
+            if (gGameOptions->controlSettings == CONTROL_SETTINGS_BUTTONS)
             {
                 this->unk_7f = 0;
             }
@@ -4231,7 +4231,7 @@ EC void Shop_PlayBgm_02053c58(shop::Shop * unused)
     {
         gSoundManager->unk_a4->vfunc_3c(0x10, songId, 0);
     }
-    else if (data_02196f24->enableBgm)
+    else if (gGameOptions->enableBgm)
     {
         StartSoundWaitTo_02017518(gSoundManager->unk_a8, gSoundManager->unk_a4, 0x10, songId, 0x10);
     }
@@ -4245,7 +4245,7 @@ EC void Shop_02053d20(shop::Shop * unused)
     {
         gSoundManager->unk_a4->vfunc_3c(0x10, BGM_SYS_MENU1, 0);
     }
-    else if (data_02196f24->enableBgm != 0)
+    else if (gGameOptions->enableBgm != 0)
     {
         MapBattle_021a43e8();
     }

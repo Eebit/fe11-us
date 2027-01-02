@@ -883,7 +883,7 @@ void SoundHandle::vfunc_04(u32 param_2, u32 param_3, u32 param_4, u32 param_5)
     return;
 }
 
-extern struct UnkStruct_02196f24 * data_02196f24;
+extern struct GameOptions * gGameOptions;
 
 void SoundHandle::vfunc_28(u32 param_2, u32 param_3, u32 param_4)
 {
@@ -892,7 +892,7 @@ void SoundHandle::vfunc_28(u32 param_2, u32 param_3, u32 param_4)
         return;
     }
 
-    if (!data_02196f24->enableBgm)
+    if (!gGameOptions->enableBgm)
     {
         return;
     }
@@ -952,7 +952,7 @@ void SoundHandle::vfunc_30(u32 param_2, u32 param_3, u32 param_4)
         return;
     }
 
-    if (!data_02196f24->enableBgm)
+    if (!gGameOptions->enableBgm)
     {
         return;
     }
@@ -1917,7 +1917,7 @@ EC void SoundSeHandle::vfunc_28(u32 param_2, u32 param_3, u32 param_4)
         return;
     }
 
-    if ((!data_02196f24->enableSoundEffects) && !(data_02196f0c->state & GAME_STATE_UNK_25))
+    if ((!gGameOptions->enableSoundEffects) && !(data_02196f0c->state & GAME_STATE_UNK_25))
     {
         return;
     }
