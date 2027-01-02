@@ -12,9 +12,6 @@
 #include "proc_ex.hpp"
 #include "unknown_types.hpp"
 
-EC s32 func_020290f4(struct Font *, s32);
-EC s32 func_02028e7c(struct Font *, s32, s32);
-
 struct VmMap_Common
 {
     STRUCT_PAD(0x00, 0x04);

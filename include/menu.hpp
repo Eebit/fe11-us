@@ -678,7 +678,7 @@ public:
 class Dialog : public DialogBase
 {
 public:
-    u32 unk_54;
+    char * unk_54;
 
     Dialog();
 

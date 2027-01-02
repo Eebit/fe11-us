@@ -83,7 +83,6 @@ public:
     virtual void Loop(void);
 };
 
-EC s32 func_02028e7c(struct Font *, void *, s32);
 EC s32 func_02029ae8(struct Font *, void *, void *, s32, s32, s32, s32);
 
 EC char * func_020b6d18(char *, char *, s32);

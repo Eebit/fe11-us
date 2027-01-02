@@ -55,10 +55,10 @@ EC void func_02028d30(struct Font * out, s32 index);
 // EC ??? func_02028e44
 // EC ??? func_02028e58
 // EC ??? func_02028e60
-// EC ??? func_02028e7c
+EC s32 func_02028e7c(Font * self, char * str, s32 tabbed);
 // EC ??? func_02028f48
 // EC ??? func_02029034
-// EC ??? func_020290f4
+EC s32 func_020290f4(Font * self, char * str);
 // EC ??? func_0202915c
 // EC ??? func_02029254
 // EC ??? func_02029418
