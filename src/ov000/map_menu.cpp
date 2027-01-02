@@ -96,7 +96,7 @@ public:
 
         iVar1 = this->vfunc_d4(10);
 
-        if (data_02196f24->enableHelpCaptions != 0)
+        if (data_02196f24->enableHelpCaptions)
         {
             var_r2 = 0x11;
         }

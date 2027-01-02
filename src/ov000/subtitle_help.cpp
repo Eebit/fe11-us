@@ -238,7 +238,7 @@ EC void StartSubtitleHelp(char * param_1, char * param_2)
     s32 iVar6;
     ProcLineHelp * proc;
 
-    if (data_02196f24->enableHelpCaptions == 0)
+    if (!data_02196f24->enableHelpCaptions)
     {
         return;
     }

@@ -261,7 +261,7 @@ EC void func_ov000_021bad78(Unit * unit, s32 x, s32 y, s32 depth, s32 alpha)
     s32 width;
     s32 color;
 
-    if (data_02196f24->enableHpGauges == 0)
+    if (!data_02196f24->enableHpGauges)
     {
         return;
     }

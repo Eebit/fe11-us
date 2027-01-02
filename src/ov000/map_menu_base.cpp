@@ -172,7 +172,7 @@ void map::BMapMenu::vfunc_1c(void)
 
     Menu::vfunc_14();
 
-    if (data_02196f24->enableHelpCaptions != 0)
+    if (data_02196f24->enableHelpCaptions)
     {
         if (this->unk_35 + this->unk_37 > 22)
         {

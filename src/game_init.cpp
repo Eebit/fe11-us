@@ -29,7 +29,7 @@ EC void ResetOptions(void)
     data_02196f24->gameSpeed = GAME_SPEED_MANUAL;
     data_02196f24->messageSpeed = MESSAGE_SPEED_NORMAL;
     data_02196f24->autoCursorEnabled = TRUE;
-    data_02196f24->autoEndTurnsEnabled = 1;
+    data_02196f24->autoEndTurnsEnabled = TRUE;
     data_02196f24->controlSettings = CONTROL_SETTINGS_AUTO;
     data_02196f24->skipEnemyActions = SKIP_ENEMY_ACTIONS_NONE;
     data_02196f24->animations = ANIMATIONS_ON;
@@ -40,8 +40,8 @@ EC void ResetOptions(void)
     data_02196f24->soundChannels = SOUND_OUTPUT_STEREO;
     ApplySoundOutput();
     data_02196f24->enableTutorials = TRUE;
-    data_02196f24->enableHelpCaptions = 1;
-    data_02196f24->enableHpGauges = 1;
+    data_02196f24->enableHelpCaptions = TRUE;
+    data_02196f24->enableHpGauges = TRUE;
     data_02196f24->unk_0f = 0;
     return;
 }
