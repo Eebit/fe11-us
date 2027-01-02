@@ -35,7 +35,6 @@ struct BGCtrl;
 struct AbstCtrl;
 struct MapStateManager_14;
 struct PersonData;
-struct UnkStruct_02006604;
 struct Menu;
 struct ProcMenu;
 struct FaceInfo;
@@ -255,24 +254,24 @@ EC void func_020062e8(void *, s32, s32, ProcPtr);
 // EC ??? func_020065f4
 // EC ??? _ZN18UnkStruct_02006604C1EPKcP8AbstCtrl
 // EC ??? _ZN18UnkStruct_02006604D1Ev
-EC void func_02006638(struct UnkStruct_02006604 *, struct AbstCtrl *);
+// EC ??? _ZN18UnkStruct_020066049_02006638EP8AbstCtrl
 // EC ??? func_02006640
-EC void func_02006670(struct UnkStruct_02006604 *);
-EC void func_02006694(struct UnkStruct_02006604 *, s32);
+// EC ??? _ZN18UnkStruct_020066049_02006670Ev
+// EC ??? _ZN18UnkStruct_020066049_02006694El
 // EC ??? func_020066c8
-EC void func_020066ec(struct UnkStruct_02006604 *, s32);
-EC void func_02006714(struct UnkStruct_02006604 *, s32, s32, s32);
+// EC ??? _ZN18UnkStruct_020066049_020066ecEl
+// EC ??? _ZN18UnkStruct_020066049_02006714Elll
 // EC ??? func_0200674c
 // EC ??? func_0200677c
-EC void func_02006808(struct UnkStruct_02006604 *, s32, s32, s32);
+// EC ??? _ZN18UnkStruct_020066049_02006808Elll
 // EC ??? _ZN7ObjCtrl14GetTilemapAddrEv
 // EC ??? _ZN6BGCtrl14GetTilemapAddrEv
-EC void func_02006a08(struct UnkStruct_02006604 *, s32, s32, s32);
+// EC ??? _ZN18UnkStruct_020066049_02006a08Elll
 // EC ??? func_02006ad0
 // EC ??? func_02006b00
-EC s32 func_02006b0c(struct UnkStruct_02006604 *);
-EC u8 * func_02006b18(struct UnkStruct_02006604 *);
-EC void * func_02006b24(struct UnkStruct_02006604 *);
+// EC ??? _ZN18UnkStruct_020066049_02006b0cEv
+// EC ??? _ZN18UnkStruct_020066049_02006b18Ev
+// EC ??? _ZN18UnkStruct_020066049_02006b24Ev
 // EC ??? func_02006b30
 // EC ??? func_02006b40
 // EC ??? func_02006b58

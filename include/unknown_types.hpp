@@ -55,6 +55,17 @@ public:
 
     UnkStruct_02006604(const char * name, AbstCtrl * ctrl);
     ~UnkStruct_02006604();
+
+    void _02006638(AbstCtrl *);
+    void _02006670(void);
+    void _02006694(s32);
+    void _020066ec(s32);
+    void _02006714(s32, s32, s32);
+    void _02006808(s32, s32, s32);
+    void _02006a08(s32, s32, s32);
+    s32 _02006b0c(void);
+    u8 * _02006b18(void);
+    void * _02006b24(void);
 };
 
 struct UnkStruct_02196f0c

@@ -1010,8 +1010,8 @@ public:
 
         {
             UnkStruct_02006604 loader("/bw/env", gBg2Ctrl_EngineA);
-            func_02006a08(&loader, 0, 0, TILEREF(0, 3));
-            func_02006670(&loader);
+            loader._02006a08(0, 0, TILEREF(0, 3));
+            loader._02006670();
         }
 
         gBg0Ctrl_EngineB->_0206eee0(0, 0, 32);
@@ -1021,17 +1021,17 @@ public:
 
         {
             UnkStruct_02006604 loader("/bw/envu", gBg2Ctrl_EngineB);
-            func_02006a08(&loader, 0, 0, 0);
-            func_02006670(&loader);
+            loader._02006a08(0, 0, 0);
+            loader._02006670();
         }
 
         UnkStruct_02006604 loader("/bw/slider", gBg0Ctrl_EngineA);
-        func_02006694(&loader, 0x3BD * 0x20);
-        func_020066ec(&loader, 32);
-        func_02006638(&loader, gObjCtrl_EngineA);
-        func_02006694(&loader, 0x2000);
-        func_02006714(&loader, 32, 192, 0);
-        func_02006670(&loader);
+        loader._02006694(0x3BD * 0x20);
+        loader._020066ec(32);
+        loader._02006638(gObjCtrl_EngineA);
+        loader._02006694(0x2000);
+        loader._02006714(32, 192, 0);
+        loader._02006670();
 
         func_0202b294((void *)gObjCtrl_EngineA->GetVramAddr(), 0, 0);
 

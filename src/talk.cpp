@@ -1225,10 +1225,10 @@ EC void func_02009b3c(Talk * talk)
 
     {
         UnkStruct_02006604 loader("/bw/talk", gBg2Ctrl_EngineB);
-        func_02006694(&loader, 0x2000);
-        func_020066ec(&loader, 0x100);
-        func_02006808(&loader, 0, 17, TILEREF(0x100, 8));
-        func_02006670(&loader);
+        loader._02006694(0x2000);
+        loader._020066ec(0x100);
+        loader._02006808(0, 17, TILEREF(0x100, 8));
+        loader._02006670();
         gBg0Ctrl_EngineB->_0206eee0(0, 0, 64);
         gBg0Ctrl_EngineB->_0206f580(0);
 
@@ -1260,10 +1260,10 @@ EC void func_02009d38(Talk * talk)
 
     {
         UnkStruct_02006604 loader("/bw/talk", gBg2Ctrl_EngineB);
-        func_02006694(&loader, 0x2000);
-        func_020066ec(&loader, 0x100);
-        func_02006808(&loader, 0, 17, TILEREF(0x100, 8));
-        func_02006670(&loader);
+        loader._02006694(0x2000);
+        loader._020066ec(0x100);
+        loader._02006808(0, 17, TILEREF(0x100, 8));
+        loader._02006670();
         gBg0Ctrl_EngineB->_0206eee0(0, 0, 64);
         gBg0Ctrl_EngineB->_0206f580(0);
 
@@ -2651,8 +2651,8 @@ EC void func_0200e0dc(void)
     data_020e4dd4 = new UnkStruct_02006604("/bw/name", gBg3Ctrl_EngineB);
 
     palBuf = static_cast<u16 *>(gHeap._01ffb9bc(512));
-    size = func_02006b0c(data_020e4dd4);
-    func_020a5780(func_02006b24(data_020e4dd4), palBuf, size);
+    size = data_020e4dd4->_02006b0c();
+    func_020a5780(data_020e4dd4->_02006b24(), palBuf, size);
     func_0200c7ac((s32)&palBuf[240], RGB(13, 11, 8), RGB(31, 31, 31));
     gBg3Ctrl_EngineB->vfunc_10((s32)palBuf, 0, 0x1E00, 512, 0);
     gObjCtrl_EngineB->vfunc_10((s32)palBuf, 0, 0x1400, 512, 1);
@@ -2665,7 +2665,7 @@ EC void func_0200e208(void)
     {
         return;
     }
-    func_02006670(data_020e4dd4);
+    data_020e4dd4->_02006670();
     delete data_020e4dd4;
     data_020e4dd4 = NULL;
 }
@@ -2676,7 +2676,7 @@ EC void func_0200e254(s32 index, char * str)
     u32 base;
 
     gBg3Ctrl_EngineB->_0206eee0(0, 0, 64);
-    gBg3Ctrl_EngineB->_0206ee78(&func_02006b18(data_020e4dd4)[index * 0x780], 64, 0x780);
+    gBg3Ctrl_EngineB->_0206ee78(&data_020e4dd4->_02006b18()[index * 0x780], 64, 0x780);
 
     NameFont font(NULL);
     x = 48 - font._0200c628(str) / 2;
