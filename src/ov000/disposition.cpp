@@ -803,7 +803,7 @@ void DisposGroupProcessor::_021da3c0(s32 index, s32 param_3)
 
     if (!(state->flags & SPAWN_STATE_UNK_1))
     {
-        // Redeclaring here improves register allocation
+        // TODO: Redeclaring here improves register allocation; probably a fakematch
         s16 ix;
         s16 iy;
 
@@ -818,12 +818,13 @@ void DisposGroupProcessor::_021da3c0(s32 index, s32 param_3)
         {
             for (ix = 0; ix < gMapStateManager->width; ix++)
             {
-                if (gMapStateManager->unk_08->unk_0c78[ix | iy << 5] < 0)
+                // TODO: Hacky casts are needed to improve the match here as well, so it's probably fake
+                if (gMapStateManager->unk_08->unk_0c78[(u32)ix | iy << 5] < 0)
                 {
                     continue;
                 }
 
-                if (gMapStateManager->unk_08->unk_0c78[ix | iy << 5] >= cVar8)
+                if (gMapStateManager->unk_08->unk_0c78[(u32)ix | iy << 5] >= cVar8)
                 {
                     continue;
                 }
