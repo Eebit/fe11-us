@@ -150,7 +150,7 @@ EC void func_0200c888(void);
 // EC ??? _ZN18UnkStruct_0200d6289_0200d6a4EPc
 // EC ??? _ZN18UnkStruct_0200d6289_0200d6e0EPc
 // EC ??? _ZN18UnkStruct_0200d6289_0200d73cElll
-// EC ??? _ZN18UnkStruct_0200d770C1ElPtl
+// EC ??? _ZN18UnkStruct_0200d770C1EPhPtl
 // EC ??? _ZN18UnkStruct_0200d770D1Ev
 // EC ??? _ZN18UnkStruct_0200d7709_0200d7d4Ev
 // EC ??? _ZN18UnkStruct_0200d7709_0200d7e0EPc

@@ -108,7 +108,7 @@ struct UnkStruct_0200d770
     /* 0C */ u16 * unk_0c;
     /* 10 */ s32 unk_10;
 
-    UnkStruct_0200d770(s32 base, u16 * map, s32 mode);
+    UnkStruct_0200d770(u8 * base, u16 * map, s32 mode);
     ~UnkStruct_0200d770();
     void _0200d7d4();
     s32 _0200d7e0(char * str);
@@ -2371,7 +2371,7 @@ void UnkStruct_0200d628::_0200d73c(s32 base, s32 row, s32 offset)
     data->unk_00->_0200c6c8(&data->unk_0c[base + row * 32], offset + (data->unk_10 + this->unk_08), this->unk_0b);
 }
 
-UnkStruct_0200d770::UnkStruct_0200d770(s32 base, u16 * map, s32 mode)
+UnkStruct_0200d770::UnkStruct_0200d770(u8 * base, u16 * map, s32 mode)
 {
     this->unk_04 = (u32 *)base;
     this->unk_0c = map;
@@ -2673,7 +2673,7 @@ EC void func_0200e208(void)
 EC void func_0200e254(s32 index, char * str)
 {
     s32 x;
-    u32 base;
+    u8 * base;
 
     gBg3Ctrl_EngineB->_0206eee0(0, 0, 64);
     gBg3Ctrl_EngineB->_0206ee78(&data_020e4dd4->_02006b18()[index * 0x780], 64, 0x780);

@@ -19,7 +19,7 @@ public:
     /* 08 */ u8 unk_08;
     /* 09 */ STRUCT_PAD(0x09, 0x0C);
 
-    /* 00 */ virtual u32 GetVramAddr(void);
+    /* 00 */ virtual u8 * GetVramAddr(void);
     /* 04 */ virtual u32 vfunc_04(void);
     /* 08 */ virtual u16 * GetTilemapAddr(void);
     /* 0C */ virtual void vfunc_0c(u32, u32, u32, u32);
@@ -54,9 +54,9 @@ public:
         this->pScreenSt->dispIo->unk_40[this->unk_10] = y;
     }
 
-    /* 00 */ inline virtual u32 GetVramAddr(void)
+    /* 00 */ inline virtual u8 * GetVramAddr(void)
     {
-        return (u32)this->pScreenSt->bgTiles[this->unk_10];
+        return this->pScreenSt->bgTiles[this->unk_10];
     }
 
     /* 04 */ inline virtual u32 vfunc_04(void)
@@ -93,9 +93,9 @@ class ObjCtrl : public AbstCtrl
 public:
     /* 0C */ s32 unk_0c;
 
-    /* 00 */ inline virtual u32 GetVramAddr(void)
+    /* 00 */ inline virtual u8 * GetVramAddr(void)
     {
-        return this->pScreenSt->objVram;
+        return (u8 *)this->pScreenSt->objVram;
     }
 
     /* 04 */ inline virtual u32 vfunc_04(void)
@@ -114,7 +114,7 @@ public:
     /* 10 */ virtual void vfunc_10(s32, s32, s32, s32, u8);
 
     void _0206fe18(s32 value);
-    void _0206fe20(u32 src, s32 size);
+    void _0206fe20(void * src, s32 size);
     void _0206fe48(s32 size);
 };
 
@@ -219,7 +219,7 @@ EC void InitGfxEngines(void);
 // EC ??? _ZN7ObjCtrl8vfunc_0cEmmmm
 // EC ??? _ZN7ObjCtrl8vfunc_10Ellllh
 // EC ??? _ZN7ObjCtrl9_0206fe18El
-// EC ??? _ZN7ObjCtrl9_0206fe20Eml
+// EC ??? _ZN7ObjCtrl9_0206fe20EPvl
 // EC ??? _ZN7ObjCtrl9_0206fe48El
 // EC ??? _ZN9GfxEngine13SetDispEnableElllll
 // EC ??? _ZN9GfxEngine13SetBgPriorityEllll

@@ -64,13 +64,13 @@ EC void InitGfxEngines(void)
 
 void AbstCtrl::_0206ee78(void * src, s32 offset, s32 size)
 {
-    u32 dst;
+    u8 * dst;
 
     if (src != NULL)
     {
         dst = this->GetVramAddr();
         dst += offset;
-        func_020a5780(src, (void *)dst, size);
+        func_020a5780(src, dst, size);
     }
 
     return;
@@ -82,7 +82,7 @@ void AbstCtrl::_0206eeb0(u32 src, u32 offset)
 
     if (src != 0)
     {
-        vram = (u8 *)this->GetVramAddr();
+        vram = this->GetVramAddr();
         Decompress((void const *)src, vram + offset);
     }
 
@@ -91,11 +91,11 @@ void AbstCtrl::_0206eeb0(u32 src, u32 offset)
 
 void AbstCtrl::_0206eee0(u32 value, u32 offset, u32 size)
 {
-    u32 dst;
+    u8 * dst;
 
     dst = this->GetVramAddr();
     dst += offset;
-    func_020a5734(value, (void *)dst, size);
+    func_020a5734(value, dst, size);
 
     return;
 }
@@ -647,9 +647,9 @@ void ObjCtrl::_0206fe18(s32 value)
     return;
 }
 
-void ObjCtrl::_0206fe20(u32 src, s32 size)
+void ObjCtrl::_0206fe20(void * src, s32 size)
 {
-    this->_0206ee78((void *)src, this->unk_0c, size);
+    this->_0206ee78(src, this->unk_0c, size);
     this->unk_0c += size;
     return;
 }

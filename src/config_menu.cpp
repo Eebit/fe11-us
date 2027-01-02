@@ -934,7 +934,7 @@ public:
         item = this->items[index];
         gBg0Ctrl_EngineA->_0206f7cc(3, 4, 27, 2, 0);
         func_020295ec(
-            data_021970c4, GetText(item->GetHelpKey()), (void *)gBg0Ctrl_EngineA->GetVramAddr(),
+            data_021970c4, GetText(item->GetHelpKey()), gBg0Ctrl_EngineA->GetVramAddr(),
             gBg0Ctrl_EngineA->GetTilemapAddr(), 3, 4, 960, 0, 0, 0);
         gBg0Ctrl_EngineA->pScreenSt->unk_3e |= 1 << gBg0Ctrl_EngineA->unk_10;
     }
@@ -1033,7 +1033,7 @@ public:
         loader._02006714(32, 192, 0);
         loader._02006670();
 
-        func_0202b294((void *)gObjCtrl_EngineA->GetVramAddr(), 0, 0);
+        func_0202b294(gObjCtrl_EngineA->GetVramAddr(), 0, 0);
 
         this->pMenu = new ConfigMenu();
         func_02031594(this->pMenu, &sConfigMenuItem, CONFIG_ITEM_COUNT, 1, 7, this, 1);
@@ -1068,8 +1068,8 @@ public:
         data_021970c4->SetColor(MENU_COLOR_WHITE);
         // "Please adjust your game settings below."
         func_020295ec(
-            data_021970c4, GetText("MC_SC"), (void *)gBg0Ctrl_EngineB->GetVramAddr(),
-            gBg0Ctrl_EngineB->GetTilemapAddr(), 3, 21, 1, 2, 0, 0);
+            data_021970c4, GetText("MC_SC"), gBg0Ctrl_EngineB->GetVramAddr(), gBg0Ctrl_EngineB->GetTilemapAddr(), 3, 21,
+            1, 2, 0, 0);
         gBg0Ctrl_EngineB->pScreenSt->unk_3e |= 1 << gBg0Ctrl_EngineB->unk_10;
 
         GetGfxEngineA()->SetDispEnable(1, 0, 1, 1, 1);
