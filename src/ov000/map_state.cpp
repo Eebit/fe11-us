@@ -278,7 +278,7 @@ MapStateManager::MapStateManager()
     this->cursor = new Cursor;
 
     this->unk_14 = new MapStateManager_14;
-    this->unk_18 = NULL;
+    this->pDisposGroups = NULL;
     this->unk_1c = NULL;
 
     func_ov002_021f212c();
@@ -293,9 +293,9 @@ MapStateManager::~MapStateManager()
         func_ov000_021a32c8();
     }
 
-    if (this->unk_18 != NULL)
+    if (this->pDisposGroups != NULL)
     {
-        func_020379c0(this->unk_18);
+        func_020379c0(this->pDisposGroups);
     }
 
     func_ov000_021a83d0();
@@ -357,7 +357,7 @@ void MapStateManager::func_ov000_021a276c(char * mapName)
 
     if (FileExists(mapName))
     {
-        this->unk_18 = static_cast<DisposGroup *>(LoadFileAndCache(mapName, 1));
+        this->pDisposGroups = static_cast<DisposGroup *>(LoadFileAndCache(mapName, 1));
     }
 
     func_ov000_021b95e8(gMapStateManager->unk_14);

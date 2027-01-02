@@ -396,7 +396,7 @@ public:
     /* 00C */ InputHandler * inputHandler;
     /* 010 */ Cursor * cursor;
     /* 014 */ struct MapStateManager_14 * unk_14;
-    /* 018 */ struct DisposGroup * unk_18;
+    /* 018 */ struct DisposGroup * pDisposGroups;
     /* 01C */ struct MapStateManager_1C * unk_1c;
     /* 020 */ u16 width;
     /* 022 */ u16 height;
@@ -427,9 +427,15 @@ public:
     void func_ov000_021a2918();
     void func_ov000_021a29f4();
 
-    u8 tst(s32 x, s32 y)
+    u8 tst_82c(s32 x, s32 y)
     {
         return this->unk_82c[x | y << 5] & 0x80;
+    }
+
+    u8 tst_d30(s32 x, s32 y)
+    {
+        u32 pos = x | y << 5;
+        return this->unk_d30[pos >> 3] & (1 << (pos & 7));
     }
 
     inline MapStateManager_04 * GetMapState04(void)

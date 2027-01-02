@@ -1942,7 +1942,7 @@ EC void func_ov000_021aa278(s32 param)
             {
                 func_01ff8db8(gMapStateManager->unk_08, pUnit, -1, 2, 1, 1);
 
-                if (pUnit->CheckAttribute(CA_UNK_27) != 0)
+                if (pUnit->CheckAttribute(CA_NO_MOVE) != 0)
                 {
                     gMapStateManager->unk_08->unk_0854[pUnit->xPos | pUnit->yPos << 5] = -1;
                 }
@@ -2108,7 +2108,7 @@ EC void func_ov000_021aa278(s32 param)
     {
         func_01ff8db8(gMapStateManager->unk_08, pUnit, -1, 2, 1, 1);
 
-        if (pUnit->CheckAttribute(CA_UNK_27) != 0)
+        if (pUnit->CheckAttribute(CA_NO_MOVE) != 0)
         {
             gMapStateManager->unk_08->unk_0854[pUnit->xPos | pUnit->yPos << 5] = -1;
         }

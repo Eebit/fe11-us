@@ -60,7 +60,7 @@ enum
     CA_UNK_24 = (1 << 24), // Manakete, dragon classes
     CA_TRIATTACK = (1 << 25), // Whitewing sisters
     CA_UNK_26 = (1 << 26), // "UnitSetFaceChange"
-    CA_UNK_27 = (1 << 27), // "UnitSetDontMove"
+    CA_NO_MOVE = (1 << 27), // "UnitSetDontMove"
     CA_UNK_28 = (1 << 28), // ? Medius, all arena opponents
     CA_UNK_29 = (1 << 29),
 };
@@ -388,7 +388,7 @@ public:
     s8 unk_50[8];
     s16 unk_58[8];
     /* 68 */ u8 id;
-    u8 unk_69;
+    /* 69 */ u8 spawnIndex;
     /* 6A */ u8 level;
     /* 6B */ u8 exp;
     /* 6C */ s8 hp;
@@ -554,9 +554,9 @@ public:
         ItemData * item;
         s32 type;
 
-        it->InitFromIid(spawn->unk_10[idx]);
+        it->InitFromIid(spawn->items[idx]);
 
-        if (spawn->unk_10[idx + 1] & 1)
+        if (spawn->items[idx + 1] & 1)
         {
             it->flags |= ITEM_FLAG_DROPPABLE;
         }

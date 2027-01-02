@@ -65,7 +65,7 @@ void Unit::InitFromSpawn(Spawn * spawn)
     this->pPersonData = gFE11Database->pPerson + spawn->pid;
     this->pJobData = gFE11Database->pJob + spawn->jid;
 
-    bonuses = spawn->unk_1c;
+    bonuses = spawn->statBonuses;
 
     for (i = 0; i < UNIT_STAT_COUNT; i++)
     {
@@ -367,7 +367,7 @@ void Unit::Init(void)
         this->unk_58[i] = 0;
     }
 
-    this->unk_69 = 0xff;
+    this->spawnIndex = 0xff;
 
     this->level = 1;
     this->exp = 0;
@@ -433,7 +433,7 @@ Unit * Unit::Copy(Unit * src)
         this->unk_58[i] = src->unk_58[i];
     }
 
-    this->unk_69 = src->unk_69;
+    this->spawnIndex = src->spawnIndex;
     i = 0;
 
     this->level = src->level;
@@ -522,7 +522,7 @@ void Unit::Save(struct SaveBuffer * buf)
     func_020a58b8(this->unk_58, buf->unk_04, sizeof(this->unk_58));
     buf->unk_04 += sizeof(this->unk_58);
 
-    buf->WriteByte(this->unk_69);
+    buf->WriteByte(this->spawnIndex);
     buf->WriteByte(this->level);
     buf->WriteByte(this->exp);
     buf->WriteByte(this->hp);
@@ -624,7 +624,7 @@ void Unit::Load(struct SaveBuffer * buf, s32 param_3)
     func_020a58b8(buf->unk_04, this->unk_58, sizeof(this->unk_58));
     buf->unk_04 += sizeof(this->unk_58);
 
-    this->unk_69 = buf->ReadByte();
+    this->spawnIndex = buf->ReadByte();
     this->level = buf->ReadByte();
     this->exp = buf->ReadByte();
     this->hp = buf->ReadByte();
@@ -2482,12 +2482,12 @@ BOOL Unit::_0203dad4(Unit * other)
 
 s32 Unit::GetSpawnX(void)
 {
-    return gMapStateManager->unk_18->spawns[this->unk_69].xFinal;
+    return gMapStateManager->pDisposGroups->spawns[this->spawnIndex].xFinal;
 }
 
 s32 Unit::GetSpawnY(void)
 {
-    return gMapStateManager->unk_18->spawns[this->unk_69].yFinal;
+    return gMapStateManager->pDisposGroups->spawns[this->spawnIndex].yFinal;
 }
 
 EC void func_0204003c(struct Unit *);
