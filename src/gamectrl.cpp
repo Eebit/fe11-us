@@ -538,9 +538,9 @@ EC void func_020217b4(void)
     InitFaceInfo();
     func_02015f64();
 
-    func_02039eac("system");
-    func_02039eac("die");
-    func_02039eac("tutorial");
+    LoadMessageFile("system");
+    LoadMessageFile("die");
+    LoadMessageFile("tutorial");
 
     func_02042420("startup");
 
@@ -670,9 +670,9 @@ EC void func_02021dd4(void)
         data_02196f14++;
     }
 
-    if (func_02039e7c(data_02196f14))
+    if (MessageFileExists(data_02196f14))
     {
-        func_02039eac(data_02196f14);
+        LoadMessageFile(data_02196f14);
     }
     else
     {
@@ -703,7 +703,7 @@ EC void func_02021e6c(void)
         return;
     }
 
-    func_02039f00(data_02196f14, 0);
+    UnloadMessageFile(data_02196f14, 0);
     data_02196f14 = NULL;
 
     return;
@@ -896,7 +896,7 @@ EC void func_02022364(ProcPtr proc)
         return;
     }
 
-    func_02039eac("suppliance");
+    LoadMessageFile("suppliance");
     Event::StartEventByName("SallyTalk", proc);
 
     return;
@@ -904,7 +904,7 @@ EC void func_02022364(ProcPtr proc)
 
 EC void func_020223b4(void)
 {
-    func_02039f00("suppliance", 1);
+    UnloadMessageFile("suppliance", 1);
     return;
 }
 

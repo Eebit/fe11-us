@@ -120,7 +120,7 @@ public:
 
     Arena(Unit * unit)
     {
-        func_02039eac("shop");
+        LoadMessageFile("shop");
 
         this->unk_38 = unit;
         this->unk_60 = NULL;
@@ -166,7 +166,7 @@ public:
         }
         delete this->unk_5c;
 
-        func_02039f00("shop", 0);
+        UnloadMessageFile("shop", 0);
     }
 
     void _021d7d1c(void);
@@ -930,7 +930,7 @@ void arena::Arena::_021d8604(void)
 
     this->unk_54 = iVar1 + 500;
 
-    func_02039f40(0, this->unk_54);
+    SetTextVarNumber(0, this->unk_54);
 
     return;
 }
@@ -1211,7 +1211,7 @@ void arena::Arena::StartChoice(void)
     };
     // clang-format on
 
-    func_02039f40(0, this->unk_54);
+    SetTextVarNumber(0, this->unk_54);
 
     dialog = new map::BMapDialogYesNo();
 
@@ -1433,7 +1433,7 @@ EC void Arena_InsufficientGoldDialogue(arena::Arena * proc)
 
 EC void Arena_OnVictory(arena::Arena * proc)
 {
-    func_02039f40(0, proc->unk_54);
+    SetTextVarNumber(0, proc->unk_54);
     // "ARENA|Nice fightin', mate.[NL]'Ere's yer reward: 0 gold."
     StartTalk("M闘技場_WIN", proc, 0);
 

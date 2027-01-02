@@ -89,7 +89,7 @@ EC char * GetMessageFileName(char * name)
     return gTextBuffer;
 }
 
-EC BOOL func_02039e7c(char * name)
+EC BOOL MessageFileExists(char * name)
 {
     func_02012180("/m");
     if (func_02012138(GetMessageFileName(name)))
@@ -100,7 +100,7 @@ EC BOOL func_02039e7c(char * name)
     return FALSE;
 }
 
-EC void func_02039eac(char * name)
+EC void LoadMessageFile(char * name)
 {
     char * path;
 
@@ -122,7 +122,7 @@ EC void func_02039eac(char * name)
     return;
 }
 
-EC void func_02039f00(char * name, s32 unused)
+EC void UnloadMessageFile(char * name, s32 unused)
 {
     void * data;
 
@@ -144,7 +144,7 @@ EC u8 IsMessageFileLoaded(char * name)
     return HashTable::Get1(name) != NULL ? TRUE : FALSE;
 }
 
-EC void func_02039f40(s32 idx, s32 number)
+EC void SetTextVarNumber(s32 idx, s32 number)
 {
     char buf[16];
 

@@ -779,7 +779,7 @@ struct JobData * ItemData::GetEffectiveJob(Unit * unit)
     }
 }
 
-EC s32 func_02039088(Unit * unit, int x, int y, int dist, u8 useWeapons, u8 useStaves, int slot)
+EC s32 GetUsableItemSlotAt(Unit * unit, int x, int y, int dist, u8 useWeapons, u8 useStaves, int slot)
 {
     Unit * target;
     ItemData * data;
@@ -791,7 +791,7 @@ EC s32 func_02039088(Unit * unit, int x, int y, int dist, u8 useWeapons, u8 useS
 
     if (target != NULL)
     {
-        return func_020391e0(unit, target, dist, useWeapons, useStaves, slot);
+        return GetUsableItemSlotOn(unit, target, dist, useWeapons, useStaves, slot);
     }
 
     for (i = slot == -1 ? 0 : slot; i < (slot == -1 ? UNIT_ITEM_COUNT : slot + 1); i++)
@@ -829,7 +829,7 @@ EC s32 func_02039088(Unit * unit, int x, int y, int dist, u8 useWeapons, u8 useS
     return -1;
 }
 
-EC s32 func_020391e0(Unit * unit, Unit * target, s32 dist, u8 useWeapons, u8 useStaves, s32 slot)
+EC s32 GetUsableItemSlotOn(Unit * unit, Unit * target, s32 dist, u8 useWeapons, u8 useStaves, s32 slot)
 {
     ItemData * data;
     s32 minRange;
@@ -893,7 +893,7 @@ EC s32 func_020391e0(Unit * unit, Unit * target, s32 dist, u8 useWeapons, u8 use
     return -1;
 }
 
-EC s32 func_0203935c(Unit * unit, s32 slot)
+EC s32 GetUntargetedStaffSlot(Unit * unit, s32 slot)
 {
     ItemData * data;
     s32 i;
@@ -921,7 +921,7 @@ EC s32 func_0203935c(Unit * unit, s32 slot)
     return -1;
 }
 
-EC s32 func_02039400(s32 x, s32 y)
+EC s32 IsUnitAt(s32 x, s32 y)
 {
     return GetUnit(gMapStateManager->unk_028[x | y << 5]) != NULL;
 }

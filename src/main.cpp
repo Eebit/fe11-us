@@ -135,7 +135,7 @@ EC BOOL func_02000f18(struct UnkStruct_Func_2000D2C * buf, s32 a, s32 b, s32 c)
     }
     else
     {
-        s32 ret = func_02039088(unit, buf->unk_42, buf->unk_43, tmp4, c == 0, c == 1, -1);
+        s32 ret = GetUsableItemSlotAt(unit, buf->unk_42, buf->unk_43, tmp4, c == 0, c == 1, -1);
 
         if (ret < 0)
             return FALSE;

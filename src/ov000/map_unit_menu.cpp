@@ -18,12 +18,12 @@
 
 extern struct UnkStruct_02196f24 * data_02196f24;
 
-EC s32 func_02039088(struct Unit * unit, int b, int c, int d, u8 e, u8 f, int g);
+EC s32 GetUsableItemSlotAt(struct Unit * unit, int b, int c, int d, u8 e, u8 f, int g);
 EC void func_01ff9420(MapStateManager_08 *, Unit *, s32, s32);
 EC void func_01ff95a4(MapStateManager_08 *, Unit *, s32, s32);
 
-EC s32 func_0203935c(Unit *, s32);
-EC s32 func_02039400(s32, s32);
+EC s32 GetUntargetedStaffSlot(Unit *, s32);
+EC s32 IsUnitAt(s32, s32);
 EC BOOL func_0201f680(void);
 
 EC void func_ov000_021bfa60(ProcPtr);
@@ -256,7 +256,7 @@ public:
                     continue;
                 }
 
-                if (func_02039088(gMapStateManager->unk_04->pUnit, ix, iy, unk, 1, 0, -1) < 0)
+                if (GetUsableItemSlotAt(gMapStateManager->unk_04->pUnit, ix, iy, unk, 1, 0, -1) < 0)
                 {
                     continue;
                 }
@@ -310,7 +310,7 @@ public:
         s16 ix;
         s16 iy;
 
-        if (func_0203935c(gMapStateManager->unk_04->pUnit, -1) != -1)
+        if (GetUntargetedStaffSlot(gMapStateManager->unk_04->pUnit, -1) != -1)
         {
             return 0;
         }
@@ -326,12 +326,12 @@ public:
                     continue;
                 }
 
-                if (func_02039400(ix, iy) == 0)
+                if (IsUnitAt(ix, iy) == 0)
                 {
                     continue;
                 }
 
-                if (func_02039088(
+                if (GetUsableItemSlotAt(
                         gMapStateManager->unk_04->pUnit, ix, iy, gMapStateManager->unk_08->unk_0854[ix | (iy << 5)], 1,
                         0, -1) < 0)
                 {

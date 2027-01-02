@@ -396,7 +396,7 @@ public:
 
         func_02055110(gShopItems, SHOP_ITEM_COUNT, ShopItem::GetSortKey);
         data_02197560 = FALSE;
-        func_02039eac("shop");
+        LoadMessageFile("shop");
 
         if (!func_020514a4())
         {
@@ -545,7 +545,7 @@ public:
             gHeap.Free(gShopConvoyList);
         }
 
-        func_02039f00("shop", 0);
+        UnloadMessageFile("shop", 0);
     }
 };
 } // namespace shop
@@ -2162,7 +2162,7 @@ public:
             price >>= 1;
         }
 
-        func_02039f40(0, price);
+        SetTextVarNumber(0, price);
         Shop::Get()->SetChoice(index + 6);
         func_02033fd8(menu);
 
@@ -2327,7 +2327,7 @@ public:
         uses = item->uses;
         data = item->GetData();
         price = data->uses != 0 ? data->price * uses : data->price;
-        func_02039f40(0, price >> 1);
+        SetTextVarNumber(0, price >> 1);
         Shop::Get()->SetChoice(index + 6);
         func_02033fd8(menu);
         return 0x40;
@@ -4133,7 +4133,7 @@ EC void func_02053054(shop::Shop * proc)
     }
     else
     {
-        func_02039f40(0, shop::Shop::Get()->GetRefinePrice());
+        SetTextVarNumber(0, shop::Shop::Get()->GetRefinePrice());
         Proc_Goto(proc, L_SHOP_REFINE_PRICE, 0);
     }
 
