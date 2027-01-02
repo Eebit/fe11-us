@@ -678,7 +678,7 @@ public:
 class Dialog : public DialogBase
 {
 public:
-    char * unk_54;
+    /* 54 */ char * unk_54;
 
     Dialog();
 
@@ -980,11 +980,11 @@ EC BOOL func_0202dad0(MenuItemState * menuItemState, Menu * menu);
 // EC ??? StartMenu
 // EC ??? StartChildMenu
 // EC ??? func_0202fc30
-EC void func_0202fd1c(Menu * menu, s32 param_2, s32 param_3);
+EC void func_0202fd1c(Menu *, s32, s32);
 // EC ??? func_0202fe14
 // EC ??? func_0202fe4c
 // EC ??? func_0202fe88
-EC void func_0202fe9c(Menu * menu, s32 param_2);
+EC void func_0202fe9c(Menu *, s32);
 // EC ??? func_0202febc
 EC void func_0202fef8(Menu * menu);
 EC void func_0202ff08(void);
