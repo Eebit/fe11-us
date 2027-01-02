@@ -900,13 +900,12 @@ public:
     /* 10 */ virtual void vfunc_10(s32 index, s32 bg, u16 * tilemap, s32 x, s32 y, s32 tile, s32 pal)
     {
         CnfItem * item;
-        char * str;
 
         item = this->items[index];
         gBg0Ctrl_EngineA->_0206eee0(0, tile * 32, this->vfunc_08() * this->vfunc_0c() * 32);
 
-        str = GetText(item->GetNameKey());
-        func_020295ec(data_021970c4, str, gpActiveScreenSt->bgTiles[bg], tilemap, x, y, tile, pal, 0, 0);
+        func_020295ec(
+            data_021970c4, GetText(item->GetNameKey()), gpActiveScreenSt->bgTiles[bg], tilemap, x, y, tile, pal, 0, 0);
         func_0202957c(tilemap, x, y, tile, pal, this->vfunc_08());
         gBg0Ctrl_EngineA->pScreenSt->unk_3e |= 1 << gBg0Ctrl_EngineA->unk_10;
 
@@ -931,14 +930,12 @@ public:
     /* 34 */ virtual void vfunc_34(s32 index)
     {
         CnfItem * item;
-        char * str;
 
         item = this->items[index];
         gBg0Ctrl_EngineA->_0206f7cc(3, 4, 27, 2, 0);
-        str = GetText(item->GetHelpKey());
         func_020295ec(
-            data_021970c4, str, (void *)gBg0Ctrl_EngineA->GetVramAddr(), gBg0Ctrl_EngineA->GetTilemapAddr(), 3, 4, 960,
-            0, 0, 0);
+            data_021970c4, GetText(item->GetHelpKey()), (void *)gBg0Ctrl_EngineA->GetVramAddr(),
+            gBg0Ctrl_EngineA->GetTilemapAddr(), 3, 4, 960, 0, 0, 0);
         gBg0Ctrl_EngineA->pScreenSt->unk_3e |= 1 << gBg0Ctrl_EngineA->unk_10;
     }
 
@@ -1331,17 +1328,15 @@ void config::CnfItem::Apply(void)
 void config::CnfItem::DrawLabels(s32 bg, u16 * tilemap, s32 x, s32 y, s32 tile, s32 pal)
 {
     s32 i;
-    s32 labelX;
     Font * font;
 
     for (i = 0; i < this->GetCount(); i++)
     {
         font = data_021970c4;
         font->SetColor(this->IsSelected(i) ? MENU_COLOR_WHITE : MENU_COLOR_GRAY);
-        labelX = this->GetLabelX(i);
         func_02029480(
             data_021970c4, this->GetLabel(i),
-            (u32 *)(gpActiveScreenSt->bgTiles[bg] + ((labelX + 11) * 8 / 8 * 64 + tile * 32)),
+            (u32 *)(gpActiveScreenSt->bgTiles[bg] + ((this->GetLabelX(i) + 11) * 8 / 8 * 64 + tile * 32)),
             ((this->GetLabelX(i) + 11) * 8) & 7, 0);
     }
 }
