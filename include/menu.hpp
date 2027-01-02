@@ -1036,7 +1036,7 @@ EC BOOL func_0202dad0(MenuItemState * menuItemState, Menu * menu);
 // EC ??? _ZN4Menu9vfunc_128Ev
 // EC ??? StartMenu
 EC void StartChildMenu(Menu *, MenuItem **, ProcPtr, u32, u8);
-// EC ??? func_0202fc30
+EC void func_0202fc30(Menu *, s32, s32);
 EC void func_0202fd1c(Menu *, s32, s32);
 // EC ??? func_0202fe14
 // EC ??? func_0202fe4c

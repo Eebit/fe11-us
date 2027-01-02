@@ -1359,7 +1359,7 @@ EC void func_0202a68c(void *, u32);
 EC void func_0202a6a8(s32, s32);
 // EC ??? func_0202a718
 EC void func_0202ab44(u16 * dst, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5, u32 arg6);
-// EC ??? func_0202ad68
+EC void func_0202ad68(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 // EC ??? func_0202b014
 // EC ??? func_0202b1e4
 // EC ??? func_0202b260
