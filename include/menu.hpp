@@ -48,6 +48,7 @@ class ProcMenu;
 class MenuItem;
 class MenuItemState;
 class VramAllocaterFast;
+class Unit;
 
 class MenuResult
 {
@@ -826,36 +827,36 @@ public:
     /* 90 */ u8 * unk_90;
     /* 94 */ BOOL unk_94;
 
-    virtual void vfunc_14(/* ? */); // func_02002fe4
-    virtual void vfunc_48(void); // func_02003884
-    virtual void vfunc_e4(/* ? */); // func_02003c3c
-    virtual ~UnitScrollMenu(); // D1 func_020029ac, D0 func_02002af4
-    virtual struct Unit * vfunc_f4(s32); // func_020035b0
-    virtual void vfunc_f8(/* ? */); // func_0200359c
-    virtual void vfunc_fc(/* ? */); // func_02003574
-    virtual void vfunc_100(/* ? */); // func_02003be0
-    virtual void vfunc_104(/* ? */); // func_02003be8
-    virtual BOOL vfunc_108(s32); // func_02003bf0
-    virtual void vfunc_10c(/* ? */); // func_02003c1c
-    virtual void vfunc_110(/* ? */); // func_0200357c
-    virtual void vfunc_114(/* ? */); // func_02003584
-    virtual void vfunc_118(/* ? */); // func_0200358c
-    virtual void vfunc_11c(/* ? */); // func_02003594
-    virtual void vfunc_120(/* ? */); // func_02002aec
-    virtual void vfunc_124(/* ? */); // func_02002d7c
-    virtual void vfunc_128(/* ? */); // func_020035b8
-    virtual void vfunc_12c(/* ? */); // func_020036ac
-    virtual void vfunc_130(/* ? */); // func_0200378c
-    virtual void vfunc_134(/* ? */); // func_02003798
-    virtual void vfunc_138(/* ? */); // func_020037a4
-    virtual void vfunc_13c(/* ? */); // func_02003bdc
-    virtual void vfunc_140(/* ? */); // func_02003c4c
+    /* 014 */ virtual void vfunc_14(/* ? */); // func_02002fe4
+    /* 048 */ virtual void vfunc_48(void); // func_02003884
+    /* 0E4 */ virtual void vfunc_e4(/* ? */); // func_02003c3c
+    /* 0EC */ virtual ~UnitScrollMenu(); // D1 func_020029ac, D0 func_02002af4
+    /* 0F4 */ virtual Unit * vfunc_f4(s32); // func_020035b0
+    /* 0F8 */ virtual void vfunc_f8(/* ? */); // func_0200359c
+    /* 0FC */ virtual void vfunc_fc(/* ? */); // func_02003574
+    /* 100 */ virtual void vfunc_100(/* ? */); // func_02003be0
+    /* 104 */ virtual void vfunc_104(/* ? */); // func_02003be8
+    /* 108 */ virtual BOOL vfunc_108(s32); // func_02003bf0
+    /* 10C */ virtual void vfunc_10c(/* ? */); // func_02003c1c
+    /* 110 */ virtual void vfunc_110(/* ? */); // func_0200357c
+    /* 114 */ virtual void vfunc_114(/* ? */); // func_02003584
+    /* 118 */ virtual void vfunc_118(/* ? */); // func_0200358c
+    /* 11C */ virtual void vfunc_11c(/* ? */); // func_02003594
+    /* 120 */ virtual void vfunc_120(/* ? */); // func_02002aec
+    /* 124 */ virtual void vfunc_124(/* ? */); // func_02002d7c
+    /* 128 */ virtual void vfunc_128(/* ? */); // func_020035b8
+    /* 12C */ virtual void vfunc_12c(/* ? */); // func_020036ac
+    /* 130 */ virtual void vfunc_130(/* ? */); // func_0200378c
+    /* 134 */ virtual void vfunc_134(/* ? */); // func_02003798
+    /* 138 */ virtual void vfunc_138(/* ? */); // func_020037a4
+    /* 13C */ virtual void vfunc_13c(/* ? */); // func_02003bdc
+    /* 140 */ virtual void vfunc_140(/* ? */); // func_02003c4c
 };
 
 class DialogBase : public Menu
 {
 public:
-    void * unk_50;
+    /* 50 */ void * unk_50;
 
     DialogBase()
     {
@@ -866,7 +867,7 @@ public:
     /* 0DC */ virtual void vfunc_dc(void);
     /* 12C */ virtual void vfunc_12c(void);
 
-    virtual ~DialogBase()
+    /* 130 */ virtual ~DialogBase()
     {
         if (this->unk_50 != NULL)
         {
@@ -890,7 +891,7 @@ public:
 
     Dialog();
 
-    virtual ~Dialog()
+    /* 130 */ virtual ~Dialog()
     {
     }
 
@@ -915,7 +916,7 @@ public:
     /* 58 */ u32 unk_58;
 
     DialogYesNo() {};
-    virtual ~DialogYesNo()
+    /* 130 */ virtual ~DialogYesNo()
     {
     }
 };
