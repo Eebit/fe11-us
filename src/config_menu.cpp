@@ -1292,7 +1292,7 @@ void config::ConfigMenu::vfunc_44(void)
 
     func_0202b31c(
         this->cursorX, this->cursorY,
-        (this->unk_56 & 3) << 10 | OAM2_PAL(this->cursorPal) |
+        OAM2_LAYER(this->unk_56) | OAM2_PAL(this->cursorPal) |
             OAM2_CHR(this->cursorTile >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14),
         layer, locked, 0);
 
