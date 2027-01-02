@@ -6675,9 +6675,9 @@ EC void StartArena(ProcPtr);
 // EC ??? _ZN5Spawn5PlaceEP4Unitll
 // EC ??? _ZN11Disposition8AddGroupEP20DisposGroupProcessor
 // EC ??? _ZN11Disposition11RemoveGroupEP20DisposGroupProcessor
-// EC ??? _ZN20DisposGroupProcessor9_021d9df0Ev
+// EC ??? _ZN20DisposGroupProcessor16AllocSpawnStatesEv
 // EC ??? _ZN10SpawnStateC1Ev
-// EC ??? _ZN20DisposGroupProcessor9_021d9e38Ev
+// EC ??? _ZN20DisposGroupProcessor15FreeSpawnStatesEv
 // EC ??? _ZN20DisposGroupProcessor9_021d9e50Ell
 // EC ??? _ZN20DisposGroupProcessor9_021d9e7cEl
 // EC ??? _ZN20DisposGroupProcessor9_021d9ebcEll
@@ -6693,8 +6693,8 @@ EC void StartArena(ProcPtr);
 // EC ??? _ZN20DisposGroupProcessor9_021dac48Ev
 // EC ??? _ZN20DisposGroupProcessor9_021dad04Ev
 // EC ??? _ZN11Disposition4LoopEv
-// EC ??? _ZN20DisposGroupProcessor9_021db160Ev
-// EC ??? _ZN20DisposGroupProcessor9_021db1f4Ev
+// EC ??? _ZN20DisposGroupProcessor11LoadSpritesEv
+// EC ??? _ZN20DisposGroupProcessor6FinishEv
 // EC ??? _ZN11Disposition6FinishEv
 // EC ??? Disposition_Loop
 // EC ??? func_ov000_021db48c

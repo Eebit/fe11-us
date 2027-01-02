@@ -119,12 +119,12 @@ struct DisposGroupProcessor
 
     ~DisposGroupProcessor()
     {
-        this->_021d9e38();
+        this->FreeSpawnStates();
         this->proc->RemoveGroup(this);
     }
 
-    void _021d9df0(void);
-    void _021d9e38(void);
+    void AllocSpawnStates(void);
+    void FreeSpawnStates(void);
     Unit * _021d9e50(s32 pid, s32 faction);
     Unit * _021d9e7c(s32 faction);
     Unit * _021d9ebc(s32 index, BOOL param_3);
@@ -139,12 +139,22 @@ struct DisposGroupProcessor
     void _021dab34(BOOL param_2, BOOL param_3);
     void _021dac48(void);
     void _021dad04(void);
-    void _021db160(void);
-    void _021db1f4(void);
+    void LoadSprites(void);
+    void Finish(void);
 
     inline s32 GetSpawnCount(void)
     {
         return this->disposGroup->count;
+    }
+
+    inline struct Spawn * GetSpawn(s32 index)
+    {
+        return &this->spawns[index];
+    }
+
+    inline struct SpawnState * GetSpawnState(s32 index)
+    {
+        return &this->spawnStates[index];
     }
 };
 
@@ -182,9 +192,19 @@ EC void func_0204bf74(void);
 
 struct UnkStruct_021e3528
 {
-    s8 unk_00[0x2e];
-    s8 unk_2e;
-    s8 unk_2f;
+    /* 00 */ s8 unk_00[0x2e];
+    /* 2E */ s8 unk_2e;
+    /* 2F */ s8 unk_2f;
+
+    inline void Set(s32 x, s32 y)
+    {
+        if (this->unk_2f == 0)
+        {
+            this->unk_00[this->unk_2e * 2 + 0] = x;
+            this->unk_00[this->unk_2e * 2 + 1] = y;
+            this->unk_2e++;
+        }
+    }
 };
 
 extern struct UnkStruct_021e3528 data_ov000_021e3528;
@@ -361,7 +381,7 @@ void Disposition::RemoveGroup(DisposGroupProcessor * processor)
     return;
 }
 
-void DisposGroupProcessor::_021d9df0(void)
+void DisposGroupProcessor::AllocSpawnStates(void)
 {
     this->spawnStates = new SpawnState[this->disposGroup->count];
     return;
@@ -373,7 +393,7 @@ SpawnState::SpawnState()
     this->flags = 0;
 }
 
-void DisposGroupProcessor::_021d9e38(void)
+void DisposGroupProcessor::FreeSpawnStates(void)
 {
     if (this->spawnStates != NULL)
     {
@@ -395,7 +415,6 @@ Unit * DisposGroupProcessor::_021d9e50(s32 pid, s32 faction)
 
 Unit * DisposGroupProcessor::_021d9e7c(s32 faction)
 {
-    Force * force;
     Unit * pUnit;
 
     if (!IsLinkArena())
@@ -403,9 +422,7 @@ Unit * DisposGroupProcessor::_021d9e7c(s32 faction)
         faction = 0;
     }
 
-    force = Force::Get(faction + 2);
-
-    for (pUnit = force->head; pUnit != NULL; pUnit = pUnit->next)
+    for (pUnit = Force::Get(faction + 2)->head; pUnit != NULL; pUnit = pUnit->next)
     {
         if (!(pUnit->state2 & US_UNK_11))
         {
@@ -418,13 +435,12 @@ Unit * DisposGroupProcessor::_021d9e7c(s32 faction)
 
 Unit * DisposGroupProcessor::_021d9ebc(s32 index, BOOL param_3)
 {
-    Force * force;
     Unit * unit;
     Spawn * spawn;
     SpawnState * state;
 
-    spawn = this->spawns + index;
-    state = this->spawnStates + index;
+    spawn = this->GetSpawn(index);
+    state = this->GetSpawnState(index);
 
     if ((spawn->flags & (SPAWN_FLAG_UNK_1 | SPAWN_FLAG_UNK_2 | SPAWN_FLAG_UNK_3)) &&
         (data_02196f0c->state & GAME_STATE_BATTLE_PREP))
@@ -437,7 +453,7 @@ Unit * DisposGroupProcessor::_021d9ebc(s32 index, BOOL param_3)
         return NULL;
     }
 
-    if ((param_3 != 0) && (!(spawn->flags & (SPAWN_FLAG_UNK_2 | SPAWN_FLAG_UNK_3))))
+    if (param_3 && !(spawn->flags & (SPAWN_FLAG_UNK_2 | SPAWN_FLAG_UNK_3)))
     {
         return NULL;
     }
@@ -472,7 +488,7 @@ Unit * DisposGroupProcessor::_021d9ebc(s32 index, BOOL param_3)
         {
             unit = Force::Get(2)->FindByPid(spawn->pid);
 
-            if ((unit == NULL) && FindUnitByPidAndFaction(spawn->pid, ~2))
+            if (unit == NULL && FindUnitByPidAndFaction(spawn->pid, ~2))
             {
                 state->flags |= SPAWN_STATE_ERROR;
                 return NULL;
@@ -483,8 +499,7 @@ Unit * DisposGroupProcessor::_021d9ebc(s32 index, BOOL param_3)
         {
             if ((spawn->flags & SPAWN_FLAG_UNK_7) || spawn->faction != 0)
             {
-                force = Force::Get(4);
-                unit = force->head;
+                unit = Force::Get(4)->head;
             }
         }
 
@@ -500,7 +515,7 @@ Unit * DisposGroupProcessor::_021d9ebc(s32 index, BOOL param_3)
 BOOL DisposGroupProcessor::_021da030(s32 x, s32 y)
 {
     s32 i;
-    SpawnState * it = this->spawnStates;
+    SpawnState * it = this->GetSpawnState(0);
 
     for (i = 0; i < this->disposGroup->count; i++, it++)
     {
@@ -542,26 +557,15 @@ void DisposGroupProcessor::_021da0fc(s32 index)
 {
     Spawn * spawn;
     Unit * unit;
-    s32 x;
-    s32 y;
 
-    spawn = this->spawns + index;
+    spawn = this->GetSpawn(index);
 
     if (!(spawn->flags & (SPAWN_FLAG_UNK_1 | SPAWN_FLAG_UNK_2 | SPAWN_FLAG_UNK_3)))
     {
         return;
     }
 
-    // TODO: Possibly an inline? This specific order matches
-    y = spawn->yLoad;
-    x = spawn->xLoad;
-
-    if (data_ov000_021e3528.unk_2f == 0)
-    {
-        data_ov000_021e3528.unk_00[data_ov000_021e3528.unk_2e * 2 + 0] = x;
-        data_ov000_021e3528.unk_00[data_ov000_021e3528.unk_2e * 2 + 1] = y;
-        data_ov000_021e3528.unk_2e++;
-    }
+    data_ov000_021e3528.Set(spawn->xLoad, spawn->yLoad);
 
     if ((spawn->flags & (SPAWN_FLAG_UNK_1 | SPAWN_FLAG_UNK_2 | SPAWN_FLAG_UNK_3)) &&
         (data_02196f0c->state & GAME_STATE_BATTLE_PREP))
@@ -619,8 +623,8 @@ void DisposGroupProcessor::_021da230(s32 index, s32 param_3)
         return;
     }
 
-    spawn = this->spawns + index;
-    state = this->spawnStates + index;
+    spawn = this->GetSpawn(index);
+    state = this->GetSpawnState(index);
 
     // TODO: Probably an inline again, possibly "BoundsCheck" or a modified version?
     xFinal = spawn->xFinal;
@@ -704,10 +708,10 @@ void DisposGroupProcessor::_021da3c0(s32 index, s32 param_3)
     SpawnState * state;
     s16 ix;
     s16 iy;
-    s8 cVar8;
+    s8 best;
     BOOL bVar11;
-    s32 uStack_38;
-    s32 iStack_3c;
+    s32 xStart;
+    s32 yStart;
     Spawn * spawn;
     s32 xFinal;
     s32 yFinal;
@@ -719,10 +723,11 @@ void DisposGroupProcessor::_021da3c0(s32 index, s32 param_3)
         return;
     }
 
-    spawn = this->spawns + index;
-    uStack_38 = spawn->xLoad;
-    state = this->spawnStates + index;
-    iStack_3c = spawn->yLoad;
+    spawn = this->GetSpawn(index);
+    state = this->GetSpawnState(index);
+
+    xStart = spawn->xLoad;
+    yStart = spawn->yLoad;
 
     // TODO: Inline again
 
@@ -760,7 +765,7 @@ void DisposGroupProcessor::_021da3c0(s32 index, s32 param_3)
     spawn->_021d9bb0(unit->pJobData, spawn->xFinal, spawn->yFinal, 0);
     gMapStateManager->unk_08->unk_0854 = gMapStateManager->unk_08->unk_0878;
     spawn->_021d9adc(unit->pJobData);
-    cVar8 = 100;
+    best = 100;
 
     for (iy = 0; iy < gMapStateManager->height; iy++)
     {
@@ -776,7 +781,7 @@ void DisposGroupProcessor::_021da3c0(s32 index, s32 param_3)
                 continue;
             }
 
-            if (gMapStateManager->unk_08->unk_0c78[ix | iy << 5] >= cVar8)
+            if (gMapStateManager->unk_08->unk_0c78[ix | iy << 5] >= best)
             {
                 continue;
             }
@@ -798,7 +803,7 @@ void DisposGroupProcessor::_021da3c0(s32 index, s32 param_3)
 
             state->SetPos(ix, iy);
             state->flags |= SPAWN_STATE_SUCCESS;
-            cVar8 = gMapStateManager->unk_08->unk_0c78[ix | iy << 5];
+            best = gMapStateManager->unk_08->unk_0c78[ix | iy << 5];
         }
     }
 
@@ -813,7 +818,7 @@ void DisposGroupProcessor::_021da3c0(s32 index, s32 param_3)
             return;
         }
 
-        cVar8 = 100;
+        best = 100;
 
         for (iy = 0; iy < gMapStateManager->height; iy++)
         {
@@ -825,7 +830,7 @@ void DisposGroupProcessor::_021da3c0(s32 index, s32 param_3)
                     continue;
                 }
 
-                if (gMapStateManager->unk_08->unk_0c78[(u32)ix | iy << 5] >= cVar8)
+                if (gMapStateManager->unk_08->unk_0c78[(u32)ix | iy << 5] >= best)
                 {
                     continue;
                 }
@@ -847,9 +852,9 @@ void DisposGroupProcessor::_021da3c0(s32 index, s32 param_3)
 
                 state->SetPos(ix, iy);
                 state->flags |= SPAWN_STATE_SUCCESS;
-                cVar8 = gMapStateManager->unk_08->unk_0c78[ix | iy << 5];
-                uStack_38 = ix;
-                iStack_3c = iy;
+                best = gMapStateManager->unk_08->unk_0c78[ix | iy << 5];
+                xStart = ix;
+                yStart = iy;
             }
         }
 
@@ -860,7 +865,7 @@ void DisposGroupProcessor::_021da3c0(s32 index, s32 param_3)
         }
     }
 
-    spawn->Place(unit, uStack_38, iStack_3c);
+    spawn->Place(unit, xStart, yStart);
     state->unitId = unit->id;
     this->unk_1e++;
 
@@ -967,7 +972,7 @@ void DisposGroupProcessor::_021da8f4(void)
 
 void DisposGroupProcessor::_021daac8(void)
 {
-    this->_021d9df0();
+    this->AllocSpawnStates();
     this->_021da7e4();
     this->_021da8f4();
 
@@ -1124,8 +1129,8 @@ void DisposGroupProcessor::_021dad04(void)
         bVar1 = TRUE;
     }
 
-    spawn = this->spawns;
-    state = this->spawnStates;
+    spawn = this->GetSpawn(0);
+    state = this->GetSpawnState(0);
 
     for (i = 0; i < this->GetSpawnCount(); i++, spawn++, state++)
     {
@@ -1254,12 +1259,13 @@ void Disposition::Loop(void)
     return;
 }
 
-void DisposGroupProcessor::_021db160(void)
+// _ZN20DisposGroupProcessor11LoadSpritesEv
+void DisposGroupProcessor::LoadSprites(void)
 {
     SpawnState * it;
     s32 i;
 
-    it = this->spawnStates;
+    it = this->GetSpawnState(0);
 
     for (i = 0; i < this->disposGroup->count; i++, it++)
     {
@@ -1274,12 +1280,13 @@ void DisposGroupProcessor::_021db160(void)
     return;
 }
 
-void DisposGroupProcessor::_021db1f4(void)
+// _ZN20DisposGroupProcessor6FinishEv
+void DisposGroupProcessor::Finish(void)
 {
     MoveUnit * mu;
     s32 i;
 
-    SpawnState * it = this->spawnStates;
+    SpawnState * it = this->GetSpawnState(0);
 
     for (i = 0; i < this->disposGroup->count; i++, it++)
     {
@@ -1346,7 +1353,7 @@ void Disposition::Finish(void)
     for (it = this->head; it != NULL; it = next)
     {
         next = it->next;
-        it->_021db160();
+        it->LoadSprites();
     }
 
     Disposition_Iterate(this, 1);
@@ -1354,7 +1361,7 @@ void Disposition::Finish(void)
     for (it = this->head; it != NULL; it = next)
     {
         next = it->next;
-        it->_021db1f4();
+        it->Finish();
     }
 
     func_0204bf74();
