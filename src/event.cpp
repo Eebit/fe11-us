@@ -78,7 +78,7 @@ void Event::func_0204745c(void)
         gMapStateManager->camera->StopScroll();
     }
 
-    Disposition_021db624();
+    Disposition_Finish();
 
     if (gMapStateManager != NULL)
     {

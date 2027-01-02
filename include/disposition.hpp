@@ -65,8 +65,8 @@ struct Spawn
 
     void _021d9adc(struct JobData * job);
     void _021d9bb0(struct JobData * job, s32 x, s32 y, s32 flags);
-    void _021d9c94(Unit * unit);
-    void _021d9ca8(Unit * unit, s32 x, s32 y);
+    void Place(Unit * unit);
+    void Place(Unit * unit, s32 x, s32 y);
 
     inline s32 GetPid(void)
     {

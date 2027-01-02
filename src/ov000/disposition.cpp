@@ -32,9 +32,9 @@ public:
 
     virtual void Loop(void);
 
-    void _021d9d7c(DisposGroupProcessor *);
-    void _021d9da8(DisposGroupProcessor *);
-    void _021db3c4(void);
+    void AddGroup(DisposGroupProcessor *);
+    void RemoveGroup(DisposGroupProcessor *);
+    void Finish(void);
 };
 
 struct SpawnState
@@ -76,7 +76,7 @@ struct DisposGroupProcessor
         this->flags = flags;
         this->label = label;
         this->proc = proc;
-        proc->_021d9d7c(this);
+        proc->AddGroup(this);
         this->unk_1c = 0;
 
         group = gMapStateManager->pDisposGroups;
@@ -120,7 +120,7 @@ struct DisposGroupProcessor
     ~DisposGroupProcessor()
     {
         this->_021d9e38();
-        this->proc->_021d9da8(this);
+        this->proc->RemoveGroup(this);
     }
 
     void _021d9df0(void);
@@ -268,19 +268,20 @@ void Spawn::_021d9bb0(struct JobData * job, s32 x, s32 y, s32 flags)
     return;
 }
 
-void Spawn::_021d9c94(Unit * unit)
+void Spawn::Place(Unit * unit)
 {
-    return this->_021d9ca8(unit, this->xLoad, this->yLoad);
+    this->Place(unit, this->xLoad, this->yLoad);
+    return;
 }
 
-void Spawn::_021d9ca8(Unit * unit, s32 x, s32 y)
+void Spawn::Place(Unit * unit, s32 x, s32 y)
 {
     if (unit->force->id == 4)
     {
         unit->InitFromSpawn(this);
     }
 
-    if ((GetPersonDBIndex(unit->pPersonData) == this->GetPid()) && (this->flags & SPAWN_FLAG_UNK_3))
+    if (GetPersonDBIndex(unit->pPersonData) == this->GetPid() && (this->flags & SPAWN_FLAG_UNK_3))
     {
         unit->state2 |= US_UNK_9;
     }
@@ -313,7 +314,7 @@ void Spawn::_021d9ca8(Unit * unit, s32 x, s32 y)
     return;
 }
 
-void Disposition::_021d9d7c(DisposGroupProcessor * processor)
+void Disposition::AddGroup(DisposGroupProcessor * processor)
 {
     if (this->head == NULL)
     {
@@ -332,7 +333,7 @@ void Disposition::_021d9d7c(DisposGroupProcessor * processor)
     return;
 }
 
-void Disposition::_021d9da8(DisposGroupProcessor * processor)
+void Disposition::RemoveGroup(DisposGroupProcessor * processor)
 {
     if (processor->prev == NULL)
     {
@@ -690,7 +691,7 @@ void DisposGroupProcessor::_021da230(s32 index, s32 param_3)
         return;
     }
 
-    spawn->_021d9c94(unit);
+    spawn->Place(unit);
     state->unitId = unit->id;
     this->unk_1e++;
 
@@ -859,7 +860,7 @@ void DisposGroupProcessor::_021da3c0(s32 index, s32 param_3)
         }
     }
 
-    spawn->_021d9ca8(unit, uStack_38, iStack_3c);
+    spawn->Place(unit, uStack_38, iStack_3c);
     state->unitId = unit->id;
     this->unk_1e++;
 
@@ -1337,7 +1338,7 @@ void DisposGroupProcessor::_021db1f4(void)
     return;
 }
 
-void Disposition::_021db3c4(void)
+void Disposition::Finish(void)
 {
     DisposGroupProcessor * next;
     DisposGroupProcessor * it;
@@ -1414,13 +1415,13 @@ EC BOOL IsDispositionActive(void)
     return Proc_Find(ProcScr_Disposition) != NULL;
 }
 
-EC void Disposition_021db624(void)
+EC void Disposition_Finish(void)
 {
     Disposition * proc = static_cast<Disposition *>(Proc_Find(ProcScr_Disposition));
 
     if (proc != NULL)
     {
-        proc->_021db3c4();
+        proc->Finish();
     }
 
     return;

@@ -6671,10 +6671,10 @@ EC void StartArena(ProcPtr);
 // EC ??? _ZN12ArenaBGMContD0Ev
 // EC ??? _ZN5Spawn9_021d9adcEP7JobData
 // EC ??? _ZN5Spawn9_021d9bb0EP7JobDatalll
-// EC ??? _ZN5Spawn9_021d9c94EP4Unit
-// EC ??? _ZN5Spawn9_021d9ca8EP4Unitll
-// EC ??? _ZN11Disposition9_021d9d7cEP20DisposGroupProcessor
-// EC ??? _ZN11Disposition9_021d9da8EP20DisposGroupProcessor
+// EC ??? _ZN5Spawn5PlaceEP4Unit
+// EC ??? _ZN5Spawn5PlaceEP4Unitll
+// EC ??? _ZN11Disposition8AddGroupEP20DisposGroupProcessor
+// EC ??? _ZN11Disposition11RemoveGroupEP20DisposGroupProcessor
 // EC ??? _ZN20DisposGroupProcessor9_021d9df0Ev
 // EC ??? _ZN10SpawnStateC1Ev
 // EC ??? _ZN20DisposGroupProcessor9_021d9e38Ev
@@ -6695,12 +6695,12 @@ EC void StartArena(ProcPtr);
 // EC ??? _ZN11Disposition4LoopEv
 // EC ??? _ZN20DisposGroupProcessor9_021db160Ev
 // EC ??? _ZN20DisposGroupProcessor9_021db1f4Ev
-// EC ??? _ZN11Disposition9_021db3c4Ev
+// EC ??? _ZN11Disposition6FinishEv
 // EC ??? Disposition_Loop
 // EC ??? func_ov000_021db48c
 EC BOOL StartDisposition(char * label, s32 flags);
 EC BOOL IsDispositionActive(void);
-EC void Disposition_021db624(void);
+EC void Disposition_Finish(void);
 // EC ??? _ZN11DispositionD1Ev
 // EC ??? _ZN11DispositionD0Ev
 
