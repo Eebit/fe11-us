@@ -24,6 +24,7 @@ enum
     SPAWN_FLAG_BOSS = (1 << 5), // Sets "CA_BOSS"
     SPAWN_FLAG_NO_MOVE = (1 << 6), // Sets "CA_NO_MOVE"
     SPAWN_FLAG_UNK_7 = (1 << 7),
+    SPAWN_FLAG_UNK_8 = (1 << 8),
 };
 
 // SpawnState::flags
