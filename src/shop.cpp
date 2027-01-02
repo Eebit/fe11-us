@@ -97,7 +97,6 @@ EC void func_02053aac(shop::Shop * proc);
 EC void func_02069d74(shop::Shop *, char *, Button *);
 EC void func_01ff9948(u8);
 EC void func_02051858(s32);
-EC void StartShopProcItemHelpBrightOBJ(ProcPtr parent, s32 chr, s32 pal, s32 coeff);
 EC void func_02033efc(menu::ScrollMenu * menu);
 EC s32 func_02032f6c(menu::ScrollMenu *, s32);
 EC s32 func_02032f94(menu::ScrollMenu *, s32);

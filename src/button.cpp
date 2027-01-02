@@ -13,7 +13,6 @@
 
 extern u16 data_020ca6c4[];
 extern u16 Sprite_32x16[];
-extern u16 Sprite_16x16[];
 
 class ScrollMenu_unk_04
 {

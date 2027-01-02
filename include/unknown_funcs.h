@@ -1351,7 +1351,7 @@ EC s32 func_020247d4(void);
 // EC ??? func_02028c1c
 // EC ??? func_02028c38
 /* font.hpp */
-// EC ??? func_0202a5e0
+EC void func_0202a5e0(void *, s32, s32);
 // EC ??? func_0202a5f8
 // EC ??? func_0202a614
 // EC ??? func_0202a66c
@@ -2376,7 +2376,7 @@ EC void func_02051410(ProcPtr, u32, u32, u32);
 // EC ??? func_020514dc
 // EC ??? Shop_ProcItemHelpBrightOBJ_02051514
 // EC ??? func_02051528
-// EC ??? StartShopProcItemHelpBrightOBJ
+EC void StartShopProcItemHelpBrightOBJ(ProcPtr parent, s32 chr, s32 pal, s32 coeff);
 // EC ??? func_02051858
 // EC ??? _ZN4shop4Shop3GetEv
 // EC ??? _ZN4shop4Shop9StartTalkEPcl
@@ -5238,7 +5238,7 @@ EC void func_01ffa794(void);
 // EC ??? func_01ffc3f4
 EC void func_01ffc404(u16, u16, u16, u16 *, s32);
 // EC ??? func_01ffc4e4
-// EC ??? func_01ffc5d4
+EC void func_01ffc5d4(s32, s32, u16, u16 *, s32);
 // EC ??? func_01ffc614
 // EC ??? func_01ffc668
 // EC ??? func_01ffc6bc
@@ -9675,35 +9675,35 @@ EC void StartSally_IList(ProcPtr); // Starts "sally::IList" proc
 // EC ??? func_ov005_0220d190
 // EC ??? func_ov005_0220d1ac
 // EC ??? func_ov005_0220d1e8
-// EC ??? func_ov005_0220d22c
-// EC ??? func_ov005_0220d2ac
-// EC ??? func_ov005_0220d2d4
-// EC ??? func_ov005_0220d2f0
-// EC ??? func_ov005_0220d2fc
-// EC ??? func_ov005_0220d308
-// EC ??? func_ov005_0220d314
+// EC ??? _ZN5sally5Trade9StartMenuEv
+// EC ??? _ZN5sally5Trade9_0220d2acEv
+// EC ??? _ZN5sally5Trade9_0220d2d4Ev
+// EC ??? SallyTrade_0220d2f0
+// EC ??? SallyTrade_0220d2fc
+// EC ??? SallyTrade_StartMenu
+// EC ??? _ZN5sally5Trade3GetEv
 EC void StartSally_Trade(ProcPtr); // Starts "sally::Trade" proc
-// EC ??? func_ov005_0220d554
-// EC ??? func_ov005_0220d978
-// EC ??? func_ov005_0220d9e4
-// EC ??? func_ov005_0220da44
-// EC ??? func_ov005_0220db08
-// EC ??? func_ov005_0220db44
-// EC ??? func_ov005_0220dbd4
-// EC ??? func_ov005_0220df54
-// EC ??? func_ov005_0220df5c
-// EC ??? func_ov005_0220dfa4
-// EC ??? func_ov005_0220dfac
-// EC ??? func_ov005_0220e040
-// EC ??? func_ov005_0220e054
-// EC ??? func_ov005_0220e0f4
-// EC ??? func_ov005_0220e1a8
-// EC ??? func_ov005_0220e28c
-// EC ??? func_ov005_0220e2d0
-// EC ??? func_ov005_0220e2f4
-// EC ??? func_ov005_0220e354
-// EC ??? func_ov005_0220e3ac
-// EC ??? func_ov005_0220e3c0
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_24EP4MenuP13MenuItemState
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_b4EP4MenuP13MenuItemState
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_b0EP4MenuP13MenuItemState
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_a4EP13MenuItemState
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_80EP13MenuItemState
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_74EP13MenuItemState
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_acEP13MenuItemStatellml
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_c4Ev
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_18El
+// EC ??? _ZN5sally13TradeMenuItem8vfunc_d4Ev
+// EC ??? _ZN5sally9TradeMenu8vfunc_28El
+// EC ??? _ZN5sally9TradeMenu8vfunc_a0Ev
+// EC ??? _ZN5sally9TradeMenu9vfunc_114Ev
+// EC ??? _ZN5sally9TradeMenu9vfunc_110Ev
+// EC ??? _ZN5sally9TradeMenu8vfunc_d8Ev
+// EC ??? _ZN5sally9TradeMenu8vfunc_00Ev
+// EC ??? _ZN5sally9TradeMenu9vfunc_120Ev
+// EC ??? _ZN5sally5TradeD0Ev
+// EC ??? _ZN5sally5TradeD1Ev
+// EC ??? _ZN5sally9TradeMenuD1Ev
+// EC ??? _ZN5sally9TradeMenuD0Ev
 // EC ??? func_ov005_0220e3dc
 // EC ??? func_ov005_0220e45c
 // EC ??? func_ov005_0220e484
