@@ -1075,9 +1075,9 @@ void DisposGroupProcessor::_021dac48(void)
 
 void DisposGroupProcessor::_021dad04(void)
 {
-    BOOL bVar3;
-    BOOL bVar1;
-    BOOL bVar4;
+    u8 bVar3;
+    u8 bVar1;
+    u8 bVar4;
     s32 i;
     Spawn * spawn;
     SpawnState * state;
@@ -1135,13 +1135,7 @@ void DisposGroupProcessor::_021dad04(void)
             continue;
         }
 
-        // TODO: Using the GetUnit inline seems to make the register allocation way worse
-        unit = NULL;
-
-        if (state->unitId != 0)
-        {
-            unit = gUnitList + state->unitId - 1;
-        }
+        unit = GetUnit(state->unitId);
 
         if (state->flags & (SPAWN_STATE_UNK_3 | SPAWN_STATE_UNK_4))
         {
@@ -1156,11 +1150,7 @@ void DisposGroupProcessor::_021dad04(void)
                     alpha = alpha + 2;
                 }
 
-                if (alpha >= 0x1f)
-                {
-                    alpha = 0x1f;
-                }
-
+                alpha = MIN(alpha, 0x1f);
                 unit->alpha = alpha;
 
                 if (alpha != 0x1f)
