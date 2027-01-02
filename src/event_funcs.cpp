@@ -1463,11 +1463,11 @@ EC BOOL UnitSetDontMove(EventEngine * unused, s32 id, s32 flag)
 
     if (flag)
     {
-        unit->attributes |= CA_UNK_27;
+        unit->attributes |= CA_NO_MOVE;
     }
     else
     {
-        unit->attributes &= ~CA_UNK_27;
+        unit->attributes &= ~CA_NO_MOVE;
     }
 
     return TRUE;

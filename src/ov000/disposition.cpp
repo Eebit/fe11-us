@@ -301,11 +301,11 @@ void Spawn::_021d9ca8(Unit * unit, s32 x, s32 y)
 
     if (this->flags & SPAWN_FLAG_NO_MOVE)
     {
-        unit->attributes |= CA_UNK_27;
+        unit->attributes |= CA_NO_MOVE;
     }
     else
     {
-        unit->attributes &= ~CA_UNK_27;
+        unit->attributes &= ~CA_NO_MOVE;
     }
 
     unit->MoveToForce(this->faction, TRUE);
@@ -431,7 +431,7 @@ Unit * DisposGroupProcessor::_021d9ebc(s32 index, BOOL param_3)
         return NULL;
     }
 
-    if (state->flags & (SPAWN_STATE_UNK_0 | SPAWN_STATE_UNK_1))
+    if (state->flags & (SPAWN_STATE_ERROR | SPAWN_STATE_SUCCESS))
     {
         return NULL;
     }
@@ -443,7 +443,7 @@ Unit * DisposGroupProcessor::_021d9ebc(s32 index, BOOL param_3)
 
     if (Force::Get(spawn->faction)->Count() >= 50)
     {
-        state->flags |= SPAWN_STATE_UNK_0;
+        state->flags |= SPAWN_STATE_ERROR;
         return NULL;
     }
 
@@ -461,7 +461,7 @@ Unit * DisposGroupProcessor::_021d9ebc(s32 index, BOOL param_3)
 
             if (unit == NULL)
             {
-                state->flags |= SPAWN_STATE_UNK_0;
+                state->flags |= SPAWN_STATE_ERROR;
             }
         }
     }
@@ -473,7 +473,7 @@ Unit * DisposGroupProcessor::_021d9ebc(s32 index, BOOL param_3)
 
             if ((unit == NULL) && FindUnitByPidAndFaction(spawn->pid, ~2))
             {
-                state->flags |= SPAWN_STATE_UNK_0;
+                state->flags |= SPAWN_STATE_ERROR;
                 return NULL;
             }
         }
@@ -489,7 +489,7 @@ Unit * DisposGroupProcessor::_021d9ebc(s32 index, BOOL param_3)
 
         if (unit == NULL)
         {
-            state->flags |= SPAWN_STATE_UNK_0;
+            state->flags |= SPAWN_STATE_ERROR;
         }
     }
 
@@ -503,7 +503,7 @@ BOOL DisposGroupProcessor::_021da030(s32 x, s32 y)
 
     for (i = 0; i < this->disposGroup->count; i++, it++)
     {
-        if (!(it->flags & SPAWN_STATE_UNK_1))
+        if (!(it->flags & SPAWN_STATE_SUCCESS))
         {
             continue;
         }
@@ -592,7 +592,7 @@ void DisposGroupProcessor::_021da0fc(s32 index)
 
     if (unit == NULL)
     {
-        this->spawnStates->flags |= SPAWN_STATE_UNK_0;
+        this->spawnStates->flags |= SPAWN_STATE_ERROR;
         return;
     }
 
@@ -648,7 +648,7 @@ void DisposGroupProcessor::_021da230(s32 index, s32 param_3)
 
     if (bVar6)
     {
-        state->flags |= SPAWN_STATE_UNK_0;
+        state->flags |= SPAWN_STATE_ERROR;
         return;
     }
 
@@ -658,7 +658,7 @@ void DisposGroupProcessor::_021da230(s32 index, s32 param_3)
         if (spawn->xLoad == spawn->xFinal && spawn->yLoad == spawn->yFinal)
         {
             state->SetPos(spawn->xFinal, spawn->yFinal);
-            state->flags |= SPAWN_STATE_UNK_1;
+            state->flags |= SPAWN_STATE_SUCCESS;
         }
         else
         {
@@ -667,13 +667,13 @@ void DisposGroupProcessor::_021da230(s32 index, s32 param_3)
             if (gMapStateManager->unk_08->unk_0854[spawn->xFinal | spawn->yFinal << 5] >= 0)
             {
                 state->SetPos(spawn->xFinal, spawn->yFinal);
-                state->flags |= SPAWN_STATE_UNK_1;
+                state->flags |= SPAWN_STATE_SUCCESS;
             }
             else
             {
                 if (!(spawn->flags & SPAWN_FLAG_UNK_0))
                 {
-                    state->flags |= SPAWN_STATE_UNK_0;
+                    state->flags |= SPAWN_STATE_ERROR;
                 }
 
                 return;
@@ -684,7 +684,7 @@ void DisposGroupProcessor::_021da230(s32 index, s32 param_3)
     {
         if (!(spawn->flags & SPAWN_FLAG_UNK_0))
         {
-            state->flags |= SPAWN_STATE_UNK_0;
+            state->flags |= SPAWN_STATE_ERROR;
         }
 
         return;
@@ -751,7 +751,7 @@ void DisposGroupProcessor::_021da3c0(s32 index, s32 param_3)
 
     if (bVar11)
     {
-        state->flags |= SPAWN_STATE_UNK_0;
+        state->flags |= SPAWN_STATE_ERROR;
         return;
     }
 
@@ -796,12 +796,12 @@ void DisposGroupProcessor::_021da3c0(s32 index, s32 param_3)
             }
 
             state->SetPos(ix, iy);
-            state->flags |= SPAWN_STATE_UNK_1;
+            state->flags |= SPAWN_STATE_SUCCESS;
             cVar8 = gMapStateManager->unk_08->unk_0c78[ix | iy << 5];
         }
     }
 
-    if (!(state->flags & SPAWN_STATE_UNK_1))
+    if (!(state->flags & SPAWN_STATE_SUCCESS))
     {
         // TODO: Redeclaring here improves register allocation; probably a fakematch
         s16 ix;
@@ -845,16 +845,16 @@ void DisposGroupProcessor::_021da3c0(s32 index, s32 param_3)
                 }
 
                 state->SetPos(ix, iy);
-                state->flags |= SPAWN_STATE_UNK_1;
+                state->flags |= SPAWN_STATE_SUCCESS;
                 cVar8 = gMapStateManager->unk_08->unk_0c78[ix | iy << 5];
                 uStack_38 = ix;
                 iStack_3c = iy;
             }
         }
 
-        if (!(state->flags & SPAWN_STATE_UNK_1))
+        if (!(state->flags & SPAWN_STATE_SUCCESS))
         {
-            state->flags |= SPAWN_STATE_UNK_0;
+            state->flags |= SPAWN_STATE_ERROR;
             return;
         }
     }
@@ -910,11 +910,11 @@ void DisposGroupProcessor::_021da8f4(void)
 
     for (i = 0; i < this->disposGroup->count; i++, it++)
     {
-        if (it->flags & SPAWN_STATE_UNK_1)
+        if (it->flags & SPAWN_STATE_SUCCESS)
         {
             unit = GetUnit(it->unitId);
 
-            if (this->flags & GROUP_FLAG_UNK_0)
+            if (this->flags & GROUP_FLAG_INSTANT)
             {
                 gMapStateManager->unk_14->pMapSpriteMgr->LoadUnitSprite(unit, 1);
 
@@ -930,7 +930,7 @@ void DisposGroupProcessor::_021da8f4(void)
             {
                 if (it->xPos == unit->xPos && it->yPos == unit->yPos)
                 {
-                    it->flags |= SPAWN_STATE_UNK_4;
+                    it->flags |= SPAWN_STATE_DONE_MOVING;
 
                     if (gMapStateManager->tst_82c(unit->xPos, unit->yPos))
                     {
@@ -948,7 +948,7 @@ void DisposGroupProcessor::_021da8f4(void)
         }
     }
 
-    if (!(this->flags & GROUP_FLAG_UNK_1) || (this->flags & GROUP_FLAG_UNK_0))
+    if (!(this->flags & GROUP_FLAG_UNK_1) || (this->flags & GROUP_FLAG_INSTANT))
     {
         func_ov000_021a3974(gMapStateManager->unk_db0, data_ov000_021e3324->phase);
         func_ov000_021a3974(gMapStateManager->unk_d30, data_ov000_021e3324->unk_01);
@@ -956,7 +956,7 @@ void DisposGroupProcessor::_021da8f4(void)
 
     func_ov000_021a340c();
 
-    if (!(this->flags & GROUP_FLAG_UNK_1) || (this->flags & GROUP_FLAG_UNK_0))
+    if (!(this->flags & GROUP_FLAG_UNK_1) || (this->flags & GROUP_FLAG_INSTANT))
     {
         func_ov000_021a35a0();
     }
@@ -970,7 +970,7 @@ void DisposGroupProcessor::_021daac8(void)
     this->_021da7e4();
     this->_021da8f4();
 
-    if (!(this->flags & GROUP_FLAG_UNK_0))
+    if (!(this->flags & GROUP_FLAG_INSTANT))
     {
         return;
     }
@@ -1009,7 +1009,7 @@ void DisposGroupProcessor::_021dab34(BOOL param_2, BOOL param_3)
 
     for (i = 0; i < totalSpawns; i++, it++)
     {
-        if (!(it->flags & SPAWN_STATE_UNK_1))
+        if (!(it->flags & SPAWN_STATE_SUCCESS))
         {
             continue;
         }
@@ -1057,7 +1057,7 @@ void DisposGroupProcessor::_021dac48(void)
             return;
         }
 
-        if (!(it->flags & SPAWN_STATE_UNK_1))
+        if (!(it->flags & SPAWN_STATE_SUCCESS))
         {
             continue;
         }
@@ -1130,14 +1130,14 @@ void DisposGroupProcessor::_021dad04(void)
     {
         Unit * unit;
 
-        if (!(state->flags & SPAWN_STATE_UNK_1))
+        if (!(state->flags & SPAWN_STATE_SUCCESS))
         {
             continue;
         }
 
         unit = GetUnit(state->unitId);
 
-        if (state->flags & (SPAWN_STATE_UNK_3 | SPAWN_STATE_UNK_4))
+        if (state->flags & (SPAWN_STATE_MOVING | SPAWN_STATE_DONE_MOVING))
         {
             s32 alpha = unit->alpha;
 
@@ -1169,7 +1169,7 @@ void DisposGroupProcessor::_021dad04(void)
 
                 if (mu != NULL)
                 {
-                    state->flags |= SPAWN_STATE_UNK_3;
+                    state->flags |= SPAWN_STATE_MOVING;
                     spawn->_021d9bb0(unit->pJobData, unit->xPos, unit->yPos, 2);
                     func_02001ca0(gMapStateManager->unk_08, unit->xPos, unit->yPos, state->xPos, state->yPos);
                     mu->Init(unit, TRUE);
@@ -1179,7 +1179,7 @@ void DisposGroupProcessor::_021dad04(void)
             }
         }
 
-        if (state->flags & SPAWN_STATE_UNK_3)
+        if (state->flags & SPAWN_STATE_MOVING)
         {
             MoveUnit * mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
 
@@ -1192,8 +1192,8 @@ void DisposGroupProcessor::_021dad04(void)
                     mu->End();
                 }
 
-                state->flags &= ~SPAWN_STATE_UNK_3;
-                state->flags |= SPAWN_STATE_UNK_4;
+                state->flags &= ~SPAWN_STATE_MOVING;
+                state->flags |= SPAWN_STATE_DONE_MOVING;
 
                 if (gMapStateManager->tst_82c(unit->xPos, unit->yPos))
                 {
@@ -1262,7 +1262,7 @@ void DisposGroupProcessor::_021db160(void)
 
     for (i = 0; i < this->disposGroup->count; i++, it++)
     {
-        if (!(it->flags & SPAWN_STATE_UNK_1))
+        if (!(it->flags & SPAWN_STATE_SUCCESS))
         {
             continue;
         }
@@ -1282,11 +1282,11 @@ void DisposGroupProcessor::_021db1f4(void)
 
     for (i = 0; i < this->disposGroup->count; i++, it++)
     {
-        if (it->flags & SPAWN_STATE_UNK_1)
+        if (it->flags & SPAWN_STATE_SUCCESS)
         {
             Unit * unit = GetUnit(it->unitId);
 
-            if (it->flags & (SPAWN_STATE_UNK_3 | SPAWN_STATE_UNK_4))
+            if (it->flags & (SPAWN_STATE_MOVING | SPAWN_STATE_DONE_MOVING))
             {
                 if (unit->alpha < (s8)0x1f)
                 {
@@ -1298,7 +1298,7 @@ void DisposGroupProcessor::_021db1f4(void)
                 unit->SetPos(it->xPos, it->yPos);
                 unit->state2 &= ~US_NOT_PRESENT;
                 unit->alpha = 0x1f;
-                it->flags |= SPAWN_STATE_UNK_4;
+                it->flags |= SPAWN_STATE_DONE_MOVING;
 
                 if (gMapStateManager->tst_82c(unit->xPos, unit->yPos))
                 {
@@ -1306,7 +1306,7 @@ void DisposGroupProcessor::_021db1f4(void)
                 }
             }
 
-            if (it->flags & SPAWN_STATE_UNK_3)
+            if (it->flags & SPAWN_STATE_MOVING)
             {
                 mu = gMapStateManager->unk_14->pMapSpriteMgr->GetMoveUnit(unit);
 
@@ -1314,8 +1314,8 @@ void DisposGroupProcessor::_021db1f4(void)
                 {
                     unit->state2 &= ~US_NOT_PRESENT;
                     mu->End();
-                    it->flags &= ~SPAWN_STATE_UNK_3;
-                    it->flags |= SPAWN_STATE_UNK_4;
+                    it->flags &= ~SPAWN_STATE_MOVING;
+                    it->flags |= SPAWN_STATE_DONE_MOVING;
 
                     if (gMapStateManager->tst_82c(unit->xPos, unit->yPos))
                     {

@@ -7,12 +7,13 @@ class Unit;
 
 enum
 {
-    GROUP_FLAG_UNK_0 = (1 << 0),
+    GROUP_FLAG_INSTANT = (1 << 0),
     GROUP_FLAG_UNK_1 = (1 << 1),
     GROUP_FLAG_UNK_2 = (1 << 2),
     GROUP_FLAG_UNK_3 = (1 << 3),
 };
 
+// Spawn::flags
 enum
 {
     SPAWN_FLAG_UNK_0 = (1 << 0),
@@ -20,18 +21,19 @@ enum
     SPAWN_FLAG_UNK_2 = (1 << 2),
     SPAWN_FLAG_UNK_3 = (1 << 3),
     SPAWN_FLAG_UNK_4 = (1 << 4),
-    SPAWN_FLAG_BOSS = (1 << 5),
-    SPAWN_FLAG_NO_MOVE = (1 << 6),
+    SPAWN_FLAG_BOSS = (1 << 5), // Sets "CA_BOSS"
+    SPAWN_FLAG_NO_MOVE = (1 << 6), // Sets "CA_NO_MOVE"
     SPAWN_FLAG_UNK_7 = (1 << 7),
 };
 
+// SpawnState::flags
 enum
 {
-    SPAWN_STATE_UNK_0 = (1 << 0),
-    SPAWN_STATE_UNK_1 = (1 << 1),
+    SPAWN_STATE_ERROR = (1 << 0),
+    SPAWN_STATE_SUCCESS = (1 << 1),
     SPAWN_STATE_UNK_2 = (1 << 2),
-    SPAWN_STATE_UNK_3 = (1 << 3),
-    SPAWN_STATE_UNK_4 = (1 << 4),
+    SPAWN_STATE_MOVING = (1 << 3),
+    SPAWN_STATE_DONE_MOVING = (1 << 4),
 };
 
 struct Spawn

@@ -60,7 +60,7 @@ enum
     CA_UNK_24 = (1 << 24), // Manakete, dragon classes
     CA_TRIATTACK = (1 << 25), // Whitewing sisters
     CA_UNK_26 = (1 << 26), // "UnitSetFaceChange"
-    CA_UNK_27 = (1 << 27), // "UnitSetDontMove"
+    CA_NO_MOVE = (1 << 27), // "UnitSetDontMove"
     CA_UNK_28 = (1 << 28), // ? Medius, all arena opponents
     CA_UNK_29 = (1 << 29),
 };

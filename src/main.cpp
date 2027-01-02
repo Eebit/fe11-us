@@ -52,7 +52,7 @@ EC void func_02000d2c(struct UnkStruct_Func_2000D2C * buf, s32 a, s32 b)
     struct Unit * unit = gMapStateManager->unk_04->pUnit;
 
     mov = unit->GetMov();
-    if (unit->CheckAttribute(CA_UNK_27))
+    if (unit->CheckAttribute(CA_NO_MOVE))
         mov = 0;
 
     tmp2 = func_02001770(buf, a, b);
