@@ -16,7 +16,7 @@
 
 #include "unknown_types.hpp"
 
-extern struct UnkStruct_02196f24 * data_02196f24;
+extern struct GameOptions * gGameOptions;
 
 EC s32 GetUsableItemSlotAt(struct Unit * unit, int b, int c, int d, u8 e, u8 f, int g);
 EC void func_01ff9420(MapStateManager_08 *, Unit *, s32, s32);
@@ -382,7 +382,7 @@ public:
 
     /* 18 */ virtual s32 vfunc_18(void)
     {
-        if ((data_02196f24->enableTutorials != 0) && (((data_ov000_021e3324->unk_1c & 1) ? TRUE : FALSE) & 0xFF))
+        if ((gGameOptions->enableTutorials != 0) && (((data_ov000_021e3324->unk_1c & 1) ? TRUE : FALSE) & 0xFF))
         {
             return 2;
         }

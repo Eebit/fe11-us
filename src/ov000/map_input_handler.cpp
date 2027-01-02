@@ -13,7 +13,7 @@
 #include "unknown_types.hpp"
 
 extern struct UnkStruct_021974fc * data_021974fc;
-extern struct UnkStruct_02196f24 * data_02196f24;
+extern struct GameOptions * gGameOptions;
 extern struct UnkStruct_02196f0c * data_02196f0c;
 
 namespace map
@@ -137,7 +137,7 @@ void InputHandler::DestroyButtons(void)
 
 BOOL InputHandler::_021a5650(s32 param_2)
 {
-    if (data_02196f24->controlSettings == CONTROL_SETTINGS_BUTTONS)
+    if (gGameOptions->controlSettings == CONTROL_SETTINGS_BUTTONS)
     {
         return FALSE;
     }
@@ -270,7 +270,7 @@ void InputHandler::_021a585c(s32 param_2)
 {
     struct Vec3 auStack_18;
 
-    if (data_02196f24->controlSettings == CONTROL_SETTINGS_BUTTONS)
+    if (gGameOptions->controlSettings == CONTROL_SETTINGS_BUTTONS)
     {
         return;
     }

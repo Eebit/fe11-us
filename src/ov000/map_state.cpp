@@ -20,7 +20,7 @@
 
 extern struct ProcCmd ProcScr_020ce750[];
 extern struct UnkStruct_02196f0c * data_02196f0c;
-extern struct UnkStruct_02196f24 * data_02196f24;
+extern struct GameOptions * gGameOptions;
 extern struct UnkStruct_021974fc * data_021974fc;
 
 EC void func_0204f080(struct UnkStruct_021974fc *);
@@ -1275,7 +1275,7 @@ EC s32 GetMapBgmId(s32 factionId)
 {
     u32 idx;
 
-    if (!data_02196f24->enableBgm)
+    if (!gGameOptions->enableBgm)
     {
         return -1;
     }

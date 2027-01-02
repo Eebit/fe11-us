@@ -19,7 +19,7 @@
 #include "unknown_types.hpp"
 
 extern struct UnkStruct_021974fc * data_021974fc;
-extern struct UnkStruct_02196f24 * data_02196f24;
+extern struct GameOptions * gGameOptions;
 extern struct UnkStruct_02196f0c * data_02196f0c;
 extern struct KeyState * gKeySt;
 
@@ -712,7 +712,7 @@ void onbat::MapBattle::SetupAnims(void)
         }
         else if ((gKeySt->held & KEY_BUTTON_L) && (!IsWirelessBattle() || !func_020146c4(func_02012410())))
         {
-            if (data_02196f24->animations != 1)
+            if (gGameOptions->animations != 1)
             {
                 flag = TRUE;
             }
@@ -723,7 +723,7 @@ void onbat::MapBattle::SetupAnims(void)
         }
         else
         {
-            u8 mode = data_02196f24->animations;
+            u8 mode = gGameOptions->animations;
 
             if (mode == 1)
             {
@@ -760,7 +760,7 @@ void onbat::MapBattle::SetupBgm(void)
     Unit * unit;
     s32 i;
 
-    if (!data_02196f24->enableBgm)
+    if (!gGameOptions->enableBgm)
     {
         return;
     }

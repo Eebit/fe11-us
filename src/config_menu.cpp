@@ -154,7 +154,7 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        switch (data_02196f24->animations)
+        switch (gGameOptions->animations)
         {
             case ANIMATIONS_ON:
                 this->value = 0;
@@ -189,7 +189,7 @@ public:
                 break;
         }
 
-        data_02196f24->animations = setting;
+        gGameOptions->animations = setting;
     }
 
     /* 28 */ virtual s32 vfunc_28(menu::ScrollMenu * menu)
@@ -268,7 +268,7 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        switch (data_02196f24->gameSpeed)
+        switch (gGameOptions->gameSpeed)
         {
             case GAME_SPEED_NORMAL:
                 this->value = 0;
@@ -303,7 +303,7 @@ public:
                 break;
         }
 
-        data_02196f24->gameSpeed = setting;
+        gGameOptions->gameSpeed = setting;
     }
 };
 
@@ -337,7 +337,7 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        switch (data_02196f24->messageSpeed)
+        switch (gGameOptions->messageSpeed)
         {
             case MESSAGE_SPEED_SLOW:
                 this->value = 0;
@@ -380,7 +380,7 @@ public:
                 break;
         }
 
-        data_02196f24->messageSpeed = setting;
+        gGameOptions->messageSpeed = setting;
     }
 };
 
@@ -414,7 +414,7 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        switch (data_02196f24->skipEnemyActions)
+        switch (gGameOptions->skipEnemyActions)
         {
             case SKIP_ENEMY_ACTIONS_NONE:
                 this->value = 0;
@@ -449,7 +449,7 @@ public:
                 break;
         }
 
-        data_02196f24->skipEnemyActions = setting;
+        gGameOptions->skipEnemyActions = setting;
     }
 };
 
@@ -483,7 +483,7 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        switch (data_02196f24->controlSettings)
+        switch (gGameOptions->controlSettings)
         {
             case CONTROL_SETTINGS_STYLUS:
                 this->value = 0;
@@ -518,7 +518,7 @@ public:
                 break;
         }
 
-        data_02196f24->controlSettings = setting;
+        gGameOptions->controlSettings = setting;
     }
 };
 
@@ -539,12 +539,12 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        this->value = !data_02196f24->autoCursorEnabled;
+        this->value = !gGameOptions->autoCursorEnabled;
     }
 
     /* 24 */ virtual void Save(void)
     {
-        data_02196f24->autoCursorEnabled = !this->value;
+        gGameOptions->autoCursorEnabled = !this->value;
     }
 };
 
@@ -565,12 +565,12 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        this->value = !data_02196f24->autoEndTurnsEnabled;
+        this->value = !gGameOptions->autoEndTurnsEnabled;
     }
 
     /* 24 */ virtual void Save(void)
     {
-        data_02196f24->autoEndTurnsEnabled = !this->value;
+        gGameOptions->autoEndTurnsEnabled = !this->value;
     }
 };
 
@@ -604,7 +604,7 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        switch (data_02196f24->soundChannels)
+        switch (gGameOptions->soundChannels)
         {
             case SOUND_OUTPUT_STEREO:
                 this->value = 0;
@@ -631,7 +631,7 @@ public:
                 break;
         }
 
-        data_02196f24->soundChannels = setting;
+        gGameOptions->soundChannels = setting;
     }
 
     /* 38 */ virtual void Apply(void)
@@ -666,12 +666,12 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        this->value = !data_02196f24->enableBgm;
+        this->value = !gGameOptions->enableBgm;
     }
 
     /* 24 */ virtual void Save(void)
     {
-        data_02196f24->enableBgm = !this->value;
+        gGameOptions->enableBgm = !this->value;
     }
 
     /* 38 */ virtual void Apply(void)
@@ -697,12 +697,12 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        this->value = !data_02196f24->enableSoundEffects;
+        this->value = !gGameOptions->enableSoundEffects;
     }
 
     /* 24 */ virtual void Save(void)
     {
-        data_02196f24->enableSoundEffects = !this->value;
+        gGameOptions->enableSoundEffects = !this->value;
     }
 
     /* 38 */ virtual void Apply(void)
@@ -738,12 +738,12 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        this->value = data_02196f24->mapBrightness;
+        this->value = gGameOptions->mapBrightness;
     }
 
     /* 24 */ virtual void Save(void)
     {
-        data_02196f24->mapBrightness = this->value;
+        gGameOptions->mapBrightness = this->value;
     }
 };
 
@@ -774,12 +774,12 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        this->value = data_02196f24->gridOpacity;
+        this->value = gGameOptions->gridOpacity;
     }
 
     /* 24 */ virtual void Save(void)
     {
-        data_02196f24->gridOpacity = this->value;
+        gGameOptions->gridOpacity = this->value;
     }
 };
 
@@ -800,12 +800,12 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        this->value = !data_02196f24->enableTutorials;
+        this->value = !gGameOptions->enableTutorials;
     }
 
     /* 24 */ virtual void Save(void)
     {
-        data_02196f24->enableTutorials = !this->value;
+        gGameOptions->enableTutorials = !this->value;
     }
 };
 
@@ -826,12 +826,12 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        this->value = !data_02196f24->enableHelpCaptions;
+        this->value = !gGameOptions->enableHelpCaptions;
     }
 
     /* 24 */ virtual void Save(void)
     {
-        data_02196f24->enableHelpCaptions = !this->value;
+        gGameOptions->enableHelpCaptions = !this->value;
     }
 };
 
@@ -852,12 +852,12 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        this->value = !data_02196f24->enableHpGauges;
+        this->value = !gGameOptions->enableHpGauges;
     }
 
     /* 24 */ virtual void Save(void)
     {
-        data_02196f24->enableHpGauges = !this->value;
+        gGameOptions->enableHpGauges = !this->value;
     }
 };
 

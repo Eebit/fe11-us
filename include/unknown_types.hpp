@@ -255,7 +255,7 @@ enum
     SOUND_OUTPUT_SURROUND = 2, // en_system has an unused "MCサラウンド" (Surround) label; no menu sets it
 };
 
-struct UnkStruct_02196f24
+struct GameOptions
 {
     /* 00 */ u8 gameSpeed;
     /* 01 */ u8 messageSpeed;
@@ -350,7 +350,7 @@ struct UnkStruct_02196f1c
     /* 0A */ u8 unk_0a;
     /* 0B */ u8 unk_0b;
     /* 0C */ u8 roundCount;
-    /* 0D */ u8 unk_0d; // copy of UnkStruct_02196f24::soundChannels
+    /* 0D */ u8 unk_0d; // copy of GameOptions::soundChannels
     /* 0E */ STRUCT_PAD(0x0E, 0x10);
 };
 

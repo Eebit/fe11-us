@@ -2840,7 +2840,7 @@ extern struct WirelessSettings * gWirelessSettings;
 extern struct UnkStruct_02196f18 * data_02196f18;
 extern struct UnkStruct_02196f1c * data_02196f1c;
 extern struct UnkStruct_02196f20 * data_02196f20;
-extern struct UnkStruct_02196f24 * data_02196f24;
+extern struct GameOptions * gGameOptions;
 // extern ??? data_02196f28
 // extern ??? data_02196f34
 // extern ??? data_02196f3c

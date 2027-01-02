@@ -49,7 +49,7 @@ extern UnkStruct_021E3324 * data_ov000_021e3324;
 
 extern struct KeyState * gKeySt;
 extern struct UnkStruct_02196f20 * data_02196f20;
-extern struct UnkStruct_02196f24 * data_02196f24;
+extern struct GameOptions * gGameOptions;
 extern struct UnkStruct_021974fc * data_021974fc;
 
 struct UnkStruct_021e332c
@@ -712,7 +712,7 @@ EC void func_ov000_021a8a00(s32 param_1, s32 param_2)
 
     if (data_ov000_021e3320[param_1] == 1)
     {
-        if (data_02196f24->autoCursorEnabled != 0 || gMapStateManager->cursor->unk_00[param_1] == -1)
+        if (gGameOptions->autoCursorEnabled != 0 || gMapStateManager->cursor->unk_00[param_1] == -1)
         {
             if (!IsLinkArena())
             {
@@ -3703,7 +3703,7 @@ EC BOOL func_ov000_021adabc(struct Unit * arg_0, s32 arg_1)
         return FALSE;
     }
 
-    if (!data_02196f24->autoEndTurnsEnabled)
+    if (!gGameOptions->autoEndTurnsEnabled)
     {
         return FALSE;
     }
@@ -4337,7 +4337,7 @@ EC void func_ov002_021f225c(void);
 
 EC void CpuPhase_021ae6dc(void)
 {
-    if (gCpSkip->Check06(4) && data_02196f24->skipEnemyActions == SKIP_ENEMY_ACTIONS_ALL && !gCpSkip->Check06(0))
+    if (gCpSkip->Check06(4) && gGameOptions->skipEnemyActions == SKIP_ENEMY_ACTIONS_ALL && !gCpSkip->Check06(0))
     {
         gCpSkip->unk_06 = 2;
     }
@@ -4397,7 +4397,7 @@ EC void CpuPhase_021ae7b4(ProcPtr proc)
             gMapStateManager->unk_08->unk_0042, gMapStateManager->unk_08->unk_0043, ACTION_ENCOUNTER, 0);
     }
 
-    if (gCpSkip->Check06(4) || data_02196f24->skipEnemyActions == SKIP_ENEMY_ACTIONS_MOVEMENT)
+    if (gCpSkip->Check06(4) || gGameOptions->skipEnemyActions == SKIP_ENEMY_ACTIONS_MOVEMENT)
     {
         func_ov000_021a734c(gMapStateManager->unk_04);
     }

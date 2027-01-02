@@ -16,7 +16,7 @@
 UnkStruct_02196f20 * data_02196f20;
 UnkStruct_02196f1c * data_02196f1c;
 UnkStruct_02196f18 * data_02196f18;
-UnkStruct_02196f24 * data_02196f24;
+GameOptions * gGameOptions;
 
 EC void InitOptions(void)
 {
@@ -26,23 +26,23 @@ EC void InitOptions(void)
 
 EC void ResetOptions(void)
 {
-    data_02196f24->gameSpeed = GAME_SPEED_MANUAL;
-    data_02196f24->messageSpeed = MESSAGE_SPEED_NORMAL;
-    data_02196f24->autoCursorEnabled = TRUE;
-    data_02196f24->autoEndTurnsEnabled = TRUE;
-    data_02196f24->controlSettings = CONTROL_SETTINGS_AUTO;
-    data_02196f24->skipEnemyActions = SKIP_ENEMY_ACTIONS_NONE;
-    data_02196f24->animations = ANIMATIONS_ON;
-    data_02196f24->enableBgm = TRUE;
-    data_02196f24->enableSoundEffects = TRUE;
-    data_02196f24->gridOpacity = 0;
-    data_02196f24->mapBrightness = 0;
-    data_02196f24->soundChannels = SOUND_OUTPUT_STEREO;
+    gGameOptions->gameSpeed = GAME_SPEED_MANUAL;
+    gGameOptions->messageSpeed = MESSAGE_SPEED_NORMAL;
+    gGameOptions->autoCursorEnabled = TRUE;
+    gGameOptions->autoEndTurnsEnabled = TRUE;
+    gGameOptions->controlSettings = CONTROL_SETTINGS_AUTO;
+    gGameOptions->skipEnemyActions = SKIP_ENEMY_ACTIONS_NONE;
+    gGameOptions->animations = ANIMATIONS_ON;
+    gGameOptions->enableBgm = TRUE;
+    gGameOptions->enableSoundEffects = TRUE;
+    gGameOptions->gridOpacity = 0;
+    gGameOptions->mapBrightness = 0;
+    gGameOptions->soundChannels = SOUND_OUTPUT_STEREO;
     ApplySoundOutput();
-    data_02196f24->enableTutorials = TRUE;
-    data_02196f24->enableHelpCaptions = TRUE;
-    data_02196f24->enableHpGauges = TRUE;
-    data_02196f24->unk_0f = 0;
+    gGameOptions->enableTutorials = TRUE;
+    gGameOptions->enableHelpCaptions = TRUE;
+    gGameOptions->enableHpGauges = TRUE;
+    gGameOptions->unk_0f = 0;
     return;
 }
 
@@ -210,7 +210,7 @@ EC void SetBgmEnabled(BOOL on)
 {
     s32 bgmId;
 
-    data_02196f24->enableBgm = on;
+    gGameOptions->enableBgm = on;
 
     if (on)
     {
@@ -231,13 +231,13 @@ EC void SetBgmEnabled(BOOL on)
 
 EC void SetSoundEffectsEnabled(BOOL on)
 {
-    data_02196f24->enableSoundEffects = on;
+    gGameOptions->enableSoundEffects = on;
     return;
 }
 
 EC void SetSoundOutput(s32 output)
 {
-    data_02196f24->soundChannels = output;
+    gGameOptions->soundChannels = output;
     data_02196f1c->unk_0d = output;
     ApplySoundOutput();
     return;
@@ -245,7 +245,7 @@ EC void SetSoundOutput(s32 output)
 
 EC void ApplySoundOutput(void)
 {
-    switch (data_02196f24->soundChannels)
+    switch (gGameOptions->soundChannels)
     {
         case SOUND_OUTPUT_STEREO:
             func_0201631c(0);
@@ -268,12 +268,12 @@ EC void ApplySoundOutput(void)
 
 EC BOOL IsAccelerated(void)
 {
-    if (data_02196f24->gameSpeed == GAME_SPEED_FAST)
+    if (gGameOptions->gameSpeed == GAME_SPEED_FAST)
     {
         return TRUE;
     }
 
-    if ((gKeySt->held & KEY_BUTTON_A) && data_02196f24->gameSpeed == GAME_SPEED_MANUAL)
+    if ((gKeySt->held & KEY_BUTTON_A) && gGameOptions->gameSpeed == GAME_SPEED_MANUAL)
     {
         return TRUE;
     }
@@ -361,21 +361,21 @@ EC void GetSaveSlotHeader(struct SaveSlotHeader * header, BOOL withTurn)
 /* NONMATCHING */
 EC void SaveOptions(SaveBuffer * buf)
 {
-    buf->WriteByte(data_02196f24->gameSpeed);
-    buf->WriteByte(data_02196f24->messageSpeed);
-    buf->WriteByte(data_02196f24->autoCursorEnabled);
-    buf->WriteByte(data_02196f24->autoEndTurnsEnabled);
-    buf->WriteByte(data_02196f24->controlSettings);
-    buf->WriteByte(data_02196f24->skipEnemyActions);
-    buf->WriteByte(data_02196f24->animations);
-    buf->WriteByte(data_02196f24->enableBgm);
-    buf->WriteByte(data_02196f24->enableSoundEffects);
-    buf->WriteByte(data_02196f24->gridOpacity);
-    buf->WriteByte(data_02196f24->mapBrightness);
-    buf->WriteByte(data_02196f24->soundChannels);
-    buf->WriteByte(data_02196f24->enableTutorials);
-    buf->WriteByte(data_02196f24->enableHelpCaptions);
-    buf->WriteByte(data_02196f24->enableHpGauges);
+    buf->WriteByte(gGameOptions->gameSpeed);
+    buf->WriteByte(gGameOptions->messageSpeed);
+    buf->WriteByte(gGameOptions->autoCursorEnabled);
+    buf->WriteByte(gGameOptions->autoEndTurnsEnabled);
+    buf->WriteByte(gGameOptions->controlSettings);
+    buf->WriteByte(gGameOptions->skipEnemyActions);
+    buf->WriteByte(gGameOptions->animations);
+    buf->WriteByte(gGameOptions->enableBgm);
+    buf->WriteByte(gGameOptions->enableSoundEffects);
+    buf->WriteByte(gGameOptions->gridOpacity);
+    buf->WriteByte(gGameOptions->mapBrightness);
+    buf->WriteByte(gGameOptions->soundChannels);
+    buf->WriteByte(gGameOptions->enableTutorials);
+    buf->WriteByte(gGameOptions->enableHelpCaptions);
+    buf->WriteByte(gGameOptions->enableHpGauges);
     buf->WriteByte(0);
     return;
 }
@@ -383,30 +383,30 @@ EC void SaveOptions(SaveBuffer * buf)
 /* NONMATCHING */
 EC void LoadOptions(SaveBuffer * buf, s32 version)
 {
-    data_02196f24->gameSpeed = buf->ReadByte();
-    data_02196f24->messageSpeed = buf->ReadByte();
-    data_02196f24->autoCursorEnabled = buf->ReadByte();
-    data_02196f24->autoEndTurnsEnabled = buf->ReadByte();
-    data_02196f24->controlSettings = buf->ReadByte();
-    data_02196f24->skipEnemyActions = buf->ReadByte();
-    data_02196f24->animations = buf->ReadByte();
-    data_02196f24->enableBgm = buf->ReadByte();
-    data_02196f24->enableSoundEffects = buf->ReadByte();
-    data_02196f24->gridOpacity = buf->ReadByte();
-    data_02196f24->mapBrightness = buf->ReadByte();
-    data_02196f24->soundChannels = buf->ReadByte();
-    SetSoundOutput(data_02196f24->soundChannels);
-    data_02196f24->enableTutorials = buf->ReadByte();
+    gGameOptions->gameSpeed = buf->ReadByte();
+    gGameOptions->messageSpeed = buf->ReadByte();
+    gGameOptions->autoCursorEnabled = buf->ReadByte();
+    gGameOptions->autoEndTurnsEnabled = buf->ReadByte();
+    gGameOptions->controlSettings = buf->ReadByte();
+    gGameOptions->skipEnemyActions = buf->ReadByte();
+    gGameOptions->animations = buf->ReadByte();
+    gGameOptions->enableBgm = buf->ReadByte();
+    gGameOptions->enableSoundEffects = buf->ReadByte();
+    gGameOptions->gridOpacity = buf->ReadByte();
+    gGameOptions->mapBrightness = buf->ReadByte();
+    gGameOptions->soundChannels = buf->ReadByte();
+    SetSoundOutput(gGameOptions->soundChannels);
+    gGameOptions->enableTutorials = buf->ReadByte();
 
     if (version >= 3)
     {
-        data_02196f24->enableHelpCaptions = buf->ReadByte();
-        data_02196f24->enableHpGauges = buf->ReadByte();
+        gGameOptions->enableHelpCaptions = buf->ReadByte();
+        gGameOptions->enableHpGauges = buf->ReadByte();
     }
 
     if (version >= 6)
     {
-        data_02196f24->unk_0f = buf->ReadByte();
+        gGameOptions->unk_0f = buf->ReadByte();
     }
 
     return;

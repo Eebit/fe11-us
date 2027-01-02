@@ -461,7 +461,7 @@ extern struct UnkStruct_02196f0c * data_02196f0c;
 
 extern struct UnkStruct_02196f20 * data_02196f20;
 
-extern struct UnkStruct_02196f24 * data_02196f24;
+extern struct GameOptions * gGameOptions;
 
 EC void func_020217b4(void)
 {
@@ -506,9 +506,9 @@ EC void func_020217b4(void)
     func_020423fc();
     Event::func_020476a0();
 
-    if (data_02196f24 == NULL)
+    if (gGameOptions == NULL)
     {
-        data_02196f24 = new UnkStruct_02196f24;
+        gGameOptions = new GameOptions;
     }
 
     InitOptions();
