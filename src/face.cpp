@@ -717,7 +717,7 @@ void Face::_02008454(void)
 
     gBg3Ctrl_EngineB->SetScroll(0, 0);
 
-    gBg3Ctrl_EngineB->_0206ee78(gObjCtrl_EngineB->GetVramAddr() + (this->chrBase << 6), 0x4000, 0x4000);
+    gBg3Ctrl_EngineB->_0206ee78(gObjCtrl_EngineB->GetVram() + (this->chrBase << 6), 0x4000, 0x4000);
     gBg3Ctrl_EngineB->_0206f580(0);
 
     x = (this->xBase / 8) - 8;

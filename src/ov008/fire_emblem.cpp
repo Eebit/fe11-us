@@ -149,7 +149,7 @@ void FireEmblem::Loop()
         s32 i;
         s32 j;
 
-        u16 * tile = gBg2Ctrl_EngineB->GetTilemapAddr();
+        u16 * tile = gBg2Ctrl_EngineB->GetTilemap();
 
         for (i = 0; i < 0xc0; i++)
         {

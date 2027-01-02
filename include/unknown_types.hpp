@@ -266,7 +266,7 @@ struct UnkStruct_02196f24
     /* 06 */ u8 animations;
     /* 07 */ u8 enableBgm;
     /* 08 */ u8 enableSoundEffects;
-    /* 09 */ u8 gridThickness;
+    /* 09 */ u8 gridOpacity;
     /* 0A */ s8 mapBrightness;
     /* 0B */ u8 soundChannels;
     /* 0C */ u8 enableTutorials;

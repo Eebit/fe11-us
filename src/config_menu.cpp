@@ -39,7 +39,7 @@ class CnfItem
 {
 public:
     /* 00 */ // vtable
-    /* 04 */ s32 labelX[CONFIG_LABEL_COUNT];
+    /* 04 */ s32 xLabel[CONFIG_LABEL_COUNT];
     /* 14 */ s32 value;
 
     /* 00 */ virtual char * GetNameKey(void) = 0;
@@ -64,14 +64,14 @@ public:
         return index == this->value;
     }
 
-    inline s32 GetLabelX(s32 index)
+    inline s32 GetXLabel(s32 index)
     {
         if (this->IsSlider())
         {
             return 0;
         }
 
-        return this->labelX[index];
+        return this->xLabel[index];
     }
 };
 
@@ -229,7 +229,7 @@ public:
         }
 
         frame = ((gAnimClock >> 3) & 1) * 4;
-        x = (this->GetLabelX(2) + 14) * 8 + func_02028e7c(data_021970c4, this->GetLabel(2), 0);
+        x = (this->GetXLabel(2) + 14) * 8 + func_02028e7c(data_021970c4, this->GetLabel(2), 0);
 
         saved = gpActiveScreenSt;
         gpActiveScreenSt = IsAddressInVramRange(gObjCtrl_EngineA->pScreenSt->objVram) ? gpMainScreenSt : gpSubScreenSt;
@@ -774,12 +774,12 @@ public:
 
     /* 20 */ virtual void Load(void)
     {
-        this->value = data_02196f24->gridThickness;
+        this->value = data_02196f24->gridOpacity;
     }
 
     /* 24 */ virtual void Save(void)
     {
-        data_02196f24->gridThickness = this->value;
+        data_02196f24->gridOpacity = this->value;
     }
 };
 
@@ -865,8 +865,8 @@ class ConfigMenu : public menu::ScrollMenu
 {
 public:
     STRUCT_PAD(0x80, 0x82);
-    /* 82 */ s16 cursorTargetX;
-    /* 84 */ s16 cursorX;
+    /* 82 */ s16 xCursorTarget;
+    /* 84 */ s16 xCursor;
     STRUCT_PAD(0x86, 0x88);
     /* 88 */ Button * pButton;
 
@@ -933,8 +933,8 @@ public:
         item = this->items[index];
         gBg0Ctrl_EngineA->_0206f7cc(3, 4, 27, 2, 0);
         func_020295ec(
-            data_021970c4, GetText(item->GetHelpKey()), gBg0Ctrl_EngineA->GetVramAddr(),
-            gBg0Ctrl_EngineA->GetTilemapAddr(), 3, 4, 960, 0, 0, 0);
+            data_021970c4, GetText(item->GetHelpKey()), gBg0Ctrl_EngineA->GetVram(), gBg0Ctrl_EngineA->GetTilemap(), 3,
+            4, 960, 0, 0, 0);
         gBg0Ctrl_EngineA->pScreenSt->unk_3e |= 1 << gBg0Ctrl_EngineA->unk_10;
     }
 
@@ -1032,7 +1032,7 @@ public:
         loader._02006714(32, 192, 0);
         loader._02006670();
 
-        func_0202b294(gObjCtrl_EngineA->GetVramAddr(), 0, 0);
+        func_0202b294(gObjCtrl_EngineA->GetVram(), 0, 0);
 
         this->pMenu = new ConfigMenu();
         func_02031594(this->pMenu, &sConfigMenuItem, CONFIG_ITEM_COUNT, 1, 7, this, 1);
@@ -1067,8 +1067,8 @@ public:
         data_021970c4->SetColor(MENU_COLOR_WHITE);
         // "Please adjust your game settings below."
         func_020295ec(
-            data_021970c4, GetText("MC_SC"), gBg0Ctrl_EngineB->GetVramAddr(), gBg0Ctrl_EngineB->GetTilemapAddr(), 3, 21,
-            1, 2, 0, 0);
+            data_021970c4, GetText("MC_SC"), gBg0Ctrl_EngineB->GetVram(), gBg0Ctrl_EngineB->GetTilemap(), 3, 21, 1, 2,
+            0, 0);
         gBg0Ctrl_EngineB->pScreenSt->unk_3e |= 1 << gBg0Ctrl_EngineB->unk_10;
 
         GetGfxEngineA()->SetDispEnable(1, 0, 1, 1, 1);
@@ -1186,7 +1186,7 @@ void config::CnfItem::LayoutLabels(void)
     {
         if (!this->IsSlider())
         {
-            this->labelX[i] = x;
+            this->xLabel[i] = x;
         }
 
         x += ALIGN_UP(func_02028e7c(data_021970c4, this->GetLabel(i), 0), 8) / 8 + 1;
@@ -1265,20 +1265,20 @@ void config::ConfigMenu::vfunc_44(void)
 
     if (item->IsSlider())
     {
-        this->cursorTargetX = (item->value + 12) * 8;
+        this->xCursorTarget = (item->value + 12) * 8;
     }
     else
     {
-        this->cursorTargetX = (item->GetLabelX(item->value) + 12) * 8 + 2;
+        this->xCursorTarget = (item->GetXLabel(item->value) + 12) * 8 + 2;
     }
 
-    if (this->cursorX < 0)
+    if (this->xCursor < 0)
     {
-        this->cursorX = this->cursorTargetX;
+        this->xCursor = this->xCursorTarget;
     }
     else
     {
-        this->cursorX = (this->cursorX + this->cursorTargetX) / 2;
+        this->xCursor = (this->xCursor + this->xCursorTarget) / 2;
     }
 
     if (locked)
@@ -1291,7 +1291,7 @@ void config::ConfigMenu::vfunc_44(void)
     }
 
     func_0202b31c(
-        this->cursorX, this->cursorY,
+        this->xCursor, this->yCursor,
         OAM2_LAYER(this->unk_56) | OAM2_PAL(this->cursorPal) |
             OAM2_CHR(this->cursorTile >> gpActiveScreenSt->dispIo->dispcnt.bit_13_14),
         layer, locked, 0);
@@ -1316,7 +1316,7 @@ void config::ConfigMenu::vfunc_10(void)
     this->unk_4d = 7;
     this->unk_44 = 0;
     this->unk_48 = 1;
-    this->cursorX = -1;
+    this->xCursor = -1;
 }
 
 void config::CnfItem::Apply(void)
@@ -1335,8 +1335,8 @@ void config::CnfItem::DrawLabels(s32 bg, u16 * tilemap, s32 x, s32 y, s32 tile, 
         font->SetColor(this->IsSelected(i) ? MENU_COLOR_WHITE : MENU_COLOR_GRAY);
         func_02029480(
             data_021970c4, this->GetLabel(i),
-            (u32 *)(gpActiveScreenSt->bgTiles[bg] + ((this->GetLabelX(i) + 11) * 8 / 8 * 64 + tile * 32)),
-            ((this->GetLabelX(i) + 11) * 8) & 7, 0);
+            (u32 *)(gpActiveScreenSt->bgTiles[bg] + ((this->GetXLabel(i) + 11) * 8 / 8 * 64 + tile * 32)),
+            ((this->GetXLabel(i) + 11) * 8) & 7, 0);
     }
 }
 
@@ -1391,7 +1391,7 @@ s32 config::CnfItem::GetValueAt(s32 x)
 
     for (i = 0; i < this->GetCount(); i++)
     {
-        if (x - 112 > this->GetLabelX(i) * 8 && x - 112 < (this->GetLabelX(i) + CountChars(this->GetLabel(i))) * 8)
+        if (x - 112 > this->GetXLabel(i) * 8 && x - 112 < (this->GetXLabel(i) + CountChars(this->GetLabel(i))) * 8)
         {
             return i;
         }

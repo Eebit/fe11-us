@@ -798,7 +798,7 @@ public:
     /* 68 */ s16 unk_68;
     /* 6A */ s16 unk_6a;
     STRUCT_PAD(0x6C, 0x70);
-    /* 70 */ s16 cursorY;
+    /* 70 */ s16 yCursor;
     STRUCT_PAD(0x72, 0x7B);
     /* 7B */ u8 unk_7b;
     /* 7C */ u8 unk_7c;

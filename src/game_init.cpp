@@ -35,7 +35,7 @@ EC void ResetOptions(void)
     data_02196f24->animations = ANIMATIONS_ON;
     data_02196f24->enableBgm = TRUE;
     data_02196f24->enableSoundEffects = TRUE;
-    data_02196f24->gridThickness = 0;
+    data_02196f24->gridOpacity = 0;
     data_02196f24->mapBrightness = 0;
     data_02196f24->soundChannels = SOUND_OUTPUT_STEREO;
     ApplySoundOutput();
@@ -370,7 +370,7 @@ EC void SaveOptions(SaveBuffer * buf)
     buf->WriteByte(data_02196f24->animations);
     buf->WriteByte(data_02196f24->enableBgm);
     buf->WriteByte(data_02196f24->enableSoundEffects);
-    buf->WriteByte(data_02196f24->gridThickness);
+    buf->WriteByte(data_02196f24->gridOpacity);
     buf->WriteByte(data_02196f24->mapBrightness);
     buf->WriteByte(data_02196f24->soundChannels);
     buf->WriteByte(data_02196f24->enableTutorials);
@@ -392,7 +392,7 @@ EC void LoadOptions(SaveBuffer * buf, s32 version)
     data_02196f24->animations = buf->ReadByte();
     data_02196f24->enableBgm = buf->ReadByte();
     data_02196f24->enableSoundEffects = buf->ReadByte();
-    data_02196f24->gridThickness = buf->ReadByte();
+    data_02196f24->gridOpacity = buf->ReadByte();
     data_02196f24->mapBrightness = buf->ReadByte();
     data_02196f24->soundChannels = buf->ReadByte();
     SetSoundOutput(data_02196f24->soundChannels);

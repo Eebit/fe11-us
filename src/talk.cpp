@@ -744,7 +744,7 @@ inline TalkLogViewer::TalkLogViewer(ILogStream * log) : unk_38(log)
     gBg1Ctrl_EngineA->SetScroll(0, 0);
     gBg1Ctrl_EngineA->_0206eee0(0, 0, 32);
 
-    this->unk_3c = new UnkStruct_0200d770(gBg1Ctrl_EngineA->GetVramAddr() + 32, gBg1Ctrl_EngineA->GetTilemapAddr(), 1);
+    this->unk_3c = new UnkStruct_0200d770(gBg1Ctrl_EngineA->GetVram() + 32, gBg1Ctrl_EngineA->GetTilemap(), 1);
     this->unk_40 = new UnkStruct_0200d628[16];
     for (i = 0; i < 16; i++)
     {
@@ -2412,7 +2412,7 @@ TalkWindow::TalkWindow()
 
     this->count = 3;
     this->unk_61 = 0;
-    this->unk_38 = new UnkStruct_0200d770(gBg0Ctrl_EngineB->GetVramAddr() + 64, gBg0Ctrl_EngineB->GetTilemapAddr(), 2);
+    this->unk_38 = new UnkStruct_0200d770(gBg0Ctrl_EngineB->GetVram() + 64, gBg0Ctrl_EngineB->GetTilemap(), 2);
 
     for (i = 0; i < this->count; i++)
     {
@@ -2680,9 +2680,9 @@ EC void func_0200e254(s32 index, char * str)
 
     NameFont font(NULL);
     x = 48 - font._0200c628(str) / 2;
-    font._0200c4d0((u32 *)gBg3Ctrl_EngineB->GetVramAddr(), x, str);
+    font._0200c4d0((u32 *)gBg3Ctrl_EngineB->GetVram(), x, str);
 
-    base = gBg3Ctrl_EngineB->GetVramAddr();
+    base = gBg3Ctrl_EngineB->GetVram();
     gObjCtrl_EngineB->_0206fe18(0xC800);
     gObjCtrl_EngineB->_0206fe20(base + 0x40, 0x200);
     gObjCtrl_EngineB->_0206fe20(base + 0x2C0, 0x200);

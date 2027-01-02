@@ -182,7 +182,7 @@ EC void func_0200456c(void *, void *, u32);
 // EC ??? func_020045b8
 EC void func_020045fc(void *);
 // EC ??? func_02004734
-// EC ??? _ZN7ObjCtrl11GetVramAddrEv
+// EC ??? _ZN7ObjCtrl7GetVramEv
 // EC ??? func_0200483c
 // EC ??? func_0200493c
 // EC ??? func_02004990
@@ -262,8 +262,8 @@ EC void func_020062e8(void *, s32, s32, ProcPtr);
 // EC ??? func_0200674c
 // EC ??? func_0200677c
 // EC ??? _ZN18UnkStruct_020066049_02006808Elll
-// EC ??? _ZN7ObjCtrl14GetTilemapAddrEv
-// EC ??? _ZN6BGCtrl14GetTilemapAddrEv
+// EC ??? _ZN7ObjCtrl10GetTilemapEv
+// EC ??? _ZN6BGCtrl10GetTilemapEv
 // EC ??? _ZN18UnkStruct_020066049_02006a08Elll
 // EC ??? func_02006ad0
 // EC ??? func_02006b00
@@ -335,7 +335,7 @@ EC u16 * GetSmallFaceSprite(void);
 // EC ??? FaceHandle_02008998
 EC void StartFaceHandle(ProcPtr);
 EC void EndFaceHandle(void);
-// EC ??? _ZN6BGCtrl11GetVramAddrEv
+// EC ??? _ZN6BGCtrl7GetVramEv
 // EC ??? _ZN6BGCtrl8vfunc_04Ev
 /* talk.hpp */
 EC void func_0200edf0(void);

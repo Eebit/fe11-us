@@ -68,7 +68,7 @@ void AbstCtrl::_0206ee78(void * src, s32 offset, s32 size)
 
     if (src != NULL)
     {
-        dst = this->GetVramAddr();
+        dst = this->GetVram();
         dst += offset;
         func_020a5780(src, dst, size);
     }
@@ -82,7 +82,7 @@ void AbstCtrl::_0206eeb0(u32 src, u32 offset)
 
     if (src != 0)
     {
-        vram = this->GetVramAddr();
+        vram = this->GetVram();
         Decompress((void const *)src, vram + offset);
     }
 
@@ -93,7 +93,7 @@ void AbstCtrl::_0206eee0(u32 value, u32 offset, u32 size)
 {
     u8 * dst;
 
-    dst = this->GetVramAddr();
+    dst = this->GetVram();
     dst += offset;
     func_020a5734(value, dst, size);
 
@@ -317,7 +317,7 @@ void BGCtrl::_0206f580(s32 value)
     u16 * dst;
 
     size = (this->maxTileX + 1) << 6;
-    dst = this->GetTilemapAddr();
+    dst = this->GetTilemap();
     func_020a5734(value, dst, size);
 
     this->pScreenSt->unk_3e |= 1 << this->unk_10;
@@ -336,12 +336,12 @@ void BGCtrl::_0206f5d0(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileO
 
     if (this->hFlip == 0 && tileOffset == 0 && width == 0x20 && x == 0)
     {
-        func_020a5780(src + y * 0x20, this->GetTilemapAddr(), width * height * 2);
+        func_020a5780(src + y * 0x20, this->GetTilemap(), width * height * 2);
         this->pScreenSt->unk_3e |= 1 << this->unk_10;
         return;
     }
 
-    map = this->GetTilemapAddr();
+    map = this->GetTilemap();
     flip = this->hFlip;
 
     for (i = y; i < y + height; i++)
@@ -382,7 +382,7 @@ void BGCtrl::_0206f718(u16 * src, s32 x, s32 y, s32 width, s32 height, s32 tileO
     u8 flip;
 
     flip = this->hFlip;
-    map = this->GetTilemapAddr();
+    map = this->GetTilemap();
 
     for (i = 0; i < height; i++)
     {
@@ -406,7 +406,7 @@ void BGCtrl::_0206f7cc(s32 x, s32 y, s32 width, s32 height, u16 tile)
     u8 flip;
 
     flip = this->hFlip;
-    map = this->GetTilemapAddr();
+    map = this->GetTilemap();
 
     for (i = y; i < y + height; i++)
     {
@@ -446,7 +446,7 @@ void BGCtrl::_0206f8a0(s32 x, s32 y, s32 width, s32 height, u16 tile)
     u8 flip;
 
     flip = this->hFlip;
-    map = this->GetTilemapAddr();
+    map = this->GetTilemap();
 
     for (i = y; i < y + height; i++)
     {

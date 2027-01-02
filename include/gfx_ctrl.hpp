@@ -19,9 +19,9 @@ public:
     /* 08 */ u8 unk_08;
     /* 09 */ STRUCT_PAD(0x09, 0x0C);
 
-    /* 00 */ virtual u8 * GetVramAddr(void);
+    /* 00 */ virtual u8 * GetVram(void);
     /* 04 */ virtual u32 vfunc_04(void);
-    /* 08 */ virtual u16 * GetTilemapAddr(void);
+    /* 08 */ virtual u16 * GetTilemap(void);
     /* 0C */ virtual void vfunc_0c(u32, u32, u32, u32);
     /* 10 */ virtual void vfunc_10(s32, s32, s32, s32, u8);
 
@@ -54,7 +54,7 @@ public:
         this->pScreenSt->dispIo->unk_40[this->unk_10] = y;
     }
 
-    /* 00 */ inline virtual u8 * GetVramAddr(void)
+    /* 00 */ inline virtual u8 * GetVram(void)
     {
         return this->pScreenSt->bgTiles[this->unk_10];
     }
@@ -64,7 +64,7 @@ public:
         return (u32)this->pScreenSt->unk_30;
     }
 
-    /* 08 */ inline virtual u16 * GetTilemapAddr(void)
+    /* 08 */ inline virtual u16 * GetTilemap(void)
     {
         return this->pScreenSt->tilemap[this->unk_10];
     }
@@ -93,7 +93,7 @@ class ObjCtrl : public AbstCtrl
 public:
     /* 0C */ s32 unk_0c;
 
-    /* 00 */ inline virtual u8 * GetVramAddr(void)
+    /* 00 */ inline virtual u8 * GetVram(void)
     {
         return (u8 *)this->pScreenSt->objVram;
     }
@@ -105,7 +105,7 @@ public:
         return (u32)buffer->unk_200;
     }
 
-    /* 08 */ inline virtual u16 * GetTilemapAddr(void)
+    /* 08 */ inline virtual u16 * GetTilemap(void)
     {
         return NULL;
     }
