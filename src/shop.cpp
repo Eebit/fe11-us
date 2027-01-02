@@ -99,8 +99,6 @@ EC void func_01ff9948(u8);
 EC void func_02051858(s32);
 EC void StartShopProcItemHelpBrightOBJ(ProcPtr parent, s32 chr, s32 pal, s32 coeff);
 EC void func_02033efc(menu::ScrollMenu * menu);
-EC s32 func_02032f6c(menu::ScrollMenu *, s32);
-EC s32 func_02032f94(menu::ScrollMenu *, s32);
 
 class ShopItem
 {
@@ -2163,7 +2161,7 @@ public:
 
         SetTextVarNumber(0, price);
         Shop::Get()->SetChoice(index + 6);
-        func_02033fd8(menu);
+        menu->_02033fd8();
 
         return 0x40;
     }
@@ -2328,7 +2326,7 @@ public:
         price = data->uses != 0 ? data->price * uses : data->price;
         SetTextVarNumber(0, price >> 1);
         Shop::Get()->SetChoice(index + 6);
-        func_02033fd8(menu);
+        menu->_02033fd8();
         return 0x40;
     }
 
@@ -2463,7 +2461,7 @@ public:
     /* 1C */ virtual s32 vfunc_1c(menu::ScrollMenu * menu, s32 index)
     {
         Shop::Get()->SetChoice(index + 6);
-        func_02033fd8(menu);
+        menu->_02033fd8();
         return 0x40;
     }
 
@@ -2996,8 +2994,8 @@ public:
             return;
         }
 
-        x = func_02032f6c(this, 0) * 8 + 4;
-        y = func_02032f94(this, index) * 8 + 4;
+        x = this->_02032f6c(0) * 8 + 4;
+        y = this->_02032f94(index) * 8 + 4;
 
         if (!((y >= (this->unk_4d + 1) * 8) & (y + 12 <= (this->unk_4d + 1 + this->unk_61 * this->unk_5e) * 8)))
         {
@@ -4189,21 +4187,21 @@ EC void func_02053aac(shop::Shop * unused)
 
 EC void func_02053bfc(shop::Shop * unused)
 {
-    s32 value;
+    menu::ScrollMenu * menu;
 
-    value = func_02034008(0);
-    func_02033fe8();
-    func_020316a8(value, -1, -1, 0, 1);
+    menu = func_02034008(NULL);
+    menu->_02033fe8();
+    menu->_020316a8(-1, -1, 0, 1);
     return;
 }
 
 EC void func_02053c38(shop::Shop * unused)
 {
-    s32 value;
+    menu::ScrollMenu * menu;
 
-    value = func_02034008(0);
-    func_02033fe8();
-    func_02033f88(value);
+    menu = func_02034008(NULL);
+    menu->_02033fe8();
+    menu->_02033f88();
     return;
 }
 

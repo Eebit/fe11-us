@@ -752,13 +752,20 @@ public:
 
 namespace menu
 {
+class ScrollMenu_unk_0c
+{
+public:
+    STRUCT_PAD(0x00, 0x0C);
+    /* 0C */ s8 unk_0c;
+};
+
 class ScrollMenu
 {
 public:
     /* 00 */ // vtable
     /* 04 */ void * unk_04;
     /* 08 */ void * unk_08;
-    /* 0C */ u32 unk_0c;
+    /* 0C */ ScrollMenu_unk_0c * unk_0c;
     /* 10 */ void * unk_10;
     /* 14 */ void * unk_14;
     /* 18 */ ProcEx * unk_18;
@@ -800,8 +807,8 @@ public:
     STRUCT_PAD(0x6C, 0x70);
     /* 70 */ s16 yCursor;
     STRUCT_PAD(0x72, 0x7B);
-    /* 7B */ u8 unk_7b;
-    /* 7C */ u8 unk_7c;
+    /* 7B */ s8 unk_7b;
+    /* 7C */ s8 unk_7c;
     /* 7D */ s8 unk_7d;
     /* 7E */ u8 unk_7e;
     /* 7F */ u8 unk_7f;
@@ -818,10 +825,10 @@ public:
     /* 24 */ virtual void vfunc_24(/* ? */); // func_02033bd8
     /* 28 */ virtual void vfunc_28(/* ? */); // func_02033d0c
     /* 2C */ virtual void vfunc_2c(void *, s32, s32, s32, s32); // func_02033df0
-    /* 30 */ virtual void vfunc_30(/* ? */); // func_02033dac
+    /* 30 */ virtual void vfunc_30(s32, s32, s32, s32); // func_02033dac
     /* 34 */ virtual void vfunc_34(/* ? */); // func_02033e38
     /* 38 */ virtual void vfunc_38(void *, s32, s32, s32, s32); // func_02033ec0
-    /* 3C */ virtual void vfunc_3c(/* ? */); // func_02033e7c
+    /* 3C */ virtual void vfunc_3c(s32, s32, s32, s32); // func_02033e7c
     /* 40 */ virtual s32 vfunc_40(void); // func_02032ff8
     /* 44 */ virtual void vfunc_44(/* ? */); // func_02033004
     /* 48 */ virtual void vfunc_48(void); // func_02032ff4
@@ -839,10 +846,10 @@ public:
     /* 78 */ virtual void vfunc_78(/* ? */); // func_02003f68
     /* 7C */ virtual s32 vfunc_7c(s32); // func_02003f40
     /* 80 */ virtual void vfunc_80(/* ? */); // func_02003f48
-    /* 84 */ virtual void vfunc_84(/* ? */); // func_02003f20
+    /* 84 */ virtual s32 vfunc_84(void); // func_02003f20
     /* 88 */ virtual void vfunc_88(/* ? */); // func_02003f28
     /* 8C */ virtual void vfunc_8c(/* ? */); // func_02003f18
-    /* 90 */ virtual void vfunc_90(/* ? */); // func_02003ef8
+    /* 90 */ virtual s32 vfunc_90(void); // func_02003ef8
     /* 94 */ virtual void vfunc_94(s32, s32); // func_02003f00
     /* 98 */ virtual void vfunc_98(/* ? */); // func_02003ed8
     /* 9C */ virtual void vfunc_9c(/* ? */); // func_02003ee0
@@ -850,13 +857,13 @@ public:
     /* A4 */ virtual void vfunc_a4(/* ? */); // func_02003ea0
     /* A8 */ virtual void vfunc_a8(/* ? */); // func_02003e98
     /* AC */ virtual BOOL vfunc_ac(void); // func_02003e90
-    /* B0 */ virtual void vfunc_b0(/* ? */); // func_02003e88
-    /* B4 */ virtual void vfunc_b4(/* ? */); // func_02003e80
+    /* B0 */ virtual BOOL vfunc_b0(void); // func_02003e88
+    /* B4 */ virtual BOOL vfunc_b4(void); // func_02003e80
     /* B8 */ virtual void vfunc_b8(/* ? */); // func_02003e78
     /* BC */ virtual s32 vfunc_bc(void); // func_02003e70
-    /* C0 */ virtual void vfunc_c0(/* ? */); // func_02032800
+    /* C0 */ virtual void vfunc_c0(s32); // func_02032800
     /* C4 */ virtual void vfunc_c4(/* ? */); // func_0203288c
-    /* C8 */ virtual void vfunc_c8(/* ? */); // func_02032918
+    /* C8 */ virtual void vfunc_c8(s32); // func_02032918
     /* CC */ virtual void vfunc_cc(/* ? */); // func_020329a4
     /* D0 */ virtual void vfunc_d0(void); // func_02033aa4
     /* D4 */ virtual void vfunc_d4(void); // func_02033b14
@@ -869,6 +876,17 @@ public:
 
     ScrollMenu();
     void func_02031944();
+    void _020316a8(s32, s32, s32, s32);
+    void _02031a70(void);
+    void _02032b64(void);
+    s32 _02032f6c(s32 index);
+    s32 _02032f94(s32 index);
+    void _020333d8(s32 row, s32 cursor);
+    void _0203344c(s32 index);
+    void _02033f88(void);
+    void _02033fd8(void);
+    void _02033fe8(void);
+    BOOL _02033ff8(void);
 
     inline s32 GetSelectedIndex(void)
     {
@@ -1008,6 +1026,7 @@ EC Menu * func_0202ffd8(ProcPtr proc);
 // EC ??? _ZN9SplitMenu8vfunc_e8Ev
 EC void func_02031594(menu::ScrollMenu *, menu::ScrollMenuItem *, s32, s32, s32, ProcPtr, s32);
 EC void func_02033fb4(menu::ScrollMenu *);
+EC menu::ScrollMenu * func_02034008(ProcPtr proc);
 
 class UnitScrollMenu : public menu::ScrollMenu
 {
@@ -1028,7 +1047,7 @@ public:
     virtual void vfunc_fc(/* ? */); // func_02003574
     virtual void vfunc_100(/* ? */); // func_02003be0
     virtual void vfunc_104(/* ? */); // func_02003be8
-    virtual void vfunc_108(/* ? */); // func_02003bf0
+    virtual BOOL vfunc_108(s32); // func_02003bf0
     virtual void vfunc_10c(/* ? */); // func_02003c1c
     virtual void vfunc_110(/* ? */); // func_0200357c
     virtual void vfunc_114(/* ? */); // func_02003584
